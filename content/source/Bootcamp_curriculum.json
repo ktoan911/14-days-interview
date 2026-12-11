@@ -1,0 +1,2018 @@
+{
+  "schema_version": 1,
+  "title": "Lộ trình 14 ngày ôn phỏng vấn AI và Software Engineer",
+  "confirmed_context": {
+    "learner": "Đã quên nhiều kiến thức nền; LeetCode là phần tự đánh giá yếu nhất.",
+    "software_engineer_interview": "Người học cung cấp ngày 07/01/2027, khoảng 30 phút, sử dụng Python và tiếng Anh.",
+    "ai_interview_date": null,
+    "schedule": "14 ngày học theo tiến độ thực tế, mỗi ngày tối đa 60 phút; không tự gắn ngày lịch hoặc bỏ qua buổi chưa học.",
+    "languages": "Giảng và nhận xét bằng tiếng Việt; đề bài, câu hỏi phỏng vấn và phần giải thích của người học bằng tiếng Anh.",
+    "scope": "Chương trình luyện tập được thiết kế riêng, không phải dự đoán đề phỏng vấn thật. Không giả định chuyên ngành, kinh nghiệm hay mức thành thạo chưa được xác nhận."
+  },
+  "daily_budget_minutes": {
+    "days_1_to_12": {
+      "algorithms_and_python_coding": 30,
+      "ai": 15,
+      "software_engineering": 10,
+      "english_and_checkpoint": 5
+    },
+    "days_13_to_14": {
+      "mock_interview": 30,
+      "feedback_and_repair": 30
+    },
+    "total_hours": 14
+  },
+  "priorities": {
+    "must_restore": [
+      "Đọc và viết function Python nhỏ; vòng lặp, điều kiện, biến và return.",
+      "List, dict, set; chọn cấu trúc dữ liệu theo yêu cầu; mutable và immutable.",
+      "Phân tích time và auxiliary space complexity với giả định rõ ràng.",
+      "Duyệt mảng, frequency map, set/Contains Duplicate, hash map/Two Sum, two pointers, stack và binary search.",
+      "Viết test cho input rỗng, phần tử lặp, biên chỉ số; tự dry run và sửa lỗi.",
+      "Phân biệt loại bài toán ML; chia dữ liệu và tránh leakage; chọn metric theo lỗi cần giảm.",
+      "Giải thích được lựa chọn và giới hạn của giải pháp bằng tiếng Anh đơn giản."
+    ],
+    "working_intuition": [
+      "Sliding window cố định; recursion và tree traversal cơ bản.",
+      "Linked list và tree ở mức thử một bài nhỏ; graph chỉ khi đủ nền tảng. Không đặt mục tiêu thành thạo mọi pattern trong 14 giờ.",
+      "OOP, unit testing, REST API, SQL và Git ở mức thực hành căn bản.",
+      "Neural network, attention, embedding, RAG và đánh giá AI ở mức giải thích ý tưởng."
+    ],
+    "optional_after_core": [
+      "DP Climbing Stairs, sliding window biến độ dài, Group Anagrams, House Robber, heap và backtracking.",
+      "Chứng minh công thức backpropagation, chi tiết Transformer, system design quy mô lớn.",
+      "Tự cài nhiều thuật toán sorting, Dijkstra, Union Find, Trie hoặc Segment Tree."
+    ]
+  },
+  "learning_rules": [
+    "Mỗi ngày chỉ có một bài coding chính. Bài LeetCode trong danh mục là bài đối chiếu hoặc bài thay thế, không cộng thêm vào khối lượng bắt buộc.",
+    "Trong 30 phút thuật toán, ưu tiên học lại một ý, tự viết một lời giải, kiểm tra và giải thích; không cố làm nhiều bài để tăng số lượng.",
+    "Trước khi người học thử, không hiện code lời giải, walkthrough trùng bài hoặc đáp án tham khảo. Ví dụ input/output trong đề vẫn được phép.",
+    "Khi kẹt: hỏi người học muốn một gợi ý nhỏ; tăng mức từ câu hỏi định hướng, cấu trúc dữ liệu, rồi các bước. Ghi số gợi ý đã dùng.",
+    "Hết thời gian mà chưa xong thì lưu nháp và điểm kẹt. Không kéo dài buổi; dành lần ôn sau cho bài đó.",
+    "Nếu đến Day 7 vẫn chưa tự viết được vòng lặp và dictionary đơn giản, dùng Day 8 hoặc Day 9 để củng cố. Day 11 chỉ học graph khi đã đủ nền tảng; Day 12 ưu tiên sửa lỗi core, DP không bắt buộc.",
+    "Không quy đổi một lần chạy qua vài test thành đã thành thạo. Kiểm tra thêm khả năng giải thích, sửa input và làm lại sau một khoảng nghỉ.",
+    "Không tự coi thời gian giữa các tin nhắn là thời gian học tích cực. Người học bấm bắt đầu, tạm dừng và kết thúc timer.",
+    "Trong mock nghiêm túc 30 phút, chỉ làm rõ yêu cầu; không đưa gợi ý chiến lược, nhận xét đúng/sai hoặc lời giải trước khi hết giờ. Nếu người học chọn học có hướng dẫn, kết thúc trạng thái mock nghiêm túc và ghi bài là có hỗ trợ."
+  ],
+  "spaced_retrieval": {
+    "rule": "Ôn sau 1, 3 và 7 ngày học; lịch ôn nằm trong 3 phút đầu của khối Algorithms, không thêm thời gian ngoài 60 phút.",
+    "selection": "Mỗi buổi chọn tối đa hai mục đến hạn, ưu tiên mục từng sai hoặc cần gợi ý; mỗi mục khoảng 45–60 giây. Khi nhiều mục trùng lịch, lùi mục đã vững.",
+    "method": "Một câu giải thích 30–60 giây, một dry run hoặc sửa 3–6 dòng code. Không làm lại nguyên cả ba bài.",
+    "failure": "Nếu vẫn sai, đánh dấu cần ôn và hẹn lại ngày học kế tiếp; chưa tính là nhớ độc lập.",
+    "sample": "Nội dung Day 1 đến hạn ở Day 2, Day 4 và Day 8. Nội dung Day 6 đến hạn ở Day 7, Day 9 và Day 13.",
+    "after_day_14": "Các lịch đến hạn sau Day 14 là gợi ý duy trì nếu còn thời gian trước phỏng vấn, không phải phần bắt buộc thêm vào chương trình 14 giờ."
+  },
+  "assessment": {
+    "states": [
+      "Chưa làm",
+      "Đã thử nhưng chưa vững",
+      "Làm được khi có gợi ý",
+      "Tự làm được và giải thích được"
+    ],
+    "evidence_to_record": [
+      "Đề và câu trả lời thực tế",
+      "Test đã chạy và kết quả",
+      "Mức gợi ý",
+      "Lỗi chính",
+      "Câu giải thích tiếng Anh",
+      "Ngày cần ôn lại"
+    ],
+    "daily_weights_if_all_sections_assessed": {
+      "algorithms": 50,
+      "ai": 25,
+      "software_engineering": 15,
+      "english": 10
+    },
+    "partial_rule": "Nếu một phần chưa được hỏi hoặc chưa có câu trả lời, để chưa đánh giá. Không cho 0 hoặc tự bịa điểm tổng. Điểm số chỉ là theo dõi nội bộ, không phải xác suất đỗ phỏng vấn."
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Khôi phục Python, Big O và cách dùng dictionary",
+      "goal_vi": "Viết được một function nhỏ từ đầu; biết dữ liệu vào, dữ liệu ra và cách tự kiểm tra. Bắt đầu từ câu Big O đang dở thay vì mở một bài chẩn đoán mới.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Trả lời câu Big O đang dở"
+        },
+        {
+          "minutes": 7,
+          "activity": "Ôn biến, for, if, return, list và dict"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding đếm tần suất"
+        },
+        {
+          "minutes": 5,
+          "activity": "Dry run, test và nhận xét"
+        },
+        {
+          "minutes": 15,
+          "activity": "AI nền tảng"
+        },
+        {
+          "minutes": 10,
+          "activity": "Python containers và mutability"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "n là kích thước input",
+        "Time complexity và auxiliary space",
+        "Truy cập list và duyệt phần tử",
+        "Dictionary key/value",
+        "Khởi tạo, cập nhật và trả về kết quả"
+      ],
+      "lesson_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
+      "resume_question": {
+        "id": "d01-q01",
+        "prompt_en": "What are the time complexity and auxiliary space complexity of this function, and why?",
+        "code": "def calculate(nums):\n    total = 0\n    for num in nums:\n        total += num\n    return total",
+        "status": "awaiting_answer"
+      },
+      "exercise": {
+        "id": "d01-code",
+        "title_en": "Count inventory items",
+        "prompt_en": "Write a function that counts how many times each integer appears in a list. Return a dictionary from each integer to its count. Do not change the input list. Do not use collections.Counter in your first attempt.",
+        "signature": "def count_frequencies(nums: list[int]) -> dict[int, int]:",
+        "examples": [
+          {
+            "input": "[4, 2, 4, 4, 2, -1]",
+            "output": "{4: 3, 2: 2, -1: 1}"
+          },
+          {
+            "input": "[]",
+            "output": "{}"
+          }
+        ],
+        "edge_cases": [
+          "Empty list",
+          "One item",
+          "All items equal",
+          "Negative integers"
+        ],
+        "constraints": "Output key order does not matter. Treat integers as bounded-size values for complexity analysis.",
+        "checks_vi": [
+          "Tự viết được for và return",
+          "Không thay đổi input",
+          "Nói được ý nghĩa mỗi key và value",
+          "Kiểm tra input rỗng"
+        ]
+      },
+      "leetcode": null,
+      "ai": {
+        "topics": [
+          "AI, ML, DL",
+          "Supervised và unsupervised learning",
+          "Regression và classification"
+        ],
+        "focus_vi": "Dùng ví dụ dự đoán sản lượng điện và phân nhóm khách hàng để xác định input, mục tiêu và có nhãn hay không; tránh học thuộc tên thuật toán.",
+        "question_en": "How would you decide whether a prediction task is regression or classification?",
+        "success_vi": "Dựa vào ý nghĩa đầu ra, không chỉ dựa vào kiểu dữ liệu số hay chữ."
+      },
+      "se": {
+        "topics": [
+          "list, tuple, set, dict",
+          "Mutable và immutable"
+        ],
+        "question_en": "Which Python collection would you use for unique user IDs, and why?",
+        "success_vi": "Nêu được lý do chọn cấu trúc dữ liệu và một giới hạn của nó."
+      },
+      "english": {
+        "prompt_en": "Explain what your function receives and returns in two or three sentences."
+      },
+      "review": {
+        "due": [],
+        "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi Python thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay.",
+        "retry_days": [
+          2,
+          4,
+          8
+        ]
+      },
+      "source_keys": [
+        "python_data",
+        "ml_intro"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Data structures",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "title": "Google — Introduction to ML",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Set và phát hiện phần tử trùng lặp",
+      "goal_vi": "Nhớ lại cách duyệt list và kiểm tra một giá trị đã xuất hiện; chọn set khi không cần lưu số lần xuất hiện.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Ôn set, membership và điều kiện dừng"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding phát hiện ID trùng"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test và giải thích complexity"
+        },
+        {
+          "minutes": 15,
+          "activity": "Chia dữ liệu và leakage"
+        },
+        {
+          "minutes": 10,
+          "activity": "Function, scope và tham chiếu"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Set membership",
+        "Duyệt list",
+        "Dừng sớm khi đủ kết luận",
+        "Trường hợp không có kết quả",
+        "Average-case time và auxiliary space"
+      ],
+      "lesson_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc.",
+      "exercise": {
+        "id": "d02-code",
+        "title_en": "Detect a repeated request ID",
+        "prompt_en": "Given a list of integer request IDs, return True if any ID appears more than once. Return False when all IDs are distinct. Keep the input unchanged and explain the extra memory your approach needs.",
+        "signature": "def has_duplicate(ids: list[int]) -> bool:",
+        "examples": [
+          {
+            "input": "[6, 9, 6, 2]",
+            "output": "True"
+          },
+          {
+            "input": "[1, 4, 7]",
+            "output": "False"
+          }
+        ],
+        "edge_cases": [
+          "Empty list",
+          "One ID",
+          "Duplicate at the end",
+          "All IDs equal"
+        ],
+        "constraints": "Input can be empty. Do not sort or modify the input in the first attempt.",
+        "checks_vi": [
+          "Phân biệt set với dict đếm",
+          "Xử lý input rỗng",
+          "Giải thích khi nào có thể kết thúc",
+          "Nêu được worst input cần duyệt"
+        ]
+      },
+      "leetcode": {
+        "id": 217,
+        "title": "Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/",
+        "use_vi": "Chính là bài coding bắt buộc của ngày; không thêm một bài độc lập."
+      },
+      "ai": {
+        "topics": [
+          "Train, validation, test",
+          "Overfitting và underfitting",
+          "Data leakage"
+        ],
+        "focus_vi": "Theo dõi dữ liệu được dùng lúc chọn mô hình và lúc đánh giá cuối. Nhận diện việc nhìn trước dữ liệu tương lai hoặc dùng test set để chọn tham số.",
+        "question_en": "Why should the test set remain separate from model selection?",
+        "success_vi": "Giải thích được thông tin đánh giá bị dùng ngược vào quyết định huấn luyện như thế nào."
+      },
+      "se": {
+        "topics": [
+          "Parameter và return value",
+          "Local scope",
+          "Object references"
+        ],
+        "question_en": "What could go wrong if a function modifies a list that its caller still uses?",
+        "success_vi": "Nhận ra side effect và mô tả cách làm rõ hợp đồng của function."
+      },
+      "english": {
+        "prompt_en": "Explain why the data structure you chose fits this task."
+      },
+      "review": {
+        "due": [
+          1
+        ],
+        "exit_ticket_vi": "So sánh việc chỉ cần biết đã gặp với việc phải biết gặp bao nhiêu lần; ghi mức hỗ trợ đã dùng.",
+        "retry_days": [
+          3,
+          5,
+          9
+        ]
+      },
+      "source_keys": [
+        "python_data",
+        "ml_overfit"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Data structures",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "title": "Google — Overfitting",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Hash map và Two Sum",
+      "goal_vi": "Dùng dictionary để nối dữ liệu đã gặp với vị trí của nó; xử lý được phần tử lặp và yêu cầu hai index khác nhau.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Ôn dictionary, index và điều kiện một cặp hợp lệ"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding Two Sum"
+        },
+        {
+          "minutes": 5,
+          "activity": "Dry run và test biên"
+        },
+        {
+          "minutes": 15,
+          "activity": "Confusion matrix, precision, recall và F1"
+        },
+        {
+          "minutes": 10,
+          "activity": "Dictionary keys, hashability và function contract"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Key và value có vai trò khác nhau",
+        "Lookup theo giá trị",
+        "Lưu index",
+        "Brute force và tối ưu",
+        "Time–space trade-off"
+      ],
+      "lesson_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử.",
+      "exercise": {
+        "id": "d03-code",
+        "title_en": "Find two readings that match a target",
+        "prompt_en": "Given integer readings and a target sum, return the indices of two different readings whose values add up to the target. Exactly one valid pair exists. You may return the two indices in either order. Keep the input unchanged.",
+        "signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
+        "examples": [
+          {
+            "input": "nums=[4, 9, 2, 6], target=11",
+            "output": "[1, 2]"
+          },
+          {
+            "input": "nums=[5, 5], target=10",
+            "output": "[0, 1]"
+          }
+        ],
+        "edge_cases": [
+          "Two equal values at different indices",
+          "Negative values",
+          "Only two elements",
+          "The pair uses the final element"
+        ],
+        "constraints": "At least two elements; exactly one valid pair; one element cannot be used twice. Treat integers as bounded-size values.",
+        "checks_vi": [
+          "Trả về indices thay vì values",
+          "Không dùng một vị trí hai lần",
+          "Tự kiểm tra duplicate values",
+          "Phân tích được cách đơn giản và cách đang dùng"
+        ]
+      },
+      "leetcode": {
+        "id": 1,
+        "title": "Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "use_vi": "Bài coding chính, ưu tiên cao; không coi là bài mở rộng."
+      },
+      "ai": {
+        "topics": [
+          "Confusion matrix",
+          "False positive và false negative",
+          "Precision, recall, F1"
+        ],
+        "focus_vi": "Chọn một bài toán cảnh báo và hỏi lỗi nào gây thiệt hại lớn hơn. Tính một ví dụ nhỏ; chưa học ROC/AUC nếu precision và recall còn lẫn.",
+        "question_en": "For a fault-detection system, how would you decide whether precision or recall deserves more attention?",
+        "success_vi": "Liên hệ với chi phí của từng loại lỗi và nêu giả định."
+      },
+      "se": {
+        "topics": [
+          "Dictionary keys",
+          "Hashable values",
+          "Function contract"
+        ],
+        "question_en": "What should the caller know about a function that returns indices rather than values?",
+        "success_vi": "Nêu được kiểu, ý nghĩa và điều kiện bảo đảm đầu ra; phân biệt index với data."
+      },
+      "english": {
+        "prompt_en": "Explain a simple correct approach first, then describe one possible improvement."
+      },
+      "review": {
+        "due": [
+          2
+        ],
+        "exit_ticket_vi": "Giữ lại test hai phần tử bằng nhau. Nếu chưa tối ưu được, ghi đúng phần đã làm độc lập và phần cần gợi ý.",
+        "retry_days": [
+          4,
+          6,
+          10
+        ]
+      },
+      "source_keys": [
+        "python_data",
+        "ml_metrics"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Data structures",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "title": "Google — Classification metrics",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Two pointers và xử lý chuỗi",
+      "goal_vi": "Biết theo dõi hai vị trí trong một dãy; giải thích điều kiện dừng và tránh lỗi lệch chỉ số.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Two pointers bằng sơ đồ vị trí"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding đối xứng"
+        },
+        {
+          "minutes": 5,
+          "activity": "Dry run và test biên"
+        },
+        {
+          "minutes": 15,
+          "activity": "Baseline, overfitting và regularization"
+        },
+        {
+          "minutes": 10,
+          "activity": "Copy và comprehension"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Two pointers từ hai đầu",
+        "Index hợp lệ",
+        "Loop invariant ở mức câu đơn giản",
+        "Điều kiện dừng",
+        "Không tạo bản sao không cần thiết"
+      ],
+      "lesson_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai.",
+      "exercise": {
+        "id": "d04-code",
+        "title_en": "Check a cleaned message",
+        "prompt_en": "Return True if a message reads the same in both directions after ignoring non-alphanumeric characters and letter case. Only ASCII characters appear in the input. Keep the original string unchanged.",
+        "signature": "def is_palindrome(message: str) -> bool:",
+        "examples": [
+          {
+            "input": "'Never odd or even'",
+            "output": "True"
+          },
+          {
+            "input": "'solar'",
+            "output": "False"
+          }
+        ],
+        "edge_cases": [
+          "Empty string",
+          "Punctuation only",
+          "One remaining character",
+          "Even or odd cleaned length"
+        ],
+        "constraints": "Treat a message with no remaining letters or digits as a palindrome. First prioritize correctness; discuss extra space afterward.",
+        "checks_vi": [
+          "Chuẩn hóa chữ hoa/thường đúng",
+          "Không truy cập ngoài biên",
+          "Mô tả được phần đã kiểm tra",
+          "Phân tích riêng chi phí tạo bản sao nếu có"
+        ]
+      },
+      "leetcode": {
+        "id": 125,
+        "title": "Valid Palindrome",
+        "url": "https://leetcode.com/problems/valid-palindrome/",
+        "use_vi": "Mở rộng việc chuẩn hóa ký tự sau khi phiên bản đơn giản đã chạy đúng; không bắt buộc thêm trong giờ."
+      },
+      "ai": {
+        "topics": [
+          "Overfitting và underfitting",
+          "Baseline",
+          "Regularization ở mức ý tưởng"
+        ],
+        "focus_vi": "Dùng chênh lệch train/validation để nêu giả thuyết và kiểm tra dữ liệu. Hiểu baseline là mốc so sánh cần có trước mô hình phức tạp; chưa học nhiều loại cross-validation trong buổi này.",
+        "question_en": "If a complex model performs worse than a simple baseline on validation data, what would you investigate?",
+        "success_vi": "Có giả thuyết hợp lý và bước kiểm tra; không chọn mô hình chỉ theo độ phức tạp."
+      },
+      "se": {
+        "topics": [
+          "Assignment và copy",
+          "Shallow copy",
+          "List comprehension"
+        ],
+        "question_en": "Does assigning a list to a second variable create an independent copy? Explain your expectation.",
+        "success_vi": "Phân biệt tên biến và đối tượng; kiểm chứng bằng một ví dụ nhỏ."
+      },
+      "english": {
+        "prompt_en": "Walk through your code with a four-character input."
+      },
+      "review": {
+        "due": [
+          3,
+          1
+        ],
+        "exit_ticket_vi": "Viết một câu mô tả điều kiện vòng lặp và một lỗi off-by-one cần tránh.",
+        "retry_days": [
+          5,
+          7,
+          11
+        ]
+      },
+      "source_keys": [
+        "python_data",
+        "ml_overfit"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Data structures",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "title": "Google — Overfitting",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Stack, queue và kiểm tra chuỗi thao tác",
+      "goal_vi": "Chọn được thứ tự xử lý phù hợp và viết được invariant đơn giản cho dữ liệu đang chờ xử lý.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "LIFO, FIFO, list và deque"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding dấu ngoặc"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test âm và nhận xét"
+        },
+        {
+          "minutes": 15,
+          "activity": "Linear, logistic regression và ý nghĩa đầu ra"
+        },
+        {
+          "minutes": 10,
+          "activity": "Class và object"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Stack LIFO",
+        "Queue FIFO",
+        "Push và pop",
+        "Stack rỗng",
+        "Thứ tự lồng nhau"
+      ],
+      "lesson_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue.",
+      "exercise": {
+        "id": "d05-code",
+        "title_en": "Validate bracket commands",
+        "prompt_en": "A command string contains only (), [] and {}. Return True if every opening bracket is closed by the same bracket type in the correct nesting order. Return False otherwise.",
+        "signature": "def valid_brackets(commands: str) -> bool:",
+        "examples": [
+          {
+            "input": "'{[()]}'",
+            "output": "True"
+          },
+          {
+            "input": "'([)]'",
+            "output": "False"
+          }
+        ],
+        "edge_cases": [
+          "Empty string",
+          "Closing bracket first",
+          "Unclosed opening bracket",
+          "Adjacent complete pairs"
+        ],
+        "constraints": "Only the six bracket characters occur. The empty string is valid.",
+        "checks_vi": [
+          "Xử lý được pop khi chưa có phần tử",
+          "Phân biệt đủ số ngoặc với đúng thứ tự",
+          "Kiểm tra trạng thái cuối cùng",
+          "Đặt tên biến thể hiện ý nghĩa"
+        ]
+      },
+      "leetcode": {
+        "id": 20,
+        "title": "Valid Parentheses",
+        "url": "https://leetcode.com/problems/valid-parentheses/",
+        "use_vi": "Bài đối chiếu/nộp trực tiếp; không cần học Min Stack trong buổi bắt buộc."
+      },
+      "ai": {
+        "topics": [
+          "Linear regression",
+          "Logistic regression",
+          "Regularization"
+        ],
+        "focus_vi": "Nói được loại mục tiêu của hai mô hình dù tên đều có regression; hiểu regularization là một cách hạn chế độ phức tạp theo giả định của mô hình.",
+        "question_en": "Why is logistic regression commonly used for classification despite its name?",
+        "success_vi": "Mô tả đầu ra xác suất và cách đưa ra lớp mà không cần chứng minh công thức."
+      },
+      "se": {
+        "topics": [
+          "Class, instance, __init__",
+          "Instance state",
+          "Method"
+        ],
+        "question_en": "What is the difference between a class and an instance? Use a small example.",
+        "success_vi": "Nêu được trạng thái riêng của hai instance."
+      },
+      "english": {
+        "prompt_en": "Explain why one invalid example should be rejected."
+      },
+      "review": {
+        "due": [
+          4,
+          2
+        ],
+        "exit_ticket_vi": "Mô tả stack đang giữ thông tin gì; ghi lại một cặp thuật ngữ AI còn lẫn.",
+        "retry_days": [
+          6,
+          8,
+          12
+        ]
+      },
+      "source_keys": [
+        "python_classes",
+        "ml_logistic"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "title": "Google — Logistic regression",
+          "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Binary search và kiểm soát biên",
+      "goal_vi": "Viết được binary search trên input đã sắp xếp và giải thích vì sao phạm vi tìm kiếm được thu hẹp.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Điều kiện áp dụng và khoảng tìm kiếm"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding tìm ID"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test biên và complexity"
+        },
+        {
+          "minutes": 15,
+          "activity": "Gradient descent, learning rate và training"
+        },
+        {
+          "minutes": 10,
+          "activity": "Đọc traceback và xử lý exception"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Input sorted",
+        "Left, right, mid",
+        "Khoảng đóng hoặc nửa mở",
+        "Không bỏ sót đáp án",
+        "O(log n) ở mức giải thích"
+      ],
+      "lesson_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort.",
+      "exercise": {
+        "id": "d06-code",
+        "title_en": "Find a sensor ID",
+        "prompt_en": "Given a sorted list of distinct integer sensor IDs, return the index of target. Return -1 if target is absent. Do not use list.index(), the in operator, or bisect for the search.",
+        "signature": "def find_id(ids: list[int], target: int) -> int:",
+        "examples": [
+          {
+            "input": "ids=[2, 6, 11, 18], target=11",
+            "output": "2"
+          },
+          {
+            "input": "ids=[2, 6, 11, 18], target=9",
+            "output": "-1"
+          }
+        ],
+        "edge_cases": [
+          "Empty input",
+          "One item",
+          "Target at either end",
+          "Target outside the range"
+        ],
+        "constraints": "The list is already sorted in ascending order and contains no duplicates.",
+        "checks_vi": [
+          "Vòng lặp luôn giảm phạm vi",
+          "Không nhầm index với giá trị",
+          "Biên trái/phải có quy ước nhất quán",
+          "Giải thích số lần chia phạm vi"
+        ]
+      },
+      "leetcode": {
+        "id": 704,
+        "title": "Binary Search",
+        "url": "https://leetcode.com/problems/binary-search/",
+        "use_vi": "Bài đối chiếu chính. Search Insert Position chỉ là mở rộng sau buổi."
+      },
+      "ai": {
+        "topics": [
+          "Gradient",
+          "Gradient descent",
+          "Learning rate",
+          "Optimizer"
+        ],
+        "focus_vi": "Diễn đạt training như điều chỉnh tham số để giảm loss. Hiểu learning rate quá lớn hoặc quá nhỏ ảnh hưởng việc học; Adam chỉ là tên mở rộng nếu còn giờ.",
+        "question_en": "What might happen if the learning rate is too high or too low?",
+        "success_vi": "Giải thích bằng diễn biến loss thay vì chỉ đọc định nghĩa."
+      },
+      "se": {
+        "topics": [
+          "Traceback",
+          "Exception type",
+          "Raise và bắt lỗi có chọn lọc"
+        ],
+        "question_en": "When a Python program raises an exception, what would you inspect first?",
+        "success_vi": "Có quy trình lần theo vị trí và nguyên nhân, không bỏ qua mọi exception."
+      },
+      "english": {
+        "prompt_en": "Explain the assumption that makes binary search possible."
+      },
+      "review": {
+        "due": [
+          5,
+          3
+        ],
+        "exit_ticket_vi": "Lưu test chỉ có một phần tử và cách nói O(log n) bằng lời.",
+        "retry_days": [
+          7,
+          9,
+          13
+        ]
+      },
+      "source_keys": [
+        "python_errors",
+        "ml_gradient"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Errors and exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "title": "Google — Gradient descent",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Kiểm tra tuần 1 và sửa lỗ hổng",
+      "goal_vi": "Xác định pattern đã tự dùng được và kiến thức còn phụ thuộc gợi ý; ưu tiên sửa một lỗi quan trọng trước tuần 2.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Chọn một điểm yếu từ nhật ký"
+        },
+        {
+          "minutes": 15,
+          "activity": "Một bài coding độc lập"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test và checkpoint thuật toán"
+        },
+        {
+          "minutes": 15,
+          "activity": "Ôn AI tuần 1"
+        },
+        {
+          "minutes": 10,
+          "activity": "Clean code và type hints"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và điều chỉnh tuần 2"
+        }
+      ],
+      "algorithm_topics": [
+        "Nhớ lại pattern không nhìn ghi chú",
+        "Làm lại một bài yếu",
+        "Test độc lập",
+        "Big O",
+        "Giải thích lựa chọn"
+      ],
+      "lesson_focus_vi": "Không học thuật toán mới. Dựa trên nhật ký, chọn một bài yếu trong Days 1–6 và đổi dữ liệu; đưa đủ đề, ẩn tên pattern và bắt đầu từ editor trống. Nếu chưa có bằng chứng về điểm yếu, dùng Two Sum bên dưới. Dành thời gian chữa đúng một lỗi quan trọng thay vì chấm hàng loạt câu lý thuyết. Kết quả quyết định có giảm tree/graph ở tuần 2 hay không.",
+      "exercise": {
+        "id": "d07-code",
+        "title_en": "Independent retry of a core problem",
+        "prompt_en": "Given integer readings and a target sum, return the indices of two different readings whose values add up to the target. Exactly one valid pair exists. You may return the two indices in either order. Keep the input unchanged.",
+        "signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
+        "examples": [
+          {
+            "input": "nums=[1, 8, 5, 6], target=9",
+            "output": "[0, 1]"
+          },
+          {
+            "input": "nums=[-3, 8, 4, 6], target=1",
+            "output": "[0, 2]"
+          }
+        ],
+        "edge_cases": [
+          "Two equal values at different indices",
+          "Negative values",
+          "Only two elements",
+          "The pair uses the final element"
+        ],
+        "constraints": "At least two elements; exactly one valid pair; one element cannot be used twice. Treat integers as bounded-size values.",
+        "checks_vi": [
+          "Trả về indices thay vì values",
+          "Không dùng một vị trí hai lần",
+          "Tự kiểm tra duplicate values",
+          "Phân tích được cách đơn giản và cách đang dùng"
+        ],
+        "selection_rule_vi": "Gia sư chọn một biến thể của bài yếu nhất trong Days 1–6. Đề Two Sum này là phương án mặc định nếu chưa có nhật ký đánh giá; không bắt buộc làm cả hai."
+      },
+      "leetcode": {
+        "id": 1,
+        "title": "Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "use_vi": "Phương án mặc định để làm lại; thay bằng bài yếu nhất nếu nhật ký chỉ rõ."
+      },
+      "ai": {
+        "topics": [
+          "Data leakage",
+          "Overfitting",
+          "Metric theo mục tiêu",
+          "Decision tree chỉ nếu còn thời gian"
+        ],
+        "focus_vi": "Ôn ba câu người học từng sai. Chỉ giới thiệu decision tree như các quyết định chia dữ liệu nếu phần chia dữ liệu và metric đã rõ.",
+        "question_en": "Your validation score is much worse than your training score. What would you investigate first?",
+        "success_vi": "Đưa vài giả thuyết và cách kiểm tra; không khẳng định một nguyên nhân khi chưa có bằng chứng."
+      },
+      "se": {
+        "topics": [
+          "Naming",
+          "Small functions",
+          "Type hints",
+          "Side effects"
+        ],
+        "question_en": "How would you make one of your functions easier for another engineer to read and test?",
+        "success_vi": "Đề xuất một thay đổi cụ thể và lý do, không chỉ nhắc tên nguyên tắc."
+      },
+      "english": {
+        "prompt_en": "Describe one mistake you made this week and how you found it."
+      },
+      "review": {
+        "due": [
+          6,
+          4
+        ],
+        "exit_ticket_vi": "Ghi hai mục cần ôn và một mục tự làm được. Nếu list/dict/loop còn yếu, dành buổi kế tiếp để sửa trước khi thêm pattern.",
+        "retry_days": [
+          8,
+          10,
+          14
+        ]
+      },
+      "source_keys": [
+        "ml_metrics"
+      ],
+      "reference_sources": [
+        {
+          "title": "Google — Classification metrics",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Sliding window cố định",
+      "goal_vi": "Nhận ra công việc bị tính lặp giữa hai đoạn liên tiếp và biết giữ một trạng thái đủ dùng.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Cửa sổ có kích thước cố định"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding trung bình đoạn liên tiếp"
+        },
+        {
+          "minutes": 5,
+          "activity": "Kiểm thử và complexity"
+        },
+        {
+          "minutes": 15,
+          "activity": "Neural network, forward pass và activation"
+        },
+        {
+          "minutes": 10,
+          "activity": "Unit test và edge cases"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Contiguous subarray",
+        "Fixed-size window",
+        "Khởi tạo trạng thái",
+        "Di chuyển cửa sổ",
+        "Số âm và giá trị biên"
+      ],
+      "lesson_focus_vi": "Minh họa ý nghĩa đoạn liên tiếp và so sánh với subsequence. Dùng một ví dụ đồ vật được thêm và lấy ra khi vùng quan sát di chuyển, không trình bày code giải bài. Người học được phép viết cách đơn giản trước rồi nói phần nào đang lặp lại.",
+      "exercise": {
+        "id": "d08-code",
+        "title_en": "Best average reading block",
+        "prompt_en": "Given integer readings and a valid window size k, return the largest average among all contiguous blocks of exactly k readings. The readings may be negative.",
+        "signature": "def best_block_average(readings: list[int], k: int) -> float:",
+        "examples": [
+          {
+            "input": "readings=[3, -2, 5, 1], k=2",
+            "output": "3.0"
+          },
+          {
+            "input": "readings=[-7, -3, -5], k=2",
+            "output": "-4.0"
+          }
+        ],
+        "edge_cases": [
+          "k=1",
+          "k equals input length",
+          "All negative values",
+          "Multiple equally good blocks"
+        ],
+        "constraints": "1 <= k <= len(readings). Compare floating-point results with a small tolerance.",
+        "checks_vi": [
+          "Chọn đúng đoạn liên tiếp",
+          "Không mặc định đáp án ít nhất bằng 0",
+          "Giải thích trạng thái cửa sổ",
+          "Nêu rõ mọi phần tử có bị đọc lại nhiều lần không"
+        ]
+      },
+      "leetcode": {
+        "id": 643,
+        "title": "Maximum Average Subarray I",
+        "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+        "use_vi": "Bài coding chính của ngày; phần thực hành và LeetCode là cùng một mục tiêu."
+      },
+      "ai": {
+        "topics": [
+          "Neuron",
+          "Weights và bias",
+          "Forward pass",
+          "Activation"
+        ],
+        "focus_vi": "Theo dõi input đi qua một mô hình nhỏ và tạo prediction. Giải thích activation ở mức vai trò; không bắt đầu bằng ma trận lớn hay công thức đạo hàm.",
+        "question_en": "Why do neural networks use nonlinear activation functions?",
+        "success_vi": "Nêu ý nghĩa của khả năng biểu diễn quan hệ phi tuyến."
+      },
+      "se": {
+        "topics": [
+          "Unit test",
+          "Assert",
+          "Arrange, act, assert",
+          "Boundary cases"
+        ],
+        "question_en": "Which tests would you write for your fixed-window function, and what bug does each test target?",
+        "success_vi": "Kiểm tra cấu trúc và input biên, không chỉ một ví dụ phổ biến."
+      },
+      "english": {
+        "prompt_en": "Describe what changes when the window moves by one position."
+      },
+      "review": {
+        "due": [
+          7,
+          5,
+          1
+        ],
+        "exit_ticket_vi": "Giữ lại một test toàn số âm và một câu giải thích vì sao test đó cần thiết.",
+        "retry_days": [
+          9,
+          11,
+          15
+        ]
+      },
+      "source_keys": [
+        "pytest",
+        "ml_nn"
+      ],
+      "reference_sources": [
+        {
+          "title": "pytest — Get started",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html"
+        },
+        {
+          "title": "Google — Neural network layers",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "title": "Linked list và thay đổi tham chiếu",
+      "goal_vi": "Hiểu node nối nhau qua tham chiếu và tự kiểm tra thao tác thay đổi liên kết. Nếu nền tảng chưa ổn, thay bằng một lần làm lại bài core.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Node, next và tham chiếu"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding đảo linked list"
+        },
+        {
+          "minutes": 5,
+          "activity": "Dry run bằng node và test"
+        },
+        {
+          "minutes": 15,
+          "activity": "Backpropagation ở mức ý tưởng, batch và epoch"
+        },
+        {
+          "minutes": 10,
+          "activity": "Inheritance và composition"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Node và next",
+        "Head và None",
+        "Thay đổi liên kết",
+        "Giữ tham chiếu cần dùng",
+        "Empty list"
+      ],
+      "lesson_focus_vi": "Cho sẵn class Node và hàm dựng/đọc danh sách trong môi trường học để không tốn giờ viết hạ tầng. Dùng ba node riêng biệt để theo dõi tham chiếu; người học tự đề xuất thứ tự thao tác. Không thêm cycle detection hoặc remove-nth trong cùng buổi.",
+      "exercise": {
+        "id": "d09-code",
+        "title_en": "Reverse a route chain",
+        "prompt_en": "You are given the head of a singly linked list. Reverse its links and return the new head. Reuse the existing nodes; do not copy the values into a Python list. A Node has value and next fields.",
+        "signature": "def reverse_chain(head: Node | None) -> Node | None:",
+        "examples": [
+          {
+            "input": "5 -> 8 -> 1 -> None",
+            "output": "1 -> 8 -> 5 -> None"
+          },
+          {
+            "input": "None",
+            "output": "None"
+          }
+        ],
+        "edge_cases": [
+          "No nodes",
+          "One node",
+          "Two nodes",
+          "Repeated values in different nodes"
+        ],
+        "constraints": "The input has no cycle. Node definitions and test helpers are provided.",
+        "checks_vi": [
+          "Không làm mất phần chưa duyệt",
+          "Không tạo cycle ngoài ý muốn",
+          "Trả về head mới",
+          "Tự dry run với ba node"
+        ]
+      },
+      "leetcode": {
+        "id": 206,
+        "title": "Reverse Linked List",
+        "url": "https://leetcode.com/problems/reverse-linked-list/",
+        "use_vi": "Bài đối chiếu nếu giữ nội dung linked list; bỏ khi cần ôn nền tảng."
+      },
+      "ai": {
+        "topics": [
+          "Backpropagation",
+          "Gradient",
+          "Batch",
+          "Epoch"
+        ],
+        "focus_vi": "Phân biệt tạo prediction, tính loss, tính gradient và cập nhật tham số. Hiểu batch/epoch bằng quy mô dữ liệu cụ thể; không yêu cầu chứng minh chain rule.",
+        "question_en": "What is the difference between a batch and an epoch during training?",
+        "success_vi": "Dùng số ví dụ cụ thể để mô tả, không lẫn với số layer."
+      },
+      "se": {
+        "topics": [
+          "Inheritance",
+          "Composition",
+          "Trách nhiệm của object"
+        ],
+        "question_en": "When might composition be a better choice than inheritance?",
+        "success_vi": "Đưa ví dụ quan hệ chứa hoặc sử dụng thay vì thuộc một loại."
+      },
+      "english": {
+        "prompt_en": "Explain one reference change without relying on variable names alone."
+      },
+      "review": {
+        "due": [
+          8,
+          6,
+          2
+        ],
+        "exit_ticket_vi": "Tự dry run ba node; ghi một lỗi tham chiếu nếu có. Không làm thêm cycle detection trong buổi.",
+        "retry_days": [
+          10,
+          12,
+          16
+        ]
+      },
+      "source_keys": [
+        "python_classes",
+        "ml_backprop"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "title": "Google — Backpropagation",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "title": "Recursion và binary tree",
+      "goal_vi": "Tách được base case và bước gọi lại; giải thích được bài toán con và bộ nhớ call stack ở mức cơ bản.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Base case và call stack"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding độ sâu cây"
+        },
+        {
+          "minutes": 5,
+          "activity": "Dry run và test cây lệch"
+        },
+        {
+          "minutes": 15,
+          "activity": "Token, embedding, pretraining và fine tuning"
+        },
+        {
+          "minutes": 10,
+          "activity": "Iterator và generator"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Base case",
+        "Recursive subproblem",
+        "Binary tree",
+        "Tree height",
+        "Auxiliary call stack"
+      ],
+      "lesson_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi.",
+      "exercise": {
+        "id": "d10-code",
+        "title_en": "Measure tree depth",
+        "prompt_en": "Return the maximum depth of a binary tree. Depth is the number of nodes on the longest path from the root to a leaf. An empty tree has depth 0. A TreeNode has left and right fields.",
+        "signature": "def max_depth(root: TreeNode | None) -> int:",
+        "examples": [
+          {
+            "input": "A root with two leaf children",
+            "output": "2"
+          },
+          {
+            "input": "An empty tree",
+            "output": "0"
+          }
+        ],
+        "edge_cases": [
+          "Empty tree",
+          "One node",
+          "Only left children",
+          "Unequal branch depths"
+        ],
+        "constraints": "The structure is a finite tree without cycles. The platform supplies TreeNode and tree-building helpers.",
+        "checks_vi": [
+          "Base case kết thúc đúng",
+          "Không nhầm số node với số cạnh",
+          "Giải thích một bài toán con",
+          "Nhận ra call stack dùng bộ nhớ"
+        ]
+      },
+      "leetcode": {
+        "id": 104,
+        "title": "Maximum Depth of Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+        "use_vi": "Bài đối chiếu chính; không bắt buộc Invert Tree hay Validate BST."
+      },
+      "ai": {
+        "topics": [
+          "Token",
+          "Embedding",
+          "Pretraining",
+          "Fine tuning"
+        ],
+        "focus_vi": "Nói được dữ liệu văn bản được biểu diễn để mô hình xử lý, và phân biệt thay đổi tham số với cung cấp thêm ngữ cảnh ở lúc dùng. Không coi token luôn bằng một từ.",
+        "question_en": "How is fine-tuning different from giving a model additional context in a prompt?",
+        "success_vi": "Chỉ ra thay đổi tham số và thời điểm đưa thông tin vào hệ thống."
+      },
+      "se": {
+        "topics": [
+          "Iterable",
+          "Iterator",
+          "Generator",
+          "Lazy iteration"
+        ],
+        "question_en": "Why might a generator be useful when processing many records?",
+        "success_vi": "Nêu được khi nào việc tạo dữ liệu dần có ích và không hứa tiết kiệm mọi bộ nhớ."
+      },
+      "english": {
+        "prompt_en": "Explain your base case and why the recursive calls eventually stop."
+      },
+      "review": {
+        "due": [
+          9,
+          7,
+          3
+        ],
+        "exit_ticket_vi": "Tự vẽ cây lệch ba node và mô tả lời gọi; chọn hai mục ôn đến hạn.",
+        "retry_days": [
+          11,
+          13,
+          17
+        ]
+      },
+      "source_keys": [
+        "python_classes",
+        "ml_embeddings"
+      ],
+      "reference_sources": [
+        {
+          "title": "Python — Classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "title": "Google — Embeddings",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "title": "Graph và flood fill khi đã đủ nền tảng",
+      "goal_vi": "Thử một phép duyệt grid nếu đã vững vòng lặp và lưu trạng thái; nếu chưa, dùng 30 phút thuật toán để củng cố bài core yếu nhất.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Grid như graph và visited"
+        },
+        {
+          "minutes": 15,
+          "activity": "Flood fill hoặc bài core cần ôn"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test vùng tách biệt"
+        },
+        {
+          "minutes": 15,
+          "activity": "RAG pipeline, retrieval và generation"
+        },
+        {
+          "minutes": 10,
+          "activity": "REST và HTTP"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và checkpoint"
+        }
+      ],
+      "algorithm_topics": [
+        "Neighbors",
+        "Visited state",
+        "Stack và queue trong traversal",
+        "BFS so với DFS",
+        "Bounds checking"
+      ],
+      "lesson_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số.",
+      "exercise": {
+        "id": "d11-code",
+        "title_en": "Recolor one connected region",
+        "prompt_en": "Starting from a cell in a rectangular image, change its connected region to a new color. The region contains cells with the starting cell's original color connected through up, down, left and right moves. Update the image in place and return it.",
+        "signature": "def flood_fill(image: list[list[int]], row: int, col: int, new_color: int) -> list[list[int]]:",
+        "examples": [
+          {
+            "input": "image=[[1,1,0],[1,0,0]], row=0, col=0, new_color=3",
+            "output": "[[3,3,0],[3,0,0]]"
+          },
+          {
+            "input": "image=[[2]], row=0, col=0, new_color=2",
+            "output": "[[2]]"
+          }
+        ],
+        "edge_cases": [
+          "New color equals original color",
+          "One cell",
+          "Diagonal-only contact",
+          "A region touching the boundary"
+        ],
+        "constraints": "Image is nonempty and rectangular; starting coordinates are valid; diagonal moves are not allowed.",
+        "checks_vi": [
+          "Không xử lý lặp vô hạn",
+          "Chỉ đổi vùng cùng màu gốc",
+          "Xử lý màu mới bằng màu cũ",
+          "Giải thích kiểm tra biên"
+        ]
+      },
+      "leetcode": {
+        "id": 733,
+        "title": "Flood Fill",
+        "url": "https://leetcode.com/problems/flood-fill/",
+        "use_vi": "Chỉ là bài chính nếu qua điều kiện sẵn sàng; không có bài graph bắt buộc khi core chưa vững."
+      },
+      "ai": {
+        "topics": [
+          "RAG pipeline",
+          "Retrieval và generation",
+          "Grounding",
+          "Đánh giá câu trả lời"
+        ],
+        "focus_vi": "Vẽ bằng lời chuỗi tìm tài liệu, chọn đoạn liên quan, cung cấp ngữ cảnh và tạo câu trả lời. Phân biệt lỗi tìm nhầm dữ liệu với lỗi mô hình diễn giải; đánh giá bằng câu hỏi có bằng chứng và trường hợp không có đáp án.",
+        "question_en": "A RAG assistant gives a wrong answer. How would you distinguish a retrieval problem from a generation problem?",
+        "success_vi": "Đề xuất kiểm tra tài liệu được lấy về và độ bám nguồn của câu trả lời."
+      },
+      "se": {
+        "topics": [
+          "HTTP method",
+          "Request và response",
+          "Status codes",
+          "Input validation"
+        ],
+        "question_en": "How would an API report a missing resource and an invalid request body differently?",
+        "success_vi": "Nêu được hợp đồng lỗi nhất quán và ý nghĩa loại lỗi."
+      },
+      "english": {
+        "prompt_en": "Explain why your traversal needs to remember which cells were visited."
+      },
+      "review": {
+        "due": [
+          10,
+          8,
+          4
+        ],
+        "exit_ticket_vi": "Lưu một grid nhỏ có đường quay lại và giải thích cách tránh lặp.",
+        "retry_days": [
+          12,
+          14,
+          18
+        ]
+      },
+      "source_keys": [
+        "http",
+        "rag"
+      ],
+      "conditional": {
+        "readiness_vi": "Đã tự làm và giải thích được ít nhất ba bài core trước đó; hiểu vòng lặp, set và kiểm tra biên. Gia sư dựa vào bài thực tế, không chỉ cảm giác tự tin.",
+        "if_ready": "Flood fill bên dưới",
+        "if_not_ready": "Một biến thể bài yếu nhất của Days 1–8; vẫn giữ nguyên 30 phút thuật toán và các phần AI/SE."
+      },
+      "reference_sources": [
+        {
+          "title": "MDN — HTTP methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        },
+        {
+          "title": "Hugging Face — RAG",
+          "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "title": "Củng cố trước mock, DP là mở rộng",
+      "goal_vi": "Sửa pattern còn yếu nhất; chỉ khám phá DP cơ bản nếu đã tự làm các bài core và còn ngân sách thời gian.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Ôn tối đa hai mục đến hạn từ nhật ký lỗi"
+        },
+        {
+          "minutes": 7,
+          "activity": "Chọn pattern yếu nhất và nhắc lại một ý"
+        },
+        {
+          "minutes": 15,
+          "activity": "Bài coding biến thể độc lập"
+        },
+        {
+          "minutes": 5,
+          "activity": "Test và xác nhận phần còn yếu"
+        },
+        {
+          "minutes": 15,
+          "activity": "Đánh giá AI/RAG và phân tích lỗi"
+        },
+        {
+          "minutes": 10,
+          "activity": "SQL cơ bản và JOIN"
+        },
+        {
+          "minutes": 5,
+          "activity": "English và chuẩn bị mock"
+        }
+      ],
+      "algorithm_topics": [
+        "Pattern retrieval",
+        "Edge cases",
+        "Time–space trade-off",
+        "Giải thích độc lập"
+      ],
+      "lesson_focus_vi": "Chọn bài thuộc pattern có nhiều lần cần gợi ý nhất; không tự thêm heap/greedy vì đến đúng ngày. Nếu các bài cốt lõi đã ổn, dùng bài dưới để nối kỹ năng list với set. Giữ bài toán mới vừa đủ để đo việc hiểu pattern thay vì nhớ tên bài.",
+      "exercise": {
+        "id": "d12-code",
+        "title_en": "Keep the first occurrence",
+        "prompt_en": "Given a list of integer event IDs, return a new list containing each ID only once, in the order of its first appearance. Keep the input unchanged.",
+        "signature": "def unique_in_order(ids: list[int]) -> list[int]:",
+        "examples": [
+          {
+            "input": "[7, 3, 7, 2, 3, 9]",
+            "output": "[7, 3, 2, 9]"
+          },
+          {
+            "input": "[]",
+            "output": "[]"
+          }
+        ],
+        "edge_cases": [
+          "Empty input",
+          "All identical IDs",
+          "Already unique IDs",
+          "Negative IDs"
+        ],
+        "constraints": "Output order must match first appearance. Sorting is not allowed.",
+        "checks_vi": [
+          "Giữ đúng thứ tự",
+          "Không thay đổi input",
+          "Giải thích cấu trúc lưu trạng thái",
+          "Tự phân tích chi phí của membership test"
+        ],
+        "selection_rule_vi": "Mặc định làm lại một biến thể bài core yếu nhất theo nhật ký. Bài Keep the first occurrence bên dưới chỉ dùng khi cần một bài mới cùng nền tảng list/set; không làm cả hai."
+      },
+      "leetcode": {
+        "id": 70,
+        "title": "Climbing Stairs",
+        "url": "https://leetcode.com/problems/climbing-stairs/",
+        "use_vi": "Hoàn toàn tùy chọn; thay phần coding còn lại nếu core đã vững, không cộng thêm ngoài 60 phút."
+      },
+      "ai": {
+        "topics": [
+          "Chọn baseline",
+          "Phân tích lỗi AI",
+          "Đánh giá RAG",
+          "Monitoring ở mức tổng quan"
+        ],
+        "focus_vi": "Nối dữ liệu, mô hình, metric và vận hành thành một quy trình. Dùng một lỗi cụ thể để tìm bằng chứng: dữ liệu vào có khác, tài liệu truy xuất có đúng, câu trả lời có bám nguồn hay không. Không coi RAG bảo đảm hết hallucination.",
+        "question_en": "How would you evaluate whether a document assistant answers accurately and knows when the documents do not contain an answer?",
+        "success_vi": "Nêu bộ câu hỏi có bằng chứng, trường hợp thiếu đáp án và kiểm tra nguồn; tách các kiểu lỗi."
+      },
+      "se": {
+        "topics": [
+          "SELECT và WHERE",
+          "JOIN",
+          "Index ở mức mục đích"
+        ],
+        "question_en": "What does a JOIN do, and what would you check to avoid unexpected duplicate rows?",
+        "success_vi": "Nêu được điều kiện ghép và quan hệ dữ liệu, không chỉ đọc cú pháp."
+      },
+      "english": {
+        "prompt_en": "Explain one trade-off in your code or in a RAG system."
+      },
+      "review": {
+        "due": [
+          11,
+          9,
+          5
+        ],
+        "exit_ticket_vi": "Chốt hai ưu tiên mock: một về coding, một về AI. Không mở thêm chủ đề lớn.",
+        "retry_days": [
+          13,
+          15,
+          19
+        ]
+      },
+      "source_keys": [
+        "sql"
+      ],
+      "optional_extension": {
+        "title_vi": "DP một chiều ở mức ý tưởng",
+        "topics": [
+          "State meaning",
+          "Base cases",
+          "Memoization hoặc tabulation"
+        ],
+        "exercise": {
+          "id": "d12-code-dp",
+          "title_en": "Count short routes",
+          "prompt_en": "You start at position 0 and want to reach position n. Each move advances by either 1 or 2 positions. Return the number of different move sequences that reach n exactly. The order of moves matters.",
+          "signature": "def count_routes(n: int) -> int:",
+          "examples": [
+            {
+              "input": "n=3",
+              "output": "3"
+            },
+            {
+              "input": "n=1",
+              "output": "1"
+            }
+          ],
+          "edge_cases": [
+            "n=1",
+            "n=2",
+            "A larger n",
+            "Repeated subproblems"
+          ],
+          "constraints": "1 <= n <= 30. Count exact routes only; do not list every route in the returned value.",
+          "checks_vi": [
+            "Nói rõ ý nghĩa state",
+            "Tự xác định base cases",
+            "Giải thích vì sao không cần tính lại mọi nhánh",
+            "Không chỉ nhớ code Fibonacci"
+          ]
+        },
+        "eligibility_vi": "Chỉ chọn khi không còn lỗi core nghiêm trọng và người học muốn thử; không coi chưa học DP là chưa hoàn thành Day 12."
+      },
+      "reference_sources": [
+        {
+          "title": "PostgreSQL — Joins",
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "title": "Mock Software Engineer và chữa bài",
+      "goal_vi": "Thử thực hiện một buổi phỏng vấn 30 phút bằng tiếng Anh, sau đó sửa lỗi bằng bằng chứng từ câu trả lời thực tế.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Self-introduction và xác nhận yêu cầu"
+        },
+        {
+          "minutes": 4,
+          "activity": "Một câu Python"
+        },
+        {
+          "minutes": 15,
+          "activity": "Một bài live coding"
+        },
+        {
+          "minutes": 4,
+          "activity": "Testing hoặc debugging của chính bài đó"
+        },
+        {
+          "minutes": 4,
+          "activity": "Một câu software engineering"
+        },
+        {
+          "minutes": 5,
+          "activity": "Nhận xét và chấm theo rubric"
+        },
+        {
+          "minutes": 15,
+          "activity": "Sửa một lỗi trọng tâm"
+        },
+        {
+          "minutes": 5,
+          "activity": "Thử lại không nhìn lời giải"
+        },
+        {
+          "minutes": 5,
+          "activity": "Checkpoint và lịch ôn"
+        }
+      ],
+      "algorithm_topics": [
+        "Clarify requirements",
+        "Independent coding",
+        "Testing",
+        "Complexity",
+        "Explain choices"
+      ],
+      "lesson_focus_vi": "Trong 30 phút mock, hỏi từng câu và chỉ làm rõ yêu cầu. Không đưa gợi ý chiến lược, phản hồi đúng/sai hoặc lời giải cho đến phần chữa bài. Nếu người học yêu cầu hỗ trợ, cho họ chọn tiếp tục mock hoặc chuyển sang guided practice; chuyển chế độ phải được ghi nhận là có hỗ trợ. Gia sư chọn một bài mới cùng pattern đã học, ẩn tên pattern và rubric đáp án khỏi màn hình người học. Các nội dung đến hạn chỉ dùng để chọn câu, không cộng thêm thời gian.",
+      "exercise": {
+        "id": "d13-code",
+        "title_en": "Find the earliest single alert",
+        "prompt_en": "Given a list of integer alert codes, return the first code that appears exactly once in the whole list. Return None if there is no such code. Preserve the meaning of the original order.",
+        "signature": "def first_single_alert(codes: list[int]) -> int | None:",
+        "examples": [
+          {
+            "input": "[8, 4, 8, 6, 4, 2]",
+            "output": "6"
+          },
+          {
+            "input": "[3, 3]",
+            "output": "None"
+          }
+        ],
+        "edge_cases": [
+          "Empty list",
+          "One code",
+          "All repeated",
+          "Several unique codes"
+        ],
+        "constraints": "Use bounded-size integers for complexity analysis. Input must remain unchanged.",
+        "checks_vi": [
+          "Xác nhận đề trước code",
+          "Có cách giải đúng trước khi tối ưu",
+          "Tự chọn test",
+          "Giải thích time và space"
+        ]
+      },
+      "leetcode": null,
+      "ai": {
+        "topics": [],
+        "focus_vi": "Buổi này tập trung SE; không thêm module AI ngoài 60 phút.",
+        "question_en": null,
+        "success_vi": null
+      },
+      "se": {
+        "topics": [
+          "Mutability",
+          "Testing",
+          "Small function design"
+        ],
+        "question_en": "How would you test and review this function before using it in a production service?",
+        "success_vi": "Nêu test, hợp đồng input/output và lỗi tích hợp có thể gặp; không chỉ nói chạy qua sample."
+      },
+      "english": {
+        "prompt_en": "Think aloud, clarify any uncertain requirement, and explain your final complexity analysis."
+      },
+      "review": {
+        "due": [
+          12,
+          10,
+          6
+        ],
+        "exit_ticket_vi": "Lưu phần thực sự làm được, hỗ trợ đã dùng, một lỗi cần sửa và bản làm lại. Không đưa nhận định chắc chắn về khả năng đỗ.",
+        "retry_days": [
+          14,
+          16,
+          20
+        ]
+      },
+      "mock_rules": [
+        "Nếu người học đã đọc hoặc làm bài ví dụ này, tạo một bài tương đương khác; không coi đây là đề chưa biết.",
+        "Rubric SE: tính đúng 35, reasoning/complexity 20, testing/debugging 15, Python/SE 20, giao tiếp 10.",
+        "Chỉ chấm các mục có đủ bằng chứng. Phân biệt lỗi syntax nhất thời với lỗ hổng về pattern.",
+        "Mock nghiêm túc không có gợi ý; guided practice là chế độ khác và không được báo cáo như một lần làm độc lập."
+      ],
+      "source_keys": [],
+      "reference_sources": []
+    },
+    {
+      "day": 14,
+      "title": "Mock AI Engineer và kế hoạch ôn tiếp",
+      "goal_vi": "Kiểm tra khả năng đặt bài toán AI, lựa chọn đánh giá và phân tích lỗi hệ thống; hoàn tất một danh sách ôn ưu tiên dựa trên hai buổi mock.",
+      "timing": [
+        {
+          "minutes": 3,
+          "activity": "Self-introduction và bối cảnh bài toán"
+        },
+        {
+          "minutes": 8,
+          "activity": "ML nền tảng"
+        },
+        {
+          "minutes": 8,
+          "activity": "Data split, leakage và evaluation"
+        },
+        {
+          "minutes": 6,
+          "activity": "Tình huống LLM/RAG"
+        },
+        {
+          "minutes": 5,
+          "activity": "AI pipeline và triển khai"
+        },
+        {
+          "minutes": 5,
+          "activity": "Nhận xét và chấm theo rubric"
+        },
+        {
+          "minutes": 15,
+          "activity": "Sửa một lỗi tư duy hoặc coding nhỏ"
+        },
+        {
+          "minutes": 5,
+          "activity": "Trả lời lại không nhìn ghi chú"
+        },
+        {
+          "minutes": 5,
+          "activity": "Chốt danh sách cần ôn"
+        }
+      ],
+      "algorithm_topics": [
+        "Input validation",
+        "Counting",
+        "Division edge cases",
+        "Code clarity"
+      ],
+      "lesson_focus_vi": "Mock dùng một tình huống xuyên suốt thay vì hỏi hàng loạt định nghĩa. Người học được phép nói chưa biết và đưa cách kiểm tra. Không hỏi kiến thức nghiên cứu quá sâu nếu chưa có nền tảng. Coding dưới đây là lựa chọn cho 15 phút chữa bài, không cộng thêm một bài LeetCode bắt buộc.",
+      "exercise": {
+        "id": "d14-code",
+        "title_en": "Summarize classification outcomes",
+        "prompt_en": "Given equally sized lists of binary true labels and predicted labels, return the counts of true positives, false positives, true negatives and false negatives. Label 1 is the positive class. Keep both inputs unchanged.",
+        "signature": "def confusion_counts(y_true: list[int], y_pred: list[int]) -> dict[str, int]:",
+        "examples": [
+          {
+            "input": "y_true=[1,0,1,0], y_pred=[1,1,0,0]",
+            "output": "{'tp': 1, 'fp': 1, 'tn': 1, 'fn': 1}"
+          },
+          {
+            "input": "y_true=[], y_pred=[]",
+            "output": "{'tp': 0, 'fp': 0, 'tn': 0, 'fn': 0}"
+          }
+        ],
+        "edge_cases": [
+          "Empty inputs",
+          "All predictions positive",
+          "No positive ground truth",
+          "Perfect predictions"
+        ],
+        "constraints": "Lengths are equal; values are 0 or 1. This exercise returns counts, not precision or recall.",
+        "checks_vi": [
+          "Nói rõ positive class",
+          "Không đảo nhãn thật và dự đoán",
+          "Kiểm tra cả bốn trường hợp",
+          "Có test input rỗng"
+        ]
+      },
+      "leetcode": null,
+      "ai": {
+        "topics": [
+          "Problem framing",
+          "Baseline",
+          "Data split",
+          "Evaluation",
+          "RAG error analysis"
+        ],
+        "focus_vi": "Tình huống: dự đoán nhu cầu điện từ dữ liệu lịch sử. Thảo luận mục tiêu, feature có sẵn lúc dự đoán, baseline, chia dữ liệu theo thời gian và cách kiểm tra sai số. Sau đó đổi sang trợ lý tra tài liệu để xem người học phân biệt retrieval với generation.",
+        "question_en": "How would you build and evaluate a first model to predict next-day electricity demand using historical data?",
+        "success_vi": "Có quy trình hợp lý, nêu giả định và kiểm soát leakage; biết cách đánh giá trước khi chọn mô hình phức tạp."
+      },
+      "se": {
+        "topics": [
+          "Model serving",
+          "Input checks",
+          "Monitoring",
+          "Versioning"
+        ],
+        "question_en": "What would you monitor after deploying a prediction model, and why?",
+        "success_vi": "Phân biệt lỗi dịch vụ với thay đổi dữ liệu hoặc chất lượng dự đoán."
+      },
+      "english": {
+        "prompt_en": "State your assumptions, explain a baseline, and describe one limitation of your proposal."
+      },
+      "review": {
+        "due": [
+          13,
+          11,
+          7
+        ],
+        "exit_ticket_vi": "Chọn tối đa ba mục cần ôn tiếp, kèm bài luyện cụ thể và bằng chứng từ mock. Nếu còn ngày trước phỏng vấn, quay lại lỗi quan trọng nhất thay vì mở nhiều chủ đề mới.",
+        "retry_days": [
+          15,
+          17,
+          21
+        ]
+      },
+      "mock_rules": [
+        "Rubric AI: đặt bài toán 20, dữ liệu/leakage 20, evaluation 20, ML/LLM fundamentals 20, triển khai và giới hạn 10, giao tiếp 10.",
+        "Không gắn điểm mock với xác suất trúng tuyển. Với câu hỏi đã đọc trước, thay một tình huống tương đương.",
+        "Không dùng thêm bài coding nếu cần trọn 15 phút để sửa một lỗ hổng AI lớn.",
+        "Trong 30 phút mock chỉ làm rõ câu hỏi, không phản hồi đúng/sai hoặc cung cấp đáp án. Người học có thể chuyển sang guided practice nhưng phải đánh dấu có hỗ trợ."
+      ],
+      "source_keys": [
+        "ml_metrics",
+        "rag"
+      ],
+      "reference_sources": [
+        {
+          "title": "Google — Classification metrics",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "Hugging Face — RAG",
+          "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+        }
+      ]
+    }
+  ],
+  "source_key_topics": {
+    "python_tutorial": "Cú pháp function, vòng lặp và điều kiện trong Python tutorial chính thức",
+    "python_data_structures": "Python tutorial về list, tuple, set và dict",
+    "python_copy": "Python documentation về copy và object references",
+    "python_exceptions": "Python tutorial về errors and exceptions",
+    "python_classes": "Python tutorial về classes",
+    "python_typing": "Python documentation về typing và type hints",
+    "python_unittest": "Python documentation về unittest; có thể thay bằng pytest chính thức cho cách chạy test",
+    "python_generators": "Python tutorial về iterators và generators",
+    "python_collections": "Python documentation về collections.deque",
+    "ml_introduction": "Google Introduction to Machine Learning",
+    "ml_data_splitting": "Nguồn ML chính thức về data split, validation và leakage",
+    "ml_classification_metrics": "Google ML Crash Course về classification metrics",
+    "ml_overfitting": "Google ML Crash Course về overfitting và generalization",
+    "ml_linear_regression": "Google ML Crash Course về linear regression",
+    "ml_logistic_regression": "Google ML Crash Course về logistic regression",
+    "ml_gradient_descent": "Google ML Crash Course về gradient descent và learning rate",
+    "ml_neural_networks": "Google ML Crash Course về neural networks",
+    "llm_fundamentals": "Nguồn chính thức về tokenization, embeddings và fine-tuning",
+    "http_semantics": "MDN hoặc IETF HTTP semantics về methods và response status",
+    "sql_tutorial": "PostgreSQL official tutorial về queries và joins",
+    "rag_primary_source": "Nguồn sơ cấp về RAG và đánh giá retrieval/generation",
+    "ml_evaluation": "Nguồn ML chính thức về model evaluation"
+  },
+  "document_version": "2026-12-11-v1",
+  "initial_state": {
+    "day": 1,
+    "phase": "algorithms",
+    "question_id": "d01-q01",
+    "status": "awaiting_answer",
+    "submitted_attempts": 0,
+    "completed_days": 0,
+    "grades": null
+  },
+  "source_catalog": {
+    "python_data": {
+      "title": "Python — Data structures",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    "python_control": {
+      "title": "Python — Control flow and functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    "python_classes": {
+      "title": "Python — Classes",
+      "url": "https://docs.python.org/3/tutorial/classes.html"
+    },
+    "python_errors": {
+      "title": "Python — Errors and exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html"
+    },
+    "pytest": {
+      "title": "pytest — Get started",
+      "url": "https://docs.pytest.org/en/stable/getting-started.html"
+    },
+    "ml_intro": {
+      "title": "Google — Introduction to ML",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml"
+    },
+    "ml_metrics": {
+      "title": "Google — Classification metrics",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    "ml_overfit": {
+      "title": "Google — Overfitting",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    "ml_embeddings": {
+      "title": "Google — Embeddings",
+      "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+    },
+    "ml_gradient": {
+      "title": "Google — Gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+    },
+    "ml_logistic": {
+      "title": "Google — Logistic regression",
+      "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    },
+    "ml_nn": {
+      "title": "Google — Neural network layers",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+    },
+    "ml_backprop": {
+      "title": "Google — Backpropagation",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+    },
+    "rag": {
+      "title": "Hugging Face — RAG",
+      "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+    },
+    "http": {
+      "title": "MDN — HTTP methods",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+    },
+    "sql": {
+      "title": "PostgreSQL — Joins",
+      "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+    },
+    "git": {
+      "title": "Git — Recording changes",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    }
+  },
+  "implementation_notes": [
+    "This is curriculum seed content and specification, not a finished app or a collection of answer keys.",
+    "Author short original teaching examples, graded question steps, private solutions and verified tests during implementation. Keep one question active at a time.",
+    "Do not mark any day complete or invent past attempts. The initial Big O question is still awaiting an answer.",
+    "Use original problem contracts in exercise.prompt_en and constraints. Linked LeetCode problems may have different constraints or return conventions.",
+    "Mock examples in this file illustrate scope. Serve a newly authored assessment variant in mock mode, not the previewed problem.",
+    "Import as authoring content, never a raw public payload. Put ai.success_vi, se.success_vi, answer-bearing checks, hints and solutions in server-only answer specifications. Expose a sanitized learner curriculum with public objectives, examples and generic scoring criteria."
+  ]
+}
