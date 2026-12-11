@@ -241,7 +241,7 @@ export async function createApp(overrides = {}) {
   route('POST', /^\/api\/steps\/([a-z0-9-]+)\/action$/, async (req, m, ctx) => {
     const step = getStep(m[1]);
     const body = await readJson(req, 1024);
-    const action = oneOf(body.action, ['continue', 'skip', 'retry', 'reopen'], 'action');
+    const action = oneOf(body.action, ['continue', 'skip', 'retry', 'reopen', 'lesson_done'], 'action');
     const r = await store.userRpc(ctx, 'bootcamp_step_action', { p_version: V, p_step_id: step.id, p_action: action });
     return json(r);
   }, { session: 'required' });

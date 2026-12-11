@@ -143,7 +143,7 @@ async function refreshOverview() {
 // ---------------------------------------------------------------------------
 // Auth screen
 function renderAuth(expired = false) {
-  clear($('topbar')).append(h('div', { class: 'brand' }, 'Bootcamp phỏng vấn AI & SE'));
+  clear($('topbar')).append(h('div', { class: 'appbar' }, h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }, 'IB'), h('span', { class: 'brand-text' }, 'Interview Bootcamp'))));
   const msg = h('p', { class: 'form-msg', role: 'alert' }, expired ? 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại — bản nháp chưa lưu vẫn được giữ trên trình duyệt này.' : '');
   const email = h('input', { id: 'auth-email', type: 'email', autocomplete: 'email', required: true });
   const pw = h('input', { id: 'auth-pw', type: 'password', autocomplete: 'current-password', required: true, minlength: '8' });
@@ -180,8 +180,8 @@ function renderAuth(expired = false) {
   });
   clear($('main')).append(
     h('section', { class: 'panel auth' },
-      h('h1', {}, 'Đăng nhập để tiếp tục'),
-      h('p', {}, 'Tiến độ, bản nháp và các lần nộp được lưu theo tài khoản và đồng bộ giữa các thiết bị.'),
+      h('h1', {}, 'Đăng nhập'),
+      h('p', { class: 'help' }, 'Lộ trình 14 ngày ôn phỏng vấn AI & Software Engineer — mỗi ngày 60 phút, học lý thuyết trước rồi luyện. Tiến độ được lưu theo tài khoản và đồng bộ giữa các thiết bị.'),
       form),
   );
   email.focus();
@@ -205,27 +205,72 @@ function renderBanner() {
 
 // ---------------------------------------------------------------------------
 // Top bar
+const SLOT_LABEL = { concept: 'Lý thuyết', code: 'Code', ai: 'AI', se: 'Python/SE', english: 'English', review: 'Ôn bài cũ' };
+function stepShortLabel(st) {
+  if (st.id === 'd01-q01') return 'Big O';
+  if (st.phase === 'mock') {
+    const mocks = stepsOfDay(st.day).filter((x) => x.phase === 'mock');
+    return `Mock ${mocks.indexOf(st) + 1}`;
+  }
+  if (st.phase === 'repair') {
+    const rep = stepsOfDay(st.day).filter((x) => x.phase === 'repair');
+    return `Chữa bài ${rep.indexOf(st) + 1}`;
+  }
+  return SLOT_LABEL[st.slot] || st.title_vi;
+}
+function stepIcon(status) {
+  if (status === 'completed') return '✓';
+  if (status === 'skipped') return '↷';
+  if (['submitted', 'evaluating', 'feedback_ready'].includes(status)) return '●';
+  return '';
+}
+
 function renderTopbar() {
   const step = stepById(S.stepId);
   const bar = clear($('topbar'));
   if (!step) return;
+  const day = dayOf(step.day);
   const daySteps = stepsOfDay(step.day);
-  const idx = daySteps.findIndex((s) => s.id === step.id) + 1;
-  const st = stateOf(step.id);
+  const done = daySteps.filter((x) => ['completed', 'skipped'].includes(stateOf(x.id)?.status)).length;
+  const cursor = S.overview?.progress?.current_step_id;
+
+  const stepper = h('ol', { class: 'stepper', 'aria-label': `Các bước của Day ${step.day}` });
+  for (const st of daySteps) {
+    const status = stateOf(st.id)?.status;
+    const btn = h('button', {
+      class: `step-chip ${st.id === step.id ? 'active' : ''} ${status ? `st-${status}` : ''} ${st.id === cursor ? 'is-cursor' : ''}`,
+      'aria-current': st.id === step.id ? 'step' : null,
+      title: `${st.title_vi} · ${st.minutes} phút${status ? ` · ${STATUS_VI[status]}` : ''}`,
+      onclick: () => st.id !== S.stepId && openStep(st.id),
+    },
+    h('span', { class: 'step-dot', 'aria-hidden': 'true' }, stepIcon(status) || String(st.order)),
+    h('span', { class: 'step-label' }, stepShortLabel(st)),
+    h('span', { class: 'step-min' }, `${st.minutes}′`));
+    stepper.append(h('li', {}, btn));
+  }
+
   bar.append(
-    h('div', { class: 'where' },
-      h('span', { class: 'day' }, `Day ${step.day}`),
-      h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'),
-      h('span', { class: 'phase' }, PHASE_VI[step.phase]),
-      h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'),
-      h('span', { class: 'stepno' }, `Bước ${idx}/${daySteps.length}`),
-      st ? h('span', { class: `pill status-${st.status}` }, STATUS_VI[st.status]) : null),
-    h('div', { class: 'timer', id: 'timer-slot' }),
-    h('nav', { class: 'menu', 'aria-label': 'Bảng phụ' },
-      h('button', { class: 'btn ghost', onclick: openProgress }, 'Lộ trình'),
-      h('button', { class: 'btn ghost', onclick: openHistory }, 'Lịch sử & ôn tập'),
-      h('button', { class: 'btn ghost', onclick: openSettings }, 'Cài đặt')),
+    h('div', { class: 'appbar' },
+      h('div', { class: 'brand' },
+        h('span', { class: 'logo', 'aria-hidden': 'true' }, 'IB'),
+        h('span', { class: 'brand-text' }, 'Interview Bootcamp')),
+      h('div', { class: 'timer', id: 'timer-slot' }),
+      h('nav', { class: 'menu', 'aria-label': 'Bảng phụ' },
+        h('button', { class: 'btn text', onclick: openProgress }, 'Lộ trình'),
+        h('button', { class: 'btn text', onclick: openHistory }, 'Lịch sử'),
+        h('button', { class: 'btn text', onclick: openSettings }, 'Cài đặt'))),
+    h('div', { class: 'daybar' },
+      h('div', { class: 'day-head' },
+        h('span', { class: 'chip primary' }, `Day ${step.day} / 14`),
+        h('span', { class: 'day-name' }, day.title),
+        h('span', { class: 'day-count' }, `${done}/${daySteps.length} bước xong`)),
+      h('div', { class: 'progress-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(daySteps.length), 'aria-valuenow': String(done), 'aria-label': 'Tiến độ trong ngày' },
+        h('div', { class: 'progress-fill', dataset: { pct: String(Math.round((done / daySteps.length) * 100)) } })),
+      stepper),
   );
+  // Width is set via CSSOM (allowed under the CSP), not an inline style attribute.
+  const fill = bar.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${fill.dataset.pct}%`;
   renderTimer();
 }
 
@@ -333,7 +378,45 @@ function readAnswer() {
   };
 }
 
+function lessonPending() {
+  const st = S.detail?.state?.status;
+  return (!st || st === 'lesson') && !S.detail?.draft && !(S.detail?.attempts || []).length;
+}
+
+function lessonTextFor(step) {
+  if (step.lesson_first) return step.lesson_vi;
+  const ref = step.lesson_ref ? stepById(step.lesson_ref) : null;
+  return [ref?.lesson_vi, step.lesson_vi ? `## Mẹo cho bước này\n\n${step.lesson_vi}` : null].filter(Boolean).join('\n\n') || null;
+}
+
+function renderLessonPage(step) {
+  const main = clear($('main'));
+  S.ui = {};
+  const doneBtn = h('button', { class: 'btn filled large', id: 'btn-lesson-done' }, 'Đã đọc xong — làm câu hỏi');
+  doneBtn.addEventListener('click', () => guard(async () => {
+    await S.backend.action(step.id, 'lesson_done');
+    S.detail = await S.backend.step(step.id);
+    await refreshOverview();
+    S.busy = false;
+    renderLearn(step, { answer_text: '', code: '' });
+    window.scrollTo({ top: 0 });
+    $('step-title')?.focus();
+  }));
+  const page = h('article', { class: 'lesson-page card', 'aria-labelledby': 'step-title' },
+    h('div', { class: 'lesson-meta' },
+      h('span', { class: 'chip tonal' }, `${PHASE_VI[step.phase]} · Lý thuyết`),
+      h('span', { class: 'chip outline' }, `${step.minutes} phút cho cả bước`)),
+    h('h1', { id: 'step-title', tabindex: '-1' }, step.title_vi),
+    h('p', { class: 'lesson-intro' }, 'Đọc kỹ phần lý thuyết và ví dụ. Câu hỏi của bước này sẽ hiện ra sau khi bạn bấm nút ở cuối trang.'),
+    step.focus_vi ? h('div', { class: 'note' }, step.focus_vi) : null,
+    h('div', { class: 'lesson-body' }, md(step.lesson_vi)),
+    step.sources?.length ? h('div', { class: 'lesson-sources' }, h('h3', {}, 'Tài liệu chính thức để tra thêm'), h('ul', {}, step.sources.map((x) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title))))) : null,
+    h('div', { class: 'lesson-actions' }, doneBtn, h('p', { class: 'help' }, 'Bạn luôn có thể mở lại bài này bằng nút “Xem lại lý thuyết”.')));
+  main.append(page);
+}
+
 function renderLearn(step, values) {
+  if (step.lesson_first && lessonPending()) return renderLessonPage(step);
   const q = questionOf(step);
   const main = clear($('main'));
   S.ui = {};
@@ -368,7 +451,7 @@ function renderLearn(step, values) {
   if (step.exit_ticket_vi) qPane.append(h('div', { class: 'note' }, h('strong', {}, 'Checkpoint cuối buổi: '), step.exit_ticket_vi));
   if (step.slot === 'review' && step.review_of?.length) qPane.append(renderDueReviews(step));
   const extras = h('div', { class: 'extras' });
-  if (step.lesson_vi) extras.append(h('button', { class: 'btn ghost', onclick: () => openLesson(step) }, 'Bài học (tùy chọn)'));
+  if (lessonTextFor(step)) extras.append(h('button', { class: 'btn tonal', onclick: () => openLesson(step) }, 'Xem lại lý thuyết'));
   if (step.leetcode && (!step.variants || variantOf(step, S.variantId)?.is_default)) {
     extras.append(h('a', { class: 'btn ghost', href: step.leetcode.url, target: '_blank', rel: 'noopener noreferrer' }, `LeetCode ${step.leetcode.id}: ${step.leetcode.title} ↗`));
   }
@@ -570,7 +653,7 @@ function renderControls() {
 async function guard(fn) {
   if (S.busy) return;
   S.busy = true;
-  renderControls();
+  if (S.ui.controls?.isConnected) renderControls();
   try {
     await fn();
   } catch (e) {
@@ -1125,10 +1208,10 @@ function openLesson(step) {
     $('step-title')?.focus();
   };
   const panel = h('aside', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'lesson-title' },
-    h('div', { class: 'drawer-head' }, h('h2', { id: 'lesson-title' }, `Bài học (tùy chọn): ${step.title_vi}`), h('button', { class: 'btn ghost', onclick: close }, 'Đóng')),
+    h('div', { class: 'drawer-head' }, h('h2', { id: 'lesson-title' }, `Lý thuyết: ${step.lesson_ref && !step.lesson_first ? stepById(step.lesson_ref)?.title_vi || step.title_vi : step.title_vi}`), h('button', { class: 'btn ghost', onclick: close }, 'Đóng')),
     step.topics?.length ? h('p', { class: 'help' }, `Chủ đề: ${step.topics.join(', ')}`) : null,
     step.focus_vi ? h('p', { class: 'note' }, step.focus_vi) : null,
-    md(step.lesson_vi),
+    md(lessonTextFor(step)),
     step.sources?.length ? h('div', {}, h('h3', {}, 'Tra cứu chính thức'), h('ul', {}, step.sources.map((s) => h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title))))) : null);
   const backdrop = h('div', { class: 'backdrop', onclick: close });
   root.append(backdrop, panel);

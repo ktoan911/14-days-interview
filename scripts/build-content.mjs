@@ -7,7 +7,7 @@
 // and validates the result. Run: node scripts/build-content.mjs [--check]
 // --check validates and verifies the generated files are up to date.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -16,7 +16,7 @@ import { RUBRICS, RUBRIC_VERSION, DAILY_WEIGHTS, ASSESSMENT_STATES } from '../co
 import days0103 from '../content/authoring/days-01-03.mjs';
 import days0406 from '../content/authoring/days-04-06.mjs';
 import days0709 from '../content/authoring/days-07-09.mjs';
-import days1012 from '../content/authoring/days-10-12.mjs';
+import days1012, { dayOverrides } from '../content/authoring/days-10-12.mjs';
 import days1314, { extensionSpecs, d14CodeVariant, mockHints } from '../content/authoring/days-13-14.mjs';
 import corePool from '../content/authoring/core-variants.mjs';
 
@@ -31,6 +31,53 @@ export const CURRICULUM_VERSION = `bootcamp-${source.document_version}`;
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
+
+// ---------------------------------------------------------------------------
+// Theory-first layout (learner request, 2026-12-11): every day opens with a
+// full lesson that must be read before its question. Long lessons live in
+// content/lessons/<stepId>.md and replace the short inline lesson text.
+const LESSON_DIR = join(ROOT, 'content/lessons');
+const lessonFiles = Object.fromEntries(
+  readdirSync(LESSON_DIR).filter((f) => f.endsWith('.md')).map((f) => [f.slice(0, -3), readFileSync(join(LESSON_DIR, f), 'utf8').trim()]),
+);
+
+// New order and minutes inside the 30-minute algorithms block.
+function reorderDay(day, steps) {
+  const bySlot = (slot) => steps.filter((x) => x.slot === slot && x.phase === 'algorithms');
+  if (day > 12) return steps;
+  const rest = steps.filter((x) => x.phase !== 'algorithms');
+  const [concept] = bySlot('concept');
+  const [code] = bySlot('code');
+  const [review] = bySlot('review');
+  if (!concept || !code || !review) {
+    fail(`Day ${day}: expected concept, code and review steps`);
+    return steps;
+  }
+  const algo = day === 1
+    ? [{ ...concept, minutes: 10 }, { ...review, minutes: 3 }, { ...code, minutes: 17 }]
+    : [{ ...concept, minutes: 10 }, { ...code, minutes: 17 }, { ...review, minutes: 3 }];
+  return [...algo, ...rest];
+}
+
+// Learner-requested day changes (Day 11: no graph/BFS/DFS).
+function applyDayOverride(src) {
+  const o = dayOverrides[src.day];
+  if (!o) return src;
+  return {
+    ...src,
+    title: o.title ?? src.title,
+    goal_vi: o.goal_vi ?? src.goal_vi,
+    algorithm_topics: o.algorithm_topics ?? src.algorithm_topics,
+    leetcode: o.leetcode ?? src.leetcode,
+    conditional: 'conditional' in o ? o.conditional : src.conditional,
+    exercise: o.exercise ?? src.exercise,
+    source_keys: o.source_keys ?? src.source_keys,
+    reference_sources: o.reference_sources ?? src.reference_sources,
+    english: o.english_prompt_en ? { ...src.english, prompt_en: o.english_prompt_en } : src.english,
+    review: o.exit_ticket_vi ? { ...src.review, exit_ticket_vi: o.exit_ticket_vi } : src.review,
+    lesson_focus_vi: o.lesson_focus_vi ?? (o.exercise ? 'Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử.' : src.lesson_focus_vi),
+  };
+}
 
 // ---------------------------------------------------------------------------
 // 1. Validate the authoring input itself.
@@ -135,7 +182,8 @@ function poolVariant(id) {
 
 // ---------------------------------------------------------------------------
 // 3. Merge per day.
-for (const src of source.days) {
+for (const rawSrc of source.days) {
+  const src = applyDayOverride(rawSrc);
   const auth = authored.find((a) => a.day === src.day);
   if (!auth) {
     fail(`No authored content for Day ${src.day}`);
@@ -145,7 +193,7 @@ for (const src of source.days) {
   let order = 0;
   const dayStepIds = [];
 
-  for (const a of auth.steps) {
+  for (const a of reorderDay(src.day, auth.steps)) {
     claim(a.id, `step Day ${src.day}`);
     order += 1;
     const step = {
@@ -159,7 +207,9 @@ for (const src of source.days) {
       title_vi: a.title_vi,
       rubric: a.rubric,
       counts_toward_day: Boolean(a.counts),
-      lesson_vi: a.lesson_vi || null,
+      lesson_vi: lessonFiles[a.id] || a.lesson_vi || null,
+      lesson_first: Boolean(lessonFiles[a.id]),
+      lesson_ref: a.slot === 'code' || a.slot === 'review' ? `d${String(src.day).padStart(2, '0')}-concept` : null,
       review_of: a.review_of || [],
       mock_criteria: a.mock_criteria || null,
       practiced_note_vi: a.practiced_note_vi || null,
@@ -299,7 +349,7 @@ for (const src of source.days) {
     day: src.day,
     title: src.title,
     goal_vi: src.goal_vi,
-    timing: src.timing,
+    timing: steps.map((x) => ({ minutes: x.minutes, activity: x.title_vi, step_id: x.id })),
     algorithm_topics: src.algorithm_topics,
     phase_budget: expected,
     leetcode: src.leetcode,
@@ -311,6 +361,15 @@ for (const src of source.days) {
     sources: src.reference_sources,
     step_ids: dayStepIds,
   });
+}
+
+// Every day 1–12 opens each block with a full lesson.
+for (const st of publicSteps) {
+  if (st.day <= 12 && ['concept', 'ai', 'se'].includes(st.slot) && !st.lesson_first) fail(`${st.id}: missing lesson file content/lessons/${st.id}.md`);
+  if (st.lesson_ref && !publicSteps.some((x) => x.id === st.lesson_ref)) st.lesson_ref = null;
+}
+for (const id of Object.keys(lessonFiles)) {
+  if (!publicSteps.some((x) => x.id === id)) fail(`Lesson file ${id}.md does not match any step`);
 }
 
 // Mock hint arrays: make sure every mock step got one.
@@ -338,7 +397,7 @@ const publicCurriculum = {
   },
   rubrics: RUBRICS,
   source_catalog: source.source_catalog,
-  initial_state: source.initial_state,
+  initial_state: { ...source.initial_state, question_id: publicSteps.find((x) => x.day === 1 && x.order === 1).id, note_vi: 'Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Python + Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời.' },
   days: publicDays,
   steps: publicSteps,
 };
@@ -386,6 +445,7 @@ function sqlLiteral(obj) {
 const contentHash = createHash('sha256').update(publicJs + privateJs).digest('hex').slice(0, 16);
 const seedHead = `-- GENERATED by scripts/build-content.mjs — do not edit by hand.\n-- Curriculum ${CURRICULUM_VERSION}, content hash ${contentHash}\n`;
 let seed = `${seedHead}-- Part 1/2: public curriculum (run after the migration).\nbegin;\n`;
+seed += `-- Move existing positions out of the way so re-ordered steps never collide on (day, position).\nupdate public.curriculum_steps set position = position + 1000 where curriculum_version = '${CURRICULUM_VERSION}';\n`;
 seed += `insert into public.curriculum_versions (id, rubric_version, content_hash, document)\nvalues ('${CURRICULUM_VERSION}', '${RUBRIC_VERSION}', '${contentHash}', ${sqlLiteral({ ...publicCurriculum, days: undefined, steps: undefined })})\non conflict (id) do update set rubric_version = excluded.rubric_version, content_hash = excluded.content_hash, document = excluded.document;\n`;
 for (const d of publicDays) {
   seed += `insert into public.curriculum_days (curriculum_version, day, title, data) values ('${CURRICULUM_VERSION}', ${d.day}, ${sqlLiteral(d.title)}, ${sqlLiteral(d)})\non conflict (curriculum_version, day) do update set title = excluded.title, data = excluded.data;\n`;

@@ -29,11 +29,37 @@ test('every day has real content, 60 minutes, and the right phase budgets', () =
   assert.notDeepEqual(d7.examples, d3.examples, 'retry uses different examples');
 });
 
-test('Day 1 starts at the pending Big O question with the original code', () => {
-  const s = curriculum.steps.find((x) => x.id === curriculum.initial_state.question_id);
-  assert.equal(s.id, 'd01-q01');
+test('Day 1 opens with theory; the pending Big O question keeps its original code as step 2', () => {
+  assert.equal(curriculum.initial_state.question_id, 'd01-concept');
+  const first = curriculum.steps.find((x) => x.id === 'd01-concept');
+  assert.equal(first.order, 1);
+  assert.equal(first.lesson_first, true);
+  const s = curriculum.steps.find((x) => x.id === 'd01-q01');
+  assert.equal(s.order, 2);
   assert.match(s.code, /def calculate\(nums\):\n {4}total = 0\n\n {4}for num in nums:\n {8}total \+= num\n\n {4}return total/);
   assert.match(s.context_en, /excluding the input/);
+});
+
+test('every ordinary day teaches theory before each block, with detailed lessons', () => {
+  for (let day = 1; day <= 12; day++) {
+    const steps = curriculum.steps.filter((x) => x.day === day).sort((a, b) => a.order - b.order);
+    assert.equal(steps[0].slot, 'concept', `Day ${day} starts with the algorithms lesson`);
+    for (const slot of ['concept', 'ai', 'se']) {
+      const st = steps.find((x) => x.slot === slot);
+      assert.equal(st.lesson_first, true, `${st.id} lesson first`);
+      assert.ok(st.lesson_vi.length > 1800, `${st.id} lesson is detailed (${st.lesson_vi.length} chars)`);
+      assert.match(st.lesson_vi, /```|\|/, `${st.id} lesson has examples or tables`);
+    }
+    const code = steps.find((x) => x.slot === 'code');
+    assert.equal(code.lesson_ref, `d${String(day).padStart(2, '0')}-concept`);
+  }
+});
+
+test('no graph / BFS / DFS content anywhere in the learner curriculum', () => {
+  const text = JSON.stringify(curriculum.steps) + JSON.stringify(curriculum.days);
+  assert.ok(!/\bBFS\b|\bDFS\b|flood fill|flood_fill/i.test(text));
+  const d11 = curriculum.steps.find((x) => x.id === 'd11-code');
+  assert.match(d11.signature, /group_anagrams/);
 });
 
 test('daily total only when all four sections are assessed', () => {

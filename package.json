@@ -17,6 +17,7 @@
     "test:db": "node --test --test-concurrency=1 tests/db/*.test.mjs",
     "test:api": "node --test --test-concurrency=1 tests/api/*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
-    "db:local": "scripts/setup-local-db.sh"
+    "db:local": "scripts/setup-local-db.sh",
+    "test:lessons": "node scripts/verify-lesson-examples.mjs"
   }
 }

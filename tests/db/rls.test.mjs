@@ -37,26 +37,30 @@ before(() => {
   execFileSync('psql', [url, '-q', '-c', `insert into auth.users (id, email) values ('${A}', 'a@test.local'), ('${B}', 'b@test.local')`]);
 });
 
-test('fresh learner starts at the pending Day 1 question with no attempts or scores', async () => {
+test('fresh learner starts at the Day 1 lesson (theory first) with no attempts or scores', async () => {
   const o = await store.userRpc(ctxA, 'bootcamp_overview', { p_version: V });
-  assert.equal(o.progress.current_step_id, 'd01-q01');
+  assert.equal(o.progress.current_step_id, 'd01-concept');
   assert.equal(o.attempt_summary.length, 0);
-  const st = o.step_states.find((s) => s.step_id === 'd01-q01');
-  assert.equal(st.status, 'awaiting_answer');
+  const st = o.step_states.find((s) => s.step_id === 'd01-concept');
+  assert.equal(st.status, 'lesson', 'the lesson must be read before the question');
+  const done = await store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-concept', p_action: 'lesson_done' });
+  assert.equal(done.progress.current_step_id, 'd01-concept', 'finishing the lesson does not move the cursor');
+  const step = await store.userRpc(ctxA, 'bootcamp_step', { p_version: V, p_step_id: 'd01-concept' });
+  assert.equal(step.state.status, 'awaiting_answer');
 });
 
 test('drafts are private to their owner (RLS) and conflicts are detected', async () => {
   const r1 = await store.userRpc(ctxA, 'bootcamp_save_draft', {
-    p_version: V, p_step_id: 'd01-q01', p_variant_id: 'd01-q01', p_answer_text: 'O(n) time because', p_code: '', p_base_revision: 0, p_client_id: 'tab1', p_force: false,
+    p_version: V, p_step_id: 'd01-concept', p_variant_id: 'd01-concept', p_answer_text: 'O(n) time because', p_code: '', p_base_revision: 0, p_client_id: 'tab1', p_force: false,
   });
   assert.equal(r1.status, 'saved');
   assert.equal(r1.draft.revision, 1);
   const stale = await store.userRpc(ctxA, 'bootcamp_save_draft', {
-    p_version: V, p_step_id: 'd01-q01', p_variant_id: 'd01-q01', p_answer_text: 'other device text', p_code: '', p_base_revision: 0, p_client_id: 'tab2', p_force: false,
+    p_version: V, p_step_id: 'd01-concept', p_variant_id: 'd01-concept', p_answer_text: 'other device text', p_code: '', p_base_revision: 0, p_client_id: 'tab2', p_force: false,
   });
   assert.equal(stale.status, 'conflict');
   assert.equal(stale.server.answer_text, 'O(n) time because');
-  const stepB = await store.userRpc(ctxB, 'bootcamp_step', { p_version: V, p_step_id: 'd01-q01' });
+  const stepB = await store.userRpc(ctxB, 'bootcamp_step', { p_version: V, p_step_id: 'd01-concept' });
   assert.equal(stepB.draft, null, 'user B must not see user A draft');
   assert.equal(sqlAs('authenticated', B, `select count(*) from public.drafts where user_id = '${A}';`), '0');
   // B cannot update A's draft directly either.
@@ -70,15 +74,15 @@ test('answer specs and service functions are not reachable by learners or anon',
   sqlFails('anon', null, 'select count(*) from public.answer_specs;', /permission denied/);
   sqlFails('anon', null, 'select count(*) from public.curriculum_steps;', /permission denied/);
   sqlFails('anon', null, `select public.bootcamp_overview('${V}');`, /permission denied/);
-  await assert.rejects(store.userRpc(ctxA, 'service_get_answer_spec', { p_version: V, p_spec_id: 'd01-q01' }), /forbidden|permission/i);
-  await assert.rejects(store.userRpc(ctxA, 'service_record_hint', { p_user_id: A, p_version: V, p_step_id: 'd01-q01', p_variant_id: 'd01-q01', p_level: 1, p_in_mock: false }), /forbidden|permission/i);
-  const spec = await store.serviceRpc('service_get_answer_spec', { p_version: V, p_spec_id: 'd01-q01' });
+  await assert.rejects(store.userRpc(ctxA, 'service_get_answer_spec', { p_version: V, p_spec_id: 'd01-concept' }), /forbidden|permission/i);
+  await assert.rejects(store.userRpc(ctxA, 'service_record_hint', { p_user_id: A, p_version: V, p_step_id: 'd01-concept', p_variant_id: 'd01-concept', p_level: 1, p_in_mock: false }), /forbidden|permission/i);
+  const spec = await store.serviceRpc('service_get_answer_spec', { p_version: V, p_spec_id: 'd01-concept' });
   assert.equal(spec.hints.length, 3);
 });
 
 test('submission is idempotent and attempts are immutable', async () => {
   const sid = randomUUID();
-  const args = { p_version: V, p_submission_id: sid, p_step_id: 'd01-q01', p_variant_id: 'd01-q01', p_answer_text: 'Time O(n), space O(1).', p_code: '', p_mode: 'practice', p_kind: 'text' };
+  const args = { p_version: V, p_submission_id: sid, p_step_id: 'd01-concept', p_variant_id: 'd01-concept', p_answer_text: 'Time O(n), space O(1).', p_code: '', p_mode: 'practice', p_kind: 'text' };
   const [r1, r2] = await Promise.all([store.userRpc(ctxA, 'bootcamp_submit', args), store.userRpc(ctxA, 'bootcamp_submit', args)]);
   assert.equal(r1.attempt.id, r2.attempt.id);
   assert.ok(r1.duplicate !== r2.duplicate || r1.duplicate === true);
@@ -105,8 +109,8 @@ test('submission is idempotent and attempts are immutable', async () => {
 });
 
 test('continue needs feedback; recording feedback is service-only; continue never double-advances', async () => {
-  await assert.rejects(store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-q01', p_action: 'continue' }), /feedback_not_ready/);
-  const att = JSON.parse(sqlAs('authenticated', A, `select to_jsonb(a) from public.attempts a where step_id = 'd01-q01' limit 1;`));
+  await assert.rejects(store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-concept', p_action: 'continue' }), /feedback_not_ready/);
+  const att = JSON.parse(sqlAs('authenticated', A, `select to_jsonb(a) from public.attempts a where step_id = 'd01-concept' limit 1;`));
   sqlFails('authenticated', A, `insert into public.feedback (attempt_id, user_id, rubric_version, verdict, outcome, scores, body, provider, model) values ('${att.id}', '${A}', 'x', 'correct', 'independent', '{}', '{}', 'fake', 'fake');`, /permission denied/);
   const fb = await store.serviceRpc('service_record_feedback', {
     p_user_id: A, p_attempt_id: att.id,
@@ -119,10 +123,10 @@ test('continue needs feedback; recording feedback is service-only; continue neve
     p_feedback: { rubric_version: 'r1', verdict: 'incorrect', outcome: 'attempted', scores: {}, body: {}, provider: 'x', model: 'y' }, p_review: [],
   });
   assert.equal(again.duplicate, true);
-  const p1 = await store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-q01', p_action: 'continue' });
-  const p2 = await store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-q01', p_action: 'continue' });
-  assert.equal(p1.progress.current_step_id, 'd01-concept');
-  assert.equal(p2.progress.current_step_id, 'd01-concept', 'second continue must not advance again');
+  const p1 = await store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-concept', p_action: 'continue' });
+  const p2 = await store.userRpc(ctxA, 'bootcamp_step_action', { p_version: V, p_step_id: 'd01-concept', p_action: 'continue' });
+  assert.equal(p1.progress.current_step_id, 'd01-q01');
+  assert.equal(p2.progress.current_step_id, 'd01-q01', 'second continue must not advance again');
   assert.equal(p2.progress.revision, p1.progress.revision);
 });
 

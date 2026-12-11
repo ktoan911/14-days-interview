@@ -102,7 +102,7 @@ export class LocalBackend {
       d = {
         curriculum_version: this.c.curriculum_version,
         progress: { current_step_id: first, revision: 1, status: 'active', started_at: new Date().toISOString() },
-        step_states: { [first]: { status: 'awaiting_answer', variant_id: null, updated_at: new Date().toISOString() } },
+        step_states: { [first]: { status: this.initialStatus(first), variant_id: null, updated_at: new Date().toISOString() } },
         drafts: {}, attempts: [], hints: [], solution_views: [], review_items: [], sessions: [], mock_sessions: [],
       };
     }
@@ -116,7 +116,8 @@ export class LocalBackend {
     }
   }
   now() { return new Date().toISOString(); }
-  state(id) { return (this.d.step_states[id] ||= { status: 'awaiting_answer', variant_id: null, updated_at: this.now() }); }
+  initialStatus(id) { return this.byId.get(id)?.lesson_first ? 'lesson' : 'awaiting_answer'; }
+  state(id) { return (this.d.step_states[id] ||= { status: this.initialStatus(id), variant_id: null, updated_at: this.now() }); }
   async session() { return { user: { id: 'local', email: 'Chỉ trên trình duyệt này' } }; }
   async overview() {
     const sum = {};
@@ -225,6 +226,11 @@ export class LocalBackend {
   }
   async action(stepId, action) {
     const st = this.state(stepId);
+    if (action === 'lesson_done') {
+      if (st.status === 'lesson') st.status = 'awaiting_answer';
+      this.save();
+      return { progress: this.d.progress };
+    }
     const latest = this.d.attempts.filter((a) => a.step_id === stepId).pop();
     if (action === 'continue' && !['completed', 'skipped'].includes(st.status)) {
       if (!latest) throw new ApiError(409, 'attempt_required', 'Cần nộp ít nhất một lần thử trước.');

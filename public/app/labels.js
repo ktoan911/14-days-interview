@@ -1,5 +1,5 @@
 export const STATUS_VI = {
-  lesson: 'Bài học',
+  lesson: 'Đang học lý thuyết',
   awaiting_answer: 'Chờ trả lời',
   draft_saved: 'Đã lưu nháp',
   submitted: 'Đã nộp',

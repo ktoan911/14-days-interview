@@ -2,29 +2,6 @@
 // SERVER-ONLY. Never import this file from browser code or serve it statically.
 export const CURRICULUM_VERSION = "bootcamp-2026-12-11-v1";
 export default {
- "d01-q01": {
-  "key_points": [
-   "Time O(n): the loop body runs once per element; each iteration does constant work under the stated model.",
-   "Auxiliary space O(1): only the variables total and num are created; their number does not grow with n.",
-   "States what n is (the number of elements in nums)."
-  ],
-  "common_mistakes": [
-   "Counting the input list as auxiliary space and answering O(n) space.",
-   "Answering O(1) time because \"it is just a sum\".",
-   "Giving a result without explaining why."
-  ],
-  "hints": [
-   "Nếu danh sách có n phần tử, vòng lặp chạy bao nhiêu lần? Mỗi lần chạy làm bao nhiêu việc?",
-   "Với bộ nhớ: liệt kê các biến mà hàm tự tạo ra (không tính nums). Số lượng hoặc kích thước của chúng có tăng khi n tăng không?",
-   "Khung trả lời: \"Let n be ... The loop runs ... times and each iteration ..., so time is ... The function only stores ..., so auxiliary space is ...\""
-  ],
-  "solution": {
-   "answer_en": "Let n be the number of elements in nums. The loop runs n times and each iteration does one constant-time addition, so the time complexity is O(n). The function only creates two variables, total and num, and their size does not depend on n, so the auxiliary space is O(1).",
-   "explanation_vi": "Thời gian O(n) vì mỗi phần tử được duyệt đúng một lần với chi phí hằng số. Bộ nhớ phụ O(1) vì chỉ có total và num; input nums không tính vào auxiliary space."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
- },
  "d01-concept": {
   "key_points": [
    "prices[\"tea\"] returns 3.",
@@ -44,6 +21,29 @@ export default {
   "solution": {
    "answer_en": "(1) It returns 3. (2) It raises a KeyError because \"milk\" is not a key. (3) It returns 0, the default, without raising an error; this is useful when a missing key has a sensible default, for example a count that starts at zero. (4) nums[2] reads the element at position 2 directly, while 7 in nums checks values one by one until it finds 7, which can take up to n steps.",
    "explanation_vi": "Phân biệt rõ đọc theo index (vị trí) với tìm theo giá trị; dict.get tránh KeyError."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
+ },
+ "d01-q01": {
+  "key_points": [
+   "Time O(n): the loop body runs once per element; each iteration does constant work under the stated model.",
+   "Auxiliary space O(1): only the variables total and num are created; their number does not grow with n.",
+   "States what n is (the number of elements in nums)."
+  ],
+  "common_mistakes": [
+   "Counting the input list as auxiliary space and answering O(n) space.",
+   "Answering O(1) time because \"it is just a sum\".",
+   "Giving a result without explaining why."
+  ],
+  "hints": [
+   "Nếu danh sách có n phần tử, vòng lặp chạy bao nhiêu lần? Mỗi lần chạy làm bao nhiêu việc?",
+   "Với bộ nhớ: liệt kê các biến mà hàm tự tạo ra (không tính nums). Số lượng hoặc kích thước của chúng có tăng khi n tăng không?",
+   "Khung trả lời: \"Let n be ... The loop runs ... times and each iteration ..., so time is ... The function only stores ..., so auxiliary space is ...\""
+  ],
+  "solution": {
+   "answer_en": "Let n be the number of elements in nums. The loop runs n times and each iteration does one constant-time addition, so the time complexity is O(n). The function only creates two variables, total and num, and their size does not depend on n, so the auxiliary space is O(1).",
+   "explanation_vi": "Thời gian O(n) vì mỗi phần tử được duyệt đúng một lần với chi phí hằng số. Bộ nhớ phụ O(1) vì chỉ có total và num; input nums không tính vào auxiliary space."
   },
   "reference_tests": null,
   "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
@@ -141,27 +141,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
  },
- "d02-review": {
-  "key_points": [
-   "Key = an integer value from the input; value = how many times it appears.",
-   "Auxiliary space O(k) where k is the number of distinct values, at most O(n)."
-  ],
-  "common_mistakes": [
-   "Saying O(1) space.",
-   "Saying keys are indices."
-  ],
-  "hints": [
-   "Nhớ lại ví dụ [4, 2, 4] cho ra dict nào.",
-   "Dict lớn lên mỗi khi gặp một giá trị *mới*, không phải mỗi phần tử.",
-   "Trả lời: key là ..., value là ..., space O(...) với k là ..."
-  ],
-  "solution": {
-   "answer_en": "Each key is a distinct integer from the input and each value is how many times it appears. The dictionary grows only when a new value appears, so the auxiliary space is O(k), where k is the number of distinct values; in the worst case k equals n.",
-   "explanation_vi": "Phân biệt k (số giá trị khác nhau) với n (số phần tử)."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc."
- },
  "d02-concept": {
   "key_points": [
    "set(visited) == {\"Hue\", \"Hanoi\"}: duplicates removed, no guaranteed order.",
@@ -211,6 +190,27 @@ export default {
    "Phân biệt set với dict đếm",
    "Giải thích khi nào có thể kết thúc"
   ]
+ },
+ "d02-review": {
+  "key_points": [
+   "Key = an integer value from the input; value = how many times it appears.",
+   "Auxiliary space O(k) where k is the number of distinct values, at most O(n)."
+  ],
+  "common_mistakes": [
+   "Saying O(1) space.",
+   "Saying keys are indices."
+  ],
+  "hints": [
+   "Nhớ lại ví dụ [4, 2, 4] cho ra dict nào.",
+   "Dict lớn lên mỗi khi gặp một giá trị *mới*, không phải mỗi phần tử.",
+   "Trả lời: key là ..., value là ..., space O(...) với k là ..."
+  ],
+  "solution": {
+   "answer_en": "Each key is a distinct integer from the input and each value is how many times it appears. The dictionary grows only when a new value appears, so the auxiliary space is O(k), where k is the number of distinct values; in the worst case k equals n.",
+   "explanation_vi": "Phân biệt k (số giá trị khác nhau) với n (số phần tử)."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc."
  },
  "d02-ai": {
   "key_points": [
@@ -278,27 +278,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc."
  },
- "d03-review": {
-  "key_points": [
-   "Set when you only need to know whether something was seen (has_duplicate).",
-   "Dict when you need extra information per item, such as a count (count_frequencies).",
-   "Worst case for has_duplicate: all IDs distinct (or the only repeat at the end), so every element is processed."
-  ],
-  "common_mistakes": [
-   "Saying the worst case is the empty list."
-  ],
-  "hints": [
-   "Mỗi bài cần nhớ thông tin gì cho mỗi phần tử?",
-   "Input nào buộc vòng lặp chạy hết mà không dừng sớm?",
-   "\"A set is enough when ... A dict is needed when ... The worst case is ...\""
-  ],
-  "solution": {
-   "answer_en": "A set is enough when I only need to know whether a value has appeared, as in has_duplicate. I need a dict when I must store something per value, such as the count in count_frequencies. The worst case for has_duplicate is a list where all IDs are distinct, because the loop must check every element.",
-   "explanation_vi": "Set: có/không; dict: kèm thông tin. Worst case: không có trùng lặp."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử."
- },
  "d03-concept": {
   "key_points": [
    "positions == {\"an\": 2, \"binh\": 1}: the second assignment to \"an\" overwrites index 0 with 2.",
@@ -344,6 +323,27 @@ export default {
   "reference_tests": "assert sorted(two_sum([4, 9, 2, 6], 11)) == [1, 2]\nassert sorted(two_sum([5, 5], 10)) == [0, 1]\nassert sorted(two_sum([-3, 7, 1], 4)) == [0, 1]\nassert sorted(two_sum([1, 2, 8], 10)) == [1, 2]\nassert sorted(two_sum([3, 2, 4], 6)) == [1, 2]\nsrc = [3, 2, 4]\ntwo_sum(src, 6)\nassert src == [3, 2, 4]",
   "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử.",
   "answer_checks_vi": []
+ },
+ "d03-review": {
+  "key_points": [
+   "Set when you only need to know whether something was seen (has_duplicate).",
+   "Dict when you need extra information per item, such as a count (count_frequencies).",
+   "Worst case for has_duplicate: all IDs distinct (or the only repeat at the end), so every element is processed."
+  ],
+  "common_mistakes": [
+   "Saying the worst case is the empty list."
+  ],
+  "hints": [
+   "Mỗi bài cần nhớ thông tin gì cho mỗi phần tử?",
+   "Input nào buộc vòng lặp chạy hết mà không dừng sớm?",
+   "\"A set is enough when ... A dict is needed when ... The worst case is ...\""
+  ],
+  "solution": {
+   "answer_en": "A set is enough when I only need to know whether a value has appeared, as in has_duplicate. I need a dict when I must store something per value, such as the count in count_frequencies. The worst case for has_duplicate is a list where all IDs are distinct, because the loop must check every element.",
+   "explanation_vi": "Set: có/không; dict: kèm thông tin. Worst case: không có trùng lặp."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử."
  },
  "d03-ai": {
   "key_points": [
@@ -412,26 +412,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử."
  },
- "d04-review": {
-  "key_points": [
-   "Checks for the complement before storing the current element (or uses j > i in the brute force), so an element cannot pair with itself.",
-   "count_frequencies: O(n) time (one pass), O(k) auxiliary space for k distinct values."
-  ],
-  "common_mistakes": [
-   "Not knowing why the order of check and insert matters."
-  ],
-  "hints": [
-   "Với [3] và target 6, điều gì ngăn 3 ghép với chính nó?",
-   "Thứ tự \"kiểm tra\" và \"lưu\" trong vòng lặp quyết định điều đó.",
-   "Hai câu: cơ chế tránh trùng index; Big O của hàm đếm kèm lý do."
-  ],
-  "solution": {
-   "answer_en": "I look for the complement in the dictionary before I store the current value, so the dictionary only contains earlier indices and an element cannot be paired with itself. count_frequencies takes O(n) time because it visits each element once, and O(k) auxiliary space because the dictionary has one entry per distinct value.",
-   "explanation_vi": "Kiểm tra trước, lưu sau."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai."
- },
  "d04-concept": {
   "key_points": [
    "Pairs compared: (0, 4) and (1, 3).",
@@ -477,6 +457,26 @@ export default {
   "reference_tests": "assert is_palindrome('Never odd or even') is True\nassert is_palindrome('solar') is False\nassert is_palindrome('') is True\nassert is_palindrome('!?,') is True\nassert is_palindrome('a.') is True\nassert is_palindrome('ab') is False\nassert is_palindrome('No lemon, no melon') is True\nassert is_palindrome('0P') is False\nassert is_palindrome('abba') is True",
   "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai.",
   "answer_checks_vi": []
+ },
+ "d04-review": {
+  "key_points": [
+   "Checks for the complement before storing the current element (or uses j > i in the brute force), so an element cannot pair with itself.",
+   "count_frequencies: O(n) time (one pass), O(k) auxiliary space for k distinct values."
+  ],
+  "common_mistakes": [
+   "Not knowing why the order of check and insert matters."
+  ],
+  "hints": [
+   "Với [3] và target 6, điều gì ngăn 3 ghép với chính nó?",
+   "Thứ tự \"kiểm tra\" và \"lưu\" trong vòng lặp quyết định điều đó.",
+   "Hai câu: cơ chế tránh trùng index; Big O của hàm đếm kèm lý do."
+  ],
+  "solution": {
+   "answer_en": "I look for the complement in the dictionary before I store the current value, so the dictionary only contains earlier indices and an element cannot be paired with itself. count_frequencies takes O(n) time because it visits each element once, and O(k) auxiliary space because the dictionary has one entry per distinct value.",
+   "explanation_vi": "Kiểm tra trước, lưu sau."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai."
  },
  "d04-ai": {
   "key_points": [
@@ -545,26 +545,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai."
  },
- "d05-review": {
-  "key_points": [
-   "while left < right: stops when pointers meet or cross; prevents comparing the middle with itself or reading past each other / out of range.",
-   "has_duplicate only needs to know whether an ID was seen, not how many times."
-  ],
-  "common_mistakes": [
-   "Using right = len(s) as the starting index."
-  ],
-  "hints": [
-   "Right bắt đầu ở len(s) hay len(s) - 1?",
-   "Điều gì xảy ra nếu điều kiện là left <= right hoặc không kiểm tra lại sau khi bỏ qua ký tự?",
-   "Hai câu: điều kiện vòng lặp + lỗi tránh được; lý do set đủ dùng."
-  ],
-  "solution": {
-   "answer_en": "My loop runs while left < right, and right starts at len(message) - 1, so I never read an index past the end and the pointers stop as soon as they meet. A set is enough for has_duplicate because I only need to know whether an ID has been seen before, not how many times.",
-   "explanation_vi": "Điều kiện dừng và biên khởi tạo."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue."
- },
  "d05-concept": {
   "key_points": [
    "Stack: pop removes C; push D; next pop returns D.",
@@ -614,6 +594,26 @@ export default {
    "Xử lý được pop khi chưa có phần tử",
    "Kiểm tra trạng thái cuối cùng"
   ]
+ },
+ "d05-review": {
+  "key_points": [
+   "while left < right: stops when pointers meet or cross; prevents comparing the middle with itself or reading past each other / out of range.",
+   "has_duplicate only needs to know whether an ID was seen, not how many times."
+  ],
+  "common_mistakes": [
+   "Using right = len(s) as the starting index."
+  ],
+  "hints": [
+   "Right bắt đầu ở len(s) hay len(s) - 1?",
+   "Điều gì xảy ra nếu điều kiện là left <= right hoặc không kiểm tra lại sau khi bỏ qua ký tự?",
+   "Hai câu: điều kiện vòng lặp + lỗi tránh được; lý do set đủ dùng."
+  ],
+  "solution": {
+   "answer_en": "My loop runs while left < right, and right starts at len(message) - 1, so I never read an index past the end and the pointers stop as soon as they meet. A set is enough for has_duplicate because I only need to know whether an ID has been seen before, not how many times.",
+   "explanation_vi": "Điều kiện dừng và biên khởi tạo."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue."
  },
  "d05-ai": {
   "key_points": [
@@ -679,26 +679,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue."
  },
- "d06-review": {
-  "key_points": [
-   "The opening brackets that have not been closed yet, most recent on top.",
-   "Brute force checks every pair: about n(n-1)/2 comparisons → O(n²)."
-  ],
-  "common_mistakes": [
-   "Saying the stack holds all characters."
-  ],
-  "hints": [
-   "Khi nào một phần tử rời khỏi stack?",
-   "Đếm số cặp (i, j) với i < j trong n phần tử.",
-   "Hai câu: nội dung stack; số cặp và Big O."
-  ],
-  "solution": {
-   "answer_en": "The stack holds the opening brackets that are still waiting to be closed, with the most recent one on top. Brute-force Two Sum compares every pair of indices, which is about n times n minus one over two comparisons, so it grows quadratically: O(n squared).",
-   "explanation_vi": "Stack giữ dấu mở chưa đóng; brute force là số cặp."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort."
- },
  "d06-concept": {
   "key_points": [
    "16 → 8 → 4 → 2 → 1: about 4 halvings (log2 16), plus a final comparison.",
@@ -745,6 +725,26 @@ export default {
   "reference_tests": "assert find_id([2, 6, 11, 18], 11) == 2\nassert find_id([2, 6, 11, 18], 9) == -1\nassert find_id([], 3) == -1\nassert find_id([5], 5) == 0\nassert find_id([5], 4) == -1\nassert find_id([2, 6, 11, 18], 2) == 0\nassert find_id([2, 6, 11, 18], 18) == 3\nassert find_id([2, 6, 11, 18], 30) == -1\nassert find_id([2, 6, 11, 18], -1) == -1",
   "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort.",
   "answer_checks_vi": []
+ },
+ "d06-review": {
+  "key_points": [
+   "The opening brackets that have not been closed yet, most recent on top.",
+   "Brute force checks every pair: about n(n-1)/2 comparisons → O(n²)."
+  ],
+  "common_mistakes": [
+   "Saying the stack holds all characters."
+  ],
+  "hints": [
+   "Khi nào một phần tử rời khỏi stack?",
+   "Đếm số cặp (i, j) với i < j trong n phần tử.",
+   "Hai câu: nội dung stack; số cặp và Big O."
+  ],
+  "solution": {
+   "answer_en": "The stack holds the opening brackets that are still waiting to be closed, with the most recent one on top. Brute-force Two Sum compares every pair of indices, which is about n times n minus one over two comparisons, so it grows quadratically: O(n squared).",
+   "explanation_vi": "Stack giữ dấu mở chưa đóng; brute force là số cặp."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort."
  },
  "d06-ai": {
   "key_points": [
@@ -809,26 +809,6 @@ export default {
   },
   "reference_tests": null,
   "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort."
- },
- "d07-review": {
-  "key_points": [
-   "while left <= right (closed range): at least one candidate remains; or left < right for half-open.",
-   "Only the pointer on the punctuation side moves; the other stays until both point at alphanumeric characters."
-  ],
-  "common_mistakes": [
-   "Moving both pointers when only one side is punctuation."
-  ],
-  "hints": [
-   "Khoảng của bạn là đóng hay nửa mở?",
-   "Nếu bên trái là dấu phẩy, con trỏ nào nên đứng yên?",
-   "Hai câu: điều kiện + ý nghĩa; cách di chuyển khi gặp ký tự bị bỏ qua."
-  ],
-  "solution": {
-   "answer_en": "I used while left <= right with a closed range, which means at least one candidate index is still possible. In the palindrome check, if the left character is punctuation I move only left forward, and if the right one is punctuation I move only right backward; I compare only when both point at letters or digits.",
-   "explanation_vi": "Quy ước khoảng và di chuyển có điều kiện."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Không học thuật toán mới. Dựa trên nhật ký, chọn một bài yếu trong Days 1–6 và đổi dữ liệu; đưa đủ đề, ẩn tên pattern và bắt đầu từ editor trống. Nếu chưa có bằng chứng về điểm yếu, dùng Two Sum bên dưới. Dành thời gian chữa đúng một lỗi quan trọng thay vì chấm hàng loạt câu lý thuyết. Kết quả quyết định có giảm tree/graph ở tuần 2 hay không."
  },
  "d07-concept": {
   "key_points": [
@@ -980,6 +960,26 @@ export default {
   "reference_tests": "assert insert_position([3, 8, 12], 9) == 2\nassert insert_position([3, 8, 12], 8) == 1\nassert insert_position([], 5) == 0\nassert insert_position([3, 8, 12], 1) == 0\nassert insert_position([3, 8, 12], 20) == 3",
   "answer_checks_vi": []
  },
+ "d07-review": {
+  "key_points": [
+   "while left <= right (closed range): at least one candidate remains; or left < right for half-open.",
+   "Only the pointer on the punctuation side moves; the other stays until both point at alphanumeric characters."
+  ],
+  "common_mistakes": [
+   "Moving both pointers when only one side is punctuation."
+  ],
+  "hints": [
+   "Khoảng của bạn là đóng hay nửa mở?",
+   "Nếu bên trái là dấu phẩy, con trỏ nào nên đứng yên?",
+   "Hai câu: điều kiện + ý nghĩa; cách di chuyển khi gặp ký tự bị bỏ qua."
+  ],
+  "solution": {
+   "answer_en": "I used while left <= right with a closed range, which means at least one candidate index is still possible. In the palindrome check, if the left character is punctuation I move only left forward, and if the right one is punctuation I move only right backward; I compare only when both point at letters or digits.",
+   "explanation_vi": "Quy ước khoảng và di chuyển có điều kiện."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Không học thuật toán mới. Dựa trên nhật ký, chọn một bài yếu trong Days 1–6 và đổi dữ liệu; đưa đủ đề, ẩn tên pattern và bắt đầu từ editor trống. Nếu chưa có bằng chứng về điểm yếu, dùng Two Sum bên dưới. Dành thời gian chữa đúng một lỗi quan trọng thay vì chấm hàng loạt câu lý thuyết. Kết quả quyết định có giảm tree/graph ở tuần 2 hay không."
+ },
  "d07-ai": {
   "key_points": [
    "Offers several hypotheses: overfitting (model too complex, too little data), distribution shift between train and validation, leakage in training features, preprocessing or split bugs.",
@@ -1042,26 +1042,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Không học thuật toán mới. Dựa trên nhật ký, chọn một bài yếu trong Days 1–6 và đổi dữ liệu; đưa đủ đề, ẩn tên pattern và bắt đầu từ editor trống. Nếu chưa có bằng chứng về điểm yếu, dùng Two Sum bên dưới. Dành thời gian chữa đúng một lỗi quan trọng thay vì chấm hàng loạt câu lý thuyết. Kết quả quyết định có giảm tree/graph ở tuần 2 hay không."
  },
- "d08-review": {
-  "key_points": [
-   "Each closing bracket must match the most recent unclosed opening bracket (top of a stack); at the end none remain.",
-   "n is the size of the input, e.g. the number of elements in the list."
-  ],
-  "common_mistakes": [
-   "Saying n is \"the number of operations\"."
-  ],
-  "hints": [
-   "Dấu đóng khớp với dấu mở nào?",
-   "n đo kích thước của cái gì?",
-   "Hai câu ngắn."
-  ],
-  "solution": {
-   "answer_en": "Every closing bracket must match the most recent opening bracket that is still open, which I track with a stack, and the stack must be empty at the end. When I say O(n), n is the size of the input, such as the number of elements in the list.",
-   "explanation_vi": "Nhắc lại hai ý cốt lõi."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Minh họa ý nghĩa đoạn liên tiếp và so sánh với subsequence. Dùng một ví dụ đồ vật được thêm và lấy ra khi vùng quan sát di chuyển, không trình bày code giải bài. Người học được phép viết cách đơn giản trước rồi nói phần nào đang lặp lại."
- },
  "d08-concept": {
   "key_points": [
    "Windows: [2,5,1]=8, [5,1,4]=10, [1,4,6]=11.",
@@ -1109,6 +1089,26 @@ export default {
   "answer_checks_vi": [
    "Không mặc định đáp án ít nhất bằng 0"
   ]
+ },
+ "d08-review": {
+  "key_points": [
+   "Each closing bracket must match the most recent unclosed opening bracket (top of a stack); at the end none remain.",
+   "n is the size of the input, e.g. the number of elements in the list."
+  ],
+  "common_mistakes": [
+   "Saying n is \"the number of operations\"."
+  ],
+  "hints": [
+   "Dấu đóng khớp với dấu mở nào?",
+   "n đo kích thước của cái gì?",
+   "Hai câu ngắn."
+  ],
+  "solution": {
+   "answer_en": "Every closing bracket must match the most recent opening bracket that is still open, which I track with a stack, and the stack must be empty at the end. When I say O(n), n is the size of the input, such as the number of elements in the list.",
+   "explanation_vi": "Nhắc lại hai ý cốt lõi."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Minh họa ý nghĩa đoạn liên tiếp và so sánh với subsequence. Dùng một ví dụ đồ vật được thêm và lấy ra khi vùng quan sát di chuyển, không trình bày code giải bài. Người học được phép viết cách đơn giản trước rồi nói phần nào đang lặp lại."
  },
  "d08-ai": {
   "key_points": [
@@ -1174,26 +1174,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Minh họa ý nghĩa đoạn liên tiếp và so sánh với subsequence. Dùng một ví dụ đồ vật được thêm và lấy ra khi vùng quan sát di chuyển, không trình bày code giải bài. Người học được phép viết cách đơn giản trước rồi nói phần nào đang lặp lại."
  },
- "d09-review": {
-  "key_points": [
-   "0 is larger than every possible negative sum, so the function would return 0 even though no window has sum 0.",
-   "About 10 comparisons (2^10 = 1024)."
-  ],
-  "common_mistakes": [
-   "Saying 500 comparisons."
-  ],
-  "hints": [
-   "So sánh 0 với tổng âm lớn nhất.",
-   "2 mũ mấy thì vượt 1000?",
-   "Hai câu."
-  ],
-  "solution": {
-   "answer_en": "If every reading is negative, every window sum is negative, so a starting value of 0 would never be replaced and the function would return an average that no window has. Binary search on 1,000 items needs about 10 comparisons in the worst case, because 2 to the power of 10 is 1,024.",
-   "explanation_vi": "Khởi tạo từ dữ liệu thật; log₂1000 ≈ 10."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Cho sẵn class Node và hàm dựng/đọc danh sách trong môi trường học để không tốn giờ viết hạ tầng. Dùng ba node riêng biệt để theo dõi tham chiếu; người học tự đề xuất thứ tự thao tác. Không thêm cycle detection hoặc remove-nth trong cùng buổi."
- },
  "d09-concept": {
   "key_points": [
    "a -> c -> None.",
@@ -1242,6 +1222,26 @@ export default {
    "Không làm mất phần chưa duyệt",
    "Không tạo cycle ngoài ý muốn"
   ]
+ },
+ "d09-review": {
+  "key_points": [
+   "0 is larger than every possible negative sum, so the function would return 0 even though no window has sum 0.",
+   "About 10 comparisons (2^10 = 1024)."
+  ],
+  "common_mistakes": [
+   "Saying 500 comparisons."
+  ],
+  "hints": [
+   "So sánh 0 với tổng âm lớn nhất.",
+   "2 mũ mấy thì vượt 1000?",
+   "Hai câu."
+  ],
+  "solution": {
+   "answer_en": "If every reading is negative, every window sum is negative, so a starting value of 0 would never be replaced and the function would return an average that no window has. Binary search on 1,000 items needs about 10 comparisons in the worst case, because 2 to the power of 10 is 1,024.",
+   "explanation_vi": "Khởi tạo từ dữ liệu thật; log₂1000 ≈ 10."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Cho sẵn class Node và hàm dựng/đọc danh sách trong môi trường học để không tốn giờ viết hạ tầng. Dùng ba node riêng biệt để theo dõi tham chiếu; người học tự đề xuất thứ tự thao tác. Không thêm cycle detection hoặc remove-nth trong cùng buổi."
  },
  "d09-ai": {
   "key_points": [
@@ -1308,26 +1308,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Cho sẵn class Node và hàm dựng/đọc danh sách trong môi trường học để không tốn giờ viết hạ tầng. Dùng ba node riêng biệt để theo dõi tham chiếu; người học tự đề xuất thứ tự thao tác. Không thêm cycle detection hoặc remove-nth trong cùng buổi."
  },
- "d10-review": {
-  "key_points": [
-   "Save current.next before overwriting it; otherwise the rest of the list becomes unreachable.",
-   "Two Sum dict maps a value seen so far → its index."
-  ],
-  "common_mistakes": [
-   "Mapping index → value in Two Sum."
-  ],
-  "hints": [
-   "Sau khi đổi current.next, bạn tới node kế tiếp bằng cách nào?",
-   "Bạn tra cứu theo giá trị hay theo index?",
-   "Hai câu."
-  ],
-  "solution": {
-   "answer_en": "I must save current.next in a temporary variable before pointing current.next back to the previous node, because otherwise I lose the only way to reach the rest of the list. In Two Sum, my dictionary maps each value I have seen to its index, so I can look up the complement by value.",
-   "explanation_vi": "Lưu tham chiếu trước khi đổi; dict value → index."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi."
- },
  "d10-concept": {
   "key_points": [
    "Prints 3, 2, 1 on separate lines.",
@@ -1374,6 +1354,26 @@ export default {
   "reference_tests": "class TreeNode:\n    def __init__(self, left=None, right=None):\n        self.left = left\n        self.right = right\nassert max_depth(None) == 0\nassert max_depth(TreeNode()) == 1\nassert max_depth(TreeNode(TreeNode(), TreeNode())) == 2\nassert max_depth(TreeNode(TreeNode(TreeNode(TreeNode())))) == 4\nassert max_depth(TreeNode(TreeNode(), TreeNode(None, TreeNode()))) == 3",
   "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi.",
   "answer_checks_vi": []
+ },
+ "d10-review": {
+  "key_points": [
+   "Save current.next before overwriting it; otherwise the rest of the list becomes unreachable.",
+   "Two Sum dict maps a value seen so far → its index."
+  ],
+  "common_mistakes": [
+   "Mapping index → value in Two Sum."
+  ],
+  "hints": [
+   "Sau khi đổi current.next, bạn tới node kế tiếp bằng cách nào?",
+   "Bạn tra cứu theo giá trị hay theo index?",
+   "Hai câu."
+  ],
+  "solution": {
+   "answer_en": "I must save current.next in a temporary variable before pointing current.next back to the previous node, because otherwise I lose the only way to reach the rest of the list. In Two Sum, my dictionary maps each value I have seen to its index, so I can look up the complement by value.",
+   "explanation_vi": "Lưu tham chiếu trước khi đổi; dict value → index."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi."
  },
  "d10-ai": {
   "key_points": [
@@ -1439,73 +1439,53 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi."
  },
- "d11-review": {
-  "key_points": [
-   "O(n) for a skewed tree: the call stack holds one frame per level.",
-   "Each element is added once when entering and subtracted once when leaving the window."
-  ],
-  "common_mistakes": [
-   "O(1) space for recursion."
-  ],
-  "hints": [
-   "Call stack sâu bao nhiêu với cây lệch hoàn toàn?",
-   "Mỗi phần tử vào và ra cửa sổ mấy lần?",
-   "Hai câu."
-  ],
-  "solution": {
-   "answer_en": "For a skewed tree the recursion goes n levels deep, and each unfinished call keeps a frame on the call stack, so the auxiliary space is O(n). In the sliding window, each element is added once when it enters and subtracted once when it leaves, so it is touched a constant number of times.",
-   "explanation_vi": "Call stack theo chiều cao; mỗi phần tử vào/ra một lần."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số."
- },
  "d11-concept": {
   "key_points": [
-   "(0,1): (1,1), (0,0), (0,2). (1,1): (0,1), (2,1), (1,0), (1,2).",
-   "Without visited, cells are re-added endlessly (A adds B, B adds A) or processed repeatedly.",
-   "BFS explores in layers by distance (queue); DFS goes deep first (stack/recursion)."
+   "[\"fig\", \"pear\", \"apple\"]; sorted returns a new list and leaves the original unchanged.",
+   "Compare sorted(a) == sorted(b): O(k log k); or count characters with a dict and compare counts: O(k).",
+   "Dict keys must be hashable; tuples are immutable and hashable, lists are mutable and unhashable."
   ],
   "common_mistakes": [
-   "Including (-1, 1).",
-   "Including diagonals."
+   "Saying sorted modifies the list.",
+   "Confusing .sort() (returns None) with sorted()."
   ],
   "hints": [
-   "Áp dụng bốn hướng rồi loại tọa độ ngoài 0..2.",
-   "Hai ô kề nhau sẽ thấy nhau là hàng xóm. Điều gì ngăn vòng lặp?",
-   "BFS: queue, theo lớp; DFS: stack, đi sâu."
+   "key=len sắp theo độ dài từ. sorted tạo list mới hay sửa list cũ?",
+   "Một cách dùng sắp xếp ký tự, một cách dùng đếm ký tự (Day 1).",
+   "Key của dict cần tính chất gì? List có thay đổi được không?"
   ],
   "solution": {
-   "answer_en": "(1) For (0, 1): (1, 1), (0, 0) and (0, 2); (-1, 1) is outside the grid. For (1, 1): (0, 1), (2, 1), (1, 0) and (1, 2). (2) Neighbouring cells see each other as neighbours, so without a visited record the traversal would keep adding the same cells back and could loop forever or do repeated work. (3) BFS uses a queue and explores cells in layers of increasing distance from the start, while DFS uses a stack or recursion and follows one path as deep as possible before backtracking.",
-   "explanation_vi": "Biên, visited, BFS vs DFS."
+   "answer_en": "(1) It returns [\"fig\", \"pear\", \"apple\"], ordered by length, as a new list; the original list is unchanged. (2) I can compare the sorted letters, sorted(a) == sorted(b), which is O(k log k), or count each letter with a dictionary and compare the counts, which is O(k). (3) Dictionary keys must be hashable. A tuple is immutable, so its hash never changes, while a list can change after insertion, so Python does not allow it as a key.",
+   "explanation_vi": "sorted() tạo list mới; hai cách kiểm tra anagram; key phải hashable."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số."
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử."
  },
  "d11-code": {
   "key_points": [
-   "Records the original colour; if it equals new_color, returns the image unchanged (otherwise infinite re-processing).",
-   "Traverses from the start cell with a stack/queue or recursion, only to in-bounds 4-directional neighbours that still have the original colour, recolouring as it goes (recolouring acts as visited).",
-   "Diagonal contact is not connected; returns the same image object, modified in place.",
-   "Time O(R·C) worst case; auxiliary space O(R·C) for the stack/queue or recursion depth."
+   "Builds a key that is identical for anagrams: \"\".join(sorted(word)) or a tuple of 26 letter counts.",
+   "Uses a dict key -> list of words, appending each word in input order; returns list(groups.values()) (dict insertion order gives groups by first appearance).",
+   "Handles empty input (returns []), empty strings, repeated identical words; does not modify the input.",
+   "Time O(n · k log k) with sorting (or O(n · k) with counts), space O(n · k), where n is the number of words and k the maximum length."
   ],
   "common_mistakes": [
-   "Not handling new_color == original color (infinite loop).",
-   "Checking bounds after indexing (IndexError or negative index wrap-around).",
-   "Including diagonal neighbours."
+   "Using sorted(word) (a list) directly as a dict key → TypeError: unhashable.",
+   "Comparing every pair of words (O(n² · k log k)) without mentioning the cost.",
+   "Sorting the input or returning groups in an arbitrary order without explanation."
   ],
   "hints": [
-   "Ô nào thuộc vùng cần tô? Bạn biết điều đó dựa vào màu nào — màu hiện tại hay màu gốc của ô bắt đầu?",
-   "Dùng một stack (hoặc queue) chứa các ô cần xử lý; một ô đã đổi màu thì không còn \"màu gốc\" nữa — điều đó giúp gì? Còn trường hợp màu mới bằng màu gốc thì sao?",
-   "Lưu màu gốc → nếu bằng màu mới thì trả image → stack = [(row, col)] → lấy ô ra: nếu trong biên và đúng màu gốc thì tô màu mới và đẩy 4 hàng xóm vào → trả image."
+   "Hai từ là anagram của nhau thì chúng có chung \"dấu hiệu\" gì mà một từ không phải anagram sẽ không có?",
+   "Dùng một dict: key là dấu hiệu chung đó (phải hashable: chuỗi hoặc tuple), value là list các từ cùng nhóm.",
+   "groups = {} → với mỗi word: key = \"\".join(sorted(word)) → groups.setdefault(key, []).append(word) → return list(groups.values())."
   ],
   "solution": {
-   "code": "def flood_fill(image: list[list[int]], row: int, col: int, new_color: int) -> list[list[int]]:\n    original = image[row][col]\n    if original == new_color:\n        return image\n    rows, cols = len(image), len(image[0])\n    to_visit = [(row, col)]\n    while to_visit:\n        r, c = to_visit.pop()\n        if 0 <= r < rows and 0 <= c < cols and image[r][c] == original:\n            image[r][c] = new_color\n            to_visit.extend([(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)])\n    return image",
-   "explanation_vi": "Ô đã tô màu mới không còn khớp màu gốc nên không bị xử lý lại — đó là \"visited\". Vì vậy phải xử lý riêng trường hợp màu mới bằng màu gốc. Kiểm tra biên trước khi đọc image[r][c] (tránh index âm của Python). O(R·C)."
+   "code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups: dict[str, list[str]] = {}\n    for word in words:\n        key = \"\".join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())",
+   "explanation_vi": "Hai từ là anagram khi và chỉ khi các chữ cái sắp xếp lại giống nhau, nên \"\".join(sorted(word)) là key chung (chuỗi nên hashable). Dict giữ thứ tự chèn nên các nhóm theo thứ tự xuất hiện đầu tiên, từ trong nhóm theo thứ tự input. Time O(n·k log k), space O(n·k). Dùng tuple đếm 26 chữ cái thì O(n·k)."
   },
-  "reference_tests": "assert flood_fill([[1,1,0],[1,0,0]], 0, 0, 3) == [[3,3,0],[3,0,0]]\nassert flood_fill([[2]], 0, 0, 2) == [[2]]\nassert flood_fill([[1,0],[0,1]], 0, 0, 5) == [[5,0],[0,1]]\nimg = [[0,0,0],[0,1,1]]\nout = flood_fill(img, 1, 1, 1)\nassert out is img and out == [[0,0,0],[0,1,1]]\nassert flood_fill([[0,0,0],[0,1,1]], 0, 0, 7) == [[7,7,7],[7,1,1]]",
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số.",
+  "reference_tests": "assert group_anagrams(['tea', 'eat', 'tan', 'ate', 'nat', 'bat']) == [['tea', 'eat', 'ate'], ['tan', 'nat'], ['bat']]\nassert group_anagrams([]) == []\nassert group_anagrams(['a']) == [['a']]\nassert group_anagrams(['', '']) == [['', '']]\nassert group_anagrams(['ab', 'ba', 'ab']) == [['ab', 'ba', 'ab']]\nassert group_anagrams(['abc', 'def']) == [['abc'], ['def']]\nsrc = ['ba', 'ab']\ngroup_anagrams(src)\nassert src == ['ba', 'ab']",
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử.",
   "answer_checks_vi": [
-   "Xử lý màu mới bằng màu cũ"
+   "Key giống nhau cho các anagram và hashable"
   ]
  },
  "cv-window-count": {
@@ -1529,6 +1509,26 @@ export default {
   "reference_tests": "assert count_busy_windows([2, 5, 1, 6], 2, 7) == 2\nassert count_busy_windows([1, 1, 1], 3, 4) == 0\nassert count_busy_windows([4], 1, 4) == 1\nassert count_busy_windows([3, 3, 3], 1, 3) == 3",
   "answer_checks_vi": []
  },
+ "d11-review": {
+  "key_points": [
+   "O(n) for a skewed tree: the call stack holds one frame per level.",
+   "Each element is added once when entering and subtracted once when leaving the window."
+  ],
+  "common_mistakes": [
+   "O(1) space for recursion."
+  ],
+  "hints": [
+   "Call stack sâu bao nhiêu với cây lệch hoàn toàn?",
+   "Mỗi phần tử vào và ra cửa sổ mấy lần?",
+   "Hai câu."
+  ],
+  "solution": {
+   "answer_en": "For a skewed tree the recursion goes n levels deep, and each unfinished call keeps a frame on the call stack, so the auxiliary space is O(n). In the sliding window, each element is added once when it enters and subtracted once when it leaves, so it is touched a constant number of times.",
+   "explanation_vi": "Call stack theo chiều cao; mỗi phần tử vào/ra một lần."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử."
+ },
  "d11-ai": {
   "key_points": [
    "Inspect the retrieved chunks for the failing question: if the correct passage is missing, it is a retrieval problem.",
@@ -1549,7 +1549,7 @@ export default {
    "explanation_vi": "Phân biệt bằng ngữ cảnh đã truy xuất."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số.",
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử.",
   "success_vi": "Đề xuất kiểm tra tài liệu được lấy về và độ bám nguồn của câu trả lời."
  },
  "d11-se": {
@@ -1572,45 +1572,27 @@ export default {
    "explanation_vi": "404 vs 400/422; hợp đồng lỗi nhất quán."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số.",
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử.",
   "success_vi": "Nêu được hợp đồng lỗi nhất quán và ý nghĩa loại lỗi."
  },
  "d11-en": {
   "key_points": [
-   "Explains that neighbouring cells revisit each other; visited (or recolouring) prevents infinite loops and repeated work."
+   "Explains that anagrams have the same letters with the same counts, so sorting the letters produces the same string; mentions the O(k log k) cost per word (or the counting alternative)."
   ],
   "common_mistakes": [
-   "Explaining only for the core variant without addressing traversal (if the core variant was chosen, explaining why a set of seen items matters is acceptable)."
+   "Saying the words are \"similar\" without explaining why the key is identical."
   ],
   "hints": [
-   "Ô A là hàng xóm của ô B; B cũng là hàng xóm của A.",
-   "Điều gì xảy ra nếu không ghi nhớ?",
-   "\"Without remembering visited cells, ... With it, ...\""
+   "Anagram có cùng những chữ cái và cùng số lần.",
+   "Sắp xếp các chữ cái thì thứ tự ban đầu còn quan trọng không?",
+   "\"Two anagrams contain ... so after sorting ... Sorting a word of length k costs ...\""
   ],
   "solution": {
-   "answer_en": "Two neighbouring cells are each other's neighbours, so when I process one, I add the other, and then it adds the first one back. Without remembering which cells were already visited, the traversal could loop forever or do the same work many times. Marking a cell when I process it, here by changing its colour, guarantees each cell is handled at most once.",
-   "explanation_vi": "Lý do cần visited."
+   "answer_en": "Two anagrams contain exactly the same letters with the same counts; only the order differs. Sorting the letters removes the order, so both words become the same string, for example \"eat\" and \"tea\" both become \"aet\". Sorting a word of length k costs O(k log k), so for n words the total is O(n · k log k).",
+   "explanation_vi": "Giải thích vì sao key giống nhau và chi phí."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một cách duyệt để cài trong buổi, cách còn lại giải thích trực quan. Dùng lưới 3×3; nhấn mạnh kiểm tra biên và tránh xử lý lặp. Nếu recursion chưa vững, chọn phiên bản iterative có cấu trúc rõ; chưa thêm shortest path hoặc graph có trọng số."
- },
- "d12-review": {
-  "key_points": [
-   "If colours are equal, recolouring does not mark cells as visited, so the traversal would revisit cells forever.",
-   "A closing bracket when the stack is empty (or leftover openers at the end)."
-  ],
-  "common_mistakes": [],
-  "hints": [
-   "Trong flood fill, điều gì đóng vai trò \"visited\"?",
-   "Pop từ stack rỗng thì sao?",
-   "Hai câu."
-  ],
-  "solution": {
-   "answer_en": "In my flood fill, changing a cell's colour is what marks it as visited; if the new colour equals the original, nothing changes, so the same cells would be pushed again forever. For bracket checking, the edge case that most often breaks it is a closing bracket when the stack is empty, such as \")(\".",
-   "explanation_vi": "Visited ngầm; stack rỗng."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Chọn bài thuộc pattern có nhiều lần cần gợi ý nhất; không tự thêm heap/greedy vì đến đúng ngày. Nếu các bài cốt lõi đã ổn, dùng bài dưới để nối kỹ năng list với set. Giữ bài toán mới vừa đủ để đo việc hiểu pattern thay vì nhớ tên bài."
+  "tutor_focus_vi": "Dạy sorted với key= và mẫu gom nhóm bằng dict bằng ví dụ khác đề; không đưa lời giải Group Anagrams trước lần thử."
  },
  "d12-concept": {
   "key_points": [
@@ -1680,6 +1662,24 @@ export default {
    "Không chỉ nhớ code Fibonacci"
   ],
   "tutor_focus_vi": "Chỉ chọn khi không còn lỗi core nghiêm trọng và người học muốn thử; không coi chưa học DP là chưa hoàn thành Day 12."
+ },
+ "d12-review": {
+  "key_points": [
+   "Key = the sorted letters joined into a string (or a tuple of counts); dict keys must be hashable and a list is mutable/unhashable.",
+   "A closing bracket when the stack is empty (or leftover openers at the end)."
+  ],
+  "common_mistakes": [],
+  "hints": [
+   "Key nào giống nhau cho \"eat\" và \"tea\"?",
+   "Pop từ stack rỗng thì sao?",
+   "Hai câu."
+  ],
+  "solution": {
+   "answer_en": "My key is the word's letters sorted and joined into a string, so all anagrams share it; it must be a string or tuple because dictionary keys have to be hashable and a list is mutable. For bracket checking, the edge case that most often breaks it is a closing bracket when the stack is empty, such as \")(\".",
+   "explanation_vi": "Key hashable; stack rỗng."
+  },
+  "reference_tests": null,
+  "tutor_focus_vi": "Chọn bài thuộc pattern có nhiều lần cần gợi ý nhất; không tự thêm heap/greedy vì đến đúng ngày. Nếu các bài cốt lõi đã ổn, dùng bài dưới để nối kỹ năng list với set. Giữ bài toán mới vừa đủ để đo việc hiểu pattern thay vì nhớ tên bài."
  },
  "d12-ai": {
   "key_points": [

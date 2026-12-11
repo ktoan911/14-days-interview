@@ -1,5 +1,39 @@
 // Original teaching content for Days 10–12.
 
+// Day 11 was changed at the learner's request (no graph/BFS/DFS; easy–medium
+// LeetCode only): sorting + grouping with a dict replaces flood fill.
+export const dayOverrides = {
+  11: {
+    title: 'Sắp xếp và gom nhóm bằng dict (Group Anagrams)',
+    goal_vi: 'Dùng sorted với key= và mẫu gom nhóm key → list để giải bài anagram mức easy–medium; giữ input nguyên và giải thích độ phức tạp.',
+    algorithm_topics: ['sorted() và .sort()', 'key= và lambda', 'Anagram: sắp xếp hoặc đếm ký tự', 'Gom nhóm bằng dict', 'Key phải hashable'],
+    leetcode: { id: 49, title: 'Group Anagrams', url: 'https://leetcode.com/problems/group-anagrams/', use_vi: 'Bài đối chiếu (mức medium). Valid Anagram (242, easy) là bài khởi động nếu còn thời gian.' },
+    conditional: null,
+    english_prompt_en: 'Explain why sorting the letters gives the same key for two anagrams, and what that costs.',
+    exit_ticket_vi: 'Ghi một ví dụ hai từ là anagram và key chung của chúng; nêu chi phí sắp xếp một từ dài k.',
+    exercise: {
+      id: 'd11-code',
+      title_en: 'Group words with the same letters',
+      prompt_en: 'Given a list of lowercase words, group together the words that are anagrams of each other (the same letters with the same counts, in any order). Return a list of groups. Inside each group keep the original order of the words, and order the groups by the first appearance of their first word. Keep the input unchanged.',
+      signature: 'def group_anagrams(words: list[str]) -> list[list[str]]:',
+      examples: [
+        { input: "['tea', 'eat', 'tan', 'ate', 'nat', 'bat']", output: "[['tea', 'eat', 'ate'], ['tan', 'nat'], ['bat']]" },
+        { input: '[]', output: '[]' },
+      ],
+      edge_cases: ['Empty list', 'One word', 'The same word repeated', 'Empty string words', 'No two words are anagrams'],
+      constraints: 'Words contain only lowercase a–z and may be empty or repeated. Let n be the number of words and k the maximum word length.',
+      checks_vi: ['Key giống nhau cho các anagram và hashable', 'Giữ thứ tự theo đề', 'Không thay đổi input', 'Phân tích time theo n và k'],
+    },
+    source_keys: ['python_data', 'rag', 'http'],
+    reference_sources: [
+      { title: 'Python — Sorting HOW TO', url: 'https://docs.python.org/3/howto/sorting.html' },
+      { title: 'Python — Data structures', url: 'https://docs.python.org/3/tutorial/datastructures.html' },
+      { title: 'MDN — HTTP methods', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods' },
+      { title: 'Hugging Face — RAG', url: 'https://huggingface.co/docs/transformers/model_doc/rag' },
+    ],
+  },
+};
+
 export default [
   {
     day: 10,
@@ -225,33 +259,22 @@ Giới hạn: generator chỉ duyệt được **một lần**; nếu bạn \`li
         phase: 'algorithms',
         kind: 'text',
         minutes: 7,
-        title_vi: 'Grid như graph và visited',
+        title_vi: 'Sắp xếp và gom nhóm bằng dict',
         prompt_en:
-          'In a 3×3 grid with rows and columns numbered 0–2: (1) list the valid up/down/left/right neighbours of cell (0, 1) and of cell (1, 1). (2) Why must a traversal remember which cells it has already visited? (3) In one sentence, how does BFS order its exploration differently from DFS?',
+          'Answer briefly: (1) What does `sorted(["pear", "fig", "apple"], key=len)` return, and does it change the original list? (2) Give two different ways to check whether two words contain exactly the same letters, with the time complexity of each for words of length k. (3) Why can a tuple be a dictionary key but a list cannot?',
         rubric: 'formative',
-        lesson_vi: `**Lưới là một graph**: mỗi ô là một đỉnh; hai ô kề nhau (lên/xuống/trái/phải) có cạnh nối.
-
-\`\`\`python
-DIRECTIONS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-def neighbours(r, c, rows, cols):
-    for dr, dc in DIRECTIONS:
-        nr, nc = r + dr, c + dc
-        if 0 <= nr < rows and 0 <= nc < cols:   # kiểm tra biên
-            yield nr, nc
-\`\`\`
-
-- **Visited**: đánh dấu ô đã xử lý để không thêm lại — nếu không, hai ô kề nhau sẽ đẩy nhau qua lại mãi.
-- **DFS** dùng stack (hoặc đệ quy): đi sâu một hướng rồi quay lại.
-- **BFS** dùng queue: mở rộng theo từng "vòng" khoảng cách.
-- Trong buổi này chỉ cài **một** cách. Nếu recursion còn chưa vững, chọn bản lặp dùng stack hoặc queue rõ ràng.`,
         private: {
-          key_points: ['(0,1): (1,1), (0,0), (0,2). (1,1): (0,1), (2,1), (1,0), (1,2).', 'Without visited, cells are re-added endlessly (A adds B, B adds A) or processed repeatedly.', 'BFS explores in layers by distance (queue); DFS goes deep first (stack/recursion).'],
-          common_mistakes: ['Including (-1, 1).', 'Including diagonals.'],
-          hints: ['Áp dụng bốn hướng rồi loại tọa độ ngoài 0..2.', 'Hai ô kề nhau sẽ thấy nhau là hàng xóm. Điều gì ngăn vòng lặp?', 'BFS: queue, theo lớp; DFS: stack, đi sâu.'],
+          key_points: [
+            '["fig", "pear", "apple"]; sorted returns a new list and leaves the original unchanged.',
+            'Compare sorted(a) == sorted(b): O(k log k); or count characters with a dict and compare counts: O(k).',
+            'Dict keys must be hashable; tuples are immutable and hashable, lists are mutable and unhashable.',
+          ],
+          common_mistakes: ['Saying sorted modifies the list.', 'Confusing .sort() (returns None) with sorted().'],
+          hints: ['key=len sắp theo độ dài từ. sorted tạo list mới hay sửa list cũ?', 'Một cách dùng sắp xếp ký tự, một cách dùng đếm ký tự (Day 1).', 'Key của dict cần tính chất gì? List có thay đổi được không?'],
           solution: {
             answer_en:
-              '(1) For (0, 1): (1, 1), (0, 0) and (0, 2); (-1, 1) is outside the grid. For (1, 1): (0, 1), (2, 1), (1, 0) and (1, 2). (2) Neighbouring cells see each other as neighbours, so without a visited record the traversal would keep adding the same cells back and could loop forever or do repeated work. (3) BFS uses a queue and explores cells in layers of increasing distance from the start, while DFS uses a stack or recursion and follows one path as deep as possible before backtracking.',
-            explanation_vi: 'Biên, visited, BFS vs DFS.',
+              '(1) It returns ["fig", "pear", "apple"], ordered by length, as a new list; the original list is unchanged. (2) I can compare the sorted letters, sorted(a) == sorted(b), which is O(k log k), or count each letter with a dictionary and compare the counts, which is O(k). (3) Dictionary keys must be hashable. A tuple is immutable, so its hash never changes, while a list can change after insertion, so Python does not allow it as a key.',
+            explanation_vi: 'sorted() tạo list mới; hai cách kiểm tra anagram; key phải hashable.',
           },
         },
       },
@@ -262,33 +285,37 @@ def neighbours(r, c, rows, cols):
         kind: 'code',
         minutes: 20,
         from: 'exercise',
-        title_vi: 'Flood fill hoặc bài core cần ôn',
+        title_vi: 'Bài coding gom nhóm anagram',
         rubric: 'algorithms',
         counts: true,
-        readiness: true,
         variant_rule_vi:
-          'Chỉ chọn Flood fill nếu bạn đã tự làm và giải thích được ít nhất ba bài core trước đó (vòng lặp, set, kiểm tra biên). Nếu chưa, chọn một biến thể bài yếu nhất của Days 1–8; vẫn giữ nguyên 30 phút thuật toán và các phần AI/SE.',
+          'Đề của ngày là Group Anagrams (mức medium). Nếu các bài core trước còn yếu, bạn có thể chọn một biến thể core thay thế. Chỉ làm một bài.',
         variants: ['default', 'cv-first-repeat', 'cv-pair-difference', 'cv-reverse-in-place', 'cv-backspace', 'cv-insert-position', 'cv-window-count'],
         private: {
-          answer_bearing_checks: [2],
+          answer_bearing_checks: [0],
           key_points: [
-            'Records the original colour; if it equals new_color, returns the image unchanged (otherwise infinite re-processing).',
-            'Traverses from the start cell with a stack/queue or recursion, only to in-bounds 4-directional neighbours that still have the original colour, recolouring as it goes (recolouring acts as visited).',
-            'Diagonal contact is not connected; returns the same image object, modified in place.',
-            'Time O(R·C) worst case; auxiliary space O(R·C) for the stack/queue or recursion depth.',
+            'Builds a key that is identical for anagrams: "".join(sorted(word)) or a tuple of 26 letter counts.',
+            'Uses a dict key -> list of words, appending each word in input order; returns list(groups.values()) (dict insertion order gives groups by first appearance).',
+            'Handles empty input (returns []), empty strings, repeated identical words; does not modify the input.',
+            'Time O(n · k log k) with sorting (or O(n · k) with counts), space O(n · k), where n is the number of words and k the maximum length.',
           ],
-          common_mistakes: ['Not handling new_color == original color (infinite loop).', 'Checking bounds after indexing (IndexError or negative index wrap-around).', 'Including diagonal neighbours.'],
+          common_mistakes: [
+            'Using sorted(word) (a list) directly as a dict key → TypeError: unhashable.',
+            'Comparing every pair of words (O(n² · k log k)) without mentioning the cost.',
+            'Sorting the input or returning groups in an arbitrary order without explanation.',
+          ],
           hints: [
-            'Ô nào thuộc vùng cần tô? Bạn biết điều đó dựa vào màu nào — màu hiện tại hay màu gốc của ô bắt đầu?',
-            'Dùng một stack (hoặc queue) chứa các ô cần xử lý; một ô đã đổi màu thì không còn "màu gốc" nữa — điều đó giúp gì? Còn trường hợp màu mới bằng màu gốc thì sao?',
-            'Lưu màu gốc → nếu bằng màu mới thì trả image → stack = [(row, col)] → lấy ô ra: nếu trong biên và đúng màu gốc thì tô màu mới và đẩy 4 hàng xóm vào → trả image.',
+            'Hai từ là anagram của nhau thì chúng có chung "dấu hiệu" gì mà một từ không phải anagram sẽ không có?',
+            'Dùng một dict: key là dấu hiệu chung đó (phải hashable: chuỗi hoặc tuple), value là list các từ cùng nhóm.',
+            'groups = {} → với mỗi word: key = "".join(sorted(word)) → groups.setdefault(key, []).append(word) → return list(groups.values()).',
           ],
           solution: {
-            code: 'def flood_fill(image: list[list[int]], row: int, col: int, new_color: int) -> list[list[int]]:\n    original = image[row][col]\n    if original == new_color:\n        return image\n    rows, cols = len(image), len(image[0])\n    to_visit = [(row, col)]\n    while to_visit:\n        r, c = to_visit.pop()\n        if 0 <= r < rows and 0 <= c < cols and image[r][c] == original:\n            image[r][c] = new_color\n            to_visit.extend([(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)])\n    return image',
-            explanation_vi: 'Ô đã tô màu mới không còn khớp màu gốc nên không bị xử lý lại — đó là "visited". Vì vậy phải xử lý riêng trường hợp màu mới bằng màu gốc. Kiểm tra biên trước khi đọc image[r][c] (tránh index âm của Python). O(R·C).',
+            code: 'def group_anagrams(words: list[str]) -> list[list[str]]:\n    groups: dict[str, list[str]] = {}\n    for word in words:\n        key = "".join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())',
+            explanation_vi:
+              'Hai từ là anagram khi và chỉ khi các chữ cái sắp xếp lại giống nhau, nên "".join(sorted(word)) là key chung (chuỗi nên hashable). Dict giữ thứ tự chèn nên các nhóm theo thứ tự xuất hiện đầu tiên, từ trong nhóm theo thứ tự input. Time O(n·k log k), space O(n·k). Dùng tuple đếm 26 chữ cái thì O(n·k).',
           },
           reference_tests:
-            'assert flood_fill([[1,1,0],[1,0,0]], 0, 0, 3) == [[3,3,0],[3,0,0]]\nassert flood_fill([[2]], 0, 0, 2) == [[2]]\nassert flood_fill([[1,0],[0,1]], 0, 0, 5) == [[5,0],[0,1]]\nimg = [[0,0,0],[0,1,1]]\nout = flood_fill(img, 1, 1, 1)\nassert out is img and out == [[0,0,0],[0,1,1]]\nassert flood_fill([[0,0,0],[0,1,1]], 0, 0, 7) == [[7,7,7],[7,1,1]]',
+            "assert group_anagrams(['tea', 'eat', 'tan', 'ate', 'nat', 'bat']) == [['tea', 'eat', 'ate'], ['tan', 'nat'], ['bat']]\nassert group_anagrams([]) == []\nassert group_anagrams(['a']) == [['a']]\nassert group_anagrams(['', '']) == [['', '']]\nassert group_anagrams(['ab', 'ba', 'ab']) == [['ab', 'ba', 'ab']]\nassert group_anagrams(['abc', 'def']) == [['abc'], ['def']]\nsrc = ['ba', 'ab']\ngroup_anagrams(src)\nassert src == ['ba', 'ab']",
         },
       },
       {
@@ -374,13 +401,13 @@ GET /orders/999
         rubric: 'english',
         counts: true,
         private: {
-          key_points: ['Explains that neighbouring cells revisit each other; visited (or recolouring) prevents infinite loops and repeated work.'],
-          common_mistakes: ['Explaining only for the core variant without addressing traversal (if the core variant was chosen, explaining why a set of seen items matters is acceptable).'],
-          hints: ['Ô A là hàng xóm của ô B; B cũng là hàng xóm của A.', 'Điều gì xảy ra nếu không ghi nhớ?', '"Without remembering visited cells, ... With it, ..."'],
+          key_points: ['Explains that anagrams have the same letters with the same counts, so sorting the letters produces the same string; mentions the O(k log k) cost per word (or the counting alternative).'],
+          common_mistakes: ['Saying the words are "similar" without explaining why the key is identical.'],
+          hints: ['Anagram có cùng những chữ cái và cùng số lần.', 'Sắp xếp các chữ cái thì thứ tự ban đầu còn quan trọng không?', '"Two anagrams contain ... so after sorting ... Sorting a word of length k costs ..."'],
           solution: {
             answer_en:
-              'Two neighbouring cells are each other\'s neighbours, so when I process one, I add the other, and then it adds the first one back. Without remembering which cells were already visited, the traversal could loop forever or do the same work many times. Marking a cell when I process it, here by changing its colour, guarantees each cell is handled at most once.',
-            explanation_vi: 'Lý do cần visited.',
+              'Two anagrams contain exactly the same letters with the same counts; only the order differs. Sorting the letters removes the order, so both words become the same string, for example "eat" and "tea" both become "aet". Sorting a word of length k costs O(k log k), so for n words the total is O(n · k log k).',
+            explanation_vi: 'Giải thích vì sao key giống nhau và chi phí.',
           },
         },
       },
@@ -398,17 +425,17 @@ GET /orders/999
         minutes: 3,
         title_vi: 'Ôn nhanh nội dung Day 11, 9 và 5',
         prompt_en:
-          'Why does flood fill need a special case when the new colour equals the original colour (or, if you did a core variant, what state did it keep and why)? Then name the edge case that most often breaks a stack-based bracket check.',
+          'In your group_anagrams solution (or the core variant you chose), what is the dictionary key and why must it be a string or tuple rather than a list? Then name the edge case that most often breaks a stack-based bracket check.',
         rubric: 'formative',
         review_of: [11, 9, 5],
         private: {
-          key_points: ['If colours are equal, recolouring does not mark cells as visited, so the traversal would revisit cells forever.', 'A closing bracket when the stack is empty (or leftover openers at the end).'],
+          key_points: ['Key = the sorted letters joined into a string (or a tuple of counts); dict keys must be hashable and a list is mutable/unhashable.', 'A closing bracket when the stack is empty (or leftover openers at the end).'],
           common_mistakes: [],
-          hints: ['Trong flood fill, điều gì đóng vai trò "visited"?', 'Pop từ stack rỗng thì sao?', 'Hai câu.'],
+          hints: ['Key nào giống nhau cho "eat" và "tea"?', 'Pop từ stack rỗng thì sao?', 'Hai câu.'],
           solution: {
             answer_en:
-              'In my flood fill, changing a cell\'s colour is what marks it as visited; if the new colour equals the original, nothing changes, so the same cells would be pushed again forever. For bracket checking, the edge case that most often breaks it is a closing bracket when the stack is empty, such as ")(".',
-            explanation_vi: 'Visited ngầm; stack rỗng.',
+              'My key is the word\'s letters sorted and joined into a string, so all anagrams share it; it must be a string or tuple because dictionary keys have to be hashable and a list is mutable. For bracket checking, the edge case that most often breaks it is a closing bracket when the stack is empty, such as ")(".',
+            explanation_vi: 'Key hashable; stack rỗng.',
           },
         },
       },

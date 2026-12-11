@@ -65,7 +65,7 @@ List \`result\` lớn dần theo số phần tử, nên bộ nhớ phụ phụ t
         phase: 'algorithms',
         kind: 'text',
         minutes: 7,
-        title_vi: 'Ôn biến, for, if, return, list và dict',
+        title_vi: 'Python cơ bản và Big O',
         prompt_en:
           'Given `prices = {"tea": 3, "cake": 5}`: (1) What does `prices["tea"]` return? (2) What happens when you evaluate `prices["milk"]`? (3) What does `prices.get("milk", 0)` return, and why can that be useful? (4) For a list `nums`, what is the difference between `nums[2]` and `7 in nums`?',
         rubric: 'formative',

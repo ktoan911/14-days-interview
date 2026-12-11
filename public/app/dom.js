@@ -81,6 +81,25 @@ export function md(src) {
       );
       continue;
     }
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const level = Math.min(6, hm[1].length + 1); // "##" in lessons -> h3 inside the page
+      root.append(h(`h${level}`, { class: 'md-h' }, inline(hm[2])));
+      i += 1;
+      continue;
+    }
+    if (/^>\s?/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      root.append(h('blockquote', { class: 'md-quote' }, inline(buf.join(' '))));
+      continue;
+    }
+    if (/^\s*- \[[ x]\] /.test(line)) {
+      const ul = h('ul', { class: 'checklist' });
+      while (i < lines.length && /^\s*- \[[ x]\] /.test(lines[i])) ul.append(h('li', {}, inline(lines[i++].replace(/^\s*- \[[ x]\] /, ''))));
+      root.append(ul);
+      continue;
+    }
     if (/^\s*[-*] /.test(line)) {
       const ul = h('ul');
       while (i < lines.length && /^\s*[-*] /.test(lines[i])) ul.append(h('li', {}, inline(lines[i++].replace(/^\s*[-*] /, ''))));
@@ -98,7 +117,7 @@ export function md(src) {
       continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^```|^\s*[-*] |^\s*\d+\. |^\s*\|/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^```|^\s*[-*] |^\s*\d+\. |^\s*\||^#{1,4}\s|^>/.test(lines[i])) buf.push(lines[i++]);
     root.append(h('p', {}, inline(buf.join(' '))));
   }
   return root;
