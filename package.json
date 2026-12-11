@@ -1,0 +1,22 @@
+{
+  "name": "ai-se-interview-bootcamp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal 14-day AI and Software Engineering interview bootcamp (Vietnamese UI, English questions).",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build:content": "node scripts/build-content.mjs",
+    "check:content": "node scripts/build-content.mjs --check",
+    "vercel-build": "node scripts/build-content.mjs --check",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:content-python": "node scripts/verify-reference-solutions.mjs",
+    "test:db": "node --test --test-concurrency=1 tests/db/*.test.mjs",
+    "test:api": "node --test --test-concurrency=1 tests/api/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "db:local": "scripts/setup-local-db.sh"
+  }
+}
