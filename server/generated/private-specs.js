@@ -4,26 +4,28 @@ export const CURRICULUM_VERSION = "bootcamp-2026-12-11-v1";
 export default {
  "d01-concept": {
   "key_points": [
-   "prices[\"tea\"] returns 3.",
-   "prices[\"milk\"] raises a KeyError because the key does not exist.",
-   "prices.get(\"milk\", 0) returns the default 0 without raising; useful when a missing key has a natural default, such as a count of zero.",
-   "nums[2] reads the element at index 2 directly (constant time); 7 in nums searches the values one by one (up to n steps)."
+   "nums[2] is O(1): a list reads a position directly.",
+   "7 in nums is O(n): it compares values one by one and may scan the whole list.",
+   "7 in d is O(1) on average: a dict hashes the key to find its slot (worst case O(n) with many collisions).",
+   "Two nested loops over n elements are O(n²).",
+   "O(3n + n² + 5) simplifies to O(n²): drop constants and keep the fastest-growing term."
   ],
   "common_mistakes": [
-   "Saying prices[\"milk\"] returns None.",
-   "Confusing an index with a value."
+   "Saying 7 in d is O(n) like a list.",
+   "Confusing reading by index with searching by value.",
+   "Keeping constants, e.g. answering O(3n + n²)."
   ],
   "hints": [
-   "Thử hình dung dict như một bảng tra: có key thì lấy được value; không có key thì Python phản ứng thế nào?",
-   "get(key, default) nhận thêm một giá trị dự phòng. nums[2] dùng vị trí, còn \"7 in nums\" dùng giá trị.",
-   "Trả lời lần lượt 4 ý: giá trị trả về; tên lỗi; giá trị mặc định và lúc nào có ích; đọc theo index so với tìm theo giá trị (kèm chi phí)."
+   "Với mỗi thao tác, hỏi: nó đi thẳng tới chỗ cần tìm, hay phải dò lần lượt?",
+   "List đọc theo vị trí khác với tìm theo giá trị; dict dùng hash. Hai vòng lồng nhau thì số lần so sánh là bao nhiêu?",
+   "Trả lời lần lượt: O(?) + lý do cho từng thao tác; cuối cùng bỏ hằng số và giữ số hạng tăng nhanh nhất."
   ],
   "solution": {
-   "answer_en": "(1) It returns 3. (2) It raises a KeyError because \"milk\" is not a key. (3) It returns 0, the default, without raising an error; this is useful when a missing key has a sensible default, for example a count that starts at zero. (4) nums[2] reads the element at position 2 directly, while 7 in nums checks values one by one until it finds 7, which can take up to n steps.",
-   "explanation_vi": "Phân biệt rõ đọc theo index (vị trí) với tìm theo giá trị; dict.get tránh KeyError."
+   "answer_en": "(1) nums[2] is O(1) because a list reads a position directly. (2) 7 in nums is O(n) because it checks values one by one and may scan the whole list. (3) 7 in d is O(1) on average because a dict hashes the key to go straight to its slot. (4) Two nested loops compare about n × n pairs, so O(n²). O(3n + n² + 5) simplifies to O(n²): constants are dropped and n² grows fastest.",
+   "explanation_vi": "Phân biệt đọc theo vị trí, dò theo giá trị và tra hash; rút gọn bằng cách bỏ hằng số, giữ số hạng lớn nhất."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
+  "tutor_focus_vi": "Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
  },
  "d01-q01": {
   "key_points": [
@@ -46,7 +48,7 @@ export default {
    "explanation_vi": "Thời gian O(n) vì mỗi phần tử được duyệt đúng một lần với chi phí hằng số. Bộ nhớ phụ O(1) vì chỉ có total và num; input nums không tính vào auxiliary space."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
+  "tutor_focus_vi": "Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
  },
  "d01-code": {
   "key_points": [
@@ -71,7 +73,7 @@ export default {
    "explanation_vi": "Mỗi phần tử được xử lý một lần; counts.get(num, 0) trả 0 cho số chưa gặp nên không cần if riêng. Time O(n) trung bình, bộ nhớ phụ O(k) với k là số giá trị khác nhau. Input không bị sửa vì ta chỉ đọc nums."
   },
   "reference_tests": "assert count_frequencies([4, 2, 4, 4, 2, -1]) == {4: 3, 2: 2, -1: 1}\nassert count_frequencies([]) == {}\nassert count_frequencies([7]) == {7: 1}\nassert count_frequencies([5, 5, 5]) == {5: 3}\nassert count_frequencies([-2, -2, 0]) == {-2: 2, 0: 1}\nsrc = [1, 2, 1]\ncount_frequencies(src)\nassert src == [1, 2, 1]",
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
+  "tutor_focus_vi": "Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
   "answer_checks_vi": []
  },
  "d01-ai": {
@@ -94,31 +96,8 @@ export default {
    "explanation_vi": "Tiêu chí là ý nghĩa đầu ra và cách dùng kết quả."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
+  "tutor_focus_vi": "Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
   "success_vi": "Dựa vào ý nghĩa đầu ra, không chỉ dựa vào kiểu dữ liệu số hay chữ."
- },
- "d01-se": {
-  "key_points": [
-   "Chooses a set because it stores each ID once and supports average constant-time membership checks.",
-   "Mentions at least one limitation: no order or indexing, elements must be hashable, cannot store counts or extra data per ID.",
-   "Optionally: dict if extra data per user is needed; list + set if order matters."
-  ],
-  "common_mistakes": [
-   "Choosing a list without considering duplicate checks.",
-   "Claiming a set keeps insertion order."
-  ],
-  "hints": [
-   "Yêu cầu chính là \"unique\". Container nào tự loại bỏ phần tử trùng?",
-   "Nghĩ về chi phí kiểm tra \"ID này đã có chưa?\" trong list so với cấu trúc dựa trên hash.",
-   "Khung: chọn container → lý do 1 (duy nhất) → lý do 2 (tra cứu nhanh) → một giới hạn (thứ tự, hashable, không lưu thêm dữ liệu)."
-  ],
-  "solution": {
-   "answer_en": "I would use a set. It keeps each user ID only once, and checking whether an ID is already present takes constant time on average because a set is hash-based. One limitation is that a set has no order or index, so if I need the order in which users appeared, I would keep a list alongside it or use dict keys. The IDs must also be hashable, which is fine for ints or strings.",
-   "explanation_vi": "Set: duy nhất + membership O(1) trung bình; giới hạn: không có thứ tự, cần hashable."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.",
-  "success_vi": "Nêu được lý do chọn cấu trúc dữ liệu và một giới hạn của nó."
  },
  "d01-en": {
   "key_points": [
@@ -139,7 +118,7 @@ export default {
    "explanation_vi": "Mô tả hợp đồng (contract) thay vì đọc từng dòng code."
   },
   "reference_tests": null,
-  "tutor_focus_vi": "Giảng từng thao tác Python bằng ví dụ khác bài kiểm tra. Phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; làm rõ hash map là cách tổ chức ánh xạ key–value. Chỉ yêu cầu phân tích Big O sau khi người học mô tả được code đang làm gì. Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
+  "tutor_focus_vi": "Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán."
  },
  "d02-concept": {
   "key_points": [
@@ -234,29 +213,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc.",
   "success_vi": "Giải thích được thông tin đánh giá bị dùng ngược vào quyết định huấn luyện như thế nào."
- },
- "d02-se": {
-  "key_points": [
-   "The caller and the function share the same list object, so in-place changes are visible to the caller (side effect).",
-   "Concrete consequence: later code sees unexpected values, tests become order-dependent, bugs appear far from the cause.",
-   "Remedies: return a new list (copy), document that the function mutates, or name it clearly."
-  ],
-  "common_mistakes": [
-   "Believing Python passes a copy of the list.",
-   "Not offering a fix."
-  ],
-  "hints": [
-   "Khi truyền list vào hàm, hàm nhận bản sao hay cùng một đối tượng?",
-   "Hãy nghĩ về một đoạn code khác vẫn dùng list đó sau khi hàm chạy xong.",
-   "Khung: cơ chế (cùng object) → hậu quả cụ thể → hai cách làm rõ hợp đồng."
-  ],
-  "solution": {
-   "answer_en": "In Python the function receives a reference to the same list object, not a copy. If it changes the list in place, for example by appending or sorting, the caller sees those changes. Other code that still uses the list may then work with unexpected data, and the bug can appear far from where it was caused. To avoid this, the function can return a new list instead, or clearly state in its name and docstring that it modifies the input.",
-   "explanation_vi": "Side effect qua tham chiếu; sửa bằng cách trả list mới hoặc ghi rõ hợp đồng."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Bắt đầu bằng ôn hàm đếm Day 1; hỏi thông tin nào thực sự cần giữ nếu chỉ muốn biết có trùng lặp hay không. Dạy các thao tác set bằng dữ liệu khác đề bài. Phân biệt việc lưu trạng thái đã gặp với sửa chính input; dùng tên biến thể hiện mục đích thay vì viết tắt khó đọc.",
-  "success_vi": "Nhận ra side effect và mô tả cách làm rõ hợp đồng của function."
  },
  "d02-en": {
   "key_points": [
@@ -369,29 +325,6 @@ export default {
   "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử.",
   "success_vi": "Liên hệ với chi phí của từng loại lỗi và nêu giả định."
  },
- "d03-se": {
-  "key_points": [
-   "Return type and meaning: a list of two indices into the original nums, in any order, referring to different positions.",
-   "Guarantees and preconditions: exactly one valid pair exists; the input is not modified; behaviour if no pair exists.",
-   "Indices are only meaningful for the same list in the same order; the caller must look up values with them."
-  ],
-  "common_mistakes": [
-   "Not distinguishing index from data.",
-   "Ignoring the \"no pair\" case."
-  ],
-  "hints": [
-   "Người gọi nhận [1, 2] — họ cần biết gì để dùng đúng hai số đó?",
-   "Nghĩ về: kiểu trả về, thứ tự, điều kiện bảo đảm, trường hợp không có kết quả.",
-   "Liệt kê: kiểu/ý nghĩa output → index thuộc list nào → precondition → hành vi khi không có cặp."
-  ],
-  "solution": {
-   "answer_en": "The caller should know that the function returns a list of two different positions in the original list, in either order, not the values themselves. Those indices are only valid for the same list in the same order, so sorting or changing it afterwards breaks them. The contract should also state the precondition that exactly one pair exists, that the input is not modified, and what happens if no pair exists, for example raising a ValueError.",
-   "explanation_vi": "Contract: kiểu, ý nghĩa, precondition, input không đổi, trường hợp lỗi."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Ôn dictionary Day 1 và membership Day 2. Trước khi cài, người học diễn đạt điều kiện của một cặp hợp lệ và nói rõ trả về index hay giá trị. Cho phép viết cách kiểm tra mọi cặp trước; chỉ tối ưu khi hiểu vì sao cách đó đúng. Không đưa tên biến, pseudocode hay thứ tự cập nhật dictionary của lời giải trước lần thử.",
-  "success_vi": "Nêu được kiểu, ý nghĩa và điều kiện bảo đảm đầu ra; phân biệt index với data."
- },
  "d03-en": {
   "key_points": [
    "Describes the simple pair-checking approach and its O(n^2) cost.",
@@ -500,29 +433,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai.",
   "success_vi": "Có giả thuyết hợp lý và bước kiểm tra; không chọn mô hình chỉ theo độ phức tạp."
- },
- "d04-se": {
-  "key_points": [
-   "No: assignment binds a second name to the same list object; changes through one name are visible through the other.",
-   "Verifies with a tiny example or the is operator.",
-   "Independent copy: list.copy(), list(...), slicing [:], or copy.deepcopy for nested lists (shallow vs deep)."
-  ],
-  "common_mistakes": [
-   "Believing b = a copies.",
-   "Not mentioning nested structures stay shared in a shallow copy."
-  ],
-  "hints": [
-   "Sau b = a, có bao nhiêu list tồn tại trong bộ nhớ?",
-   "Thử b.append(...) rồi in a. Toán tử is cho biết điều gì?",
-   "Khung: câu trả lời có/không → giải thích tên và đối tượng → ví dụ kiểm chứng → cách tạo bản sao (shallow/deep)."
-  ],
-  "solution": {
-   "answer_en": "No. Assignment only gives the same list a second name, so both variables refer to one object. If I run b = a and then b.append(3), printing a also shows 3, and a is b returns True. To get an independent copy I would use a.copy() or a[:]. For nested lists that is only a shallow copy, so the inner lists are still shared; copy.deepcopy copies them too.",
-   "explanation_vi": "Phân biệt tên biến và đối tượng; shallow vs deep copy."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Vẽ hai vị trí trái/phải trên một chuỗi ngắn; người học nói được phần nào đã được kiểm tra trước mỗi bước. Nhắc isalnum và lower bằng ví dụ khác đề. Có thể tạo chuỗi đã chuẩn hóa trước nếu điều đó giúp viết đúng; biến thể giảm bộ nhớ chỉ xem khi còn thời gian, không tính là bài thứ hai.",
-  "success_vi": "Phân biệt tên biến và đối tượng; kiểm chứng bằng một ví dụ nhỏ."
  },
  "d04-en": {
   "key_points": [
@@ -638,28 +548,6 @@ export default {
   "tutor_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue.",
   "success_vi": "Mô tả đầu ra xác suất và cách đưa ra lớp mà không cần chứng minh công thức."
  },
- "d05-se": {
-  "key_points": [
-   "A class defines structure and behaviour; an instance is a concrete object created from it.",
-   "Small example showing two instances with separate state.",
-   "Mentions __init__ or self."
-  ],
-  "common_mistakes": [
-   "Using a class attribute and claiming it is per-instance state."
-  ],
-  "hints": [
-   "Nghĩ về bản vẽ nhà và các căn nhà được xây từ bản vẽ.",
-   "Ví dụ tốt cho thấy hai instance có giá trị khác nhau.",
-   "Khung: định nghĩa class → định nghĩa instance → ví dụ 2 instance → trạng thái riêng."
-  ],
-  "solution": {
-   "answer_en": "A class is a blueprint: it defines what data and methods its objects have. An instance is one concrete object created from that class, with its own state. For example, with a BankAccount class, alice = BankAccount(100) and bob = BankAccount(50) are two instances; depositing into alice changes only alice.balance, because each instance stores its own attributes, set in __init__ through self.",
-   "explanation_vi": "Bản thiết kế vs đối tượng; trạng thái riêng."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giảng stack qua thao tác undo và queue qua hàng chờ. Với bài kiểm tra, yêu cầu người học xác định cái gì chưa được xử lý xong; không đưa quy trình khớp ngoặc trước khi họ thử. Chỉ giới thiệu deque ở mức lựa chọn cấu trúc dữ liệu, không thêm bài cài queue.",
-  "success_vi": "Nêu được trạng thái riêng của hai instance."
- },
  "d05-en": {
   "key_points": [
    "Picks an invalid example (e.g. \"([)]\" or \"((\") and explains the exact moment the rule is broken."
@@ -768,28 +656,6 @@ export default {
   "reference_tests": null,
   "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort.",
   "success_vi": "Giải thích bằng diễn biến loss thay vì chỉ đọc định nghĩa."
- },
- "d06-se": {
-  "key_points": [
-   "Reads the exception type and message on the last line, then the innermost frame (file, line, function).",
-   "Walks up the call chain to find where bad data entered; reproduces with the same input.",
-   "Handles only expected exceptions specifically; does not silence all exceptions."
-  ],
-  "common_mistakes": [
-   "Wrapping everything in try/except to hide the error."
-  ],
-  "hints": [
-   "Dòng nào trong traceback cho biết *loại* lỗi?",
-   "Khung cuối cho biết lỗi xảy ra ở đâu; các khung phía trên cho biết điều gì?",
-   "Khung: loại + thông điệp → vị trí → chuỗi gọi và dữ liệu đầu vào → tái hiện → xử lý có chọn lọc."
-  ],
-  "solution": {
-   "answer_en": "I read the last line first, which gives the exception type and message, for example ZeroDivisionError. Then I look at the innermost frame to find the file, line and function where it happened, and I move up the call chain to see which caller passed the data that caused it. I reproduce the error with that input before fixing it. I only catch exceptions I can handle meaningfully, and I avoid a bare except that hides the real problem.",
-   "explanation_vi": "Quy trình lần theo vị trí và nguyên nhân."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Chỉ chọn một quy ước khoảng tìm kiếm và dùng nhất quán. Trước khi viết code, xác nhận input đã sắp xếp; phân biệt chi phí tìm kiếm với chi phí phải sắp xếp input nếu đề chưa bảo đảm. Không thêm rotated array hay tự cài nhiều thuật toán sort.",
-  "success_vi": "Có quy trình lần theo vị trí và nguyên nhân, không bỏ qua mọi exception."
  },
  "d06-en": {
   "key_points": [
@@ -1398,28 +1264,6 @@ export default {
   "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi.",
   "success_vi": "Chỉ ra thay đổi tham số và thời điểm đưa thông tin vào hệ thống."
  },
- "d10-se": {
-  "key_points": [
-   "Produces records lazily, one at a time, so memory stays roughly constant instead of loading everything.",
-   "Can start processing before all data is read; composes into pipelines.",
-   "Limitations: single pass, no random access; collecting into a list removes the memory benefit."
-  ],
-  "common_mistakes": [
-   "Claiming generators make code faster in all cases or save all memory."
-  ],
-  "hints": [
-   "Nếu có 50 triệu bản ghi, tạo cả list một lúc thì sao?",
-   "yield trả một phần tử rồi tạm dừng hàm.",
-   "Khung: lợi ích bộ nhớ → xử lý dần → một giới hạn."
-  ],
-  "solution": {
-   "answer_en": "A generator yields records one at a time, only when the loop asks for the next one, so I do not need to load millions of records into memory at once. Processing can also start immediately, and generators can be chained into a pipeline, for example read, filter, then transform. The limitation is that it can be consumed only once and does not support indexing; if I convert it to a list, I lose the memory benefit.",
-   "explanation_vi": "Lazy iteration; không hứa tiết kiệm mọi bộ nhớ."
-  },
-  "reference_tests": null,
-  "tutor_focus_vi": "Giải thích recursion bằng hàm gọi chính nó trên dữ liệu nhỏ hơn và luôn có đường kết thúc. Dùng cây ba node để vẽ đường gọi; không yêu cầu học cả preorder, inorder, postorder, BST validation trong một buổi.",
-  "success_vi": "Nêu được khi nào việc tạo dữ liệu dần có ích và không hứa tiết kiệm mọi bộ nhớ."
- },
  "d10-en": {
   "key_points": [
    "States the base case (None → 0) and argues each call is on a strictly smaller subtree, so calls reach None eventually in a finite tree."
@@ -1770,22 +1614,22 @@ export default {
  },
  "d13-m2": {
   "key_points": [
-   "List is mutable, tuple is immutable (tuples can be dict keys if their items are hashable).",
-   "The default list is created once when the function is defined and shared across calls, so tags accumulate between calls.",
-   "Fix: use None as default and create a new list inside the function."
+   "A timeout does not mean the request failed: the server may have committed the order before the response was lost, and POST is not idempotent, so the retry creates a second order.",
+   "Fix: an idempotency key sent by the client and stored with a unique constraint; a repeated key returns the original result instead of creating a new order.",
+   "Mentions a trade-off or detail: how long keys are kept, same key with a different body → 409/422, or using PUT with a client-chosen ID."
   ],
   "common_mistakes": [
-   "Saying tuples are faster as the main difference.",
-   "Not explaining that defaults are evaluated once."
+   "Blaming the client and only saying \"do not retry\".",
+   "Checking \"does a similar order exist?\" without a unique key, which still races."
   ],
   "hints": [
-   "Một loại sửa được, một loại không. Còn giá trị mặc định của tham số được tạo ra lúc nào?",
-   "Giá trị mặc định được tạo một lần khi định nghĩa hàm, rồi dùng chung giữa các lần gọi.",
-   "Khác biệt mutable/immutable → hậu quả: tags tích lũy giữa các lần gọi → sửa bằng None rồi tạo list mới trong hàm."
+   "Client bị timeout có chắc là server chưa lưu đơn hàng không?",
+   "POST không idempotent: gửi lại là một yêu cầu mới. Server cần một cách nhận ra \"đây là lần gửi lại\".",
+   "Nguyên nhân (timeout ≠ thất bại) → idempotency key + unique constraint → trả lại kết quả cũ → một chi tiết (thời hạn key, key trùng nhưng body khác)."
   ],
   "solution": {
-   "answer_en": "A list is mutable and a tuple is immutable, so a tuple can be used as a dictionary key if its items are hashable. With tags=[] the default list is created once, when the function is defined, and every call that relies on the default shares it, so tags from earlier calls leak into later ones. The fix is tags=None and, inside the function, if tags is None: tags = [].",
-   "explanation_vi": "Mutable default argument."
+   "answer_en": "A timeout only tells the client it did not get a response; the server may already have saved the order. POST is not idempotent, so the retry is treated as a new request and creates a duplicate. I would have the client send an idempotency key, for example a UUID in an Idempotency-Key header, and store it with the order under a unique constraint. If the same key arrives again, the server returns the original response instead of creating another order. The key should be kept for a limited time, and a reused key with a different body should be rejected.",
+   "explanation_vi": "Timeout không có nghĩa là thất bại; POST không idempotent → dùng idempotency key + unique constraint."
   },
   "reference_tests": null,
   "tutor_focus_vi": "Trong 30 phút mock, hỏi từng câu và chỉ làm rõ yêu cầu. Không đưa gợi ý chiến lược, phản hồi đúng/sai hoặc lời giải cho đến phần chữa bài. Nếu người học yêu cầu hỗ trợ, cho họ chọn tiếp tục mock hoặc chuyển sang guided practice; chuyển chế độ phải được ghi nhận là có hỗ trợ. Gia sư chọn một bài mới cùng pattern đã học, ẩn tên pattern và rubric đáp án khỏi màn hình người học. Các nội dung đến hạn chỉ dùng để chọn câu, không cộng thêm thời gian."

@@ -2,7 +2,15 @@
 
 // Day 11 was changed at the learner's request (no graph/BFS/DFS; easy–medium
 // LeetCode only): sorting + grouping with a dict replaces flood fill.
+// Day 1 at the learner's request (2026-12-11): no Python syntax teaching.
 export const dayOverrides = {
+  1: {
+    title: 'Big O và cách dùng dictionary',
+    goal_vi: 'Nói được Big O của một hàm nhỏ (n là gì, vì sao) và chi phí các thao tác list/dict. Bắt đầu từ câu Big O đang dở thay vì mở một bài chẩn đoán mới.',
+    algorithm_topics: ['n là kích thước input', 'Time complexity và auxiliary space', 'Đọc theo vị trí và tìm theo giá trị', 'Dict tra theo key bằng hash'],
+    exit_ticket_vi: 'Nói lại n là gì; lưu một lỗi thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay.',
+    lesson_focus_vi: 'Không dạy cú pháp Python. Tập trung Big O: phân biệt đọc phần tử theo vị trí với tìm kiếm một giá trị; hash map tra key trung bình O(1). Với số nguyên, dùng mô hình phỏng vấn thông thường và nói rõ giả định chi phí phép toán.',
+  },
   11: {
     title: 'Sắp xếp và gom nhóm bằng dict (Group Anagrams)',
     goal_vi: 'Dùng sorted với key= và mẫu gom nhóm key → list để giải bài anagram mức easy–medium; giữ input nguyên và giải thích độ phức tạp.',
@@ -134,7 +142,7 @@ def total(values: list[int]) -> int:
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Token, embedding, pretraining và fine-tuning',
         rubric: 'ai',
@@ -161,46 +169,6 @@ def total(values: list[int]) -> int:
             answer_en:
               'Fine-tuning trains the model further on new examples, so its parameters change and the new behaviour applies to every later request. Giving additional context in a prompt leaves the parameters unchanged; the model only uses that information during that single call. So fine-tuning is useful for teaching a consistent task, style or format, but needs training data and retraining when things change. Context, for example retrieved documents, is better for facts that change often or must be cited, but it is limited by the context window.',
             explanation_vi: 'Thay đổi tham số vs ngữ cảnh lúc gọi.',
-          },
-        },
-      },
-      {
-        id: 'd10-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Iterator và generator',
-        rubric: 'se',
-        counts: true,
-        sources_extra: ['python_control'],
-        lesson_vi: `**Iterable, iterator, generator**
-
-- *Iterable*: thứ có thể đưa vào \`for\` (list, str, file...).
-- *Iterator*: đối tượng trả phần tử tiếp theo bằng \`next()\`, nhớ vị trí hiện tại.
-- *Generator*: hàm có \`yield\`, tạo iterator **lười** — chỉ tính phần tử khi được hỏi.
-
-\`\`\`python
-def read_valid_rows(path: str):
-    with open(path) as f:
-        for line in f:
-            if line.strip():
-                yield line.rstrip("\\n")
-
-for row in read_valid_rows("events.csv"):
-    process(row)     # chỉ một dòng nằm trong bộ nhớ tại một thời điểm
-\`\`\`
-
-Giới hạn: generator chỉ duyệt được **một lần**; nếu bạn \`list(...)\` toàn bộ thì mất lợi ích bộ nhớ.`,
-        private: {
-          key_points: ['Produces records lazily, one at a time, so memory stays roughly constant instead of loading everything.', 'Can start processing before all data is read; composes into pipelines.', 'Limitations: single pass, no random access; collecting into a list removes the memory benefit.'],
-          common_mistakes: ['Claiming generators make code faster in all cases or save all memory.'],
-          hints: ['Nếu có 50 triệu bản ghi, tạo cả list một lúc thì sao?', 'yield trả một phần tử rồi tạm dừng hàm.', 'Khung: lợi ích bộ nhớ → xử lý dần → một giới hạn.'],
-          solution: {
-            answer_en:
-              'A generator yields records one at a time, only when the loop asks for the next one, so I do not need to load millions of records into memory at once. Processing can also start immediately, and generators can be chained into a pipeline, for example read, filter, then transform. The limitation is that it can be consumed only once and does not support indexing; if I convert it to a list, I lose the memory benefit.',
-            explanation_vi: 'Lazy iteration; không hứa tiết kiệm mọi bộ nhớ.',
           },
         },
       },

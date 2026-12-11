@@ -1,5 +1,6 @@
 // Rubric definitions. Weights for ordinary days follow the curriculum
-// (Algorithms 50, AI 25, Python/SE 15, Technical English 10) and the
+// (Algorithms 50, AI 25, SE 15, Technical English 10; days without an SE
+// block are scored out of 85) and the
 // sub-criteria come from Table 3 of Lo_trinh_AI_SE_14_ngay.docx.
 // Mock rubrics come from mock_rules of Day 13 and Day 14.
 
@@ -28,7 +29,7 @@ export const RUBRICS = {
   },
   se: {
     id: 'se',
-    label_vi: 'Python/SE',
+    label_vi: 'Software engineering',
     max: 15,
     criteria: [
       { id: 'explanation', label_vi: 'Giải thích đúng', max: 8 },
@@ -63,7 +64,7 @@ export const RUBRICS = {
       { id: 'correctness', label_vi: 'Tính đúng', max: 35 },
       { id: 'reasoning_complexity', label_vi: 'Reasoning/complexity', max: 20 },
       { id: 'testing_debugging', label_vi: 'Testing/debugging', max: 15 },
-      { id: 'python_se', label_vi: 'Python/SE', max: 20 },
+      { id: 'python_se', label_vi: 'Software engineering', max: 20 },
       { id: 'communication', label_vi: 'Giao tiếp', max: 10 },
     ],
   },

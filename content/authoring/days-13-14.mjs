@@ -75,19 +75,19 @@ export default [
         phase: 'mock',
         kind: 'text',
         minutes: 4,
-        title_vi: 'Một câu Python',
+        title_vi: 'Một câu thiết kế API',
         prompt_en:
-          'What is the difference between a list and a tuple in Python? What goes wrong with a function defined as `def add_tag(tag, tags=[])`, and how would you fix it?',
+          'A `POST /orders` endpoint sometimes creates the same order twice: the client times out and retries, but the first request had already succeeded. Why does this happen, and how would you change the API so a retry is safe?',
         rubric: 'mock_se',
         mock_criteria: ['python_se'],
         private: {
-          key_points: ['List is mutable, tuple is immutable (tuples can be dict keys if their items are hashable).', 'The default list is created once when the function is defined and shared across calls, so tags accumulate between calls.', 'Fix: use None as default and create a new list inside the function.'],
-          common_mistakes: ['Saying tuples are faster as the main difference.', 'Not explaining that defaults are evaluated once.'],
+          key_points: ['A timeout does not mean the request failed: the server may have committed the order before the response was lost, and POST is not idempotent, so the retry creates a second order.', 'Fix: an idempotency key sent by the client and stored with a unique constraint; a repeated key returns the original result instead of creating a new order.', 'Mentions a trade-off or detail: how long keys are kept, same key with a different body → 409/422, or using PUT with a client-chosen ID.'],
+          common_mistakes: ['Blaming the client and only saying "do not retry".', 'Checking "does a similar order exist?" without a unique key, which still races.'],
           hints: [],
           solution: {
             answer_en:
-              'A list is mutable and a tuple is immutable, so a tuple can be used as a dictionary key if its items are hashable. With tags=[] the default list is created once, when the function is defined, and every call that relies on the default shares it, so tags from earlier calls leak into later ones. The fix is tags=None and, inside the function, if tags is None: tags = [].',
-            explanation_vi: 'Mutable default argument.',
+              'A timeout only tells the client it did not get a response; the server may already have saved the order. POST is not idempotent, so the retry is treated as a new request and creates a duplicate. I would have the client send an idempotency key, for example a UUID in an Idempotency-Key header, and store it with the order under a unique constraint. If the same key arrives again, the server returns the original response instead of creating another order. The key should be kept for a limited time, and a reused key with a different body should be rejected.',
+            explanation_vi: 'Timeout không có nghĩa là thất bại; POST không idempotent → dùng idempotency key + unique constraint.',
           },
         },
       },
@@ -457,9 +457,9 @@ export const mockHints = {
     '"Hi, I am ... Recently I ... I enjoy ... I will use Python. Could you ...?"',
   ],
   'd13-m2': [
-    'Một loại sửa được, một loại không. Còn giá trị mặc định của tham số được tạo ra lúc nào?',
-    'Giá trị mặc định được tạo một lần khi định nghĩa hàm, rồi dùng chung giữa các lần gọi.',
-    'Khác biệt mutable/immutable → hậu quả: tags tích lũy giữa các lần gọi → sửa bằng None rồi tạo list mới trong hàm.',
+    'Client bị timeout có chắc là server chưa lưu đơn hàng không?',
+    'POST không idempotent: gửi lại là một yêu cầu mới. Server cần một cách nhận ra "đây là lần gửi lại".',
+    'Nguyên nhân (timeout ≠ thất bại) → idempotency key + unique constraint → trả lại kết quả cũ → một chi tiết (thời hạn key, key trùng nhưng body khác).',
   ],
   'd13-m3': [
     'Có hai việc: biết mỗi mã xuất hiện bao nhiêu lần, và chọn mã thắng theo luật hòa.',

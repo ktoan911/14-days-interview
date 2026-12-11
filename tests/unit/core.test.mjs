@@ -6,6 +6,8 @@ import { dailySummary, mockSummary, outcomeFor, reviewItemsFor, pickDueReviews }
 import { validateFeedback, buildGradingRequest } from '../../server/ai/tutor.js';
 import { loadConfig } from '../../server/config.js';
 
+const NO_SE_DAYS = [1, 2, 3, 4, 5, 6, 10];
+
 test('generated content is current and valid', () => {
   const out = execFileSync('node', ['scripts/build-content.mjs', '--check'], { encoding: 'utf8' });
   assert.match(out, /Content OK: 14 days/);
@@ -14,7 +16,7 @@ test('generated content is current and valid', () => {
 test('every day has real content, 60 minutes, and the right phase budgets', () => {
   for (const d of curriculum.days) {
     const steps = curriculum.steps.filter((s) => s.day === d.day);
-    assert.ok(steps.length >= 6, `Day ${d.day} has ${steps.length} steps`);
+    assert.ok(steps.length >= (NO_SE_DAYS.includes(d.day) ? 5 : 6), `Day ${d.day} has ${steps.length} steps`);
     assert.equal(steps.reduce((a, s) => a + s.minutes, 0), 60);
     for (const s of steps) {
       assert.ok(s.prompt_en && s.prompt_en.length > 30, `${s.id} prompt`);
@@ -46,6 +48,7 @@ test('every ordinary day teaches theory before each block, with detailed lessons
     assert.equal(steps[0].slot, 'concept', `Day ${day} starts with the algorithms lesson`);
     for (const slot of ['concept', 'ai', 'se']) {
       const st = steps.find((x) => x.slot === slot);
+      if (!st && slot === 'se' && NO_SE_DAYS.includes(day)) continue;
       assert.equal(st.lesson_first, true, `${st.id} lesson first`);
       assert.ok(st.lesson_vi.length > 1800, `${st.id} lesson is detailed (${st.lesson_vi.length} chars)`);
       assert.match(st.lesson_vi, /```|\|/, `${st.id} lesson has examples or tables`);
@@ -64,17 +67,39 @@ test('no graph / BFS / DFS content anywhere in the learner curriculum', () => {
 
 test('daily total only when all four sections are assessed', () => {
   const full = { scores: { correctness: 20, approach_complexity: 10, edge_tests: 5, clarity: 5 } };
-  const latest = { 'd02-code': full, 'd02-ai': { scores: { core_idea: 10, application: 5 } }, 'd02-se': { scores: { explanation: 8, decision: 7 } } };
-  let s = dailySummary(curriculum, 2, latest);
+  const latest = { 'd08-code': full, 'd08-ai': { scores: { core_idea: 10, application: 5 } }, 'd08-se': { scores: { explanation: 8, decision: 7 } } };
+  let s = dailySummary(curriculum, 8, latest);
   assert.equal(s.total, null);
+  assert.equal(s.max, 100);
   assert.equal(s.sections.algorithms.score, 40);
   assert.equal(s.sections.english, null);
-  latest['d02-en'] = { scores: { followable: 7, terminology: null } };
-  s = dailySummary(curriculum, 2, latest);
+  latest['d08-en'] = { scores: { followable: 7, terminology: null } };
+  s = dailySummary(curriculum, 8, latest);
   assert.equal(s.sections.english, null, 'a null criterion leaves the section unassessed');
+  latest['d08-en'] = { scores: { followable: 7, terminology: 3 } };
+  s = dailySummary(curriculum, 8, latest);
+  assert.equal(s.total, 40 + 15 + 15 + 10);
+});
+
+test('no Python syntax lessons: days without an SE block move its 10 minutes to AI and score out of 85', () => {
+  for (const day of NO_SE_DAYS) {
+    const steps = curriculum.steps.filter((x) => x.day === day);
+    assert.ok(!steps.some((x) => x.phase === 'se'), `Day ${day} has no SE step`);
+    assert.equal(steps.find((x) => x.phase === 'ai').minutes, 25, `Day ${day} AI block is 25 minutes`);
+    assert.deepEqual(curriculum.days.find((d) => d.day === day).phase_budget, { algorithms: 30, ai: 25, english: 5 });
+  }
+  const d1 = curriculum.steps.find((x) => x.id === 'd01-concept');
+  assert.doesNotMatch(d1.lesson_vi, /Python tối thiểu|Biến và kiểu dữ liệu/);
+  assert.doesNotMatch(curriculum.steps.find((x) => x.id === 'd13-m2').prompt_en, /tuple|def add_tag/);
+  const full = { scores: { correctness: 20, approach_complexity: 10, edge_tests: 5, clarity: 5 } };
+  const latest = { 'd02-code': full, 'd02-ai': { scores: { core_idea: 10, application: 5 } } };
+  let s = dailySummary(curriculum, 2, latest);
+  assert.equal(s.total, null);
+  assert.deepEqual(Object.keys(s.sections).sort(), ['ai', 'algorithms', 'english']);
   latest['d02-en'] = { scores: { followable: 7, terminology: 3 } };
   s = dailySummary(curriculum, 2, latest);
-  assert.equal(s.total, 40 + 15 + 15 + 10);
+  assert.equal(s.total, 40 + 15 + 10);
+  assert.equal(s.max, 85);
 });
 
 test('mock summary uses the mock rubric and averages repeated criteria', () => {

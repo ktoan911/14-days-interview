@@ -110,7 +110,7 @@ value:  r   a   d   a   r
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Baseline, overfitting và regularization',
         rubric: 'ai',
@@ -140,45 +140,6 @@ Nếu một mô hình phức tạp không thắng baseline trên **validation**,
             answer_en:
               'First I would compare the complex model\'s training and validation scores. If training is much better, it is probably overfitting, so I would try regularisation, a simpler configuration or more data. If both are poor, the model may be underfitting or the features may be wrong. I would also check the data pipeline: whether training and validation are split correctly, whether their distributions differ, and whether preprocessing is applied the same way to both. Finally I would confirm that both models are evaluated with the same metric on the same validation data. A simple baseline winning is a useful signal, not something to ignore.',
             explanation_vi: 'Giả thuyết + bước kiểm tra; không chọn mô hình theo độ phức tạp.',
-          },
-        },
-      },
-      {
-        id: 'd04-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Copy và comprehension',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Tên biến là nhãn dán lên đối tượng**
-
-\`\`\`python
-a = [1, 2]
-b = a          # b và a cùng một list
-c = a.copy()   # list mới (shallow copy)
-b.append(3)
-print(a, c)    # [1, 2, 3] [1, 2]
-\`\`\`
-
-- **Shallow copy** chỉ sao chép lớp ngoài: \`grid2 = grid.copy()\` với \`grid = [[0], [0]]\` vẫn dùng chung các list con.
-- \`copy.deepcopy\` sao chép cả các tầng bên trong.
-- **List comprehension**: \`[x * 2 for x in values if x > 0]\` tạo list mới, không sửa \`values\`.
-- Kiểm chứng nhanh bằng \`is\`: \`b is a\` → True nghĩa là cùng đối tượng.`,
-        private: {
-          key_points: [
-            'No: assignment binds a second name to the same list object; changes through one name are visible through the other.',
-            'Verifies with a tiny example or the is operator.',
-            'Independent copy: list.copy(), list(...), slicing [:], or copy.deepcopy for nested lists (shallow vs deep).',
-          ],
-          common_mistakes: ['Believing b = a copies.', 'Not mentioning nested structures stay shared in a shallow copy.'],
-          hints: ['Sau b = a, có bao nhiêu list tồn tại trong bộ nhớ?', 'Thử b.append(...) rồi in a. Toán tử is cho biết điều gì?', 'Khung: câu trả lời có/không → giải thích tên và đối tượng → ví dụ kiểm chứng → cách tạo bản sao (shallow/deep).'],
-          solution: {
-            answer_en:
-              'No. Assignment only gives the same list a second name, so both variables refer to one object. If I run b = a and then b.append(3), printing a also shows 3, and a is b returns True. To get an independent copy I would use a.copy() or a[:]. For nested lists that is only a shallow copy, so the inner lists are still shared; copy.deepcopy copies them too.',
-            explanation_vi: 'Phân biệt tên biến và đối tượng; shallow vs deep copy.',
           },
         },
       },
@@ -318,7 +279,7 @@ jobs.popleft()               # "report" — ai đến trước được phục v
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Linear, logistic regression và ý nghĩa đầu ra',
         rubric: 'ai',
@@ -343,45 +304,6 @@ jobs.popleft()               # "report" — ai đến trước được phục v
             answer_en:
               'Logistic regression computes a weighted sum of the features, like linear regression, but passes it through a sigmoid function, so the output is a probability between zero and one. To classify, we compare that probability with a threshold, usually 0.5, though it can be tuned to the cost of errors. It is called regression because it still fits a linear model to a continuous quantity, the log-odds of the positive class.',
             explanation_vi: 'Xác suất + ngưỡng → lớp.',
-          },
-        },
-      },
-      {
-        id: 'd05-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Class và object',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Class là bản thiết kế, instance là đối tượng cụ thể**
-
-\`\`\`python
-class Counter:
-    def __init__(self, start: int = 0):
-        self.value = start          # instance state
-
-    def increment(self) -> None:    # method
-        self.value += 1
-
-a = Counter()
-b = Counter(10)
-a.increment()
-print(a.value, b.value)   # 1 10 — mỗi instance có trạng thái riêng
-\`\`\`
-
-- \`__init__\` chạy khi tạo instance, gán thuộc tính ban đầu.
-- \`self\` là instance đang được gọi method.`,
-        private: {
-          key_points: ['A class defines structure and behaviour; an instance is a concrete object created from it.', 'Small example showing two instances with separate state.', 'Mentions __init__ or self.'],
-          common_mistakes: ['Using a class attribute and claiming it is per-instance state.'],
-          hints: ['Nghĩ về bản vẽ nhà và các căn nhà được xây từ bản vẽ.', 'Ví dụ tốt cho thấy hai instance có giá trị khác nhau.', 'Khung: định nghĩa class → định nghĩa instance → ví dụ 2 instance → trạng thái riêng.'],
-          solution: {
-            answer_en:
-              'A class is a blueprint: it defines what data and methods its objects have. An instance is one concrete object created from that class, with its own state. For example, with a BankAccount class, alice = BankAccount(100) and bob = BankAccount(50) are two instances; depositing into alice changes only alice.balance, because each instance stores its own attributes, set in __init__ through self.',
-            explanation_vi: 'Bản thiết kế vs đối tượng; trạng thái riêng.',
           },
         },
       },
@@ -509,7 +431,7 @@ Ví dụ tìm số trang 70 trong một cuốn sách 128 trang: mở trang 64 �
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Gradient descent, learning rate và training',
         rubric: 'ai',
@@ -540,49 +462,6 @@ w_mới = w_cũ - learning_rate × gradient
             answer_en:
               'The learning rate sets how large each parameter update is. If it is too high, the updates overshoot the minimum, so the loss jumps around or even grows and training diverges. If it is too low, every step is tiny, so the loss decreases very slowly and training may stop before reaching a good model. In practice I would plot the training loss, try a few values on a log scale, and possibly use a schedule that lowers the rate over time.',
             explanation_vi: 'Giải thích qua diễn biến loss.',
-          },
-        },
-      },
-      {
-        id: 'd06-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Đọc traceback và xử lý exception',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Đọc traceback từ dưới lên**
-
-\`\`\`text
-Traceback (most recent call last):
-  File "report.py", line 12, in <module>
-    print(average(scores))
-  File "report.py", line 4, in average
-    return sum(values) / len(values)
-ZeroDivisionError: division by zero
-\`\`\`
-
-1. Dòng cuối: **loại exception** và thông điệp.
-2. Khung cuối cùng: **file, dòng, hàm** nơi lỗi xảy ra.
-3. Đi ngược lên để thấy ai đã gọi với dữ liệu gì (ở đây \`scores\` rỗng).
-
-- Chỉ bắt exception bạn biết cách xử lý: \`except ZeroDivisionError:\`.
-- Tránh \`except Exception: pass\` — nó giấu lỗi.
-- Dùng \`raise ValueError("scores must not be empty")\` để báo vi phạm hợp đồng sớm và rõ.`,
-        private: {
-          key_points: [
-            'Reads the exception type and message on the last line, then the innermost frame (file, line, function).',
-            'Walks up the call chain to find where bad data entered; reproduces with the same input.',
-            'Handles only expected exceptions specifically; does not silence all exceptions.',
-          ],
-          common_mistakes: ['Wrapping everything in try/except to hide the error.'],
-          hints: ['Dòng nào trong traceback cho biết *loại* lỗi?', 'Khung cuối cho biết lỗi xảy ra ở đâu; các khung phía trên cho biết điều gì?', 'Khung: loại + thông điệp → vị trí → chuỗi gọi và dữ liệu đầu vào → tái hiện → xử lý có chọn lọc.'],
-          solution: {
-            answer_en:
-              'I read the last line first, which gives the exception type and message, for example ZeroDivisionError. Then I look at the innermost frame to find the file, line and function where it happened, and I move up the call chain to see which caller passed the data that caused it. I reproduce the error with that input before fixing it. I only catch exceptions I can handle meaningfully, and I avoid a bare except that hides the real problem.',
-            explanation_vi: 'Quy trình lần theo vị trí và nguyên nhân.',
           },
         },
       },

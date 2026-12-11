@@ -12,7 +12,7 @@ export const STATUS_VI = {
 export const PHASE_VI = {
   algorithms: 'Algorithms',
   ai: 'AI',
-  se: 'Python/SE',
+  se: 'Software engineering',
   english: 'English & checkpoint',
   mock: 'Mock interview',
   repair: 'Chữa bài',

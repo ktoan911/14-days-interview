@@ -73,13 +73,13 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
 
   await check(`[${vp.name}] fresh start opens the Day 1 theory lesson first (no question, no score)`, async () => {
     await signUp(page, FULL, email);
-    assert.equal(await page.textContent('#step-title'), 'Python cơ bản và Big O');
+    assert.equal(await page.textContent('#step-title'), 'Big O và chi phí của thao tác');
     assert.equal(await page.locator('.lesson-page').count(), 1);
     assert.equal(await page.locator('#answer-text').count(), 0, 'the question waits until the lesson is read');
     assert.match(await page.textContent('.lesson-body'), /Big O/);
     assert.ok(await page.locator('.lesson-body pre').count() >= 3, 'lesson has worked code examples');
     assert.match(await page.textContent('.daybar'), /Day 1 \/ 14/);
-    assert.equal(await page.locator('.step-chip').count(), 6);
+    assert.equal(await page.locator('.step-chip').count(), 5);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, `lesson overflows horizontally by ${overflow}px`);
     await page.screenshot({ path: `test-results/${vp.name}-00-lesson.png`, fullPage: false });
@@ -88,7 +88,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
   await check(`[${vp.name}] finishing the lesson reveals the empty question; reload stays on the question`, async () => {
     await page.click('#btn-lesson-done');
     await page.waitForSelector('#answer-text');
-    assert.match(await page.textContent('.question-pane'), /prices/);
+    assert.match(await page.textContent('.question-pane'), /nested loops/);
     assert.equal(await page.inputValue('#answer-text'), '');
     assert.equal(await page.locator('.fb-card').count(), 0);
     await page.reload();
@@ -113,11 +113,11 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
   });
 
   await check(`[${vp.name}] typing autosaves; reload and sign-out/in restore draft and cursor`, async () => {
-    await page.fill('#answer-text', 'prices["tea"] returns 3');
+    await page.fill('#answer-text', 'nums[2] is O(1)');
     await saved(page);
     await page.reload();
     await page.waitForSelector('#answer-text');
-    assert.equal(await page.inputValue('#answer-text'), 'prices["tea"] returns 3');
+    assert.equal(await page.inputValue('#answer-text'), 'nums[2] is O(1)');
     await page.click('text=Cài đặt');
     await page.click('text=Đăng xuất');
     await page.waitForSelector('#auth-email');
@@ -125,8 +125,8 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
     await page.fill('#auth-pw', 'password1234');
     await page.click('form.auth-form button[type=submit]');
     await page.waitForSelector('#answer-text');
-    assert.equal(await page.textContent('#step-title'), 'Python cơ bản và Big O');
-    assert.match(await page.inputValue('#answer-text'), /returns 3/);
+    assert.equal(await page.textContent('#step-title'), 'Big O và chi phí của thao tác');
+    assert.match(await page.inputValue('#answer-text'), /is O\(1\)/);
   });
 
   await check(`[${vp.name}] timer starts only on Start, pauses on hidden tab`, async () => {
@@ -151,7 +151,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
   });
 
   await check(`[${vp.name}] submit (double-click) → one attempt, AI grading pauses timer, feedback replaces area`, async () => {
-    await page.fill('#answer-text', 'prices["tea"] returns 3; prices["milk"] raises KeyError; get returns the default 0, which is the correct value for counting; nums[2] reads by index while 7 in nums searches values in O(n).');
+    await page.fill('#answer-text', 'nums[2] is O(1) because it reads by index; 7 in nums searches values in O(n); 7 in d is O(1) on average; nested loops are O(n²); the sum simplifies to O(n²), which is the correct result.');
     await page.dblclick('#btn-submit');
     await page.waitForFunction(() => /Đang chấm|Tạm dừng khi chờ AI/.test(document.body.textContent), null, { timeout: 5000 });
     await page.waitForSelector('.fb-card', { timeout: 20000 });
@@ -170,7 +170,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
     await page.waitForFunction(() => document.querySelector('#step-title')?.textContent === 'Câu Big O đang dở');
     assert.match(await page.textContent('.question-pane'), /def calculate\(nums\)/);
     assert.match(await page.textContent('.step-chip.active'), /Big O/);
-    assert.match(await page.textContent('.day-count'), /1\/6 bước xong/);
+    assert.match(await page.textContent('.day-count'), /1\/5 bước xong/);
   });
 
   await check(`[${vp.name}] hints are incremental; no solution button before an attempt`, async () => {
@@ -249,12 +249,12 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 860 }, { name: 'mobile
     await check('[desktop] strict mock withholds feedback until the end, then shows mock rubric results', async () => {
       await page.click('text=Lộ trình');
       await page.click('dialog summary:has-text("Day 13")');
-      await page.click('dialog >> text=Mock interview · Một câu Python');
+      await page.click('dialog >> text=Mock interview · Một câu thiết kế API');
       await page.waitForSelector('text=Bắt đầu mock');
       await page.click('text=Bắt đầu mock');
       await page.waitForSelector('text=Đang trong mock nghiêm túc.');
       assert.ok(await page.locator('#btn-hint').isDisabled());
-      await page.fill('#answer-text', 'A list is mutable and a tuple is immutable; the default list is created once and shared, which is correct to avoid with None.');
+      await page.fill('#answer-text', 'The first request may have succeeded before the timeout; POST is not idempotent, so the correct fix is an idempotency key with a unique constraint.');
       await page.click('#btn-submit');
       await page.waitForSelector('text=Nhận xét sẽ có sau khi kết thúc mock');
       assert.equal(await page.locator('.fb-card').count(), 0, 'no feedback during the mock');
@@ -296,7 +296,7 @@ await check('[local preview] labeled local-only; no fake AI feedback; self-asses
   assert.match(await page.textContent('#banner'), /không đồng bộ/);
   await page.click('#btn-lesson-done');
   await page.waitForSelector('#answer-text');
-  await page.fill('#answer-text', 'prices["tea"] returns 3');
+  await page.fill('#answer-text', 'nums[2] is O(1)');
   await page.click('#btn-submit');
   await page.waitForSelector('text=Chưa đánh giá.');
   assert.equal(await page.locator('.fb-card').count(), 0);
@@ -305,7 +305,7 @@ await check('[local preview] labeled local-only; no fake AI feedback; self-asses
   await page.waitForSelector('text=Đã lưu tự đánh giá.');
   await page.reload();
   await page.waitForSelector('#answer-text');
-  assert.equal(await page.textContent('#step-title'), 'Python cơ bản và Big O');
+  assert.equal(await page.textContent('#step-title'), 'Big O và chi phí của thao tác');
   await page.click('#btn-continue');
   await page.waitForFunction(() => document.querySelector('#step-title')?.textContent === 'Câu Big O đang dở');
   await page.click('text=Cài đặt');

@@ -148,7 +148,7 @@ export default {
   },
   "se": {
    "id": "se",
-   "label_vi": "Python/SE",
+   "label_vi": "Software engineering",
    "max": 15,
    "criteria": [
     {
@@ -219,7 +219,7 @@ export default {
     },
     {
      "id": "python_se",
-     "label_vi": "Python/SE",
+     "label_vi": "Software engineering",
      "max": 20
     },
     {
@@ -345,17 +345,17 @@ export default {
   "submitted_attempts": 0,
   "completed_days": 0,
   "grades": null,
-  "note_vi": "Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Python + Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời."
+  "note_vi": "Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời."
  },
  "days": [
   {
    "day": 1,
-   "title": "Khôi phục Python, Big O và cách dùng dictionary",
-   "goal_vi": "Viết được một function nhỏ từ đầu; biết dữ liệu vào, dữ liệu ra và cách tự kiểm tra. Bắt đầu từ câu Big O đang dở thay vì mở một bài chẩn đoán mới.",
+   "title": "Big O và cách dùng dictionary",
+   "goal_vi": "Nói được Big O của một hàm nhỏ (n là gì, vì sao) và chi phí các thao tác list/dict. Bắt đầu từ câu Big O đang dở thay vì mở một bài chẩn đoán mới.",
    "timing": [
     {
      "minutes": 10,
-     "activity": "Python cơ bản và Big O",
+     "activity": "Big O và chi phí của thao tác",
      "step_id": "d01-concept"
     },
     {
@@ -369,14 +369,9 @@ export default {
      "step_id": "d01-code"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "AI nền tảng: loại bài toán",
      "step_id": "d01-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Python containers và mutability",
-     "step_id": "d01-se"
     },
     {
      "minutes": 5,
@@ -387,14 +382,12 @@ export default {
    "algorithm_topics": [
     "n là kích thước input",
     "Time complexity và auxiliary space",
-    "Truy cập list và duyệt phần tử",
-    "Dictionary key/value",
-    "Khởi tạo, cập nhật và trả về kết quả"
+    "Đọc theo vị trí và tìm theo giá trị",
+    "Dict tra theo key bằng hash"
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": null,
@@ -405,7 +398,7 @@ export default {
      4,
      8
     ],
-    "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi Python thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
+    "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
    },
    "conditional": null,
    "mock": null,
@@ -426,7 +419,6 @@ export default {
     "d01-q01",
     "d01-code",
     "d01-ai",
-    "d01-se",
     "d01-en"
    ]
   },
@@ -451,14 +443,9 @@ export default {
      "step_id": "d02-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Chia dữ liệu và leakage",
      "step_id": "d02-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Function, scope và tham chiếu",
-     "step_id": "d02-se"
     },
     {
      "minutes": 5,
@@ -475,8 +462,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -515,7 +501,6 @@ export default {
     "d02-code",
     "d02-review",
     "d02-ai",
-    "d02-se",
     "d02-en"
    ]
   },
@@ -540,14 +525,9 @@ export default {
      "step_id": "d03-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Confusion matrix, precision, recall và F1",
      "step_id": "d03-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Dictionary keys, hashability và function contract",
-     "step_id": "d03-se"
     },
     {
      "minutes": 5,
@@ -564,8 +544,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -604,7 +583,6 @@ export default {
     "d03-code",
     "d03-review",
     "d03-ai",
-    "d03-se",
     "d03-en"
    ]
   },
@@ -629,14 +607,9 @@ export default {
      "step_id": "d04-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Baseline, overfitting và regularization",
      "step_id": "d04-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Copy và comprehension",
-     "step_id": "d04-se"
     },
     {
      "minutes": 5,
@@ -653,8 +626,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -694,7 +666,6 @@ export default {
     "d04-code",
     "d04-review",
     "d04-ai",
-    "d04-se",
     "d04-en"
    ]
   },
@@ -719,14 +690,9 @@ export default {
      "step_id": "d05-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Linear, logistic regression và ý nghĩa đầu ra",
      "step_id": "d05-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Class và object",
-     "step_id": "d05-se"
     },
     {
      "minutes": 5,
@@ -743,8 +709,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -784,7 +749,6 @@ export default {
     "d05-code",
     "d05-review",
     "d05-ai",
-    "d05-se",
     "d05-en"
    ]
   },
@@ -809,14 +773,9 @@ export default {
      "step_id": "d06-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Gradient descent, learning rate và training",
      "step_id": "d06-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Đọc traceback và xử lý exception",
-     "step_id": "d06-se"
     },
     {
      "minutes": 5,
@@ -833,8 +792,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -874,7 +832,6 @@ export default {
     "d06-code",
     "d06-review",
     "d06-ai",
-    "d06-se",
     "d06-en"
    ]
   },
@@ -1167,14 +1124,9 @@ export default {
      "step_id": "d10-review"
     },
     {
-     "minutes": 15,
+     "minutes": 25,
      "activity": "Token, embedding, pretraining và fine-tuning",
      "step_id": "d10-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "Iterator và generator",
-     "step_id": "d10-se"
     },
     {
      "minutes": 5,
@@ -1191,8 +1143,7 @@ export default {
    ],
    "phase_budget": {
     "algorithms": 30,
-    "ai": 15,
-    "se": 10,
+    "ai": 25,
     "english": 5
    },
    "leetcode": {
@@ -1233,7 +1184,6 @@ export default {
     "d10-code",
     "d10-review",
     "d10-ai",
-    "d10-se",
     "d10-en"
    ]
   },
@@ -1434,7 +1384,7 @@ export default {
     },
     {
      "minutes": 4,
-     "activity": "Một câu Python",
+     "activity": "Một câu thiết kế API",
      "step_id": "d13-m2"
     },
     {
@@ -1640,10 +1590,10 @@ export default {
    "slot": "concept",
    "kind": "text",
    "minutes": 10,
-   "title_vi": "Python cơ bản và Big O",
+   "title_vi": "Big O và chi phí của thao tác",
    "rubric": "formative",
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nLấy lại phản xạ Python cơ bản để viết được một hàm nhỏ, và hiểu **Big O** để nói được code chạy nhanh hay chậm. Đây là nền cho mọi bài LeetCode về sau.\n\n## Phần 1 — Python tối thiểu cho phỏng vấn\n\n### Biến và kiểu dữ liệu\n\n```python\nage = 25            # int (số nguyên)\nprice = 9.5         # float (số thực)\nname = \"An\"         # str (chuỗi)\nis_ready = True     # bool (True/False)\nnothing = None      # \"không có giá trị\"\n```\n\n### List: danh sách có thứ tự\n\n```python\nscores = [7, 3, 9]\nprint(scores[0])      # 7  -> phần tử đầu (index bắt đầu từ 0)\nprint(scores[-1])     # 9  -> phần tử cuối\nprint(len(scores))    # 3  -> số phần tử\nscores.append(5)      # thêm vào cuối -> [7, 3, 9, 5]\nprint(scores[1:3])    # [3, 9] -> lát cắt từ index 1 tới trước 3\nprint(9 in scores)    # True -> tìm theo GIÁ TRỊ, phải dò từng phần tử\n```\n\nGhi nhớ: `scores[2]` là **đọc theo vị trí** (rất nhanh). `9 in scores` là **tìm theo giá trị** (phải đi từ đầu tới cuối).\n\n### Dict: bảng tra \"key → value\"\n\n```python\nstock = {\"apple\": 3, \"pear\": 0}\nprint(stock[\"apple\"])          # 3\nstock[\"kiwi\"] = 5              # thêm key mới\nstock[\"apple\"] = stock[\"apple\"] + 1   # cập nhật -> 4\nprint(\"pear\" in stock)         # True  -> kiểm tra KEY có tồn tại\nprint(stock.get(\"mango\", 0))   # 0     -> không có key thì trả mặc định, không lỗi\n# print(stock[\"mango\"])        # KeyError! vì không có key \"mango\"\nfor fruit, qty in stock.items():\n    print(fruit, qty)\n```\n\n### Vòng lặp, điều kiện, hàm\n\n```python\ndef total_positive(values):\n    total = 0                 # 1) khởi tạo kết quả\n    for v in values:          # 2) duyệt từng phần tử\n        if v > 0:             # 3) điều kiện\n            total += v        #    cập nhật kết quả\n    return total              # 4) trả kết quả (quên return -> hàm trả None)\n\nprint(total_positive([3, -1, 2]))   # 5\n```\n\nCác dạng vòng lặp hay dùng:\n\n```python\nnames = [\"An\", \"Binh\", \"Chi\"]\nfor i in range(len(names)):        # duyệt theo index: 0, 1, 2\n    print(i, names[i])\nfor i, n in enumerate(names):      # vừa có index vừa có giá trị\n    print(i, n)\n```\n\n**Khuôn mẫu 4 bước** dùng cho gần như mọi bài dễ: *khởi tạo → duyệt → cập nhật → trả về*.\n\n## Phần 2 — Big O là gì?\n\nBig O trả lời: **khi input lớn lên n lần, số bước tăng theo kiểu nào?** Ta không đếm giây, mà đếm \"số bước cơ bản\" theo **n** (kích thước input, ví dụ số phần tử của list).\n\n| Big O | Tên gọi | Ví dụ | n = 1.000 thì khoảng |\n|---|---|---|---|\n| O(1) | hằng số | `scores[0]`, `stock[\"apple\"]` | 1 bước |\n| O(log n) | logarit | binary search (Day 6) | 10 bước |\n| O(n) | tuyến tính | một vòng `for` qua list | 1.000 bước |\n| O(n log n) | | sắp xếp `sorted()` | 10.000 bước |\n| O(n²) | bình phương | hai vòng `for` lồng nhau | 1.000.000 bước |\n\n### Ví dụ đếm từng bước\n\n```python\ndef has_negative(values):\n    for v in values:      # chạy tối đa n lần\n        if v < 0:         # mỗi lần: 1 phép so sánh\n            return True\n    return False\n```\n\nTrường hợp xấu nhất (không có số âm) vòng lặp chạy đủ n lần, mỗi lần làm việc hằng số → **O(n)**.\n\n```python\ndef count_equal_pairs(values):\n    count = 0\n    for i in range(len(values)):            # n lần\n        for j in range(i + 1, len(values)): # mỗi i chạy tới n lần\n            if values[i] == values[j]:\n                count += 1\n    return count\n```\n\nHai vòng lồng nhau → khoảng n × n / 2 lần so sánh → bỏ hằng số → **O(n²)**.\n\n### Quy tắc rút gọn\n\n- Bỏ hằng số: O(2n) → O(n); O(n/2) → O(n).\n- Giữ phần lớn nhất: O(n² + n) → O(n²).\n- Các bước nối tiếp thì cộng; lồng nhau thì nhân.\n\n### Bộ nhớ (space) và auxiliary space\n\n- **Auxiliary space** = bộ nhớ **thêm** mà hàm tạo ra, **không tính input**.\n- Vài biến đơn lẻ (`count`, `i`, `v`) → **O(1)**.\n- Tạo list/dict/set mới lớn dần theo input → **O(n)**.\n\n```python\ndef doubled(values):\n    result = []            # list mới, dài bằng input\n    for v in values:\n        result.append(v * 2)\n    return result          # time O(n), auxiliary space O(n)\n```\n\n### Cách nói trong phỏng vấn\n\n> \"Let n be the length of the list. The loop runs n times and does constant work each time, so the time complexity is O(n). I only use a few variables, so the auxiliary space is O(1).\"\n\nLuôn nói **n là gì** và **vì sao**. Giả định chuẩn trong phỏng vấn: phép cộng/so sánh số nguyên tốn thời gian hằng số.\n\n## Lỗi hay gặp\n\n- Nhầm index với giá trị (`scores[3]` khác `3 in scores`).\n- Quên `return`, hoặc `return` nằm trong vòng lặp nên thoát quá sớm.\n- Tính cả input vào auxiliary space.\n- Nói \"O(1) vì code ngắn\" — độ dài code không quyết định Big O, số lần lặp mới quyết định.\n\n## Tóm tắt\n\n1. List đọc theo index O(1), tìm theo giá trị O(n).\n2. Dict tra theo key trung bình O(1); dùng `.get(key, mặc_định)` để tránh KeyError.\n3. Khuôn: khởi tạo → duyệt → cập nhật → trả về.\n4. Một vòng lặp qua n phần tử: O(n); hai vòng lồng: O(n²).\n5. Auxiliary space chỉ tính phần bộ nhớ thêm.\n\nBấm **\"Đã đọc xong\"** để làm câu kiểm tra ngắn, sau đó là câu Big O.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **Big O** để nói được code chạy nhanh hay chậm, và biết chi phí của các thao tác hay dùng trên list và dict. Đây là nền cho mọi bài LeetCode về sau.\n\n## 1. Big O là gì?\n\nBig O trả lời: **khi input lớn lên n lần, số bước tăng theo kiểu nào?** Ta không đếm giây, mà đếm \"số bước cơ bản\" theo **n** (kích thước input, ví dụ số phần tử của list).\n\n| Big O | Tên gọi | Ví dụ | n = 1.000 thì khoảng |\n|---|---|---|---|\n| O(1) | hằng số | `nums[0]`, `d[\"apple\"]` | 1 bước |\n| O(log n) | logarit | binary search (Day 6) | 10 bước |\n| O(n) | tuyến tính | một vòng `for` qua list | 1.000 bước |\n| O(n log n) | | sắp xếp `sorted()` | 10.000 bước |\n| O(n²) | bình phương | hai vòng `for` lồng nhau | 1.000.000 bước |\n\n## 2. Chi phí của các thao tác hay dùng\n\n| Thao tác | Big O | Vì sao |\n|---|---|---|\n| `nums[i]` — đọc theo vị trí | O(1) | list đi thẳng tới ô thứ i |\n| `x in nums` — tìm theo giá trị | O(n) | phải so sánh từng phần tử, có thể tới cuối list |\n| `nums.append(x)` | O(1) trung bình | thêm vào cuối |\n| `x in d`, `d[k]`, `d[k] = v` | O(1) trung bình | dict tính hash của key rồi đi thẳng tới \"ngăn\" chứa nó |\n| `x in s` với set `s` | O(1) trung bình | cũng dựa trên hash (Day 2) |\n| `sorted(nums)` | O(n log n) | thuật toán sắp xếp |\n\nGhi nhớ: **đọc theo vị trí** (`nums[3]`) khác hẳn **tìm theo giá trị** (`3 in nums`). Dict và set nhanh vì dùng hash, nên khi cần hỏi \"đã có chưa?\" nhiều lần, chuyển sang dict/set thường biến O(n²) thành O(n).\n\n## 3. Ví dụ đếm từng bước\n\n```python\ndef has_negative(values):\n    for v in values:      # chạy tối đa n lần\n        if v < 0:         # mỗi lần: 1 phép so sánh\n            return True\n    return False\n\nprint(has_negative([3, 1, -2]))   # True\n```\n\nTrường hợp xấu nhất (không có số âm) vòng lặp chạy đủ n lần, mỗi lần làm việc hằng số → **O(n)**.\n\n```python\ndef count_equal_pairs(values):\n    count = 0\n    for i in range(len(values)):            # n lần\n        for j in range(i + 1, len(values)): # mỗi i chạy tới n lần\n            if values[i] == values[j]:\n                count += 1\n    return count\n\nprint(count_equal_pairs([1, 2, 1, 1]))   # 3\n```\n\nHai vòng lồng nhau → khoảng n × n / 2 lần so sánh → bỏ hằng số → **O(n²)**.\n\n### Cùng một bài, hai chi phí\n\nKiểm tra từng phần tử của `items` có nằm trong `allowed` không:\n\n```python\ndef all_allowed_slow(items, allowed_list):\n    for x in items:                 # n lần\n        if x not in allowed_list:   # mỗi lần dò list: tới m bước\n            return False\n    return True                     # O(n × m)\n\ndef all_allowed_fast(items, allowed_list):\n    allowed = set(allowed_list)     # O(m) một lần\n    for x in items:                 # n lần\n        if x not in allowed:        # O(1) trung bình\n            return False\n    return True                     # O(n + m)\n\nprint(all_allowed_fast([\"a\", \"b\"], [\"a\", \"b\", \"c\"]))   # True\n```\n\nĐổi cấu trúc dữ liệu, không đổi logic, mà chi phí giảm từ nhân thành cộng.\n\n## 4. Quy tắc rút gọn\n\n- Bỏ hằng số: O(2n) → O(n); O(n/2) → O(n).\n- Giữ phần lớn nhất: O(n² + n) → O(n²).\n- Các bước nối tiếp thì **cộng**; lồng nhau thì **nhân**.\n- Hai input khác nhau thì giữ hai biến: O(n + m), không gộp thành O(n).\n\n## 5. Bộ nhớ (space) và auxiliary space\n\n- **Auxiliary space** = bộ nhớ **thêm** mà hàm tạo ra, **không tính input**.\n- Vài biến đơn lẻ (`count`, `i`, `v`) → **O(1)**.\n- Tạo list/dict/set mới lớn dần theo input → **O(n)**.\n\n```python\ndef doubled(values):\n    result = []            # list mới, dài bằng input\n    for v in values:\n        result.append(v * 2)\n    return result          # time O(n), auxiliary space O(n)\n\nprint(doubled([1, 2, 3]))   # [2, 4, 6]\n```\n\n`all_allowed_fast` ở trên đổi thời gian lấy bộ nhớ: nhanh hơn nhưng tốn thêm O(m) cho set.\n\n## 6. Cách nói trong phỏng vấn\n\n> \"Let n be the length of the list. The loop runs n times and does constant work each time, so the time complexity is O(n). I only use a few variables, so the auxiliary space is O(1).\"\n\nLuôn nói **n là gì** và **vì sao**. Giả định chuẩn trong phỏng vấn: phép cộng/so sánh số nguyên tốn thời gian hằng số.\n\n## Lỗi hay gặp\n\n- Nói `x in d` là O(n) như list — dict tra theo key trung bình O(1).\n- Nhầm đọc theo index với tìm theo giá trị (`nums[3]` khác `3 in nums`).\n- Giữ hằng số trong kết quả (O(3n + n²)) thay vì rút gọn (O(n²)).\n- Tính cả input vào auxiliary space.\n- Nói \"O(1) vì code ngắn\" — độ dài code không quyết định Big O, số lần lặp mới quyết định.\n\n## Tóm tắt\n\n1. List đọc theo index O(1), tìm theo giá trị O(n).\n2. Dict/set tra theo key trung bình O(1) nhờ hash.\n3. Một vòng lặp qua n phần tử: O(n); hai vòng lồng: O(n²); nối tiếp thì cộng, lồng nhau thì nhân.\n4. Bỏ hằng số, giữ số hạng tăng nhanh nhất.\n5. Auxiliary space chỉ tính phần bộ nhớ thêm.\n\nBấm **\"Đã đọc xong\"** để làm câu kiểm tra ngắn, sau đó là câu Big O.",
    "lesson_first": true,
    "lesson_ref": null,
    "review_of": [],
@@ -1658,7 +1608,7 @@ export default {
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
    ],
-   "prompt_en": "Given `prices = {\"tea\": 3, \"cake\": 5}`: (1) What does `prices[\"tea\"]` return? (2) What happens when you evaluate `prices[\"milk\"]`? (3) What does `prices.get(\"milk\", 0)` return, and why can that be useful? (4) For a list `nums`, what is the difference between `nums[2]` and `7 in nums`?",
+   "prompt_en": "Let `nums` be a list of n numbers and `d` a dict with n keys. Give the time complexity of each operation with a one-line reason: (1) `nums[2]`, (2) `7 in nums`, (3) `7 in d`, (4) two nested loops over `nums` that compare every pair. Then simplify O(3n + n² + 5).",
    "code": null,
    "context_en": null,
    "title_en": null,
@@ -1771,7 +1721,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "AI nền tảng: loại bài toán",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -1799,42 +1749,9 @@ export default {
    "focus_vi": "Dùng ví dụ dự đoán sản lượng điện và phân nhóm khách hàng để xác định input, mục tiêu và có nhãn hay không; tránh học thuộc tên thuật toán."
   },
   {
-   "id": "d01-se",
-   "day": 1,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Python containers và mutability",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Bốn container cơ bản của Python\n\n| Loại | Cú pháp | Có thứ tự | Sửa được (mutable) | Cho phép trùng | Tra cứu `x in …` |\n|---|---|---|---|---|---|\n| list | `[3, 1, 3]` | có | có | có | O(n) |\n| tuple | `(10.8, 106.6)` | có | **không** | có | O(n) |\n| set | `{\"vn\", \"jp\"}` | không | có | **không** | O(1) trung bình |\n| dict | `{\"vn\": 84}` | theo thứ tự chèn | có | key không trùng | O(1) trung bình (theo key) |\n\n## Khi nào dùng cái nào? — ví dụ\n\n```python\ncart = [\"apple\", \"pear\", \"apple\"]          # list: thứ tự + trùng (giỏ hàng)\nlocation = (21.03, 105.85)                 # tuple: cặp giá trị cố định, không nên sửa\nunique_visitors = {\"u1\", \"u7\"}             # set: chỉ cần \"có hay không\"\nprice = {\"apple\": 3.5, \"pear\": 2.0}        # dict: tra giá theo tên\n```\n\n## Mutable vs immutable\n\n- **Mutable** (list, set, dict): sửa **tại chỗ**, mọi biến trỏ tới cùng đối tượng đều thấy thay đổi.\n- **Immutable** (int, float, str, tuple, bool): \"sửa\" thực chất **tạo đối tượng mới**.\n\n```python\na = [1, 2]\nb = a\nb.append(3)\nprint(a)          # [1, 2, 3]  -> a và b là CÙNG một list\n\ns = \"hi\"\nt = s\nt += \"!\"\nprint(s, t)       # hi hi!     -> chuỗi không sửa tại chỗ, t là chuỗi mới\n```\n\n## Hashable — điều kiện làm key / phần tử set\n\nChỉ giá trị **hashable** (thường là immutable) mới làm key dict hoặc phần tử set:\n\n```python\nok = {(1, 2): \"điểm A\"}     # tuple làm key: được\n# bad = {[1, 2]: \"điểm A\"}  # TypeError: unhashable type: 'list'\n```\n\nLý do: nếu key thay đổi sau khi đã lưu, dict sẽ không tìm lại được ngăn chứa nó.\n\n## Ví dụ phỏng vấn: lưu ID người dùng duy nhất\n\n- Dùng **set**: tự loại trùng, kiểm tra \"ID đã có chưa\" O(1).\n- Giới hạn: **không giữ thứ tự**, không lưu kèm thông tin. Nếu cần thứ tự xuất hiện → giữ thêm list, hoặc dùng dict (giữ thứ tự chèn). Nếu cần thông tin kèm (tên, thời điểm) → dict `id -> info`.\n\n\n## Tóm tắt\n\n1. list: thứ tự, trùng, sửa được. tuple: như list nhưng không sửa.\n2. set: không trùng, tra nhanh. dict: key → value, tra nhanh theo key.\n3. Mutable: nhiều biến có thể cùng trỏ một đối tượng.\n4. Key/phần tử set phải hashable.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "Which Python collection would you use for unique user IDs, and why?",
-   "topics": [
-    "list, tuple, set, dict",
-    "Mutable và immutable"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d01-en",
    "day": 1,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -1852,7 +1769,7 @@ export default {
    "readiness_vi": null,
    "sources": [],
    "prompt_en": "Explain what your function receives and returns in two or three sentences.",
-   "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi Python thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
+   "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
   },
   {
    "id": "d02-concept",
@@ -1999,7 +1916,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Chia dữ liệu và leakage",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -2027,43 +1944,9 @@ export default {
    "focus_vi": "Theo dõi dữ liệu được dùng lúc chọn mô hình và lúc đánh giá cuối. Nhận diện việc nhìn trước dữ liệu tương lai hoặc dùng test set để chọn tham số."
   },
   {
-   "id": "d02-se",
-   "day": 2,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Function, scope và tham chiếu",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Function: tham số, giá trị trả về, scope\n\n```python\ndef area(width, height):        # width, height: tham số (parameter)\n    result = width * height     # result: biến cục bộ (local)\n    return result               # giá trị trả về\n\nprint(area(3, 4))               # 12; 3 và 4 là đối số (argument)\n# print(result)                 # NameError: result chỉ tồn tại trong hàm\n```\n\n- **Local scope**: biến tạo trong hàm chỉ sống trong hàm.\n- Hàm không có `return` → trả về `None`.\n\n## Python truyền **tham chiếu tới đối tượng**\n\nKhi gọi hàm, tham số trỏ tới **cùng đối tượng** mà người gọi truyền vào — không có bản sao.\n\n```python\ndef add_bonus(scores):\n    scores.append(100)          # sửa TẠI CHỖ list của người gọi\n\nteam = [70, 80]\nadd_bonus(team)\nprint(team)                     # [70, 80, 100]  <- side effect\n```\n\nNhưng **gán lại** tham số chỉ đổi tên cục bộ:\n\n```python\ndef reset(scores):\n    scores = []                 # chỉ trỏ tên cục bộ sang list mới\n\nteam = [70, 80]\nreset(team)\nprint(team)                     # [70, 80]  <- không đổi\n```\n\n## Side effect gây bug thế nào?\n\n```python\ndef top_two(values):\n    values.sort(reverse=True)   # sắp xếp TẠI CHỖ input!\n    return values[:2]\n\nprices = [5, 9, 1, 7]\nprint(top_two(prices))          # [9, 7]\nprint(prices)                   # [9, 7, 5, 1]  <- dữ liệu gốc bị đổi thứ tự\n```\n\nĐoạn code khác vẫn dùng `prices` theo thứ tự cũ (ví dụ \"giá theo ngày\") sẽ sai — và bug xuất hiện **xa** nơi gây ra.\n\n**Sửa:** không đụng vào input:\n\n```python\ndef top_two(values):\n    return sorted(values, reverse=True)[:2]   # sorted() tạo list MỚI\n```\n\n## Làm rõ hợp đồng (contract) của hàm\n\n- Tên hàm/ docstring nói rõ: `sort_in_place(...)` vs `sorted_copy(...)`.\n- Docstring: *\"Does not modify the input.\"*\n- Trả về giá trị mới thay vì sửa tham số khi có thể.\n\n\n## Tóm tắt\n\n1. Biến trong hàm là local.\n2. Tham số trỏ tới cùng đối tượng của người gọi.\n3. Sửa tại chỗ (`append`, `sort`) → side effect; gán lại → không ảnh hưởng.\n4. Ưu tiên trả kết quả mới; ghi rõ hợp đồng.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "What could go wrong if a function modifies a list that its caller still uses?",
-   "topics": [
-    "Parameter và return value",
-    "Local scope",
-    "Object references"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d02-en",
    "day": 2,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -2230,7 +2113,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Confusion matrix, precision, recall và F1",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -2258,43 +2141,9 @@ export default {
    "focus_vi": "Chọn một bài toán cảnh báo và hỏi lỗi nào gây thiệt hại lớn hơn. Tính một ví dụ nhỏ; chưa học ROC/AUC nếu precision và recall còn lẫn."
   },
   {
-   "id": "d03-se",
-   "day": 3,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Dictionary keys, hashability và function contract",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Hợp đồng của function (function contract)\n\nHợp đồng trả lời 4 câu: **nhận gì → trả gì → bảo đảm gì → khi sai thì sao**.\n\n```python\ndef find_room(rooms: list[str], name: str) -> int:\n    \"\"\"Return the index of `name` in `rooms`, or -1 if absent.\n\n    `rooms` is not modified.\n    \"\"\"\n    for i, room in enumerate(rooms):\n        if room == name:\n            return i\n    return -1\n```\n\n| Phần | Ở ví dụ trên |\n|---|---|\n| Input hợp lệ | list chuỗi, một chuỗi cần tìm |\n| Output | **index** (int), hoặc −1 nếu không có |\n| Bảo đảm | không sửa `rooms` |\n| Trường hợp đặc biệt | không có → −1 (có thể chọn `None` hoặc raise lỗi — miễn là ghi rõ) |\n\n## Index khác dữ liệu\n\n- **Index** là **vị trí** trong một container cụ thể, chỉ có nghĩa khi người gọi vẫn dùng **đúng list đó, đúng thứ tự**.\n- Nếu ai đó `sort()` list sau khi nhận index → index trỏ sai phần tử.\n\n```python\nrooms = [\"A1\", \"B2\", \"C3\"]\ni = find_room(rooms, \"C3\")    # 2\nrooms.sort(reverse=True)      # [\"C3\", \"B2\", \"A1\"]\nprint(rooms[i])               # \"A1\"  <- sai! index cũ không còn đúng\n```\n\n## Type hints\n\n```python\ndef two_sum(nums: list[int], target: int) -> list[int]: ...\ndef find(ids: list[int], target: int) -> int | None: ...\n```\n\nType hint không bắt buộc khi chạy, nhưng giúp người đọc và công cụ (mypy, IDE) hiểu hợp đồng.\n\n## Hashability (ôn)\n\nKey dict phải hashable. Muốn dùng cặp (hàng, cột) làm key → tuple `(r, c)`, không phải list `[r, c]`.\n\n## Báo lỗi khi vi phạm hợp đồng\n\n```python\ndef average(values: list[float]) -> float:\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    return sum(values) / len(values)\n```\n\nBáo lỗi **sớm và rõ** tốt hơn trả về giá trị vô nghĩa.\n\n\n## Tóm tắt\n\n1. Hợp đồng: input, output, bảo đảm, trường hợp lỗi.\n2. Index chỉ đúng với đúng list, đúng thứ tự.\n3. Type hints + docstring ghi rõ hợp đồng.\n4. Vi phạm hợp đồng → raise lỗi rõ ràng.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "What should the caller know about a function that returns indices rather than values?",
-   "topics": [
-    "Dictionary keys",
-    "Hashable values",
-    "Function contract"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d03-en",
    "day": 3,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -2462,7 +2311,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Baseline, overfitting và regularization",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -2490,43 +2339,9 @@ export default {
    "focus_vi": "Dùng chênh lệch train/validation để nêu giả thuyết và kiểm tra dữ liệu. Hiểu baseline là mốc so sánh cần có trước mô hình phức tạp; chưa học nhiều loại cross-validation trong buổi này."
   },
   {
-   "id": "d04-se",
-   "day": 4,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Copy và comprehension",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Tên biến là nhãn dán lên đối tượng\n\n```python\na = [1, 2]\nb = a              # b là nhãn thứ hai dán lên CÙNG list\nb.append(3)\nprint(a)           # [1, 2, 3]\nprint(a is b)      # True  -> cùng một đối tượng\nprint(a == b)      # True  -> cùng giá trị\n```\n\n- `is`: cùng **đối tượng**? `==`: cùng **giá trị**?\n- `x is None` là cách đúng để kiểm tra None.\n\n## Tạo bản sao\n\n```python\na = [1, 2, 3]\nc1 = a.copy()      # cách 1\nc2 = a[:]          # cách 2 (slice toàn bộ)\nc3 = list(a)       # cách 3\nc1.append(99)\nprint(a, c1)       # [1, 2, 3] [1, 2, 3, 99]\nprint(a is c1)     # False\n```\n\n## Shallow copy vs deep copy\n\n**Shallow copy** chỉ sao lớp ngoài; các phần tử bên trong (nếu là list) vẫn **dùng chung**:\n\n```python\nimport copy\ngrid = [[0, 0], [0, 0]]\nshallow = grid.copy()\nshallow[0][0] = 9\nprint(grid)        # [[9, 0], [0, 0]]  <- list con bị sửa theo!\n\ngrid = [[0, 0], [0, 0]]\ndeep = copy.deepcopy(grid)\ndeep[0][0] = 9\nprint(grid)        # [[0, 0], [0, 0]]  <- độc lập hoàn toàn\n```\n\nBẫy kinh điển khi tạo lưới:\n\n```python\nbad = [[0] * 3] * 2       # 2 hàng nhưng CÙNG một list con\nbad[0][0] = 1\nprint(bad)                # [[1, 0, 0], [1, 0, 0]]\ngood = [[0] * 3 for _ in range(2)]\ngood[0][0] = 1\nprint(good)               # [[1, 0, 0], [0, 0, 0]]\n```\n\n## List comprehension\n\nCách viết gọn để **tạo list mới** từ list cũ:\n\n```python\nnums = [3, -1, 4, -2]\nsquares = [x * x for x in nums]          # [9, 1, 16, 4]\npositives = [x for x in nums if x > 0]   # [3, 4]\nlabels = [\"âm\" if x < 0 else \"dương\" for x in nums]\nprint(squares, positives, labels)\n```\n\nTương đương vòng `for` + `append`, nhưng gọn hơn; **không** sửa `nums`. Cũng có dict/set comprehension: `{x: x * x for x in nums}`.\n\n\n## Tóm tắt\n\n1. Gán = thêm nhãn, không sao chép.\n2. `is` so đối tượng, `==` so giá trị.\n3. `.copy()`/`[:]` là shallow; `deepcopy` cho cấu trúc lồng.\n4. `[[0]*3]*2` là bẫy; dùng comprehension.\n5. Comprehension tạo list mới, gọn, không sửa input.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "Does assigning a list to a second variable create an independent copy? Explain your expectation.",
-   "topics": [
-    "Assignment và copy",
-    "Shallow copy",
-    "List comprehension"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d04-en",
    "day": 4,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -2692,7 +2507,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Linear, logistic regression và ý nghĩa đầu ra",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -2720,43 +2535,9 @@ export default {
    "focus_vi": "Nói được loại mục tiêu của hai mô hình dù tên đều có regression; hiểu regularization là một cách hạn chế độ phức tạp theo giả định của mô hình."
   },
   {
-   "id": "d05-se",
-   "day": 5,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Class và object",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Class và instance\n\n- **Class** = bản thiết kế: mô tả dữ liệu (thuộc tính) và hành vi (method).\n- **Instance (object)** = một đối tượng cụ thể tạo từ class, có **trạng thái riêng**.\n\n```python\nclass BankAccount:\n    def __init__(self, owner: str, balance: float = 0):\n        self.owner = owner          # thuộc tính của instance\n        self.balance = balance\n\n    def deposit(self, amount: float) -> None:\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        self.balance += amount\n\n    def __repr__(self) -> str:      # cách in đối tượng cho dễ đọc\n        return f\"BankAccount({self.owner!r}, {self.balance})\"\n\nalice = BankAccount(\"Alice\", 100)\nbob = BankAccount(\"Bob\")\nalice.deposit(50)\nprint(alice, bob)    # BankAccount('Alice', 150) BankAccount('Bob', 0)\n```\n\n- `__init__` chạy khi tạo instance, gán trạng thái ban đầu.\n- `self` là **instance đang được gọi**: `alice.deposit(50)` ≈ `BankAccount.deposit(alice, 50)`.\n- Mỗi instance có `balance` riêng: nạp tiền cho Alice không ảnh hưởng Bob.\n\n## Thuộc tính của class vs của instance\n\n```python\nclass Counter:\n    created = 0                 # thuộc tính CLASS: dùng chung cho mọi instance\n\n    def __init__(self):\n        self.value = 0          # thuộc tính INSTANCE: riêng từng đối tượng\n        Counter.created += 1\n\nc1, c2 = Counter(), Counter()\nc1.value += 5\nprint(c1.value, c2.value, Counter.created)   # 5 0 2\n```\n\n**Bẫy:** đặt list làm thuộc tính class (`items = []`) rồi `append` từ các instance → mọi instance dùng chung một list.\n\n## Encapsulation (đóng gói) ở mức cơ bản\n\nĐặt quy tắc vào method (ví dụ không cho nạp số âm) thay vì để code bên ngoài sửa `balance` tùy ý. Quy ước tên bắt đầu bằng `_` nghĩa là \"nội bộ\".\n\n## Dataclass (gọn cho class chủ yếu chứa dữ liệu)\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float\n    y: float\n\np = Point(1, 2)\nprint(p, p == Point(1, 2))   # Point(x=1, y=2) True\n```\n\n\n## Tóm tắt\n\n1. Class = bản thiết kế; instance = đối tượng cụ thể.\n2. `__init__` khởi tạo; `self` là instance hiện tại.\n3. Thuộc tính instance riêng; thuộc tính class dùng chung.\n4. Đặt quy tắc nghiệp vụ trong method.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "What is the difference between a class and an instance? Use a small example.",
-   "topics": [
-    "Class, instance, __init__",
-    "Instance state",
-    "Method"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d05-en",
    "day": 5,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -2924,7 +2705,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Gradient descent, learning rate và training",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -2953,43 +2734,9 @@ export default {
    "focus_vi": "Diễn đạt training như điều chỉnh tham số để giảm loss. Hiểu learning rate quá lớn hoặc quá nhỏ ảnh hưởng việc học; Adam chỉ là tên mở rộng nếu còn giờ."
   },
   {
-   "id": "d06-se",
-   "day": 6,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Đọc traceback và xử lý exception",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Exception là gì?\n\nLỗi xảy ra khi chạy (runtime). Nếu không ai xử lý, chương trình dừng và in **traceback**.\n\n| Exception | Khi nào | Ví dụ |\n|---|---|---|\n| `IndexError` | index ngoài phạm vi | `[1, 2][5]` |\n| `KeyError` | key không có trong dict | `{}[\"a\"]` |\n| `TypeError` | sai kiểu | `\"3\" + 1` |\n| `ValueError` | đúng kiểu, sai giá trị | `int(\"abc\")` |\n| `ZeroDivisionError` | chia cho 0 | `1 / 0` |\n| `AttributeError` | không có thuộc tính | `None.next` |\n\n## Đọc traceback từ dưới lên\n\n```text\nTraceback (most recent call last):\n  File \"report.py\", line 12, in <module>\n    print(average(scores))\n  File \"report.py\", line 4, in average\n    return sum(values) / len(values)\nZeroDivisionError: division by zero\n```\n\n1. **Dòng cuối:** loại lỗi + thông điệp → `ZeroDivisionError: division by zero`.\n2. **Khung cuối cùng:** nơi lỗi xảy ra → `report.py`, dòng 4, hàm `average`.\n3. **Đi ngược lên:** ai gọi với dữ liệu gì → dòng 12 gọi `average(scores)` → `scores` đang **rỗng**.\n4. **Tái hiện** lỗi với đúng input đó, sửa, chạy lại.\n\n## Bắt lỗi có chọn lọc\n\n```python\ndef parse_age(text: str) -> int | None:\n    try:\n        return int(text)\n    except ValueError:              # chỉ bắt lỗi mình hiểu và xử lý được\n        return None\n\nprint(parse_age(\"31\"), parse_age(\"ba mươi\"))   # 31 None\n```\n\n**Tránh:**\n\n```python\ntry:\n    do_everything()\nexcept Exception:\n    pass          # giấu MỌI lỗi, kể cả bug thật -> rất khó debug\n```\n\n## Raise lỗi rõ ràng\n\n```python\ndef withdraw(balance: float, amount: float) -> float:\n    if amount > balance:\n        raise ValueError(f\"insufficient funds: balance={balance}, amount={amount}\")\n    return balance - amount\n```\n\nThông điệp tốt chứa **giá trị gây lỗi**.\n\n## `finally` và `with`\n\n```python\nwith open(\"data.txt\", \"w\") as f:    # tự đóng file kể cả khi có lỗi\n    f.write(\"hello\")\n```\n\n\n## Tóm tắt\n\n1. Biết 6 exception phổ biến.\n2. Traceback: dòng cuối → khung cuối → đi ngược lên → tái hiện.\n3. `except` cụ thể; không `except Exception: pass`.\n4. `raise ValueError(...)` với thông điệp có giá trị.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_errors",
-     "title": "Python — Errors and exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
-    }
-   ],
-   "prompt_en": "When a Python program raises an exception, what would you inspect first?",
-   "topics": [
-    "Traceback",
-    "Exception type",
-    "Raise và bắt lỗi có chọn lọc"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d06-en",
    "day": 6,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -4183,7 +3930,7 @@ export default {
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 25,
    "title_vi": "Token, embedding, pretraining và fine-tuning",
    "rubric": "ai",
    "counts_toward_day": true,
@@ -4212,49 +3959,9 @@ export default {
    "focus_vi": "Nói được dữ liệu văn bản được biểu diễn để mô hình xử lý, và phân biệt thay đổi tham số với cung cấp thêm ngữ cảnh ở lúc dùng. Không coi token luôn bằng một từ."
   },
   {
-   "id": "d10-se",
-   "day": 10,
-   "order": 5,
-   "phase": "se",
-   "slot": "se",
-   "kind": "text",
-   "minutes": 10,
-   "title_vi": "Iterator và generator",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Iterable, iterator, generator\n\n| Khái niệm | Là gì | Ví dụ |\n|---|---|---|\n| **Iterable** | thứ đưa vào `for` được | list, str, dict, file, range |\n| **Iterator** | đối tượng trả phần tử tiếp theo bằng `next()`, **nhớ vị trí** | `iter([1, 2, 3])` |\n| **Generator** | hàm có `yield`, tạo iterator **lười** (lazy) | xem dưới |\n\n```python\nit = iter([10, 20])\nprint(next(it), next(it))   # 10 20\n# next(it)                  # StopIteration: hết phần tử\n```\n\n`for` thực chất gọi `iter()` rồi `next()` liên tục cho tới `StopIteration`.\n\n## Generator với `yield`\n\n```python\ndef count_up_to(n):\n    i = 1\n    while i <= n:\n        yield i        # trả i ra, TẠM DỪNG hàm tại đây\n        i += 1         # lần next() sau chạy tiếp từ đây\n\ngen = count_up_to(3)\nprint(next(gen))       # 1\nprint(list(gen))       # [2, 3]  (tiếp tục từ chỗ đang dừng)\nprint(list(gen))       # []      (generator chỉ dùng được MỘT lần)\n```\n\n## Vì sao hữu ích khi xử lý nhiều bản ghi?\n\nĐọc file log 10 GB:\n\n```python\n# Cách 1: đọc hết vào list -> có thể hết RAM\n# lines = open(\"big.log\").read().splitlines()\n\n# Cách 2: generator, mỗi lúc chỉ giữ 1 dòng\ndef error_lines(path):\n    with open(path) as f:\n        for line in f:                 # file cũng là iterator, đọc từng dòng\n            if \"ERROR\" in line:\n                yield line.rstrip(\"\\n\")\n\n# for line in error_lines(\"big.log\"):\n#     handle(line)\n```\n\n- Bộ nhớ gần như **hằng số** thay vì tỉ lệ kích thước file.\n- Bắt đầu xử lý **ngay**, không chờ đọc xong.\n- Ghép thành **pipeline**: đọc → lọc → biến đổi, mỗi bước một generator.\n\nGenerator expression (giống list comprehension, dùng ngoặc tròn):\n\n```python\ntotal = sum(x * x for x in range(1_000_000))   # không tạo list 1 triệu phần tử\nprint(total)\n```\n\n## Giới hạn\n\n- Chỉ duyệt được **một lần**.\n- **Không** có index, không `len()`.\n- Nếu gọi `list(gen)` thì mất lợi ích bộ nhớ.\n- Không làm code \"nhanh hơn\" ở mọi trường hợp — lợi ích chính là bộ nhớ và tính lười.\n\n\n## Tóm tắt\n\n1. `for` dùng `iter()` + `next()`.\n2. `yield` tạm dừng hàm, trả từng phần tử.\n3. Lợi ích: bộ nhớ, xử lý dần, pipeline.\n4. Giới hạn: một lần, không index.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    },
-    {
-     "key": "python_control",
-     "title": "Python — Control flow and functions",
-     "url": "https://docs.python.org/3/tutorial/controlflow.html"
-    }
-   ],
-   "prompt_en": "Why might a generator be useful when processing many records?",
-   "topics": [
-    "Iterable",
-    "Iterator",
-    "Generator",
-    "Lazy iteration"
-   ],
-   "focus_vi": null
-  },
-  {
    "id": "d10-en",
    "day": 10,
-   "order": 6,
+   "order": 5,
    "phase": "english",
    "slot": "english",
    "kind": "text",
@@ -5236,7 +4943,7 @@ export default {
    "title_vi": "Self-introduction và xác nhận yêu cầu",
    "rubric": "mock_se",
    "counts_toward_day": false,
-   "lesson_vi": "## Trước khi bắt đầu mock (đọc 3–5 phút, chưa tính giờ mock)\n\nBuổi mock mô phỏng phỏng vấn Software Engineer 30 phút bằng tiếng Anh, dùng Python. Đọc kỹ cách làm dưới đây — đây là phần \"lý thuyết phỏng vấn\".\n\n## 1. Cấu trúc 30 phút\n\n| Phút | Phần | Bạn cần làm |\n|---|---|---|\n| 0–3 | Giới thiệu | 60 giây về bản thân, xác nhận dùng Python |\n| 3–7 | Câu Python | trả lời ngắn, có ví dụ |\n| 7–22 | Live coding | làm theo 6 bước bên dưới |\n| 22–26 | Test/debug | tự đưa test, nói bug mỗi test bắt được |\n| 26–30 | Câu SE | test, review, đưa vào production |\n\n## 2. Giới thiệu bản thân — khung 4 câu\n\n> \"Hi, I'm ___. I studied ___ and recently worked on ___, where I ___. I enjoy ___. Today I'll use Python.\"\n\nNgắn gọn, không đọc CV. Kết thúc bằng một câu hỏi xác nhận: *\"Would you like me to talk through my approach before coding?\"*\n\n## 3. Live coding — 6 bước và câu nói mẫu\n\n1. **Nhắc lại đề:** \"So I need to return ___ given ___. Is it correct that ___?\"\n2. **Hỏi làm rõ (clarify):** input rỗng? trùng lặp? số âm? khi hòa thì sao? có được sửa input không?\n   - \"What should I return for an empty list?\"\n   - \"If there's a tie, which one should I return?\"\n3. **Ví dụ nhỏ:** \"Let me walk through a small example: ___ → ___.\"\n4. **Brute force + độ phức tạp:** \"A simple approach is ___, which is O(n²).\"\n5. **Cải tiến:** \"I can use a dictionary to ___, which makes it O(n) time and O(n) space.\"\n6. **Code + nói trong lúc code:** \"First I count ___, then I ___.\"\n\nKhi kẹt: nói ra suy nghĩ thay vì im lặng — *\"I'm considering two options: ___ or ___. The first one is simpler, so I'll start with it.\"*\n\n## 4. Test sau khi code\n\nLiệt kê 4–5 test, mỗi test gắn với một lỗi có thể có:\n\n| Test | Kỳ vọng | Bắt lỗi gì |\n|---|---|---|\n| list rỗng | giá trị đặc biệt (None/0/[]) | crash khi rỗng |\n| 1 phần tử | phần tử đó | biên vòng lặp |\n| có hòa | theo luật đề | sai luật hòa |\n| tất cả khác nhau | … | khởi tạo sai |\n\nCâu mẫu: *\"Let me dry-run my code on ___. After the first loop, the dictionary is ___…\"*\n\n## 5. Câu hỏi Python ngắn — cách trả lời\n\nKhung 3 phần: **định nghĩa ngắn → ví dụ 1 dòng code → hệ quả/lỗi có thể gặp**. Ví dụ với câu \"`is` khác `==` thế nào?\":\n\n> \"`==` compares values, while `is` checks whether two names refer to the same object. For example, two separate lists `[1] == [1]` is True but `[1] is [1]` is False. So I use `is` only for `None` checks.\"\n\nÔn nhanh trước mock: mutable vs immutable (Day 1, Day 4), tham chiếu khi truyền vào hàm (Day 2), class/instance (Day 5), exception (Day 6), generator (Day 10).\n\n## 6. Luật của mock trong ứng dụng\n\n- **Không có gợi ý, lời giải hay đúng/sai** cho tới khi kết thúc. Chỉ được hỏi làm rõ yêu cầu.\n- Nếu cần trợ giúp: chọn *Tiếp tục mock* hoặc *Chuyển sang luyện tập có hướng dẫn* (sẽ được ghi là có hỗ trợ).\n- Bấm **Bắt đầu mock** để tính giờ 30 phút. Hết mock: 30 phút chữa bài dựa trên nhận xét.\n\nKhi sẵn sàng, bấm **\"Đã đọc xong\"**, rồi **Bắt đầu mock**.",
+   "lesson_vi": "## Trước khi bắt đầu mock (đọc 3–5 phút, chưa tính giờ mock)\n\nBuổi mock mô phỏng phỏng vấn Software Engineer 30 phút bằng tiếng Anh, dùng Python. Đọc kỹ cách làm dưới đây — đây là phần \"lý thuyết phỏng vấn\".\n\n## 1. Cấu trúc 30 phút\n\n| Phút | Phần | Bạn cần làm |\n|---|---|---|\n| 0–3 | Giới thiệu | 60 giây về bản thân, xác nhận dùng Python |\n| 3–7 | Câu thiết kế API | nguyên nhân → cách sửa → một trade-off |\n| 7–22 | Live coding | làm theo 6 bước bên dưới |\n| 22–26 | Test/debug | tự đưa test, nói bug mỗi test bắt được |\n| 26–30 | Câu SE | test, review, đưa vào production |\n\n## 2. Giới thiệu bản thân — khung 4 câu\n\n> \"Hi, I'm ___. I studied ___ and recently worked on ___, where I ___. I enjoy ___. Today I'll use Python.\"\n\nNgắn gọn, không đọc CV. Kết thúc bằng một câu hỏi xác nhận: *\"Would you like me to talk through my approach before coding?\"*\n\n## 3. Live coding — 6 bước và câu nói mẫu\n\n1. **Nhắc lại đề:** \"So I need to return ___ given ___. Is it correct that ___?\"\n2. **Hỏi làm rõ (clarify):** input rỗng? trùng lặp? số âm? khi hòa thì sao? có được sửa input không?\n   - \"What should I return for an empty list?\"\n   - \"If there's a tie, which one should I return?\"\n3. **Ví dụ nhỏ:** \"Let me walk through a small example: ___ → ___.\"\n4. **Brute force + độ phức tạp:** \"A simple approach is ___, which is O(n²).\"\n5. **Cải tiến:** \"I can use a dictionary to ___, which makes it O(n) time and O(n) space.\"\n6. **Code + nói trong lúc code:** \"First I count ___, then I ___.\"\n\nKhi kẹt: nói ra suy nghĩ thay vì im lặng — *\"I'm considering two options: ___ or ___. The first one is simpler, so I'll start with it.\"*\n\n## 4. Test sau khi code\n\nLiệt kê 4–5 test, mỗi test gắn với một lỗi có thể có:\n\n| Test | Kỳ vọng | Bắt lỗi gì |\n|---|---|---|\n| list rỗng | giá trị đặc biệt (None/0/[]) | crash khi rỗng |\n| 1 phần tử | phần tử đó | biên vòng lặp |\n| có hòa | theo luật đề | sai luật hòa |\n| tất cả khác nhau | … | khởi tạo sai |\n\nCâu mẫu: *\"Let me dry-run my code on ___. After the first loop, the dictionary is ___…\"*\n\n## 5. Câu hỏi thiết kế ngắn — cách trả lời\n\nKhung 3 phần: **nguyên nhân → cách sửa cụ thể → một trade-off hoặc giới hạn**. Ví dụ với câu \"API trả về danh sách 1 triệu đơn hàng bị chậm, bạn sửa thế nào?\":\n\n> \"Returning everything at once is slow and uses a lot of memory on both sides. I would add pagination, for example `GET /orders?limit=50&cursor=...`, and an index on the column we sort by. Cursor pagination stays fast on deep pages, but the client cannot jump straight to page 100.\"\n\nÔn nhanh trước mock: method, status code và idempotent (Day 11), SQL JOIN và index (Day 12), unit test (Day 8), clean code (Day 7).\n\n## 6. Luật của mock trong ứng dụng\n\n- **Không có gợi ý, lời giải hay đúng/sai** cho tới khi kết thúc. Chỉ được hỏi làm rõ yêu cầu.\n- Nếu cần trợ giúp: chọn *Tiếp tục mock* hoặc *Chuyển sang luyện tập có hướng dẫn* (sẽ được ghi là có hỗ trợ).\n- Bấm **Bắt đầu mock** để tính giờ 30 phút. Hết mock: 30 phút chữa bài dựa trên nhận xét.\n\nKhi sẵn sàng, bấm **\"Đã đọc xong\"**, rồi **Bắt đầu mock**.",
    "lesson_first": true,
    "lesson_ref": null,
    "review_of": [],
@@ -5265,7 +4972,7 @@ export default {
    "slot": "mock",
    "kind": "text",
    "minutes": 4,
-   "title_vi": "Một câu Python",
+   "title_vi": "Một câu thiết kế API",
    "rubric": "mock_se",
    "counts_toward_day": false,
    "lesson_vi": null,
@@ -5279,7 +4986,7 @@ export default {
    "variant_rule_vi": null,
    "readiness_vi": null,
    "sources": [],
-   "prompt_en": "What is the difference between a list and a tuple in Python? What goes wrong with a function defined as `def add_tag(tag, tags=[])`, and how would you fix it?",
+   "prompt_en": "A `POST /orders` endpoint sometimes creates the same order twice: the client times out and retries, but the first request had already succeeded. Why does this happen, and how would you change the API so a retry is safe?",
    "code": null,
    "context_en": null,
    "title_en": null,

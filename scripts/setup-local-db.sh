@@ -17,6 +17,7 @@ if [[ "${UPGRADE_FROM_FIRST_RELEASE:-}" == "1" ]]; then
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211000000_bootcamp_init.sql"
   for f in "$ROOT"/supabase/seed/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211100000_theory_first.sql"
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211200000_remove_python_syntax.sql"
 else
   for f in "$ROOT"/supabase/migrations/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
   for f in "$ROOT"/supabase/seed/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done

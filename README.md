@@ -3,9 +3,10 @@
 Website học cá nhân: mỗi ngày 60 phút, mở thẳng vào bước học chưa xong, **một câu hỏi mỗi lần**, câu hỏi và ô trả lời nằm cạnh nhau. Giao diện và nhận xét bằng tiếng Việt; đề bài, câu hỏi phỏng vấn và phần giải thích của bạn bằng tiếng Anh.
 
 - **Lý thuyết trước, làm bài sau.** Day 1–12 mỗi ngày có 3 bài lý thuyết chi tiết (thuật toán, AI, SE) kèm ví dụ code chạy được và bảng trace từng bước. Câu hỏi của bước chỉ hiện ra sau khi bạn đọc xong và bấm “Đã đọc xong — làm câu hỏi”; bài coding và câu ôn có nút “Xem lại lý thuyết” của ngày đó.
-- Thứ tự mỗi ngày (60 phút): lý thuyết thuật toán + câu kiểm tra (10′) → bài coding (17′) → câu ôn (3′) → AI (15′) → Python/SE (10′) → English (5′). Day 1 làm câu Big O dở dang ngay sau bài lý thuyết.
+- Thứ tự mỗi ngày (60 phút): lý thuyết thuật toán + câu kiểm tra (10′) → bài coding (17′) → câu ôn (3′) → AI (15′) → SE (10′) → English (5′). Day 1 làm câu Big O dở dang ngay sau bài lý thuyết.
+- **Không dạy cú pháp Python.** Day 1–6 và Day 10 không có khối SE (trước đây là bài cú pháp Python); 10′ đó dồn sang AI (25′) và điểm ngày tính trên 85. Khối SE còn lại là kỹ năng kỹ sư: clean code + git (Day 7), unit test (Day 8), inheritance/composition (Day 9), REST/HTTP (Day 11), SQL (Day 12).
 - LeetCode chỉ ở mức Easy → Medium vừa: array, set, hash map, two pointers, stack/queue, binary search, sliding window, linked list, đệ quy/cây cơ bản, sorting + grouping. **Không có graph / BFS / DFS** (Day 11 là Group Anagrams, LeetCode 49).
-- 14 ngày, 90 bước học, 15 bài coding chính + bài biến thể/mở rộng, 2 buổi mock (SE ngày 13, AI ngày 14), mỗi buổi mock có bài hướng dẫn cách làm trước khi bắt đầu.
+- 14 ngày, 83 bước học, 15 bài coding chính + bài biến thể/mở rộng, 2 buổi mock (SE ngày 13, AI ngày 14), mỗi buổi mock có bài hướng dẫn cách làm trước khi bắt đầu.
 - Gợi ý 3 cấp, lời giải chỉ mở sau khi đã nộp và khi bạn bấm “Xem lời giải” (có ghi nhận).
 - AI chấm bài thật qua server (Anthropic). Không có AI thì chạy chế độ tự học, **không bao giờ có điểm giả**.
 - Tiến độ, bản nháp, các lần nộp lưu trong Supabase theo tài khoản, đồng bộ giữa thiết bị.
@@ -44,6 +45,7 @@ Những gì khác với prompt và lý do:
    - `supabase/seed/01_curriculum.sql` (nội dung khóa học)
    - `supabase/seed/02_answer_specs.sql` (gợi ý, lời giải, khóa chấm — chỉ server đọc được)
    - `supabase/migrations/20261211100000_theory_first.sql` (luồng “lý thuyết trước”; chạy **sau** 2 file seed)
+   - `supabase/migrations/20261211200000_remove_python_syntax.sql` (xóa các bước dạy cú pháp Python đã bỏ; chạy **sau** 2 file seed)
 
    Hoặc dùng dòng lệnh: `psql "<connection string của project>" -f <file>` cho từng file theo đúng thứ tự trên.
 4. **Authentication → Sign In / Providers → Email**: bật Email. Nếu chỉ một mình bạn dùng, có thể tắt *Confirm email* để đăng ký xong là vào học ngay; nếu để bật, hãy mở thư xác nhận trước khi đăng nhập. Sau khi tạo tài khoản của bạn, có thể tắt *Allow new users to sign up* để không ai khác đăng ký.
@@ -61,7 +63,7 @@ Những gì khác với prompt và lý do:
 1. Vercel → **Add New → Project** → chọn repo này. Framework: *Other* (đã cấu hình trong `vercel.json`, không cần build tool).
 2. **Settings → Environment Variables**: thêm các biến ở mục 2 và mục 4 (xem `.env.example`).
 3. Deploy. Lệnh build chỉ kiểm tra nội dung đã sinh còn khớp (`npm run vercel-build`), không tải gói nào.
-4. Mở địa chỉ Vercel → tạo tài khoản → ứng dụng mở thẳng vào bài lý thuyết Day 1 “Python cơ bản và Big O”.
+4. Mở địa chỉ Vercel → tạo tài khoản → ứng dụng mở thẳng vào bài lý thuyết Day 1 “Big O và chi phí của thao tác”.
 
 Ứng dụng chỉ dùng một function (`api/index.js`, tối đa 60 giây cho lượt chấm AI). Các tệp trong `public/` là tĩnh; file JSON gốc, lời giải và khóa chấm **không** nằm trong `public/`.
 
@@ -103,7 +105,9 @@ npm run dev            # http://localhost:3000
 
 Sửa nội dung: bài lý thuyết nằm trong `content/lessons/<step-id>.md`, câu hỏi/rubric trong `content/authoring/*.mjs`. Chạy `npm run build:content` và `npm run test:lessons` (chạy mọi ví dụ Python trong bài học, so với output ghi trong comment), rồi chạy lại 2 file seed trên Supabase. Hai file seed an toàn khi chạy lại và giữ nguyên tiến độ đã có.
 
-**Cập nhật một project đã cài bản đầu tiên:** chạy `01_curriculum.sql` → `02_answer_specs.sql` → `migrations/20261211100000_theory_first.sql`. Migration này cũng đưa con trỏ của học viên về bước chưa xong sớm nhất trong ngày hiện tại (thường là bài lý thuyết mới).
+**Cập nhật một project đã cài bản đầu tiên:** chạy `01_curriculum.sql` → `02_answer_specs.sql` → `migrations/20261211100000_theory_first.sql` → `migrations/20261211200000_remove_python_syntax.sql`. Migration theory_first đưa con trỏ của học viên về bước chưa xong sớm nhất trong ngày hiện tại (thường là bài lý thuyết mới).
+
+**Cập nhật project đã có “lý thuyết trước”:** chạy `01_curriculum.sql` → `02_answer_specs.sql` → `migrations/20261211200000_remove_python_syntax.sql`. Migration này xóa 7 bước SE dạy cú pháp Python (`d01-se`…`d06-se`, `d10-se`) cùng bản nháp/bài nộp trên các bước đó, và chuyển học viên đang đứng ở bước đã xóa sang bước chưa xong sớm nhất của cùng ngày. Nếu chưa chạy migration này, ứng dụng vẫn có thể dẫn tới các bước cũ.
 
 ---
 
@@ -111,9 +115,9 @@ Sửa nội dung: bài lý thuyết nằm trong `content/lessons/<step-id>.md`, 
 
 | Lệnh | Nội dung | Kết quả |
 |---|---|---|
-| `npm test` | Nội dung 14 ngày (60 phút/ngày, đúng ngân sách từng phase, không lộ đáp án), lý thuyết đứng trước mỗi khối, không còn graph/BFS/DFS, cách tính điểm, lịch ôn, kiểm tra output AI | 11/11 |
+| `npm test` | Nội dung 14 ngày (60 phút/ngày, đúng ngân sách từng phase, không lộ đáp án), lý thuyết đứng trước mỗi khối, không còn graph/BFS/DFS, không còn bài cú pháp Python, cách tính điểm, lịch ôn, kiểm tra output AI | 12/12 |
 | `npm run test:content-python` | Chạy mọi lời giải mẫu với test tham chiếu bằng Python | 23/23 |
-| `npm run test:lessons` | Chạy 54 ví dụ code trong bài lý thuyết, so với output ghi trong comment | 54/54 |
+| `npm run test:lessons` | Chạy 46 ví dụ code trong bài lý thuyết, so với output ghi trong comment | 46/46 |
 | `TEST_DATABASE_URL=… npm run test:db` | Postgres thật với RLS: người dùng B không đọc/sửa được dữ liệu của A, `answer_specs` bị chặn, nộp bài idempotent, attempt bất biến, gợi ý theo thứ tự, timer không đếm đôi, mock giữ điểm | 9/9 |
 | `TEST_DATABASE_URL=… npm run test:api` | Toàn bộ API: double-submit, chấm đồng thời, timeout/lỗi 500/JSON sai vẫn giữ bài, chấm lại cùng attempt, chèn lệnh vào câu trả lời, mock, cách ly người dùng, xung đột bản nháp, xuất/nhập, chế độ không AI, refresh token | 18/18 |
 | `API_TEST_BACKEND=supabase … npm run test:api` | Cùng bộ test nhưng đi qua adapter Supabase thật (REST Auth + PostgREST RPC) trên một bộ giả lập Supabase dùng Postgres thật | 18/18 |
@@ -136,6 +140,6 @@ Sửa nội dung: bài lý thuyết nằm trong `content/lessons/<step-id>.md`, 
 ## 9. Bắt đầu học hôm nay
 
 1. Mở địa chỉ Vercel của bạn (hoặc `http://localhost:3000`), đăng nhập.
-2. Ứng dụng tự mở bước chưa xong gần nhất — lần đầu là **Day 1 · bài lý thuyết “Python cơ bản và Big O”**.
+2. Ứng dụng tự mở bước chưa xong gần nhất — lần đầu là **Day 1 · bài lý thuyết “Big O và chi phí của thao tác”**.
 3. Bấm **Bắt đầu** trên thanh trên cùng để tính giờ học tích cực. Đọc lý thuyết và tự chạy thử ví dụ, bấm **Đã đọc xong — làm câu hỏi**, trả lời bằng tiếng Anh, **Nộp bài**, đọc nhận xét, rồi **Tiếp tục**. Thanh bước dưới tiêu đề ngày cho biết bạn đang ở đâu trong 6 bước của hôm nay.
 4. Hết buổi: **Kết thúc buổi**. Hôm sau mở lại là đúng chỗ đang dở.

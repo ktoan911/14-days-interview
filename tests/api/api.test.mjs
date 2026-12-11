@@ -257,7 +257,7 @@ test('strict mock: no hints/solutions, grading withheld until the mock ends; cla
   await signUp(c, 'mock@test.local');
   await c.req('POST', '/api/mock/13/start', {});
   assert.equal((await c.req('POST', '/api/steps/d13-m3/hint', { level: 1 })).body.error.code, 'hints_disabled_in_mock');
-  const sub = await c.req('POST', '/api/steps/d13-m2/submit', { submission_id: randomUUID(), answer_text: 'A list is mutable, a tuple is immutable; the default list is shared, which is a correct concern.' });
+  const sub = await c.req('POST', '/api/steps/d13-m2/submit', { submission_id: randomUUID(), answer_text: 'The order may be saved before the timeout and POST is not idempotent; an idempotency key is the correct fix.' });
   assert.equal(sub.body.attempt.mode, 'mock_strict');
   assert.equal(sub.body.attempt.review_status, 'queued_mock');
   assert.equal((await c.req('POST', '/api/steps/d13-m2/solution', {})).body.error.code, 'solution_locked_in_mock');

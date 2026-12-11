@@ -1,6 +1,7 @@
 // Shared by the browser and the server. Pure functions, no DOM, no I/O.
 // Rules: a section score exists only when every criterion of that section was
-// assessed; the daily total exists only when all four sections exist.
+// assessed; the daily total exists only when every section the day has exists.
+// Days without an SE block have three sections and are scored out of 85.
 // Mock totals use the mock rubric; a criterion assessed in several mock steps
 // is the average of its assessed fractions.
 
@@ -21,11 +22,14 @@ export function dailySummary(curriculum, day, latestByStep) {
   const dayInfo = curriculum.days.find((d) => d.day === day);
   if (dayInfo?.mock) return mockSummary(curriculum, day, latestByStep);
   const sections = {};
+  let max = 0;
   for (const sectionId of Object.keys(curriculum.assessment.daily_weights)) {
     const step = steps.find((s) => s.counts_toward_day && s.rubric === sectionId);
-    const latest = step ? latestByStep[step.id] : null;
+    if (!step) continue; // this day has no block for the section
+    const latest = latestByStep[step.id];
     // A variant may carry its own rubric (e.g. a code variant); scores are keyed by criteria ids.
     const rubric = curriculum.rubrics[sectionId];
+    max += rubric.max;
     sections[sectionId] = latest?.scores ? sectionScore(rubric, latest.scores) : null;
   }
   const all = Object.values(sections).every((s) => s !== null);
@@ -33,7 +37,7 @@ export function dailySummary(curriculum, day, latestByStep) {
     kind: 'daily',
     sections,
     total: all ? Object.values(sections).reduce((a, s) => a + s.score, 0) : null,
-    max: 100,
+    max,
   };
 }
 

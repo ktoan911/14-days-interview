@@ -205,7 +205,7 @@ function renderBanner() {
 
 // ---------------------------------------------------------------------------
 // Top bar
-const SLOT_LABEL = { concept: 'Lý thuyết', code: 'Code', ai: 'AI', se: 'Python/SE', english: 'English', review: 'Ôn bài cũ' };
+const SLOT_LABEL = { concept: 'Lý thuyết', code: 'Code', ai: 'AI', se: 'SE', english: 'English', review: 'Ôn bài cũ' };
 function stepShortLabel(st) {
   if (st.id === 'd01-q01') return 'Big O';
   if (st.phase === 'mock') {
@@ -1119,7 +1119,7 @@ function renderScoreSummary(sum) {
   const rows = Object.entries(sum.sections).map(([id, v]) => h('tr', {}, h('th', { scope: 'row' }, S.c.rubrics[id].label_vi), h('td', {}, v ? `${v.score}/${v.max}` : 'Chưa đánh giá')));
   return h('div', {},
     h('div', { class: 'table-wrap', tabindex: '0' }, h('table', {}, h('tbody', {}, rows))),
-    h('p', {}, h('strong', {}, 'Tổng ngày: '), sum.total === null ? 'Chưa đánh giá (cần đủ cả 4 phần được chấm)' : `${sum.total}/100`),
+    h('p', {}, h('strong', {}, 'Tổng ngày: '), sum.total === null ? `Chưa đánh giá (cần chấm đủ cả ${Object.keys(sum.sections).length} phần)` : `${sum.total}/${sum.max}`),
     h('p', { class: 'help' }, 'Điểm chỉ để theo dõi nội bộ, không phải xác suất đỗ phỏng vấn.'));
 }
 

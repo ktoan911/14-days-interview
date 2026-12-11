@@ -65,43 +65,39 @@ List \`result\` lớn dần theo số phần tử, nên bộ nhớ phụ phụ t
         phase: 'algorithms',
         kind: 'text',
         minutes: 7,
-        title_vi: 'Python cơ bản và Big O',
+        title_vi: 'Big O và chi phí của thao tác',
         prompt_en:
-          'Given `prices = {"tea": 3, "cake": 5}`: (1) What does `prices["tea"]` return? (2) What happens when you evaluate `prices["milk"]`? (3) What does `prices.get("milk", 0)` return, and why can that be useful? (4) For a list `nums`, what is the difference between `nums[2]` and `7 in nums`?',
+          'Let `nums` be a list of n numbers and `d` a dict with n keys. Give the time complexity of each operation with a one-line reason: (1) `nums[2]`, (2) `7 in nums`, (3) `7 in d`, (4) two nested loops over `nums` that compare every pair. Then simplify O(3n + n² + 5).',
         rubric: 'formative',
-        lesson_vi: `**Bốn thao tác Python cần có lại phản xạ**
+        lesson_vi: `**Big O trả lời: khi input lớn lên, số bước tăng theo kiểu nào?**
 
-\`\`\`python
-menu = {"tea": 3, "cake": 5}      # dict: key -> value
-total = 0                          # biến khởi tạo trước vòng lặp
-for item in ["tea", "cake", "tea"]:
-    if item in menu:               # kiểm tra key có tồn tại
-        total += menu[item]        # đọc value theo key
-print(total)                       # 11
-\`\`\`
+| Thao tác | Big O | Vì sao |
+|---|---|---|
+| \`nums[i]\` | O(1) | đi thẳng tới vị trí |
+| \`x in nums\` | O(n) | dò từng phần tử |
+| \`x in d\` / \`d[k]\` | O(1) trung bình | hash tới đúng ngăn |
+| hai vòng lồng nhau | O(n²) | n × n cặp |
 
-- **Đọc theo vị trí**: \`items[0]\` lấy phần tử ở index 0 ngay lập tức.
-- **Tìm một giá trị trong list**: \`x in items\` phải đi qua từng phần tử cho đến khi gặp, nên có thể tốn tới n bước.
-- **Dict (hash map)** tổ chức ánh xạ key → value. Tra cứu theo key trung bình là hằng số.
-- Cập nhật value: \`menu["tea"] = 4\` ghi đè; \`menu.get(key, mặc_định)\` đọc mà không gây lỗi khi thiếu key.
-- \`return\` kết thúc hàm và trả kết quả; quên return thì hàm trả về \`None\`.`,
+- Bỏ hằng số, giữ phần lớn nhất: O(2n + n²) → O(n²).
+- Auxiliary space chỉ tính bộ nhớ *thêm*, không tính input.`,
         private: {
           key_points: [
-            'prices["tea"] returns 3.',
-            'prices["milk"] raises a KeyError because the key does not exist.',
-            'prices.get("milk", 0) returns the default 0 without raising; useful when a missing key has a natural default, such as a count of zero.',
-            'nums[2] reads the element at index 2 directly (constant time); 7 in nums searches the values one by one (up to n steps).',
+            'nums[2] is O(1): a list reads a position directly.',
+            '7 in nums is O(n): it compares values one by one and may scan the whole list.',
+            '7 in d is O(1) on average: a dict hashes the key to find its slot (worst case O(n) with many collisions).',
+            'Two nested loops over n elements are O(n²).',
+            'O(3n + n² + 5) simplifies to O(n²): drop constants and keep the fastest-growing term.',
           ],
-          common_mistakes: ['Saying prices["milk"] returns None.', 'Confusing an index with a value.'],
+          common_mistakes: ['Saying 7 in d is O(n) like a list.', 'Confusing reading by index with searching by value.', 'Keeping constants, e.g. answering O(3n + n²).'],
           hints: [
-            'Thử hình dung dict như một bảng tra: có key thì lấy được value; không có key thì Python phản ứng thế nào?',
-            'get(key, default) nhận thêm một giá trị dự phòng. nums[2] dùng vị trí, còn "7 in nums" dùng giá trị.',
-            'Trả lời lần lượt 4 ý: giá trị trả về; tên lỗi; giá trị mặc định và lúc nào có ích; đọc theo index so với tìm theo giá trị (kèm chi phí).',
+            'Với mỗi thao tác, hỏi: nó đi thẳng tới chỗ cần tìm, hay phải dò lần lượt?',
+            'List đọc theo vị trí khác với tìm theo giá trị; dict dùng hash. Hai vòng lồng nhau thì số lần so sánh là bao nhiêu?',
+            'Trả lời lần lượt: O(?) + lý do cho từng thao tác; cuối cùng bỏ hằng số và giữ số hạng tăng nhanh nhất.',
           ],
           solution: {
             answer_en:
-              '(1) It returns 3. (2) It raises a KeyError because "milk" is not a key. (3) It returns 0, the default, without raising an error; this is useful when a missing key has a sensible default, for example a count that starts at zero. (4) nums[2] reads the element at position 2 directly, while 7 in nums checks values one by one until it finds 7, which can take up to n steps.',
-            explanation_vi: 'Phân biệt rõ đọc theo index (vị trí) với tìm theo giá trị; dict.get tránh KeyError.',
+              '(1) nums[2] is O(1) because a list reads a position directly. (2) 7 in nums is O(n) because it checks values one by one and may scan the whole list. (3) 7 in d is O(1) on average because a dict hashes the key to go straight to its slot. (4) Two nested loops compare about n × n pairs, so O(n²). O(3n + n² + 5) simplifies to O(n²): constants are dropped and n² grows fastest.',
+            explanation_vi: 'Phân biệt đọc theo vị trí, dò theo giá trị và tra hash; rút gọn bằng cách bỏ hằng số, giữ số hạng lớn nhất.',
           },
         },
       },
@@ -166,7 +162,7 @@ def positive_sum(values):
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'AI nền tảng: loại bài toán',
         rubric: 'ai',
@@ -202,48 +198,6 @@ def positive_sum(values):
               'I look at what the target means, not just its data type. If the model must output a quantity where distances matter, such as tomorrow\'s solar output in megawatt-hours, it is regression. If it must choose one label from a fixed set, such as "will output exceed 10 MWh: yes or no", it is classification. A label can look numeric, like class IDs 0, 1, 2, and still be a category. The same business problem can be framed either way, so I would ask how the prediction will be used.',
             explanation_vi: 'Tiêu chí là ý nghĩa đầu ra và cách dùng kết quả.',
           },
-        },
-      },
-      {
-        id: 'd01-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Python containers và mutability',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Bốn container cơ bản**
-
-| Loại | Có thứ tự | Sửa được | Trùng lặp | Ví dụ |
-|---|---|---|---|---|
-| list | có | có | có | \`[3, 1, 3]\` |
-| tuple | có | không | có | \`(10.8, 106.6)\` tọa độ |
-| set | không | có | không | \`{"vn", "jp"}\` |
-| dict | theo thứ tự chèn | có | key không trùng | \`{"vn": 84}\` |
-
-- **Mutable** (list, set, dict): sửa tại chỗ được.
-- **Immutable** (int, str, tuple): "sửa" thực chất tạo đối tượng mới.
-- Phần tử của set và key của dict phải **hashable** (thường là immutable): \`{(1, 2)}\` hợp lệ, \`{[1, 2]}\` lỗi TypeError.`,
-        private: {
-          key_points: [
-            'Chooses a set because it stores each ID once and supports average constant-time membership checks.',
-            'Mentions at least one limitation: no order or indexing, elements must be hashable, cannot store counts or extra data per ID.',
-            'Optionally: dict if extra data per user is needed; list + set if order matters.',
-          ],
-          common_mistakes: ['Choosing a list without considering duplicate checks.', 'Claiming a set keeps insertion order.'],
-          hints: [
-            'Yêu cầu chính là "unique". Container nào tự loại bỏ phần tử trùng?',
-            'Nghĩ về chi phí kiểm tra "ID này đã có chưa?" trong list so với cấu trúc dựa trên hash.',
-            'Khung: chọn container → lý do 1 (duy nhất) → lý do 2 (tra cứu nhanh) → một giới hạn (thứ tự, hashable, không lưu thêm dữ liệu).',
-          ],
-          solution: {
-            answer_en:
-              'I would use a set. It keeps each user ID only once, and checking whether an ID is already present takes constant time on average because a set is hash-based. One limitation is that a set has no order or index, so if I need the order in which users appeared, I would keep a list alongside it or use dict keys. The IDs must also be hashable, which is fine for ints or strings.',
-            explanation_vi: 'Set: duy nhất + membership O(1) trung bình; giới hạn: không có thứ tự, cần hashable.',
-          },
-          success_vi_extra: '',
         },
       },
       {
@@ -403,7 +357,7 @@ print(len(seen_cities))         # 3
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Chia dữ liệu và leakage',
         rubric: 'ai',
@@ -436,49 +390,6 @@ print(len(seen_cities))         # 3
             answer_en:
               'The test set should give an unbiased estimate of how the final model performs on new data. If I use it to compare models or tune hyperparameters, I am indirectly fitting my decisions to that data, so its information leaks into training choices and the final score becomes too optimistic. I use a validation set or cross-validation for selection and evaluate on the test set only once at the end.',
             explanation_vi: 'Test dùng để chọn mô hình → thông tin rò rỉ → điểm cuối bị thổi phồng.',
-          },
-        },
-      },
-      {
-        id: 'd02-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Function, scope và tham chiếu',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Tham số nhận cùng đối tượng, không phải bản sao**
-
-\`\`\`python
-def add_bonus(scores):
-    scores.append(100)      # sửa chính list của người gọi
-
-team = [70, 80]
-add_bonus(team)
-print(team)                 # [70, 80, 100]
-\`\`\`
-
-- Biến cục bộ (local scope) chỉ sống trong hàm, nhưng nếu nó trỏ tới một list do người gọi truyền vào thì sửa tại chỗ sẽ ảnh hưởng người gọi.
-- Gán lại \`scores = [1]\` bên trong hàm chỉ đổi tên cục bộ, không đổi list bên ngoài.
-- Cách làm rõ hợp đồng: trả về list mới, hoặc ghi rõ trong tên/docstring rằng hàm sửa input (ví dụ \`sort_in_place\`).`,
-        private: {
-          key_points: [
-            'The caller and the function share the same list object, so in-place changes are visible to the caller (side effect).',
-            'Concrete consequence: later code sees unexpected values, tests become order-dependent, bugs appear far from the cause.',
-            'Remedies: return a new list (copy), document that the function mutates, or name it clearly.',
-          ],
-          common_mistakes: ['Believing Python passes a copy of the list.', 'Not offering a fix.'],
-          hints: [
-            'Khi truyền list vào hàm, hàm nhận bản sao hay cùng một đối tượng?',
-            'Hãy nghĩ về một đoạn code khác vẫn dùng list đó sau khi hàm chạy xong.',
-            'Khung: cơ chế (cùng object) → hậu quả cụ thể → hai cách làm rõ hợp đồng.',
-          ],
-          solution: {
-            answer_en:
-              'In Python the function receives a reference to the same list object, not a copy. If it changes the list in place, for example by appending or sorting, the caller sees those changes. Other code that still uses the list may then work with unexpected data, and the bug can appear far from where it was caused. To avoid this, the function can return a new list instead, or clearly state in its name and docstring that it modifies the input.',
-            explanation_vi: 'Side effect qua tham chiếu; sửa bằng cách trả list mới hoặc ghi rõ hợp đồng.',
           },
         },
       },
@@ -613,7 +524,7 @@ for i, temp in enumerate([30, 28, 31]):
         slot: 'ai',
         phase: 'ai',
         kind: 'text',
-        minutes: 15,
+        minutes: 25,
         from: 'ai',
         title_vi: 'Confusion matrix, precision, recall và F1',
         rubric: 'ai',
@@ -649,41 +560,6 @@ Câu hỏi then chốt: **lỗi nào tốn kém hơn** — báo động nhầm (
             answer_en:
               'I would compare the cost of the two error types. A false negative means a real fault is missed, which could cause equipment damage or a safety incident; a false positive means an unnecessary inspection. If missed faults are much more expensive, as I would assume for safety-critical equipment, I would prioritise recall and accept more false alarms. If inspections are costly or too many alerts make operators ignore them, precision matters more. In practice I would agree on the costs with the operators, tune the decision threshold, and report both metrics.',
             explanation_vi: 'Chọn metric theo chi phí của FN và FP; nêu giả định; điều chỉnh ngưỡng.',
-          },
-        },
-      },
-      {
-        id: 'd03-se',
-        slot: 'se',
-        phase: 'se',
-        kind: 'text',
-        minutes: 10,
-        from: 'se',
-        title_vi: 'Dictionary keys, hashability và function contract',
-        rubric: 'se',
-        counts: true,
-        lesson_vi: `**Hợp đồng của function (contract)** gồm: input hợp lệ, output là gì, điều kiện bảo đảm, và lỗi khi vi phạm.
-
-\`\`\`python
-def find_room(rooms: list[str], name: str) -> int:
-    """Return the index of name in rooms, or -1 if it is absent.
-    rooms is not modified."""
-\`\`\`
-
-- Index là **vị trí** trong một container cụ thể; giá trị là **dữ liệu**. Index chỉ có nghĩa khi người gọi vẫn dùng đúng list đó, theo đúng thứ tự.
-- Key của dict phải **hashable**: int, str, tuple của các giá trị bất biến. List không làm key được.`,
-        private: {
-          key_points: [
-            'Return type and meaning: a list of two indices into the original nums, in any order, referring to different positions.',
-            'Guarantees and preconditions: exactly one valid pair exists; the input is not modified; behaviour if no pair exists.',
-            'Indices are only meaningful for the same list in the same order; the caller must look up values with them.',
-          ],
-          common_mistakes: ['Not distinguishing index from data.', 'Ignoring the "no pair" case.'],
-          hints: ['Người gọi nhận [1, 2] — họ cần biết gì để dùng đúng hai số đó?', 'Nghĩ về: kiểu trả về, thứ tự, điều kiện bảo đảm, trường hợp không có kết quả.', 'Liệt kê: kiểu/ý nghĩa output → index thuộc list nào → precondition → hành vi khi không có cặp.'],
-          solution: {
-            answer_en:
-              'The caller should know that the function returns a list of two different positions in the original list, in either order, not the values themselves. Those indices are only valid for the same list in the same order, so sorting or changing it afterwards breaks them. The contract should also state the precondition that exactly one pair exists, that the input is not modified, and what happens if no pair exists, for example raising a ValueError.',
-            explanation_vi: 'Contract: kiểu, ý nghĩa, precondition, input không đổi, trường hợp lỗi.',
           },
         },
       },

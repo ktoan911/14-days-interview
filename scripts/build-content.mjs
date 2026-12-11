@@ -41,6 +41,10 @@ const lessonFiles = Object.fromEntries(
   readdirSync(LESSON_DIR).filter((f) => f.endsWith('.md')).map((f) => [f.slice(0, -3), readFileSync(join(LESSON_DIR, f), 'utf8').trim()]),
 );
 
+// Learner request (2026-12-11): no Python syntax lessons. These days had a
+// Python-basics SE block; it was removed and its 10 minutes moved to AI (15 → 25).
+const NO_SE_DAYS = new Set([1, 2, 3, 4, 5, 6, 10]);
+
 // New order and minutes inside the 30-minute algorithms block.
 function reorderDay(day, steps) {
   const bySlot = (slot) => steps.filter((x) => x.slot === slot && x.phase === 'algorithms');
@@ -340,7 +344,8 @@ for (const rawSrc of source.days) {
   if (total !== 60) fail(`Day ${src.day}: step minutes total ${total}, expected 60`);
   const byPhase = {};
   for (const s of steps) byPhase[s.phase] = (byPhase[s.phase] || 0) + s.minutes;
-  const expected = isMockDay ? { mock: 30, repair: 30 } : { algorithms: 30, ai: 15, se: 10, english: 5 };
+  const expected = isMockDay ? { mock: 30, repair: 30 } : NO_SE_DAYS.has(src.day) ? { algorithms: 30, ai: 25, english: 5 } : { algorithms: 30, ai: 15, se: 10, english: 5 };
+  if (!isMockDay && NO_SE_DAYS.has(src.day) !== !steps.some((x) => x.phase === 'se')) fail(`Day ${src.day}: SE block ${NO_SE_DAYS.has(src.day) ? 'should be removed' : 'is missing'}`);
   for (const [ph, m] of Object.entries(expected)) {
     if (byPhase[ph] !== m) fail(`Day ${src.day}: phase ${ph} has ${byPhase[ph] || 0} min, expected ${m}`);
   }
@@ -397,7 +402,7 @@ const publicCurriculum = {
   },
   rubrics: RUBRICS,
   source_catalog: source.source_catalog,
-  initial_state: { ...source.initial_state, question_id: publicSteps.find((x) => x.day === 1 && x.order === 1).id, note_vi: 'Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Python + Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời.' },
+  initial_state: { ...source.initial_state, question_id: publicSteps.find((x) => x.day === 1 && x.order === 1).id, note_vi: 'Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời.' },
   days: publicDays,
   steps: publicSteps,
 };
