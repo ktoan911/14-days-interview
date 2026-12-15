@@ -3,6 +3,7 @@ export default {
  "schema_version": 1,
  "curriculum_version": "bootcamp-2026-12-11-v1",
  "rubric_version": "rubric-2026-12-11-v1",
+ "reading_only": true,
  "title": "Lộ trình 14 ngày ôn phỏng vấn AI và Software Engineer",
  "confirmed_context": {
   "learner": "Đã quên nhiều kiến thức nền; LeetCode là phần tự đánh giá yếu nhất.",
@@ -13,58 +14,12 @@ export default {
   "scope": "Chương trình luyện tập được thiết kế riêng, không phải dự đoán đề phỏng vấn thật. Không giả định chuyên ngành, kinh nghiệm hay mức thành thạo chưa được xác nhận."
  },
  "daily_budget_minutes": {
-  "days_1_to_12": {
-   "algorithms_and_python_coding": 30,
-   "ai": 15,
-   "software_engineering": 10,
-   "english_and_checkpoint": 5
+  "reading_days_1_to_14": {
+   "algorithms": 25,
+   "ai": 20,
+   "se": 15
   },
-  "days_13_to_14": {
-   "mock_interview": 30,
-   "feedback_and_repair": 30
-  },
-  "total_hours": 14
- },
- "priorities": {
-  "must_restore": [
-   "Đọc và viết function Python nhỏ; vòng lặp, điều kiện, biến và return.",
-   "List, dict, set; chọn cấu trúc dữ liệu theo yêu cầu; mutable và immutable.",
-   "Phân tích time và auxiliary space complexity với giả định rõ ràng.",
-   "Duyệt mảng, frequency map, set/Contains Duplicate, hash map/Two Sum, two pointers, stack và binary search.",
-   "Viết test cho input rỗng, phần tử lặp, biên chỉ số; tự dry run và sửa lỗi.",
-   "Phân biệt loại bài toán ML; chia dữ liệu và tránh leakage; chọn metric theo lỗi cần giảm.",
-   "Giải thích được lựa chọn và giới hạn của giải pháp bằng tiếng Anh đơn giản."
-  ],
-  "working_intuition": [
-   "Sliding window cố định; recursion và tree traversal cơ bản.",
-   "Linked list và tree ở mức thử một bài nhỏ; graph chỉ khi đủ nền tảng. Không đặt mục tiêu thành thạo mọi pattern trong 14 giờ.",
-   "OOP, unit testing, REST API, SQL và Git ở mức thực hành căn bản.",
-   "Neural network, attention, embedding, RAG và đánh giá AI ở mức giải thích ý tưởng."
-  ],
-  "optional_after_core": [
-   "DP Climbing Stairs, sliding window biến độ dài, Group Anagrams, House Robber, heap và backtracking.",
-   "Chứng minh công thức backpropagation, chi tiết Transformer, system design quy mô lớn.",
-   "Tự cài nhiều thuật toán sorting, Dijkstra, Union Find, Trie hoặc Segment Tree."
-  ]
- },
- "learning_rules": [
-  "Mỗi ngày chỉ có một bài coding chính. Bài LeetCode trong danh mục là bài đối chiếu hoặc bài thay thế, không cộng thêm vào khối lượng bắt buộc.",
-  "Trong 30 phút thuật toán, ưu tiên học lại một ý, tự viết một lời giải, kiểm tra và giải thích; không cố làm nhiều bài để tăng số lượng.",
-  "Trước khi người học thử, không hiện code lời giải, walkthrough trùng bài hoặc đáp án tham khảo. Ví dụ input/output trong đề vẫn được phép.",
-  "Khi kẹt: hỏi người học muốn một gợi ý nhỏ; tăng mức từ câu hỏi định hướng, cấu trúc dữ liệu, rồi các bước. Ghi số gợi ý đã dùng.",
-  "Hết thời gian mà chưa xong thì lưu nháp và điểm kẹt. Không kéo dài buổi; dành lần ôn sau cho bài đó.",
-  "Nếu đến Day 7 vẫn chưa tự viết được vòng lặp và dictionary đơn giản, dùng Day 8 hoặc Day 9 để củng cố. Day 11 chỉ học graph khi đã đủ nền tảng; Day 12 ưu tiên sửa lỗi core, DP không bắt buộc.",
-  "Không quy đổi một lần chạy qua vài test thành đã thành thạo. Kiểm tra thêm khả năng giải thích, sửa input và làm lại sau một khoảng nghỉ.",
-  "Không tự coi thời gian giữa các tin nhắn là thời gian học tích cực. Người học bấm bắt đầu, tạm dừng và kết thúc timer.",
-  "Trong mock nghiêm túc 30 phút, chỉ làm rõ yêu cầu; không đưa gợi ý chiến lược, nhận xét đúng/sai hoặc lời giải trước khi hết giờ. Nếu người học chọn học có hướng dẫn, kết thúc trạng thái mock nghiêm túc và ghi bài là có hỗ trợ."
- ],
- "spaced_retrieval": {
-  "rule": "Ôn sau 1, 3 và 7 ngày học; lịch ôn nằm trong 3 phút đầu của khối Algorithms, không thêm thời gian ngoài 60 phút.",
-  "selection": "Mỗi buổi chọn tối đa hai mục đến hạn, ưu tiên mục từng sai hoặc cần gợi ý; mỗi mục khoảng 45–60 giây. Khi nhiều mục trùng lịch, lùi mục đã vững.",
-  "method": "Một câu giải thích 30–60 giây, một dry run hoặc sửa 3–6 dòng code. Không làm lại nguyên cả ba bài.",
-  "failure": "Nếu vẫn sai, đánh dấu cần ôn và hẹn lại ngày học kế tiếp; chưa tính là nhớ độc lập.",
-  "sample": "Nội dung Day 1 đến hạn ở Day 2, Day 4 và Day 8. Nội dung Day 6 đến hạn ở Day 7, Day 9 và Day 13.",
-  "after_day_14": "Các lịch đến hạn sau Day 14 là gợi ý duy trì nếu còn thời gian trước phỏng vấn, không phải phần bắt buộc thêm vào chương trình 14 giờ."
+  "total_per_day": 60
  },
  "assessment": {
   "states": [
@@ -85,21 +40,12 @@ export default {
     "label_vi": "Tự làm được và giải thích được"
    }
   ],
-  "evidence_to_record": [
-   "Đề và câu trả lời thực tế",
-   "Test đã chạy và kết quả",
-   "Mức gợi ý",
-   "Lỗi chính",
-   "Câu giải thích tiếng Anh",
-   "Ngày cần ôn lại"
-  ],
   "daily_weights": {
    "algorithms": 50,
    "ai": 25,
    "se": 15,
    "english": 10
-  },
-  "partial_rule": "Nếu một phần chưa được hỏi hoặc chưa có câu trả lời, để chưa đánh giá. Không cho 0 hoặc tự bịa điểm tổng. Điểm số chỉ là theo dõi nội bộ, không phải xác suất đỗ phỏng vấn."
+  }
  },
  "rubrics": {
   "algorithms": {
@@ -267,142 +213,44 @@ export default {
    ]
   }
  },
- "source_catalog": {
-  "python_data": {
-   "title": "Python — Data structures",
-   "url": "https://docs.python.org/3/tutorial/datastructures.html"
-  },
-  "python_control": {
-   "title": "Python — Control flow and functions",
-   "url": "https://docs.python.org/3/tutorial/controlflow.html"
-  },
-  "python_classes": {
-   "title": "Python — Classes",
-   "url": "https://docs.python.org/3/tutorial/classes.html"
-  },
-  "python_errors": {
-   "title": "Python — Errors and exceptions",
-   "url": "https://docs.python.org/3/tutorial/errors.html"
-  },
-  "pytest": {
-   "title": "pytest — Get started",
-   "url": "https://docs.pytest.org/en/stable/getting-started.html"
-  },
-  "ml_intro": {
-   "title": "Google — Introduction to ML",
-   "url": "https://developers.google.com/machine-learning/intro-to-ml"
-  },
-  "ml_metrics": {
-   "title": "Google — Classification metrics",
-   "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
-  },
-  "ml_overfit": {
-   "title": "Google — Overfitting",
-   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
-  },
-  "ml_embeddings": {
-   "title": "Google — Embeddings",
-   "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
-  },
-  "ml_gradient": {
-   "title": "Google — Gradient descent",
-   "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
-  },
-  "ml_logistic": {
-   "title": "Google — Logistic regression",
-   "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
-  },
-  "ml_nn": {
-   "title": "Google — Neural network layers",
-   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
-  },
-  "ml_backprop": {
-   "title": "Google — Backpropagation",
-   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
-  },
-  "rag": {
-   "title": "Hugging Face — RAG",
-   "url": "https://huggingface.co/docs/transformers/model_doc/rag"
-  },
-  "http": {
-   "title": "MDN — HTTP methods",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
-  },
-  "sql": {
-   "title": "PostgreSQL — Joins",
-   "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
-  },
-  "git": {
-   "title": "Git — Recording changes",
-   "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
-  }
- },
  "initial_state": {
-  "day": 1,
-  "phase": "algorithms",
   "question_id": "d01-concept",
-  "status": "awaiting_answer",
-  "submitted_attempts": 0,
-  "completed_days": 0,
-  "grades": null,
-  "note_vi": "Theo yêu cầu học lý thuyết trước: Day 1 mở bằng bài lý thuyết Big O; câu Big O đang dở là bước 2, vẫn chưa có câu trả lời."
+  "note_vi": "Day 1 mở bằng bài lý thuyết thuật toán."
  },
  "days": [
   {
    "day": 1,
-   "title": "Big O và cách dùng dictionary",
-   "goal_vi": "Nói được Big O của một hàm nhỏ (n là gì, vì sao) và chi phí các thao tác list/dict. Bắt đầu từ câu Big O đang dở thay vì mở một bài chẩn đoán mới.",
+   "title": "Big O, dictionary và đếm tần suất",
+   "goal_vi": "Hiểu Big O để so sánh hai cách giải; dùng dict để đếm. Nắm nền tảng ML: AI/ML/DL, supervised/unsupervised, regression/classification. Nắm 4 trụ cột OOP.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Big O và chi phí của thao tác",
+     "minutes": 25,
+     "activity": "Big O và đếm bằng dict",
      "step_id": "d01-concept"
     },
     {
-     "minutes": 3,
-     "activity": "Câu Big O đang dở",
-     "step_id": "d01-q01"
-    },
-    {
-     "minutes": 17,
-     "activity": "Bài coding đếm tần suất",
-     "step_id": "d01-code"
-    },
-    {
-     "minutes": 25,
-     "activity": "AI nền tảng: loại bài toán",
+     "minutes": 20,
+     "activity": "AI, ML, DL và các loại bài toán",
      "step_id": "d01-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d01-en"
+     "minutes": 15,
+     "activity": "OOP: class, object và 4 trụ cột",
+     "step_id": "d01-se"
     }
    ],
-   "algorithm_topics": [
-    "n là kích thước input",
-    "Time complexity và auxiliary space",
-    "Đọc theo vị trí và tìm theo giá trị",
-    "Dict tra theo key bằng hash"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
-   "leetcode": null,
-   "review": {
-    "due": [],
-    "retry_days": [
-     2,
-     4,
-     8
-    ],
-    "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
+   "leetcode": {
+    "id": 242,
+    "title": "Valid Anagram",
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "difficulty": "Easy"
    },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
@@ -412,79 +260,51 @@ export default {
     {
      "title": "Google — Introduction to ML",
      "url": "https://developers.google.com/machine-learning/intro-to-ml"
+    },
+    {
+     "title": "Python — Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
     }
    ],
    "step_ids": [
     "d01-concept",
-    "d01-q01",
-    "d01-code",
     "d01-ai",
-    "d01-en"
+    "d01-se"
    ]
   },
   {
    "day": 2,
    "title": "Set và phát hiện phần tử trùng lặp",
-   "goal_vi": "Nhớ lại cách duyệt list và kiểm tra một giá trị đã xuất hiện; chọn set khi không cần lưu số lần xuất hiện.",
+   "goal_vi": "Dùng set để trả lời \"đã gặp chưa?\" trong O(1). Hiểu chia train/validation/test và data leakage. Làm việc với Git.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Set, membership và điều kiện dừng",
+     "minutes": 25,
+     "activity": "Set, membership và dừng sớm",
      "step_id": "d02-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding phát hiện ID trùng",
-     "step_id": "d02-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 1",
-     "step_id": "d02-review"
-    },
-    {
-     "minutes": 25,
-     "activity": "Chia dữ liệu và leakage",
+     "minutes": 20,
+     "activity": "Chia dữ liệu, overfitting và leakage",
      "step_id": "d02-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d02-en"
+     "minutes": 15,
+     "activity": "Git: commit, branch, merge, rebase",
+     "step_id": "d02-se"
     }
    ],
-   "algorithm_topics": [
-    "Set membership",
-    "Duyệt list",
-    "Dừng sớm khi đủ kết luận",
-    "Trường hợp không có kết quả",
-    "Average-case time và auxiliary space"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 217,
     "title": "Contains Duplicate",
     "url": "https://leetcode.com/problems/contains-duplicate/",
-    "use_vi": "Chính là bài coding bắt buộc của ngày; không thêm một bài độc lập."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     1
-    ],
-    "retry_days": [
-     3,
-     5,
-     9
-    ],
-    "exit_ticket_vi": "So sánh việc chỉ cần biết đã gặp với việc phải biết gặp bao nhiêu lần; ghi mức hỗ trợ đã dùng."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
@@ -494,79 +314,59 @@ export default {
     {
      "title": "Google — Overfitting",
      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    {
+     "title": "Git — Recording changes",
+     "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    },
+    {
+     "title": "Git — Branching and merging",
+     "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+    },
+    {
+     "title": "Git — Rebasing",
+     "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
     }
    ],
    "step_ids": [
     "d02-concept",
-    "d02-code",
-    "d02-review",
     "d02-ai",
-    "d02-en"
+    "d02-se"
    ]
   },
   {
    "day": 3,
    "title": "Hash map và Two Sum",
-   "goal_vi": "Dùng dictionary để nối dữ liệu đã gặp với vị trí của nó; xử lý được phần tử lặp và yêu cầu hai index khác nhau.",
+   "goal_vi": "Dùng dict tra \"phần bù\" để giảm O(n²) xuống O(n). Hiểu confusion matrix, precision, recall, F1. Hiểu SOLID.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Dictionary, index và điều kiện một cặp hợp lệ",
+     "minutes": 25,
+     "activity": "Hash map và ý tưởng phần bù",
      "step_id": "d03-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding Two Sum",
-     "step_id": "d03-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 2",
-     "step_id": "d03-review"
-    },
-    {
-     "minutes": 25,
-     "activity": "Confusion matrix, precision, recall và F1",
+     "minutes": 20,
+     "activity": "Confusion matrix, precision, recall, F1",
      "step_id": "d03-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d03-en"
+     "minutes": 15,
+     "activity": "Nguyên lý SOLID",
+     "step_id": "d03-se"
     }
    ],
-   "algorithm_topics": [
-    "Key và value có vai trò khác nhau",
-    "Lookup theo giá trị",
-    "Lưu index",
-    "Brute force và tối ưu",
-    "Time–space trade-off"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 1,
     "title": "Two Sum",
     "url": "https://leetcode.com/problems/two-sum/",
-    "use_vi": "Bài coding chính, ưu tiên cao; không coi là bài mở rộng."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     2
-    ],
-    "retry_days": [
-     4,
-     6,
-     10
-    ],
-    "exit_ticket_vi": "Giữ lại test hai phần tử bằng nhau. Nếu chưa tối ưu được, ghi đúng phần đã làm độc lập và phần cần gợi ý."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
@@ -576,80 +376,51 @@ export default {
     {
      "title": "Google — Classification metrics",
      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+     "title": "Wikipedia — SOLID",
+     "url": "https://en.wikipedia.org/wiki/SOLID"
     }
    ],
    "step_ids": [
     "d03-concept",
-    "d03-code",
-    "d03-review",
     "d03-ai",
-    "d03-en"
+    "d03-se"
    ]
   },
   {
    "day": 4,
    "title": "Two pointers và xử lý chuỗi",
-   "goal_vi": "Biết theo dõi hai vị trí trong một dãy; giải thích điều kiện dừng và tránh lỗi lệch chỉ số.",
+   "goal_vi": "Dùng hai con trỏ từ hai đầu để kiểm tra chuỗi trong O(1) bộ nhớ phụ. Hiểu baseline, overfitting, regularization. Biết các design pattern phổ biến.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Two pointers bằng sơ đồ vị trí",
+     "minutes": 25,
+     "activity": "Two pointers từ hai đầu",
      "step_id": "d04-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding đối xứng",
-     "step_id": "d04-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 3 và Day 1",
-     "step_id": "d04-review"
-    },
-    {
-     "minutes": 25,
+     "minutes": 20,
      "activity": "Baseline, overfitting và regularization",
      "step_id": "d04-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d04-en"
+     "minutes": 15,
+     "activity": "Design pattern phổ biến",
+     "step_id": "d04-se"
     }
    ],
-   "algorithm_topics": [
-    "Two pointers từ hai đầu",
-    "Index hợp lệ",
-    "Loop invariant ở mức câu đơn giản",
-    "Điều kiện dừng",
-    "Không tạo bản sao không cần thiết"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 125,
     "title": "Valid Palindrome",
     "url": "https://leetcode.com/problems/valid-palindrome/",
-    "use_vi": "Mở rộng việc chuẩn hóa ký tự sau khi phiên bản đơn giản đã chạy đúng; không bắt buộc thêm trong giờ."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     3,
-     1
-    ],
-    "retry_days": [
-     5,
-     7,
-     11
-    ],
-    "exit_ticket_vi": "Viết một câu mô tả điều kiện vòng lặp và một lỗi off-by-one cần tránh."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
@@ -659,430 +430,275 @@ export default {
     {
      "title": "Google — Overfitting",
      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    {
+     "title": "Refactoring.Guru — Design patterns",
+     "url": "https://refactoring.guru/design-patterns"
     }
    ],
    "step_ids": [
     "d04-concept",
-    "d04-code",
-    "d04-review",
     "d04-ai",
-    "d04-en"
+    "d04-se"
    ]
   },
   {
    "day": 5,
-   "title": "Stack, queue và kiểm tra chuỗi thao tác",
-   "goal_vi": "Chọn được thứ tự xử lý phù hợp và viết được invariant đơn giản cho dữ liệu đang chờ xử lý.",
+   "title": "Stack, queue và kiểm tra dấu ngoặc",
+   "goal_vi": "Hiểu LIFO/FIFO và khi nào dùng stack. Hiểu linear và logistic regression. Biết điều gì xảy ra khi gõ một URL.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "LIFO, FIFO, list và deque",
+     "minutes": 25,
+     "activity": "Stack, queue và deque",
      "step_id": "d05-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding dấu ngoặc",
-     "step_id": "d05-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 4 và Day 2",
-     "step_id": "d05-review"
-    },
-    {
-     "minutes": 25,
-     "activity": "Linear, logistic regression và ý nghĩa đầu ra",
+     "minutes": 20,
+     "activity": "Linear và logistic regression",
      "step_id": "d05-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d05-en"
+     "minutes": 15,
+     "activity": "Networking: DNS, TCP/UDP, HTTPS",
+     "step_id": "d05-se"
     }
    ],
-   "algorithm_topics": [
-    "Stack LIFO",
-    "Queue FIFO",
-    "Push và pop",
-    "Stack rỗng",
-    "Thứ tự lồng nhau"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 20,
     "title": "Valid Parentheses",
     "url": "https://leetcode.com/problems/valid-parentheses/",
-    "use_vi": "Bài đối chiếu/nộp trực tiếp; không cần học Min Stack trong buổi bắt buộc."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     4,
-     2
-    ],
-    "retry_days": [
-     6,
-     8,
-     12
-    ],
-    "exit_ticket_vi": "Mô tả stack đang giữ thông tin gì; ghi lại một cặp thuật ngữ AI còn lẫn."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+     "title": "Python — collections.deque",
+     "url": "https://docs.python.org/3/library/collections.html#collections.deque"
     },
     {
      "title": "Google — Logistic regression",
      "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    },
+    {
+     "title": "Cloudflare — What is DNS?",
+     "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
     }
    ],
    "step_ids": [
     "d05-concept",
-    "d05-code",
-    "d05-review",
     "d05-ai",
-    "d05-en"
+    "d05-se"
    ]
   },
   {
    "day": 6,
    "title": "Binary search và kiểm soát biên",
-   "goal_vi": "Viết được binary search trên input đã sắp xếp và giải thích vì sao phạm vi tìm kiếm được thu hẹp.",
+   "goal_vi": "Viết binary search đúng biên, giải thích O(log n). Hiểu gradient descent và learning rate. Phân biệt process, thread, concurrency.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Điều kiện áp dụng và khoảng tìm kiếm",
+     "minutes": 25,
+     "activity": "Binary search và điều kiện dừng",
      "step_id": "d06-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding tìm ID",
-     "step_id": "d06-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 5 và Day 3",
-     "step_id": "d06-review"
-    },
-    {
-     "minutes": 25,
-     "activity": "Gradient descent, learning rate và training",
+     "minutes": 20,
+     "activity": "Gradient descent và learning rate",
      "step_id": "d06-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d06-en"
+     "minutes": 15,
+     "activity": "Process, thread và concurrency",
+     "step_id": "d06-se"
     }
    ],
-   "algorithm_topics": [
-    "Input sorted",
-    "Left, right, mid",
-    "Khoảng đóng hoặc nửa mở",
-    "Không bỏ sót đáp án",
-    "O(log n) ở mức giải thích"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 704,
     "title": "Binary Search",
     "url": "https://leetcode.com/problems/binary-search/",
-    "use_vi": "Bài đối chiếu chính. Search Insert Position chỉ là mở rộng sau buổi."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     5,
-     3
-    ],
-    "retry_days": [
-     7,
-     9,
-     13
-    ],
-    "exit_ticket_vi": "Lưu test chỉ có một phần tử và cách nói O(log n) bằng lời."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
-     "title": "Python — Errors and exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
+     "title": "Python — bisect",
+     "url": "https://docs.python.org/3/library/bisect.html"
     },
     {
      "title": "Google — Gradient descent",
      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+    },
+    {
+     "title": "Python — threading",
+     "url": "https://docs.python.org/3/library/threading.html"
+    },
+    {
+     "title": "Python — asyncio",
+     "url": "https://docs.python.org/3/library/asyncio.html"
     }
    ],
    "step_ids": [
     "d06-concept",
-    "d06-code",
-    "d06-review",
     "d06-ai",
-    "d06-en"
+    "d06-se"
    ]
   },
   {
    "day": 7,
-   "title": "Kiểm tra tuần 1 và sửa lỗ hổng",
-   "goal_vi": "Xác định pattern đã tự dùng được và kiến thức còn phụ thuộc gợi ý; ưu tiên sửa một lỗi quan trọng trước tuần 2.",
+   "title": "Duyệt một lần với trạng thái tốt nhất",
+   "goal_vi": "Giữ \"min/max tới hiện tại\" để tìm cặp tốt nhất trong một lần duyệt. Hiểu decision tree, random forest, boosting. Viết code sạch.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Chọn một điểm yếu từ nhật ký",
+     "minutes": 25,
+     "activity": "Một lần duyệt và giá trị tốt nhất tới hiện tại",
      "step_id": "d07-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Một bài coding độc lập",
-     "step_id": "d07-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 6 và Day 4",
-     "step_id": "d07-review"
-    },
-    {
-     "minutes": 15,
-     "activity": "Ôn AI tuần 1",
+     "minutes": 20,
+     "activity": "Decision tree, random forest, boosting",
      "step_id": "d07-ai"
     },
     {
-     "minutes": 10,
+     "minutes": 15,
      "activity": "Clean code và type hints",
      "step_id": "d07-se"
-    },
-    {
-     "minutes": 5,
-     "activity": "English và điều chỉnh tuần 2",
-     "step_id": "d07-en"
     }
    ],
-   "algorithm_topics": [
-    "Nhớ lại pattern không nhìn ghi chú",
-    "Làm lại một bài yếu",
-    "Test độc lập",
-    "Big O",
-    "Giải thích lựa chọn"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 15,
-    "se": 10,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
-    "id": 1,
-    "title": "Two Sum",
-    "url": "https://leetcode.com/problems/two-sum/",
-    "use_vi": "Phương án mặc định để làm lại; thay bằng bài yếu nhất nếu nhật ký chỉ rõ."
+    "id": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     6,
-     4
-    ],
-    "retry_days": [
-     8,
-     10,
-     14
-    ],
-    "exit_ticket_vi": "Ghi hai mục cần ôn và một mục tự làm được. Nếu list/dict/loop còn yếu, dành buổi kế tiếp để sửa trước khi thêm pattern."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+     "title": "Google — Decision forests",
+     "url": "https://developers.google.com/machine-learning/decision-forests"
+    },
+    {
+     "title": "Git — Recording changes",
+     "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
     }
    ],
    "step_ids": [
     "d07-concept",
-    "d07-code",
-    "d07-review",
     "d07-ai",
-    "d07-se",
-    "d07-en"
+    "d07-se"
    ]
   },
   {
    "day": 8,
    "title": "Sliding window cố định",
-   "goal_vi": "Nhận ra công việc bị tính lặp giữa hai đoạn liên tiếp và biết giữ một trạng thái đủ dùng.",
+   "goal_vi": "Cập nhật tổng của cửa sổ thay vì tính lại. Hiểu neuron, forward pass, activation. Viết unit test tốt.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Cửa sổ có kích thước cố định",
+     "minutes": 25,
+     "activity": "Sliding window kích thước cố định",
      "step_id": "d08-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding trung bình đoạn liên tiếp",
-     "step_id": "d08-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 7, 5 và 1",
-     "step_id": "d08-review"
-    },
-    {
-     "minutes": 15,
-     "activity": "Neural network, forward pass và activation",
+     "minutes": 20,
+     "activity": "Neural network, forward pass, activation",
      "step_id": "d08-ai"
     },
     {
-     "minutes": 10,
+     "minutes": 15,
      "activity": "Unit test và edge cases",
      "step_id": "d08-se"
-    },
-    {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d08-en"
     }
    ],
-   "algorithm_topics": [
-    "Contiguous subarray",
-    "Fixed-size window",
-    "Khởi tạo trạng thái",
-    "Di chuyển cửa sổ",
-    "Số âm và giá trị biên"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 15,
-    "se": 10,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 643,
     "title": "Maximum Average Subarray I",
     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
-    "use_vi": "Bài coding chính của ngày; phần thực hành và LeetCode là cùng một mục tiêu."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     7,
-     5,
-     1
-    ],
-    "retry_days": [
-     9,
-     11,
-     15
-    ],
-    "exit_ticket_vi": "Giữ lại một test toàn số âm và một câu giải thích vì sao test đó cần thiết."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
-     "title": "pytest — Get started",
-     "url": "https://docs.pytest.org/en/stable/getting-started.html"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
     },
     {
      "title": "Google — Neural network layers",
      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+    },
+    {
+     "title": "pytest — Get started",
+     "url": "https://docs.pytest.org/en/stable/getting-started.html"
     }
    ],
    "step_ids": [
     "d08-concept",
-    "d08-code",
-    "d08-review",
     "d08-ai",
-    "d08-se",
-    "d08-en"
+    "d08-se"
    ]
   },
   {
    "day": 9,
-   "title": "Linked list và thay đổi tham chiếu",
-   "goal_vi": "Hiểu node nối nhau qua tham chiếu và tự kiểm tra thao tác thay đổi liên kết. Nếu nền tảng chưa ổn, thay bằng một lần làm lại bài core.",
+   "title": "Linked list và đổi tham chiếu",
+   "goal_vi": "Vẽ và đổi con trỏ next mà không làm mất danh sách. Hiểu backpropagation, batch, epoch. Chọn inheritance hay composition.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Node, next và tham chiếu",
+     "minutes": 25,
+     "activity": "Linked list: node, next và tham chiếu",
      "step_id": "d09-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding đảo linked list",
-     "step_id": "d09-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 8, 6 và 2",
-     "step_id": "d09-review"
-    },
-    {
-     "minutes": 15,
-     "activity": "Backpropagation ở mức ý tưởng, batch và epoch",
+     "minutes": 20,
+     "activity": "Backpropagation, batch và epoch",
      "step_id": "d09-ai"
     },
     {
-     "minutes": 10,
+     "minutes": 15,
      "activity": "Inheritance và composition",
      "step_id": "d09-se"
-    },
-    {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d09-en"
     }
    ],
-   "algorithm_topics": [
-    "Node và next",
-    "Head và None",
-    "Thay đổi liên kết",
-    "Giữ tham chiếu cần dùng",
-    "Empty list"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 15,
-    "se": 10,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 206,
     "title": "Reverse Linked List",
     "url": "https://leetcode.com/problems/reverse-linked-list/",
-    "use_vi": "Bài đối chiếu nếu giữ nội dung linked list; bỏ khi cần ôn nền tảng."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     8,
-     6,
-     2
-    ],
-    "retry_days": [
-     10,
-     12,
-     16
-    ],
-    "exit_ticket_vi": "Tự dry run ba node; ghi một lỗi tham chiếu nếu có. Không làm thêm cycle detection trong buổi."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
     {
@@ -1096,268 +712,165 @@ export default {
    ],
    "step_ids": [
     "d09-concept",
-    "d09-code",
-    "d09-review",
     "d09-ai",
-    "d09-se",
-    "d09-en"
+    "d09-se"
    ]
   },
   {
    "day": 10,
    "title": "Recursion và binary tree",
-   "goal_vi": "Tách được base case và bước gọi lại; giải thích được bài toán con và bộ nhớ call stack ở mức cơ bản.",
+   "goal_vi": "Viết đệ quy với base case rõ ràng trên cây nhị phân. Hiểu token, embedding, pretraining, fine-tuning. Thiết kế REST API.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Base case và call stack",
+     "minutes": 25,
+     "activity": "Recursion, call stack và độ sâu cây",
      "step_id": "d10-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding độ sâu cây",
-     "step_id": "d10-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 9, 7 và 3",
-     "step_id": "d10-review"
-    },
-    {
-     "minutes": 25,
-     "activity": "Token, embedding, pretraining và fine-tuning",
+     "minutes": 20,
+     "activity": "Token, embedding, pretraining, fine-tuning",
      "step_id": "d10-ai"
     },
     {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d10-en"
+     "minutes": 15,
+     "activity": "REST và HTTP",
+     "step_id": "d10-se"
     }
    ],
-   "algorithm_topics": [
-    "Base case",
-    "Recursive subproblem",
-    "Binary tree",
-    "Tree height",
-    "Auxiliary call stack"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 25,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 104,
     "title": "Maximum Depth of Binary Tree",
     "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
-    "use_vi": "Bài đối chiếu chính; không bắt buộc Invert Tree hay Validate BST."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     9,
-     7,
-     3
-    ],
-    "retry_days": [
-     11,
-     13,
-     17
-    ],
-    "exit_ticket_vi": "Tự vẽ cây lệch ba node và mô tả lời gọi; chọn hai mục ôn đến hạn."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
-    {
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    },
-    {
-     "title": "Google — Embeddings",
-     "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
-    }
-   ],
-   "step_ids": [
-    "d10-concept",
-    "d10-code",
-    "d10-review",
-    "d10-ai",
-    "d10-en"
-   ]
-  },
-  {
-   "day": 11,
-   "title": "Sắp xếp và gom nhóm bằng dict (Group Anagrams)",
-   "goal_vi": "Dùng sorted với key= và mẫu gom nhóm key → list để giải bài anagram mức easy–medium; giữ input nguyên và giải thích độ phức tạp.",
-   "timing": [
-    {
-     "minutes": 10,
-     "activity": "Sắp xếp và gom nhóm bằng dict",
-     "step_id": "d11-concept"
-    },
-    {
-     "minutes": 17,
-     "activity": "Bài coding gom nhóm anagram",
-     "step_id": "d11-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 10, 8 và 4",
-     "step_id": "d11-review"
-    },
-    {
-     "minutes": 15,
-     "activity": "RAG pipeline, retrieval và generation",
-     "step_id": "d11-ai"
-    },
-    {
-     "minutes": 10,
-     "activity": "REST và HTTP",
-     "step_id": "d11-se"
-    },
-    {
-     "minutes": 5,
-     "activity": "English và checkpoint",
-     "step_id": "d11-en"
-    }
-   ],
-   "algorithm_topics": [
-    "sorted() và .sort()",
-    "key= và lambda",
-    "Anagram: sắp xếp hoặc đếm ký tự",
-    "Gom nhóm bằng dict",
-    "Key phải hashable"
-   ],
-   "phase_budget": {
-    "algorithms": 30,
-    "ai": 15,
-    "se": 10,
-    "english": 5
-   },
-   "leetcode": {
-    "id": 49,
-    "title": "Group Anagrams",
-    "url": "https://leetcode.com/problems/group-anagrams/",
-    "use_vi": "Bài đối chiếu (mức medium). Valid Anagram (242, easy) là bài khởi động nếu còn thời gian."
-   },
-   "review": {
-    "due": [
-     10,
-     8,
-     4
-    ],
-    "retry_days": [
-     12,
-     14,
-     18
-    ],
-    "exit_ticket_vi": "Ghi một ví dụ hai từ là anagram và key chung của chúng; nêu chi phí sắp xếp một từ dài k."
-   },
-   "conditional": null,
-   "mock": null,
-   "mock_rules": null,
-   "scenario_en": null,
-   "sources": [
-    {
-     "title": "Python — Sorting HOW TO",
-     "url": "https://docs.python.org/3/howto/sorting.html"
-    },
     {
      "title": "Python — Data structures",
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     },
     {
+     "title": "Google — Embeddings",
+     "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+    },
+    {
      "title": "MDN — HTTP methods",
      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+    }
+   ],
+   "step_ids": [
+    "d10-concept",
+    "d10-ai",
+    "d10-se"
+   ]
+  },
+  {
+   "day": 11,
+   "title": "Sắp xếp và trộn hai dãy đã sắp xếp",
+   "goal_vi": "Hiểu chi phí sắp xếp và cách trộn hai dãy bằng con trỏ. Hiểu RAG pipeline. Phân biệt authentication và authorization.",
+   "timing": [
+    {
+     "minutes": 25,
+     "activity": "Sorting và merge hai dãy đã sắp xếp",
+     "step_id": "d11-concept"
+    },
+    {
+     "minutes": 20,
+     "activity": "RAG: retrieval và generation",
+     "step_id": "d11-ai"
+    },
+    {
+     "minutes": 15,
+     "activity": "Authentication, authorization và bảo mật web",
+     "step_id": "d11-se"
+    }
+   ],
+   "phase_budget": {
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
+   },
+   "leetcode": {
+    "id": 88,
+    "title": "Merge Sorted Array",
+    "url": "https://leetcode.com/problems/merge-sorted-array/",
+    "difficulty": "Easy"
+   },
+   "mock": null,
+   "scenario_en": null,
+   "sources": [
+    {
+     "title": "Python — Sorting techniques",
+     "url": "https://docs.python.org/3/howto/sorting.html"
     },
     {
      "title": "Hugging Face — RAG",
      "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+    },
+    {
+     "title": "OWASP Top 10",
+     "url": "https://owasp.org/www-project-top-ten/"
+    },
+    {
+     "title": "OAuth 2.0",
+     "url": "https://oauth.net/2/"
     }
    ],
    "step_ids": [
     "d11-concept",
-    "d11-code",
-    "d11-review",
     "d11-ai",
-    "d11-se",
-    "d11-en"
+    "d11-se"
    ]
   },
   {
    "day": 12,
-   "title": "Củng cố trước mock, DP là mở rộng",
-   "goal_vi": "Sửa pattern còn yếu nhất; chỉ khám phá DP cơ bản nếu đã tự làm các bài core và còn ngân sách thời gian.",
+   "title": "Dynamic programming nhập môn",
+   "goal_vi": "Nhận ra bài toán con lặp lại, viết công thức truy hồi và tối ưu bộ nhớ. Đánh giá hệ thống AI/RAG. Viết SQL với JOIN.",
    "timing": [
     {
-     "minutes": 10,
-     "activity": "Chọn pattern yếu nhất và nhắc lại một ý",
+     "minutes": 25,
+     "activity": "Dynamic programming: từ đệ quy đến bảng",
      "step_id": "d12-concept"
     },
     {
-     "minutes": 17,
-     "activity": "Bài coding biến thể độc lập",
-     "step_id": "d12-code"
-    },
-    {
-     "minutes": 3,
-     "activity": "Ôn nhanh nội dung Day 11, 9 và 5",
-     "step_id": "d12-review"
-    },
-    {
-     "minutes": 15,
+     "minutes": 20,
      "activity": "Đánh giá AI/RAG và phân tích lỗi",
      "step_id": "d12-ai"
     },
     {
-     "minutes": 10,
+     "minutes": 15,
      "activity": "SQL cơ bản và JOIN",
      "step_id": "d12-se"
-    },
-    {
-     "minutes": 5,
-     "activity": "English và chuẩn bị mock",
-     "step_id": "d12-en"
     }
    ],
-   "algorithm_topics": [
-    "Pattern retrieval",
-    "Edge cases",
-    "Time–space trade-off",
-    "Giải thích độc lập"
-   ],
    "phase_budget": {
-    "algorithms": 30,
-    "ai": 15,
-    "se": 10,
-    "english": 5
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
    "leetcode": {
     "id": 70,
     "title": "Climbing Stairs",
     "url": "https://leetcode.com/problems/climbing-stairs/",
-    "use_vi": "Hoàn toàn tùy chọn; thay phần coding còn lại nếu core đã vững, không cộng thêm ngoài 60 phút."
+    "difficulty": "Easy"
    },
-   "review": {
-    "due": [
-     11,
-     9,
-     5
-    ],
-    "retry_days": [
-     13,
-     15,
-     19
-    ],
-    "exit_ticket_vi": "Chốt hai ưu tiên mock: một về coding, một về AI. Không mở thêm chủ đề lớn."
-   },
-   "conditional": null,
    "mock": null,
-   "mock_rules": null,
    "scenario_en": null,
    "sources": [
+    {
+     "title": "Python — functools.lru_cache",
+     "url": "https://docs.python.org/3/library/functools.html#functools.lru_cache"
+    },
+    {
+     "title": "Hugging Face — RAG",
+     "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+    },
     {
      "title": "PostgreSQL — Joins",
      "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
@@ -1365,219 +878,124 @@ export default {
    ],
    "step_ids": [
     "d12-concept",
-    "d12-code",
-    "d12-review",
     "d12-ai",
-    "d12-se",
-    "d12-en"
+    "d12-se"
    ]
   },
   {
    "day": 13,
-   "title": "Mock Software Engineer và chữa bài",
-   "goal_vi": "Thử thực hiện một buổi phỏng vấn 30 phút bằng tiếng Anh, sau đó sửa lỗi bằng bằng chứng từ câu trả lời thực tế.",
+   "title": "Queue từ hai stack và amortized O(1)",
+   "goal_vi": "Ghép cấu trúc dữ liệu từ cấu trúc khác và phân tích amortized. Hiểu attention, transformer và cách dùng LLM. Hiểu index, transaction, ACID.",
    "timing": [
     {
-     "minutes": 3,
-     "activity": "Self-introduction và xác nhận yêu cầu",
-     "step_id": "d13-m1"
+     "minutes": 25,
+     "activity": "Queue bằng hai stack và phân tích amortized",
+     "step_id": "d13-concept"
     },
     {
-     "minutes": 4,
-     "activity": "Một câu thiết kế API",
-     "step_id": "d13-m2"
-    },
-    {
-     "minutes": 15,
-     "activity": "Một bài live coding",
-     "step_id": "d13-m3"
-    },
-    {
-     "minutes": 4,
-     "activity": "Testing hoặc debugging của chính bài đó",
-     "step_id": "d13-m4"
-    },
-    {
-     "minutes": 4,
-     "activity": "Một câu software engineering",
-     "step_id": "d13-m5"
-    },
-    {
-     "minutes": 5,
-     "activity": "Nhận xét và chấm theo rubric",
-     "step_id": "d13-r1"
+     "minutes": 20,
+     "activity": "Transformer, attention và LLM",
+     "step_id": "d13-ai"
     },
     {
      "minutes": 15,
-     "activity": "Sửa một lỗi trọng tâm",
-     "step_id": "d13-r2"
-    },
-    {
-     "minutes": 5,
-     "activity": "Thử lại không nhìn lời giải",
-     "step_id": "d13-r3"
-    },
-    {
-     "minutes": 5,
-     "activity": "Checkpoint và lịch ôn",
-     "step_id": "d13-r4"
+     "activity": "Database: index, transaction, ACID",
+     "step_id": "d13-se"
     }
    ],
-   "algorithm_topics": [
-    "Clarify requirements",
-    "Independent coding",
-    "Testing",
-    "Complexity",
-    "Explain choices"
-   ],
    "phase_budget": {
-    "mock": 30,
-    "repair": 30
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
-   "leetcode": null,
-   "review": {
-    "due": [
-     12,
-     10,
-     6
-    ],
-    "retry_days": [
-     14,
-     16,
-     20
-    ],
-    "exit_ticket_vi": "Lưu phần thực sự làm được, hỗ trợ đã dùng, một lỗi cần sửa và bản làm lại. Không đưa nhận định chắc chắn về khả năng đỗ."
+   "leetcode": {
+    "id": 232,
+    "title": "Implement Queue using Stacks",
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "difficulty": "Easy"
    },
-   "conditional": null,
-   "mock": {
-    "rubric": "mock_se",
-    "minutes": 30
-   },
-   "mock_rules": [
-    "Nếu người học đã đọc hoặc làm bài ví dụ này, tạo một bài tương đương khác; không coi đây là đề chưa biết.",
-    "Chỉ chấm các mục có đủ bằng chứng. Phân biệt lỗi syntax nhất thời với lỗ hổng về pattern.",
-    "Mock nghiêm túc không có gợi ý; guided practice là chế độ khác và không được báo cáo như một lần làm độc lập."
-   ],
+   "mock": null,
    "scenario_en": null,
-   "sources": [],
+   "sources": [
+    {
+     "title": "Python — collections.deque",
+     "url": "https://docs.python.org/3/library/collections.html#collections.deque"
+    },
+    {
+     "title": "Attention Is All You Need (paper)",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "title": "PostgreSQL — Indexes",
+     "url": "https://www.postgresql.org/docs/current/indexes.html"
+    },
+    {
+     "title": "PostgreSQL — Transactions",
+     "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+     "title": "Python — sqlite3",
+     "url": "https://docs.python.org/3/library/sqlite3.html"
+    }
+   ],
    "step_ids": [
-    "d13-m1",
-    "d13-m2",
-    "d13-m3",
-    "d13-m4",
-    "d13-m5",
-    "d13-r1",
-    "d13-r2",
-    "d13-r3",
-    "d13-r4"
+    "d13-concept",
+    "d13-ai",
+    "d13-se"
    ]
   },
   {
    "day": 14,
-   "title": "Mock AI Engineer và kế hoạch ôn tiếp",
-   "goal_vi": "Kiểm tra khả năng đặt bài toán AI, lựa chọn đánh giá và phân tích lỗi hệ thống; hoàn tất một danh sách ôn ưu tiên dựa trên hai buổi mock.",
+   "title": "Hai con trỏ cùng chiều và tổng ôn pattern",
+   "goal_vi": "Sửa mảng tại chỗ bằng con trỏ đọc/ghi và nhận diện pattern của cả 14 ngày. Hiểu đưa model ML vào production. Nắm system design cơ bản.",
    "timing": [
     {
-     "minutes": 3,
-     "activity": "Self-introduction và bối cảnh bài toán",
-     "step_id": "d14-m1"
+     "minutes": 25,
+     "activity": "Con trỏ đọc/ghi và bảng nhận diện pattern",
+     "step_id": "d14-concept"
     },
     {
-     "minutes": 8,
-     "activity": "ML nền tảng",
-     "step_id": "d14-m2"
-    },
-    {
-     "minutes": 8,
-     "activity": "Data split, leakage và evaluation",
-     "step_id": "d14-m3"
-    },
-    {
-     "minutes": 6,
-     "activity": "Tình huống LLM/RAG",
-     "step_id": "d14-m4"
-    },
-    {
-     "minutes": 5,
-     "activity": "AI pipeline và triển khai",
-     "step_id": "d14-m5"
-    },
-    {
-     "minutes": 5,
-     "activity": "Nhận xét và chấm theo rubric",
-     "step_id": "d14-r1"
+     "minutes": 20,
+     "activity": "ML trong production: serving, monitoring, drift",
+     "step_id": "d14-ai"
     },
     {
      "minutes": 15,
-     "activity": "Sửa một lỗi tư duy hoặc coding nhỏ",
-     "step_id": "d14-r2"
-    },
-    {
-     "minutes": 5,
-     "activity": "Trả lời lại không nhìn ghi chú",
-     "step_id": "d14-r3"
-    },
-    {
-     "minutes": 5,
-     "activity": "Chốt danh sách cần ôn",
-     "step_id": "d14-r4"
+     "activity": "System design cơ bản",
+     "step_id": "d14-se"
     }
    ],
-   "algorithm_topics": [
-    "Input validation",
-    "Counting",
-    "Division edge cases",
-    "Code clarity"
-   ],
    "phase_budget": {
-    "mock": 30,
-    "repair": 30
+    "algorithms": 25,
+    "ai": 20,
+    "se": 15
    },
-   "leetcode": null,
-   "review": {
-    "due": [
-     13,
-     11,
-     7
-    ],
-    "retry_days": [
-     15,
-     17,
-     21
-    ],
-    "exit_ticket_vi": "Chọn tối đa ba mục cần ôn tiếp, kèm bài luyện cụ thể và bằng chứng từ mock. Nếu còn ngày trước phỏng vấn, quay lại lỗi quan trọng nhất thay vì mở nhiều chủ đề mới."
+   "leetcode": {
+    "id": 283,
+    "title": "Move Zeroes",
+    "url": "https://leetcode.com/problems/move-zeroes/",
+    "difficulty": "Easy"
    },
-   "conditional": null,
-   "mock": {
-    "rubric": "mock_ai",
-    "minutes": 30
-   },
-   "mock_rules": [
-    "Không gắn điểm mock với xác suất trúng tuyển. Với câu hỏi đã đọc trước, thay một tình huống tương đương.",
-    "Không dùng thêm bài coding nếu cần trọn 15 phút để sửa một lỗ hổng AI lớn.",
-    "Trong 30 phút mock chỉ làm rõ câu hỏi, không phản hồi đúng/sai hoặc cung cấp đáp án. Người học có thể chuyển sang guided practice nhưng phải đánh dấu có hỗ trợ."
-   ],
-   "scenario_en": "Scenario for this mock: a city bike-sharing company wants to predict how many bikes will be rented at each station tomorrow, using two years of hourly rental records, weather data and a calendar of holidays and events. The company also runs an internal assistant that answers mechanics' questions from maintenance manuals using retrieval-augmented generation (RAG).",
+   "mock": null,
+   "scenario_en": null,
    "sources": [
     {
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
     },
     {
-     "title": "Hugging Face — RAG",
-     "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+     "title": "Google Cloud — MLOps",
+     "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+    },
+    {
+     "title": "The System Design Primer",
+     "url": "https://github.com/donnemartin/system-design-primer"
     }
    ],
    "step_ids": [
-    "d14-m1",
-    "d14-m2",
-    "d14-m3",
-    "d14-m4",
-    "d14-m5",
-    "d14-r1",
-    "d14-r2",
-    "d14-r3",
-    "d14-r4"
+    "d14-concept",
+    "d14-ai",
+    "d14-se"
    ]
   }
  ],
@@ -1589,187 +1007,85 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Big O và chi phí của thao tác",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Big O và đếm bằng dict",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **Big O** để nói được code chạy nhanh hay chậm, và biết chi phí của các thao tác hay dùng trên list và dict. Đây là nền cho mọi bài LeetCode về sau.\n\n## 1. Big O là gì?\n\nBig O trả lời: **khi input lớn lên n lần, số bước tăng theo kiểu nào?** Ta không đếm giây, mà đếm \"số bước cơ bản\" theo **n** (kích thước input, ví dụ số phần tử của list).\n\n| Big O | Tên gọi | Ví dụ | n = 1.000 thì khoảng |\n|---|---|---|---|\n| O(1) | hằng số | `nums[0]`, `d[\"apple\"]` | 1 bước |\n| O(log n) | logarit | binary search (Day 6) | 10 bước |\n| O(n) | tuyến tính | một vòng `for` qua list | 1.000 bước |\n| O(n log n) | | sắp xếp `sorted()` | 10.000 bước |\n| O(n²) | bình phương | hai vòng `for` lồng nhau | 1.000.000 bước |\n\n## 2. Chi phí của các thao tác hay dùng\n\n| Thao tác | Big O | Vì sao |\n|---|---|---|\n| `nums[i]` — đọc theo vị trí | O(1) | list đi thẳng tới ô thứ i |\n| `x in nums` — tìm theo giá trị | O(n) | phải so sánh từng phần tử, có thể tới cuối list |\n| `nums.append(x)` | O(1) trung bình | thêm vào cuối |\n| `x in d`, `d[k]`, `d[k] = v` | O(1) trung bình | dict tính hash của key rồi đi thẳng tới \"ngăn\" chứa nó |\n| `x in s` với set `s` | O(1) trung bình | cũng dựa trên hash (Day 2) |\n| `sorted(nums)` | O(n log n) | thuật toán sắp xếp |\n\nGhi nhớ: **đọc theo vị trí** (`nums[3]`) khác hẳn **tìm theo giá trị** (`3 in nums`). Dict và set nhanh vì dùng hash, nên khi cần hỏi \"đã có chưa?\" nhiều lần, chuyển sang dict/set thường biến O(n²) thành O(n).\n\n## 3. Ví dụ đếm từng bước\n\n```python\ndef has_negative(values):\n    for v in values:      # chạy tối đa n lần\n        if v < 0:         # mỗi lần: 1 phép so sánh\n            return True\n    return False\n\nprint(has_negative([3, 1, -2]))   # True\n```\n\nTrường hợp xấu nhất (không có số âm) vòng lặp chạy đủ n lần, mỗi lần làm việc hằng số → **O(n)**.\n\n```python\ndef count_equal_pairs(values):\n    count = 0\n    for i in range(len(values)):            # n lần\n        for j in range(i + 1, len(values)): # mỗi i chạy tới n lần\n            if values[i] == values[j]:\n                count += 1\n    return count\n\nprint(count_equal_pairs([1, 2, 1, 1]))   # 3\n```\n\nHai vòng lồng nhau → khoảng n × n / 2 lần so sánh → bỏ hằng số → **O(n²)**.\n\n### Cùng một bài, hai chi phí\n\nKiểm tra từng phần tử của `items` có nằm trong `allowed` không:\n\n```python\ndef all_allowed_slow(items, allowed_list):\n    for x in items:                 # n lần\n        if x not in allowed_list:   # mỗi lần dò list: tới m bước\n            return False\n    return True                     # O(n × m)\n\ndef all_allowed_fast(items, allowed_list):\n    allowed = set(allowed_list)     # O(m) một lần\n    for x in items:                 # n lần\n        if x not in allowed:        # O(1) trung bình\n            return False\n    return True                     # O(n + m)\n\nprint(all_allowed_fast([\"a\", \"b\"], [\"a\", \"b\", \"c\"]))   # True\n```\n\nĐổi cấu trúc dữ liệu, không đổi logic, mà chi phí giảm từ nhân thành cộng.\n\n## 4. Quy tắc rút gọn\n\n- Bỏ hằng số: O(2n) → O(n); O(n/2) → O(n).\n- Giữ phần lớn nhất: O(n² + n) → O(n²).\n- Các bước nối tiếp thì **cộng**; lồng nhau thì **nhân**.\n- Hai input khác nhau thì giữ hai biến: O(n + m), không gộp thành O(n).\n\n## 5. Bộ nhớ (space) và auxiliary space\n\n- **Auxiliary space** = bộ nhớ **thêm** mà hàm tạo ra, **không tính input**.\n- Vài biến đơn lẻ (`count`, `i`, `v`) → **O(1)**.\n- Tạo list/dict/set mới lớn dần theo input → **O(n)**.\n\n```python\ndef doubled(values):\n    result = []            # list mới, dài bằng input\n    for v in values:\n        result.append(v * 2)\n    return result          # time O(n), auxiliary space O(n)\n\nprint(doubled([1, 2, 3]))   # [2, 4, 6]\n```\n\n`all_allowed_fast` ở trên đổi thời gian lấy bộ nhớ: nhanh hơn nhưng tốn thêm O(m) cho set.\n\n## 6. Cách nói trong phỏng vấn\n\n> \"Let n be the length of the list. The loop runs n times and does constant work each time, so the time complexity is O(n). I only use a few variables, so the auxiliary space is O(1).\"\n\nLuôn nói **n là gì** và **vì sao**. Giả định chuẩn trong phỏng vấn: phép cộng/so sánh số nguyên tốn thời gian hằng số.\n\n## Lỗi hay gặp\n\n- Nói `x in d` là O(n) như list — dict tra theo key trung bình O(1).\n- Nhầm đọc theo index với tìm theo giá trị (`nums[3]` khác `3 in nums`).\n- Giữ hằng số trong kết quả (O(3n + n²)) thay vì rút gọn (O(n²)).\n- Tính cả input vào auxiliary space.\n- Nói \"O(1) vì code ngắn\" — độ dài code không quyết định Big O, số lần lặp mới quyết định.\n\n## Tóm tắt\n\n1. List đọc theo index O(1), tìm theo giá trị O(n).\n2. Dict/set tra theo key trung bình O(1) nhờ hash.\n3. Một vòng lặp qua n phần tử: O(n); hai vòng lồng: O(n²); nối tiếp thì cộng, lồng nhau thì nhân.\n4. Bỏ hằng số, giữ số hạng tăng nhanh nhất.\n5. Auxiliary space chỉ tính phần bộ nhớ thêm.\n\nBấm **\"Đã đọc xong\"** để làm câu kiểm tra ngắn, sau đó là câu Big O.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **Big O** để nói được một đoạn code chạy nhanh hay chậm khi input lớn dần, nắm chi phí của các thao tác hay dùng trên list, dict, set trong Python, và học kỹ thuật **đếm bằng dict** (frequency map). Cuối bài ta mổ xẻ bài LeetCode Easy **242. Valid Anagram**: so sánh lời giải sắp xếp O(n log n) với lời giải đếm O(n), và giải thích vì sao cách đếm là đúng.\n\n## 1. Big O đo cái gì?\n\nBig O trả lời một câu hỏi: **khi input lớn lên, số bước mà thuật toán phải làm tăng theo kiểu nào?** Ta không đo bằng giây (giây phụ thuộc máy, ngôn ngữ, lúc máy bận hay rảnh), mà đếm **số bước cơ bản** (một phép so sánh, một phép cộng, một lần đọc `nums[i]`...) theo **n** — kích thước input, ví dụ số phần tử của list hoặc độ dài chuỗi.\n\nKhi phân tích, ta thường nói về **worst case**: input khiến code làm nhiều việc nhất. Ví dụ hàm tìm số âm đầu tiên: nếu số âm nằm ngay đầu list thì dừng sau 1 bước, nhưng nếu không có số âm nào thì phải duyệt hết n phần tử → ta nói **O(n)**.\n\n```python\ndef has_negative(values):\n    for v in values:      # chạy tối đa n lần\n        if v < 0:         # mỗi lần: 1 phép so sánh\n            return True\n    return False\n\nprint(has_negative([3, 1, -2]))   # True\nprint(has_negative([4, 5, 6]))    # False\n```\n\n### Vì sao bỏ hằng số?\n\nBig O mô tả **hình dạng của đường tăng**, không phải con số chính xác. Một hàm làm 2n bước và một hàm làm n bước đều có tính chất: n tăng gấp đôi thì thời gian tăng gấp đôi. Hằng số 2 phụ thuộc chi tiết cài đặt và máy, còn \"kiểu tăng\" thì không. Ngược lại, n² và n khác nhau về bản chất: với n = 1.000.000, không hằng số hợp lý nào cứu được n².\n\nQuy tắc rút gọn:\n\n- Bỏ hằng số: O(2n) → O(n); O(n/2) → O(n); O(500) → O(1).\n- Giữ số hạng tăng nhanh nhất: O(n² + n) → O(n²).\n- Các bước **nối tiếp** thì **cộng**; các vòng **lồng nhau** thì **nhân**.\n- Hai input độc lập thì giữ hai biến: O(n + m), không gộp thành O(n).\n\n## 2. Bảng các độ phức tạp thường gặp\n\n| Big O | Tên gọi | Ví dụ | n = 1.000 thì khoảng |\n|---|---|---|---|\n| O(1) | hằng số | `nums[0]`, `d[\"apple\"]` | 1 bước |\n| O(log n) | logarit | binary search (Day 6) | 10 bước |\n| O(n) | tuyến tính | một vòng `for` qua list | 1.000 bước |\n| O(n log n) | n log n | `sorted(nums)` | 10.000 bước |\n| O(n²) | bình phương | hai vòng `for` lồng nhau | 1.000.000 bước |\n| O(2ⁿ) | hàm mũ | thử mọi tập con | không chạy nổi |\n\nMẹo khi đọc ràng buộc trên LeetCode: Python làm được khoảng 10⁷ bước đơn giản mỗi giây. Nếu n ≤ 10⁴ thì O(n²) thường còn chạy kịp; nếu n ≤ 10⁵ trở lên thì gần như bắt buộc O(n) hoặc O(n log n).\n\n## 3. Time và auxiliary space\n\n- **Time complexity**: số bước tăng theo n thế nào.\n- **Auxiliary space**: bộ nhớ **thêm** mà hàm tạo ra, **không tính input**. Vài biến đơn lẻ (`count`, `i`) → O(1). Tạo list/dict/set lớn dần theo input → O(n).\n\n```python\ndef doubled(values):\n    result = []            # list mới, dài bằng input\n    for v in values:\n        result.append(v * 2)\n    return result          # time O(n), auxiliary space O(n)\n\nprint(doubled([1, 2, 3]))   # [2, 4, 6]\n```\n\nRất nhiều lần tối ưu trong phỏng vấn là **đổi bộ nhớ lấy thời gian**: tốn thêm O(n) cho một dict/set để giảm thời gian từ O(n²) xuống O(n).\n\n## 4. Chi phí thao tác trên list, dict, set trong Python\n\n| Thao tác | Big O | Vì sao |\n|---|---|---|\n| `nums[i]`, `len(nums)` | O(1) | list biết vị trí ô thứ i và lưu sẵn độ dài |\n| `nums.append(x)`, `nums.pop()` | O(1) trung bình | thêm/bớt ở **cuối** |\n| `nums.insert(0, x)`, `nums.pop(0)` | O(n) | phải dời mọi phần tử phía sau |\n| `x in nums`, `nums.index(x)`, `nums.count(x)` | O(n) | so từng phần tử |\n| `nums[a:b]` (slicing) | O(b − a) | tạo list mới |\n| `sorted(nums)`, `nums.sort()` | O(n log n) | thuật toán sắp xếp |\n| `d[k]`, `d[k] = v`, `k in d`, `d.get(k)` | O(1) trung bình | dict dùng hash để đi thẳng tới key |\n| `s.add(x)`, `x in s` (set) | O(1) trung bình | cũng dựa trên hash (Day 2) |\n| `s1 == s2` (hai chuỗi) | O(n) | so từng ký tự |\n\nGhi nhớ: **đọc theo vị trí** (`nums[3]`) khác hẳn **tìm theo giá trị** (`3 in nums`). Một `x in nums` nằm trong vòng lặp là một vòng lặp ẩn → O(n²).\n\n## 5. Đếm bằng dict (frequency map)\n\nRất nhiều bài chỉ cần biết **mỗi giá trị xuất hiện bao nhiêu lần**. Dict `giá trị → số lần` làm việc này trong một lượt duyệt:\n\n```python\ndef count_chars(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1   # chưa có thì coi như 0\n    return counts\n\nprint(count_chars(\"banana\"))   # {'b': 1, 'a': 3, 'n': 2}\n```\n\nChạy từng bước với `\"banana\"`:\n\n| ch | counts.get(ch, 0) | counts sau bước này |\n|---|---|---|\n| b | 0 | {b: 1} |\n| a | 0 | {b: 1, a: 1} |\n| n | 0 | {b: 1, a: 1, n: 1} |\n| a | 1 | {b: 1, a: 2, n: 1} |\n| n | 1 | {b: 1, a: 2, n: 2} |\n| a | 2 | {b: 1, a: 3, n: 2} |\n\nMỗi ký tự: một lần `get` + một lần gán, đều O(1) trung bình → **O(n) time**. Dict chứa tối đa k key (k = số giá trị khác nhau) → **O(k) space**.\n\nHai điều hữu ích: so sánh hai dict bằng `==` **không quan tâm thứ tự key**, và thư viện chuẩn có sẵn `collections.Counter` làm đúng việc đếm này.\n\n```python\nfrom collections import Counter\n\nprint({\"a\": 1, \"b\": 2} == {\"b\": 2, \"a\": 1})   # True\nprint(Counter(\"banana\")[\"a\"])                 # 3\nprint(Counter(\"listen\") == Counter(\"silent\")) # True\n```\n\n## Ví dụ LeetCode: 242. Valid Anagram (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/valid-anagram/)\n\n### Đề bài nói gì\n\nCho hai chuỗi `s` và `t`. Trả về `True` nếu `t` là **anagram** của `s`, tức là `t` dùng **đúng các ký tự của `s`, mỗi ký tự đúng số lần**, chỉ khác thứ tự. Ngược lại trả về `False`. Ràng buộc quan trọng: độ dài tới 5 × 10⁴, chỉ gồm chữ cái thường a–z.\n\n- `s = \"anagram\"`, `t = \"nagaram\"` → `True` (cả hai đều có a×3, n×1, g×1, r×1, m×1).\n- `s = \"rat\"`, `t = \"car\"` → `False` (`t` có `c`, không có `t`).\n\n### Nhận diện pattern\n\n- \"Cùng ký tự, **cùng số lần**\" → câu hỏi về **tần suất** → frequency map.\n- \"Thứ tự không quan trọng\" → hoặc đưa cả hai về cùng một thứ tự (sắp xếp), hoặc bỏ hẳn thứ tự đi bằng cách chỉ giữ **số lần đếm**.\n- n tới 5 × 10⁴ → O(n²) là quá chậm, cần O(n log n) hoặc O(n).\n\n### Cách 1: brute force\n\n**Ngây thơ nhất:** với mỗi ký tự của `s`, tìm và xóa một ký tự giống nó trong list các ký tự của `t`. Mỗi lần tìm/xóa trong list là O(n) → tổng **O(n²)**.\n\n**Cách đơn giản, đủ tốt:** hai chuỗi là anagram khi và chỉ khi **sắp xếp xong thì giống nhau** — sắp xếp xóa đi thông tin thứ tự, chỉ còn lại \"có những ký tự nào, mỗi loại bao nhiêu\".\n\n```python\ndef is_anagram_sort(s, t):\n    return sorted(s) == sorted(t)\n\nprint(sorted(\"rat\"))                          # ['a', 'r', 't']\nprint(is_anagram_sort(\"anagram\", \"nagaram\"))  # True\nprint(is_anagram_sort(\"rat\", \"car\"))          # False\n```\n\nTime **O(n log n)** vì sắp xếp, space **O(n)** vì `sorted` tạo list mới. Đúng và gọn, nhưng ta đang làm thừa việc: sắp xếp tạo ra cả một thứ tự hoàn chỉnh, trong khi ta chỉ cần **số lần** của mỗi ký tự.\n\n### Cách 2: lời giải tối ưu\n\nĐếm ký tự của `s`, rồi mỗi ký tự của `t` \"tiêu\" đi một đơn vị. Nếu `t` cần một ký tự mà `s` đã hết (hoặc không có) → không phải anagram.\n\n```python\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n        counts = {}\n        for ch in s:\n            counts[ch] = counts.get(ch, 0) + 1\n        for ch in t:\n            if counts.get(ch, 0) == 0:   # t cần ch nhưng s không còn\n                return False\n            counts[ch] -= 1\n        return True\n\nsol = Solution()\nprint(sol.isAnagram(\"anagram\", \"nagaram\"))   # True\nprint(sol.isAnagram(\"rat\", \"car\"))           # False\nprint(sol.isAnagram(\"aab\", \"abb\"))           # False\nprint(sol.isAnagram(\"\", \"\"))                 # True\nprint(sol.isAnagram(\"ab\", \"a\"))              # False\n```\n\n### Vì sao lời giải đúng\n\nÝ chính: `counts[ch]` luôn bằng **số ký tự `ch` của `s` chưa được ghép cặp** với ký tự nào của `t`.\n\n- Mỗi ký tự của `t` được ghép với **một ký tự riêng** của `s` (vì ta trừ 1 mỗi lần ghép). Nếu có lúc `counts[ch]` đã là 0 mà `t` còn cần `ch`, thì `t` có nhiều `ch` hơn `s` → chắc chắn `False`.\n- Nếu duyệt hết `t` mà không bị dừng: đã ghép được len(t) cặp, mỗi cặp dùng một ký tự khác nhau của `s`. Vì đã kiểm tra `len(s) == len(t)`, **mọi** ký tự của `s` đều đã được dùng → mọi count về 0 → hai chuỗi có cùng tần suất → `True`.\n\nChính bước kiểm tra độ dài làm cho lập luận thứ hai đúng. Bỏ nó đi thì `\"ab\"` và `\"a\"` sẽ trả `True` sai.\n\nChạy từng bước với `s = \"rat\"`, `t = \"tar\"`. Sau vòng đếm, `counts = {r: 1, a: 1, t: 1}`.\n\n| ch của t | counts.get(ch, 0) | hành động | counts sau bước |\n|---|---|---|---|\n| t | 1 | trừ 1 | {r: 1, a: 1, t: 0} |\n| a | 1 | trừ 1 | {r: 1, a: 0, t: 0} |\n| r | 1 | trừ 1 | {r: 0, a: 0, t: 0} |\n| (hết) | — | return True | mọi count = 0 |\n\nVới `t = \"car\"`: ký tự đầu là `c`, `counts.get(\"c\", 0) == 0` → `False` ngay. Chuỗi rỗng: hai vòng không chạy → `True` (hai chuỗi rỗng là anagram của nhau).\n\n### Độ phức tạp\n\n- **Time O(n)**: hai vòng lặp, mỗi vòng n bước, mỗi bước O(1) trung bình.\n- **Space O(k)**: dict chứa k ký tự khác nhau. Với chữ thường a–z thì k ≤ 26 → có thể nói **O(1)**. Nếu đề mở rộng sang Unicode (follow-up của bài), dict vẫn dùng được nguyên vẹn, còn mảng 26 ô thì không.\n\n### Lỗi hay gặp\n\n- So sánh `set(s) == set(t)`: set bỏ mất số lần → `\"aab\"` và `\"abb\"` bị coi là anagram.\n- Quên kiểm tra độ dài trong cách \"tiêu\" count.\n- Viết `counts[ch] -= 1` khi `ch` chưa có trong dict → `KeyError`.\n- Dùng `s.count(ch)` cho từng ký tự → mỗi lần O(n), tổng O(n²).\n\n### Nói thế nào khi phỏng vấn\n\n> \"Two strings are anagrams if every character appears the same number of times in both. A simple solution is to sort both strings and compare, which is O(n log n). I can do better by counting characters of s in a hash map, then decrementing for each character of t and returning false if a count would go below zero. Because I first check that the lengths are equal, finishing the second loop means every count is exactly zero. This is O(n) time, and O(1) extra space since there are at most 26 lowercase letters.\"\n\n## Tóm tắt\n\n1. Big O mô tả số bước tăng theo n thế nào; thường nói về worst case.\n2. Bỏ hằng số, giữ số hạng lớn nhất; nối tiếp thì cộng, lồng nhau thì nhân.\n3. List: đọc theo index O(1), tìm theo giá trị O(n); dict/set: tra theo key O(1) trung bình.\n4. Frequency map `counts[x] = counts.get(x, 0) + 1` đếm mọi thứ trong O(n).\n5. Valid Anagram: sắp xếp O(n log n), đếm bằng dict O(n); kiểm tra độ dài + không count nào âm ⇒ cùng tần suất.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
+   "leetcode": {
+    "id": 242,
+    "title": "Valid Anagram",
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_data",
      "title": "Python — Data structures",
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "Let `nums` be a list of n numbers and `d` a dict with n keys. Give the time complexity of each operation with a one-line reason: (1) `nums[2]`, (2) `7 in nums`, (3) `7 in d`, (4) two nested loops over `nums` that compare every pair. Then simplify O(3n + n² + 5).",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d01-q01",
-   "day": 1,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Câu Big O đang dở",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": "**Big O trả lời câu hỏi: khi input lớn lên, chi phí tăng theo cách nào?**\n\n- Gọi **n** là kích thước input (ở đây là số phần tử của list).\n- **Time complexity**: đếm số bước cơ bản theo n. Một vòng lặp chạy qua mỗi phần tử một lần, mỗi lần làm việc hằng số, thì tổng là tỉ lệ với n.\n- **Auxiliary space**: chỉ tính bộ nhớ *thêm* mà hàm tạo ra, không tính input đã có sẵn.\n\nVí dụ khác bài: hàm dưới đây tạo một list mới chứa bình phương từng phần tử.\n\n```python\ndef squares(values):\n    result = []\n    for v in values:\n        result.append(v * v)\n    return result\n```\n\nList `result` lớn dần theo số phần tử, nên bộ nhớ phụ phụ thuộc vào n. Khi trả lời, hãy nói rõ giả định, ví dụ: \"Let n be the length of the list. I assume each multiplication takes constant time.\"",
-   "lesson_first": false,
-   "lesson_ref": "d01-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "What are the time complexity and auxiliary space complexity of this function, and why?",
-   "code": "def calculate(nums):\n    total = 0\n\n    for num in nums:\n        total += num\n\n    return total",
-   "context_en": "Auxiliary space means the extra memory the function uses, excluding the input itself. Use the usual interview model: integer addition takes constant time.",
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d01-code",
-   "day": 1,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding đếm tần suất",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": "**Cách tự kiểm tra một function nhỏ**\n\n1. Nói rõ input và output: nhận gì, trả gì, có được sửa input không.\n2. Viết ví dụ nhỏ bằng tay trước khi code.\n3. Dry run: đi từng dòng với một input ngắn, ghi giá trị các biến sau mỗi vòng.\n4. Thử edge cases: input rỗng, một phần tử, tất cả giống nhau, số âm.\n\nVí dụ dry run cho một hàm khác (tính tổng các số dương):\n\n```python\ndef positive_sum(values):\n    total = 0\n    for v in values:\n        if v > 0:\n            total += v\n    return total\n# values = [3, -1, 2]: v=3 -> total=3; v=-1 -> bỏ qua; v=2 -> total=5\n```",
-   "lesson_first": false,
-   "lesson_ref": "d01-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "ml_intro",
-     "title": "Google — Introduction to ML",
-     "url": "https://developers.google.com/machine-learning/intro-to-ml"
-    }
-   ],
-   "title_en": "Count inventory items",
-   "prompt_en": "Write a function that counts how many times each integer appears in a list. Return a dictionary from each integer to its count. Do not change the input list. Do not use collections.Counter in your first attempt.",
-   "signature": "def count_frequencies(nums: list[int]) -> dict[int, int]:",
-   "starter_code": "def count_frequencies(nums: list[int]) -> dict[int, int]:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "[4, 2, 4, 4, 2, -1]",
-     "output": "{4: 3, 2: 2, -1: 1}"
-    },
-    {
-     "input": "[]",
-     "output": "{}"
-    }
-   ],
-   "edge_cases": [
-    "Empty list",
-    "One item",
-    "All items equal",
-    "Negative integers"
-   ],
-   "constraints": "Output key order does not matter. Treat integers as bounded-size values for complexity analysis.",
-   "exercise_id": "d01-code",
-   "criteria_public_vi": [
-    "Tự viết được for và return",
-    "Không thay đổi input",
-    "Nói được ý nghĩa mỗi key và value",
-    "Kiểm tra input rỗng"
    ]
   },
   {
    "id": "d01-ai",
    "day": 1,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "AI nền tảng: loại bài toán",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## AI, Machine Learning, Deep Learning khác nhau thế nào?\n\n| Khái niệm | Ý nghĩa | Ví dụ |\n|---|---|---|\n| **AI** | Hệ thống làm được việc \"cần trí tuệ\". Có thể là luật viết tay. | Chương trình chơi cờ bằng luật if/else |\n| **Machine Learning (ML)** | Một nhánh của AI: **học quy luật từ dữ liệu** thay vì lập trình từng luật. | Lọc spam học từ email đã gắn nhãn |\n| **Deep Learning (DL)** | Một nhánh của ML: dùng **mạng neural nhiều tầng**. | Nhận diện ảnh, mô hình ngôn ngữ lớn |\n\nQuan hệ: DL ⊂ ML ⊂ AI.\n\n## Thuật ngữ cơ bản\n\n- **Feature (đặc trưng)**: thông tin đầu vào. Ví dụ: nhiệt độ, giờ trong ngày, ngày lễ.\n- **Label / target (nhãn)**: thứ cần dự đoán. Ví dụ: sản lượng điện thực tế (MWh).\n- **Model**: hàm học từ dữ liệu, biến feature → dự đoán.\n- **Training**: quá trình điều chỉnh model cho khớp dữ liệu.\n- **Inference / prediction**: dùng model đã huấn luyện cho dữ liệu mới.\n\n## Supervised vs Unsupervised\n\n**Supervised (có giám sát):** dữ liệu huấn luyện **có nhãn** (có đáp án).\n\n| giờ nắng | nhiệt độ | ngày lễ | **sản lượng điện (MWh)** ← nhãn |\n|---|---|---|---|\n| 8 | 31 | không | 12.4 |\n| 3 | 26 | có | 5.1 |\n\nModel học từ các hàng này để dự đoán sản lượng ngày mai.\n\n**Unsupervised (không giám sát):** **không có nhãn**; model tự tìm cấu trúc. Ví dụ: **phân nhóm khách hàng** (clustering) theo số lần mua và số tiền chi, rồi phát hiện \"nhóm mua ít nhưng giá trị cao\", \"nhóm mua thường xuyên\"…\n\n## Regression vs Classification (cả hai đều là supervised)\n\nCâu hỏi quyết định: **đầu ra có ý nghĩa là gì?**\n\n| | Regression | Classification |\n|---|---|---|\n| Đầu ra | một **đại lượng** liên tục | một **nhãn** trong tập cố định |\n| Ví dụ | sản lượng ngày mai = 12.7 MWh | ngày mai sản lượng **có vượt 10 MWh** không? (có/không) |\n| Sai số | sai 0.5 MWh khác sai 5 MWh | đúng hoặc sai nhãn |\n| Metric thường dùng | MAE, RMSE | accuracy, precision, recall, F1 |\n\n**Bẫy:** đừng quyết định theo **kiểu dữ liệu**.\n- Mã bưu chính 700000 là số nhưng là **nhóm** → không phải regression.\n- Nhãn lớp 0/1/2 là số nhưng là **loại** → classification.\n- Cùng một bài kinh doanh có thể đặt theo cả hai cách: dự đoán **số lượng** (regression) hoặc dự đoán **vượt ngưỡng** để ra cảnh báo (classification). Hãy hỏi: *dự đoán sẽ được dùng để quyết định gì?*\n\n## Ví dụ phân loại nhanh\n\n| Bài toán | Loại |\n|---|---|\n| Dự đoán giá thuê căn hộ | supervised, regression |\n| Email có phải spam? | supervised, classification (2 lớp) |\n| Ảnh là chó/mèo/chim? | supervised, classification (nhiều lớp) |\n| Nhóm bài báo theo chủ đề khi không có nhãn | unsupervised, clustering |\n| Số phút giao hàng | supervised, regression |\n\n\n## Tóm tắt\n\n1. DL ⊂ ML ⊂ AI.\n2. Supervised có nhãn; unsupervised không có nhãn.\n3. Regression → đại lượng; classification → nhãn.\n4. Quyết định theo **ý nghĩa và cách dùng** đầu ra, không theo kiểu dữ liệu.",
+   "minutes": 20,
+   "title_vi": "AI, ML, DL và các loại bài toán",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nNắm chắc \"bản đồ\" của ngành: AI, Machine Learning, Deep Learning khác nhau thế nào; các thuật ngữ nền (feature, label, model, training, inference); phân biệt **supervised** với **unsupervised**, và **regression** với **classification**. Đây là những câu mở màn của hầu hết buổi phỏng vấn AI junior — trả lời gọn, đúng, có ví dụ là ghi điểm ngay.\n\n## 1. AI, Machine Learning, Deep Learning\n\n| Khái niệm | Ý nghĩa | Ví dụ |\n|---|---|---|\n| **AI** | Hệ thống làm được việc \"cần trí tuệ\". Có thể chỉ là luật viết tay. | Chương trình chơi cờ bằng luật if/else, hệ chuyên gia |\n| **Machine Learning (ML)** | Một nhánh của AI: **học quy luật từ dữ liệu** thay vì lập trình từng luật. | Lọc spam học từ email đã gắn nhãn |\n| **Deep Learning (DL)** | Một nhánh của ML: dùng **mạng neural nhiều tầng**. | Nhận diện ảnh, mô hình ngôn ngữ lớn (LLM) |\n\nQuan hệ: **DL ⊂ ML ⊂ AI**. LLM như ChatGPT là deep learning (mạng Transformer — Day 13).\n\nKhác biệt cốt lõi giữa lập trình truyền thống và ML:\n\n```text\nLập trình truyền thống:  dữ liệu + luật (người viết)   → kết quả\nMachine Learning:        dữ liệu + kết quả (nhãn)      → luật (model học được)\n```\n\nKhi nào nên dùng ML? Khi luật **quá nhiều, quá mơ hồ hoặc thay đổi liên tục** để viết tay (nhận diện chữ viết, lọc spam), và có **đủ dữ liệu** phản ánh đúng bài toán. Nếu vài dòng if/else đã giải quyết tốt thì không cần ML.\n\n## 2. Thuật ngữ cơ bản\n\n- **Feature (đặc trưng)**: thông tin đầu vào. Ví dụ: giờ nắng, nhiệt độ, ngày lễ.\n- **Label / target (nhãn)**: thứ cần dự đoán. Ví dụ: sản lượng điện mặt trời thực tế (MWh).\n- **Model**: một hàm biến feature → dự đoán. Bên trong có **tham số (parameters)** được học từ dữ liệu.\n- **Hyperparameter**: thiết lập do **người** chọn trước khi học (độ sâu cây, learning rate…), không học trực tiếp từ dữ liệu.\n- **Training**: quá trình điều chỉnh tham số để dự đoán khớp nhãn.\n- **Inference / prediction**: dùng model đã huấn luyện cho dữ liệu mới.\n\nVí dụ nhỏ: \"học\" một ngưỡng để lọc spam từ dữ liệu có nhãn. Feature là số link trong email, nhãn 1 = spam. Tham số duy nhất là ngưỡng `t`; \"training\" là thử các ngưỡng và giữ ngưỡng đúng nhiều nhất.\n\n```python\n# (số link, nhãn): 1 = spam, 0 = không spam\ndata = [(0, 0), (1, 0), (2, 0), (3, 1), (5, 1), (4, 1), (1, 0), (6, 1)]\n\ndef accuracy(threshold, rows):\n    correct = 0\n    for x, y in rows:\n        pred = 1 if x >= threshold else 0\n        correct += pred == y\n    return correct / len(rows)\n\ndef fit(rows):\n    candidates = sorted({x for x, _ in rows})\n    return max(candidates, key=lambda t: accuracy(t, rows))\n\nt = fit(data)                                     # training\nprint(t)                                          # 3\nprint(accuracy(t, data))                          # 1.0\nprint([1 if x >= t else 0 for x in [0, 3, 7]])    # [0, 1, 1]\n```\n\nDòng cuối là **inference**: áp dụng ngưỡng đã học cho email mới. Model thật phức tạp hơn nhiều, nhưng ý tưởng giống hệt: tham số được chọn từ dữ liệu, không phải do người viết tay. (Accuracy 1.0 trên chính dữ liệu train chưa nói lên gì về dữ liệu mới — Day 2.)\n\n## 3. Supervised vs Unsupervised\n\n**Supervised (có giám sát):** dữ liệu huấn luyện **có nhãn** (có đáp án).\n\n| giờ nắng | nhiệt độ | ngày lễ | **sản lượng điện (MWh)** ← nhãn |\n|---|---|---|---|\n| 8 | 31 | không | 12.4 |\n| 3 | 26 | có | 5.1 |\n\nModel học từ các hàng này để dự đoán sản lượng ngày mai.\n\n**Unsupervised (không giám sát):** **không có nhãn**; model tự tìm cấu trúc. Ví dụ: **phân nhóm khách hàng** (clustering, như k-means) theo số lần mua và số tiền chi, rồi phát hiện \"nhóm mua ít nhưng giá trị cao\", \"nhóm mua thường xuyên\". Các dạng khác: giảm chiều (PCA), phát hiện bất thường.\n\nHai khái niệm nên biết tên:\n- **Self-supervised**: nhãn được tạo tự động từ chính dữ liệu, ví dụ che một từ rồi đoán lại, hoặc đoán token tiếp theo. Đây là cách LLM được pretrain (Day 10).\n- **Reinforcement learning**: agent học qua **thử và nhận thưởng/phạt** từ môi trường (chơi game, điều khiển robot).\n\n## 4. Regression vs Classification (cả hai đều là supervised)\n\nCâu hỏi quyết định: **đầu ra có ý nghĩa là gì?**\n\n| | Regression | Classification |\n|---|---|---|\n| Đầu ra | một **đại lượng** liên tục | một **nhãn** trong tập cố định |\n| Ví dụ | sản lượng ngày mai = 12.7 MWh | ngày mai sản lượng **có vượt 10 MWh** không? (có/không) |\n| Sai số | sai 0.5 MWh khác sai 5 MWh | đúng hoặc sai nhãn |\n| Metric thường dùng | MAE, RMSE | accuracy, precision, recall, F1 |\n\n**Bẫy:** đừng quyết định theo **kiểu dữ liệu**.\n- Mã bưu chính 700000 là số nhưng là **nhóm** → không phải regression.\n- Nhãn lớp 0/1/2 là số nhưng là **loại** → classification.\n- Cùng một bài kinh doanh có thể đặt theo cả hai cách: dự đoán **số lượng** (regression) hoặc dự đoán **vượt ngưỡng** để ra cảnh báo (classification). Hãy hỏi: *dự đoán sẽ được dùng để quyết định gì?*\n\nLưu ý: nhiều model classification thực ra xuất ra **xác suất** (ví dụ 0.83 spam), rồi mới so với ngưỡng để ra nhãn (Day 3, Day 5).\n\n## 5. Ví dụ phân loại nhanh\n\n| Bài toán | Loại |\n|---|---|\n| Dự đoán giá thuê căn hộ | supervised, regression |\n| Email có phải spam? | supervised, classification (2 lớp) |\n| Ảnh là chó/mèo/chim? | supervised, classification (nhiều lớp) |\n| Nhóm bài báo theo chủ đề khi không có nhãn | unsupervised, clustering |\n| Số phút giao hàng | supervised, regression |\n| Giao dịch thẻ có bất thường không, khi không có nhãn gian lận | unsupervised, anomaly detection |\n\n## Câu phỏng vấn thường gặp\n\n**Q1. What is the difference between AI, machine learning and deep learning?**\n\n> AI is the broad goal of building systems that perform tasks requiring intelligence, and it can include hand-written rules. Machine learning is a subset of AI where the system learns patterns from data instead of being explicitly programmed. Deep learning is a subset of ML that uses multi-layer neural networks, which work especially well on unstructured data like images, audio and text.\n\n**Q2. What is the difference between supervised and unsupervised learning?**\n\n> In supervised learning every training example has a label, and the model learns a mapping from features to that label, for example predicting house prices or classifying spam. In unsupervised learning there are no labels, so the model looks for structure in the data, such as clusters of similar customers or anomalies. The practical question is simply whether I have the ground-truth answers for my training data.\n\n**Q3. How do you decide whether a problem is regression or classification?**\n\n> I look at what the output means and how it will be used, not at its data type. If the output is a continuous quantity where the size of the error matters, like delivery time in minutes, it is regression. If it is one of a fixed set of categories, like spam or not spam, it is classification, even if the classes are encoded as numbers.\n\n**Q4. What is the difference between a parameter and a hyperparameter?**\n\n> Parameters are learned from the data during training, like the weights of a linear model. Hyperparameters are chosen by me before training, like the learning rate, the regularization strength or the maximum depth of a tree. I tune hyperparameters by comparing models on a validation set.\n\n## Tóm tắt\n\n1. DL ⊂ ML ⊂ AI; ML học luật từ dữ liệu thay vì viết tay.\n2. Feature là đầu vào, label là đáp án; parameter do model học, hyperparameter do người chọn.\n3. Supervised có nhãn; unsupervised không có nhãn (clustering, anomaly detection).\n4. Regression → đại lượng; classification → nhãn trong tập cố định.\n5. Quyết định theo **ý nghĩa và cách dùng** đầu ra, không theo kiểu dữ liệu.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "AI, ML, DL",
+    "Supervised và unsupervised",
+    "Regression và classification"
+   ],
+   "leetcode": null,
    "sources": [
     {
-     "key": "ml_intro",
      "title": "Google — Introduction to ML",
      "url": "https://developers.google.com/machine-learning/intro-to-ml"
     }
-   ],
-   "prompt_en": "How would you decide whether a prediction task is regression or classification?",
-   "topics": [
-    "AI, ML, DL",
-    "Supervised và unsupervised learning",
-    "Regression và classification"
-   ],
-   "focus_vi": "Dùng ví dụ dự đoán sản lượng điện và phân nhóm khách hàng để xác định input, mục tiêu và có nhãn hay không; tránh học thuộc tên thuật toán."
+   ]
   },
   {
-   "id": "d01-en",
+   "id": "d01-se",
    "day": 1,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": "**Mẫu câu giải thích function**\n\n- \"My function takes ... and returns ...\"\n- \"Each key is ..., and each value is ...\"\n- \"It does not modify the input.\"\n- \"Let n be the number of items. The time complexity is O(...) because ...\"\n\nViết 2–3 câu ngắn, rõ chủ ngữ. Ngữ pháp không cần hoàn hảo; quan trọng là người nghe theo được.",
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain what your function receives and returns in two or three sentences.",
-   "exit_ticket_vi": "Nói lại n là gì; lưu một lỗi thực tế và câu đang dở nếu hết giờ. Bài đếm tần suất là bài coding duy nhất bắt buộc hôm nay."
+   "minutes": 15,
+   "title_vi": "OOP: class, object và 4 trụ cột",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nÔn lại **lập trình hướng đối tượng (OOP)** ở mức mà phỏng vấn junior hay hỏi: class khác object thế nào, attribute và method là gì, và **4 trụ cột** (encapsulation, abstraction, inheritance, polymorphism). Với mỗi trụ cột: một ví dụ Python nhỏ chạy được + nó giúp gì trong code thật. Python chỉ là ngôn ngữ minh họa; ý tưởng giống hệt trong Java, C#, TypeScript.\n\n## 1. Class và object\n\n- **Class** = bản thiết kế (blueprint): mô tả một loại thứ có **dữ liệu** gì và **làm** được gì.\n- **Object** (instance) = một thứ cụ thể được tạo từ bản thiết kế đó, có dữ liệu riêng.\n- **Attribute** = dữ liệu gắn với object (`self.owner`, `self.balance`).\n- **Method** = hàm gắn với object, thao tác trên dữ liệu của chính nó (`deposit`). Ví dụ đời thường: \"bản vẽ căn hộ mẫu\" là class; căn 1201 và căn 1505 là hai object.\n\n```python\nclass BankAccount:\n    bank_name = \"VietBank\"              # class attribute: dùng chung cho mọi object\n\n    def __init__(self, owner: str, balance: int = 0):\n        self.owner = owner              # instance attribute: riêng từng object\n        self.balance = balance\n\n    def deposit(self, amount: int) -> int:\n        self.balance += amount\n        return self.balance\n\na = BankAccount(\"An\", 100)\nb = BankAccount(\"Binh\")\na.deposit(50)\nprint([a.balance, b.balance])            # [150, 0]\nprint(a.bank_name == b.bank_name)        # True\n```\n\n`self` chính là object đang được gọi: `a.deposit(50)` tương đương `BankAccount.deposit(a, 50)`. `__init__` là **constructor** — chạy khi tạo object để gán trạng thái ban đầu.\n\n## 2. Encapsulation — đóng gói và bảo vệ trạng thái\n\n**Ý tưởng:** gom dữ liệu và các thao tác hợp lệ trên dữ liệu đó vào cùng một chỗ, và **không cho bên ngoài sửa lung tung**. Object tự giữ các quy tắc (invariant) của mình, ví dụ \"số dư không bao giờ âm\".\n\n```python\nclass Wallet:\n    def __init__(self):\n        self._balance = 0               # dấu _ = \"nội bộ, đừng đụng trực tiếp\"\n\n    @property\n    def balance(self) -> int:           # chỉ cho đọc, không cho gán\n        return self._balance\n\n    def withdraw(self, amount: int) -> bool:\n        if amount <= 0 or amount > self._balance:\n            return False                # từ chối thao tác phá vỡ quy tắc\n        self._balance -= amount\n        return True\n\n    def top_up(self, amount: int) -> None:\n        if amount > 0:\n            self._balance += amount\n\nw = Wallet()\nw.top_up(30)\nprint([w.withdraw(100), w.withdraw(10), w.balance])   # [False, True, 20]\n```\n\nPython không có `private` thật như Java; quy ước `_name` là \"nội bộ\", còn `__name` bị đổi tên (name mangling) để khó đụng nhầm. Điều quan trọng không phải từ khóa mà là **mọi thay đổi trạng thái đi qua method có kiểm tra**.\n\n**Trong code thật:** khi có bug \"số dư bị âm\", bạn chỉ cần xem `withdraw` thay vì tìm khắp codebase xem ai đã gán `balance = ...`.\n\n## 3. Abstraction — chỉ lộ ra \"cái gì\", giấu \"làm thế nào\"\n\n**Ý tưởng:** người dùng một thành phần chỉ cần biết **interface** (gọi method nào, nhận gì, trả gì), không cần biết chi tiết bên trong. Bạn lái xe bằng vô-lăng và chân ga, không cần hiểu hộp số.\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass PaymentGateway(ABC):\n    @abstractmethod\n    def charge(self, amount: int) -> str: ...\n\nclass FakeGateway(PaymentGateway):\n    def charge(self, amount: int) -> str:\n        return f\"charged {amount}\"      # thật ra sẽ gọi API, ký request, retry...\n\ntry:\n    PaymentGateway()                    # không tạo được object từ lớp trừu tượng\nexcept TypeError:\n    print(\"cannot instantiate\")         # cannot instantiate\nprint(FakeGateway().charge(99))          # 'charged 99'\n```\n\n`ABC` + `@abstractmethod` ép mọi lớp con phải cài đặt `charge`. Code gọi `gateway.charge(...)` không quan tâm phía sau là Stripe, VNPay hay bản giả để test.\n\n**Abstraction khác encapsulation thế nào?** Encapsulation **bảo vệ** dữ liệu bên trong object; abstraction **thiết kế** một giao diện đơn giản để che độ phức tạp. Chúng thường đi cùng nhau nhưng trả lời hai câu hỏi khác nhau.\n\n## 4. Inheritance — tái sử dụng qua quan hệ \"là một\"\n\nLớp con (subclass) nhận lại attribute/method của lớp cha và có thể **override** (ghi đè) hoặc mở rộng. `super()` gọi phiên bản của lớp cha.\n\n```python\nclass Employee:\n    def __init__(self, name: str, salary: int):\n        self.name, self.salary = name, salary\n\n    def monthly_pay(self) -> int:\n        return self.salary\n\nclass Manager(Employee):                 # Manager LÀ MỘT Employee\n    def __init__(self, name: str, salary: int, bonus: int):\n        super().__init__(name, salary)\n        self.bonus = bonus\n\n    def monthly_pay(self) -> int:        # override\n        return super().monthly_pay() + self.bonus\n\nprint(Manager(\"Chi\", 1000, 300).monthly_pay())   # 1300\n```\n\nChỉ dùng khi quan hệ **is-a** thực sự đúng. Kế thừa sâu nhiều tầng làm code khó đọc và dễ vỡ — Day 9 sẽ so sánh kỹ inheritance với composition.\n\n## 5. Polymorphism — cùng một lời gọi, nhiều hành vi\n\n**Ý tưởng:** code gọi cùng một method trên nhiều kiểu object khác nhau, mỗi object tự phản ứng theo cách của mình. Nhờ đó ta tránh chuỗi `if type == ... elif ...`.\n\n```python\nclass EmailNotifier:\n    def send(self, msg: str) -> str:\n        return \"email: \" + msg\n\nclass SmsNotifier:\n    def send(self, msg: str) -> str:\n        return \"sms: \" + msg[:10]\n\ndef notify_all(notifiers, msg: str) -> list[str]:\n    return [n.send(msg) for n in notifiers]   # không cần biết n là loại gì\n\nprint(notify_all([EmailNotifier(), SmsNotifier()], \"Order shipped\"))   # ['email: Order shipped', 'sms: Order ship']\n```\n\nHai lớp trên **không kế thừa** lớp chung nào mà vẫn đa hình được: Python dùng **duck typing** (\"nếu nó có `send`, cứ gọi\"). Trong Java/C#, bạn thường cần một `interface Notifier`. Muốn thêm `PushNotifier`? Chỉ viết lớp mới — `notify_all` không phải sửa.\n\n## 6. Tóm lại bằng bảng\n\n| Trụ cột | Một câu | Lợi ích thực tế |\n|---|---|---|\n| Encapsulation | dữ liệu + quy tắc ở cùng chỗ, sửa qua method | giữ invariant, bug dễ khoanh vùng |\n| Abstraction | lộ interface, giấu chi tiết | đổi cài đặt không ảnh hưởng người gọi, dễ test bằng bản giả |\n| Inheritance | lớp con tái sử dụng lớp cha (is-a) | bớt lặp code; nhưng dễ bị lạm dụng |\n| Polymorphism | cùng lời gọi, hành vi theo kiểu object | thêm loại mới không sửa code cũ |\n\n**Lỗi hay gặp:** tạo class cho mọi thứ dù một hàm là đủ; getter/setter cho từng field (mất ý nghĩa đóng gói); kế thừa chỉ để \"mượn\" vài method; dùng mutable default như `def __init__(self, items=[])` khiến mọi object dùng chung một list.\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"What is the difference between a class and an object?\"\n> A class is a blueprint that defines what data and behaviour a kind of thing has. An object is a concrete instance created from that class, with its own state. For example, `BankAccount` is a class, and the account of user An with balance 150 is an object. Many objects can share one class but hold different data.\n\n### 2. \"Explain the four pillars of OOP.\"\n> Encapsulation bundles data with the methods that change it and protects invariants by hiding internal state. Abstraction exposes a simple interface and hides implementation details. Inheritance lets a subclass reuse and extend a parent class when there is a true is-a relationship. Polymorphism means the same method call works on different types, each with its own behaviour, so new types can be added without changing the calling code.\n\n### 3. \"What is the difference between encapsulation and abstraction?\"\n> Encapsulation is about protecting an object's internal state so it can only change through controlled methods. Abstraction is about designing an interface that hides complexity from the caller. A payment gateway class hides HTTP calls and signing (abstraction) and keeps its API keys and retry counters private (encapsulation).\n\n### 4. \"What is method overriding vs overloading?\"\n> Overriding is when a subclass provides its own implementation of a method defined in the parent, which is the basis of runtime polymorphism. Overloading is defining several methods with the same name but different parameter lists, resolved at compile time in languages like Java. Python does not support classic overloading; we usually use default arguments or `*args` instead.\n\n## Tóm tắt\n\n1. Class là bản thiết kế, object là thực thể có trạng thái riêng; attribute là dữ liệu, method là hành vi.\n2. Encapsulation: mọi thay đổi trạng thái đi qua method có kiểm tra để giữ invariant.\n3. Abstraction: người gọi chỉ thấy interface; chi tiết có thể thay mà không ảnh hưởng ai.\n4. Inheritance cho quan hệ is-a thật sự; đừng lạm dụng (xem Day 9).\n5. Polymorphism (và duck typing trong Python) giúp thêm loại mới mà không sửa code cũ.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Class và object",
+    "Encapsulation",
+    "Abstraction",
+    "Inheritance",
+    "Polymorphism"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Python — Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
+    }
+   ]
   },
   {
    "id": "d02-concept",
@@ -1778,193 +1094,92 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Set, membership và điều kiện dừng",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Set, membership và dừng sớm",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **set** (tập hợp) và vì sao nó giúp trả lời câu hỏi *\"đã gặp cái này chưa?\"* trong O(1). Đây là chìa khóa của rất nhiều bài LeetCode dạng \"Contains Duplicate\", \"tìm phần tử chung\", \"phần tử đầu tiên lặp lại\".\n\n## 1. Set là gì?\n\nSet là một \"túi\" chứa các giá trị **không trùng nhau** và **không có thứ tự**.\n\n```python\ncolors = {\"red\", \"blue\"}\ncolors.add(\"green\")         # thêm\ncolors.add(\"red\")           # đã có -> không thay đổi gì\nprint(len(colors))          # 3\nprint(\"blue\" in colors)     # True  -> kiểm tra có/không\ncolors.remove(\"blue\")       # xóa (lỗi nếu không có); .discard() thì không lỗi\nempty = set()               # set rỗng (chú ý: {} là dict rỗng, không phải set!)\nprint(set([3, 1, 3, 2]))    # {1, 2, 3} -> bỏ phần tử trùng\n```\n\n## 2. Vì sao `x in set` nhanh hơn `x in list`?\n\n- **List**: Python phải so sánh `x` với từng phần tử → n phần tử thì tới n lần so sánh → **O(n)**.\n- **Set/dict** dùng **hash**: từ giá trị `x`, Python tính ra một con số (hash) để đi thẳng tới \"ngăn\" có thể chứa `x` → trung bình **O(1)**.\n\nHình dung: list như chồng giấy phải lật từng tờ; set như tủ có ngăn đánh số, biết ngay mở ngăn nào.\n\n| Thao tác | list | set |\n|---|---|---|\n| `x in ...` | O(n) | O(1) trung bình |\n| thêm phần tử | `append` O(1) | `add` O(1) trung bình |\n| giữ thứ tự | có | không |\n| cho phép trùng | có | không |\n\nPhần tử của set phải **hashable**: số, chuỗi, tuple được; list thì không (`{[1, 2]}` báo lỗi).\n\n## 3. Set hay dict?\n\n- Chỉ cần biết **có hay không** → **set**.\n- Cần nhớ **thêm thông tin** cho mỗi phần tử (đếm bao nhiêu lần, nằm ở index nào) → **dict**.\n\n## 4. Mẫu \"đã gặp chưa\" (seen pattern)\n\n```python\n# khung (template)\nseen = set()\nfor item in items:\n    if item in seen:\n        # đã gặp trước đó -> xử lý (thường là return ngay)\n        ...\n    seen.add(item)\n```\n\n## 5. Ví dụ chi tiết: email nằm trong danh sách chặn\n\nĐề: cho list `emails` và list `blocked`. Trả về **email đầu tiên** trong `emails` bị chặn, hoặc `None` nếu không có.\n\n**Cách 1 (chậm):** với mỗi email, kiểm tra `email in blocked` (list) → mỗi lần O(m) → tổng **O(n·m)**.\n\n**Cách 2 (nhanh):** đổi `blocked` thành set một lần, rồi tra O(1).\n\n```python\ndef first_blocked(emails, blocked):\n    blocked_set = set(blocked)          # O(m), chỉ làm 1 lần\n    for email in emails:                # O(n)\n        if email in blocked_set:        # O(1) trung bình\n            return email                # dừng sớm: đã đủ kết luận\n    return None                         # chỉ sau khi duyệt hết mới chắc chắn \"không có\"\n\nprint(first_blocked([\"a@x.com\", \"b@x.com\", \"c@x.com\"], [\"c@x.com\", \"b@x.com\"]))  # b@x.com\nprint(first_blocked([\"a@x.com\"], []))   # None\n```\n\nChạy từng bước với `emails = [\"a@x.com\", \"b@x.com\", \"c@x.com\"]`:\n\n| Bước | email | có trong blocked_set? | hành động |\n|---|---|---|---|\n| 1 | a@x.com | không | đi tiếp |\n| 2 | b@x.com | **có** | `return \"b@x.com\"` |\n\nĐộ phức tạp: time **O(n + m)**, auxiliary space **O(m)** cho `blocked_set`.\n\n**Bài học về điều kiện dừng:**\n- Kết luận \"**có**\" có thể đưa ra **ngay giữa vòng lặp** (`return` sớm).\n- Kết luận \"**không có**\" chỉ đưa ra được **sau vòng lặp**. Lỗi kinh điển là viết `else: return None` bên trong vòng lặp → thoát ngay ở phần tử đầu tiên.\n\n## 6. Worst case là gì?\n\nWorst case là input khiến thuật toán làm nhiều việc nhất. Với bài trên: **không email nào bị chặn** → phải duyệt hết → O(n). Khi phân tích, luôn nói về worst case trừ khi đề hỏi khác.\n\n## Lỗi hay gặp\n\n- Viết `{}` để tạo set rỗng (thực ra là dict).\n- `return False` ngay trong vòng lặp ở nhánh \"chưa gặp\".\n- Dùng list làm `seen` → mất lợi thế O(1).\n- Sửa input (ví dụ sort input) khi đề yêu cầu giữ nguyên.\n\n## Tóm tắt\n\n1. Set = không trùng, không thứ tự, `in` trung bình O(1).\n2. Câu hỏi \"đã gặp chưa?\" → set; \"gặp bao nhiêu lần / ở đâu?\" → dict.\n3. Mẫu `seen`: kiểm tra trước, rồi `add`.\n4. \"Có\" thì return sớm; \"không\" thì return sau vòng lặp.\n5. Đổi thời gian lấy bộ nhớ: thêm O(n) bộ nhớ để giảm thời gian từ O(n²) xuống O(n).",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **set** (tập hợp), trực giác về **hashing** — lý do vì sao `x in set` trung bình chỉ tốn O(1) — và thói quen **return sớm** khi đã đủ thông tin để kết luận. Cuối bài ta mổ xẻ bài LeetCode Easy **217. Contains Duplicate**, ví dụ kinh điển nhất của mẫu \"đã gặp chưa?\".\n\n## 1. Set là gì?\n\nSet là một \"túi\" chứa các giá trị **không trùng nhau** và **không có thứ tự**.\n\n```python\ncolors = {\"red\", \"blue\"}\ncolors.add(\"green\")         # thêm\ncolors.add(\"red\")           # đã có -> không thay đổi gì\nprint(len(colors))          # 3\nprint(\"blue\" in colors)     # True\ncolors.discard(\"pink\")      # xóa nếu có; .remove() sẽ báo lỗi nếu không có\nprint(sorted(set([3, 1, 3, 2])))   # [1, 2, 3]\nempty = set()               # set rỗng; còn {} là dict rỗng!\nprint(isinstance({}, set))  # False\n```\n\n`set(list)` là cách nhanh nhất để bỏ phần tử trùng, nhưng **mất thứ tự** ban đầu.\n\n## 2. Hashing: vì sao `x in set` nhanh?\n\n- **List**: muốn biết `x` có trong list không, Python so sánh `x` với từng phần tử → tới n lần so sánh → **O(n)**.\n- **Set/dict**: Python tính `hash(x)` — một con số suy ra từ giá trị `x` — rồi dùng nó để chọn **ngăn (bucket)** cần mở. Chỉ cần nhìn vào một ngăn thay vì cả list.\n\nHình dung: list như chồng giấy phải lật từng tờ; set như tủ có ngăn đánh số — biết tên là biết mở ngăn nào.\n\nMột set \"đồ chơi\" tự viết để thấy cơ chế (set thật của Python phức tạp và tối ưu hơn nhiều, nhưng ý tưởng giống vậy):\n\n```python\nclass TinySet:\n    def __init__(self, size=8):\n        self.buckets = [[] for _ in range(size)]\n\n    def _bucket(self, x):\n        return self.buckets[hash(x) % len(self.buckets)]   # chọn ngăn từ hash\n\n    def add(self, x):\n        b = self._bucket(x)\n        if x not in b:          # chỉ dò trong MỘT ngăn nhỏ\n            b.append(x)\n\n    def contains(self, x):\n        return x in self._bucket(x)\n\nts = TinySet()\nfor x in [3, 13, 21, 8]:\n    ts.add(x)\nprint(ts.buckets[5])     # [13, 21]\nprint(ts.contains(21))   # True\nprint(ts.contains(5))    # False\n```\n\nVới số nguyên nhỏ, `hash(x) == x`, nên các số rơi vào ngăn như sau:\n\n| x | hash(x) % 8 | ngăn |\n|---|---|---|\n| 3 | 3 | 3 |\n| 13 | 5 | 5 |\n| 21 | 5 | 5 (đụng với 13) |\n| 8 | 0 | 0 |\n\n13 và 21 rơi cùng một ngăn — gọi là **collision** (va chạm). Khi đó phải dò vài phần tử trong ngăn. Hash table thật giữ cho mỗi ngăn rất ít phần tử (tự **mở rộng** khi đầy), nên **trung bình** mỗi lần tra là O(1). Worst case (mọi thứ dồn vào một ngăn) là O(n), nhưng trong phỏng vấn ta nói \"O(1) on average\".\n\n**Hashable:** phần tử của set (và key của dict) phải có hash cố định. Số, chuỗi, tuple được; list thì **không** (`{[1, 2]}` báo `TypeError`), vì list có thể bị sửa sau khi cất vào, làm hash thay đổi và \"lạc ngăn\". Muốn cất một cặp, dùng tuple `(1, 2)`.\n\n## 3. So sánh list và set\n\n| Thao tác | list | set |\n|---|---|---|\n| `x in ...` | O(n) | O(1) trung bình |\n| thêm phần tử | `append` O(1) | `add` O(1) trung bình |\n| giữ thứ tự | có | không |\n| cho phép trùng | có | không |\n| đọc theo vị trí `[i]` | có, O(1) | không có |\n\n**Set hay dict?** Chỉ cần biết **có hay không** → set. Cần nhớ **thêm thông tin** cho mỗi phần tử (bao nhiêu lần, ở index nào) → dict (Day 1, Day 3).\n\n## 4. Mẫu \"đã gặp chưa\" và return sớm\n\n```python\n# khung (template)\nseen = set()\nfor item in items:\n    if item in seen:\n        ...                  # đã gặp trước đó -> thường return ngay\n    seen.add(item)\nreturn ...                   # chỉ sau khi duyệt hết mới kết luận \"không có\"\n```\n\nVí dụ: cho list `emails` và list `blocked`, trả về **email đầu tiên** bị chặn, hoặc `None`.\n\n```python\ndef first_blocked(emails, blocked):\n    blocked_set = set(blocked)          # O(m), làm 1 lần\n    for email in emails:                # O(n)\n        if email in blocked_set:        # O(1) trung bình\n            return email                # dừng sớm: đã đủ kết luận\n    return None\n\nprint(first_blocked([\"a@x.com\", \"b@x.com\", \"c@x.com\"], [\"c@x.com\", \"b@x.com\"]))  # b@x.com\nprint(first_blocked([\"a@x.com\"], []))   # None\n```\n\n| Bước | email | có trong blocked_set? | hành động |\n|---|---|---|---|\n| 1 | a@x.com | không | đi tiếp |\n| 2 | b@x.com | **có** | return \"b@x.com\" |\n\nNếu `blocked` vẫn là list, mỗi lần `in` tốn O(m) → tổng O(n·m). Đổi sang set: O(n + m) time, O(m) space.\n\n**Quy tắc return sớm:**\n\n- Kết luận \"**có**\" được đưa ra **ngay giữa vòng lặp**, vì một bằng chứng là đủ.\n- Kết luận \"**không có**\" chỉ đưa ra **sau vòng lặp**, vì phải xem hết mới chắc. Lỗi kinh điển: viết `else: return None` bên trong vòng lặp → thoát ngay ở phần tử đầu tiên.\n\n## Ví dụ LeetCode: 217. Contains Duplicate (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/contains-duplicate/)\n\n### Đề bài nói gì\n\nCho một list số nguyên `nums`. Trả về `True` nếu **có ít nhất một giá trị xuất hiện từ hai lần trở lên**, `False` nếu mọi phần tử đều khác nhau. Ràng buộc quan trọng: độ dài tới 10⁵, giá trị có thể âm và rất lớn (±10⁹), nên không thể dùng mảng đánh dấu theo giá trị.\n\n- `nums = [1, 2, 3, 1]` → `True` (số 1 lặp lại).\n- `nums = [1, 2, 3, 4]` → `False`.\n\n### Nhận diện pattern\n\n- \"Có giá trị nào **xuất hiện hai lần**\" = với mỗi phần tử, hỏi \"**đã gặp giá trị này chưa?**\" → câu hỏi membership → set.\n- Chỉ cần có/không, không cần đếm hay vị trí → set là đủ, không cần dict.\n- Chỉ cần **một** cặp trùng là đủ kết luận → return sớm.\n- n tới 10⁵ → O(n²) (khoảng 5 × 10⁹ phép so sánh) là quá chậm.\n\n### Cách 1: brute force\n\nSo sánh mọi cặp (i, j) với i < j:\n\n```python\ndef contains_duplicate_slow(nums):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False\n\nprint(contains_duplicate_slow([1, 2, 3, 1]))   # True\n```\n\nTime **O(n²)**, space O(1). Một cải tiến trung gian là **sắp xếp** rồi xem hai phần tử kề nhau có bằng nhau không: O(n log n) time. Nhưng ta có thể làm tốt hơn: điều ta thật sự cần là trả lời nhanh câu \"giá trị này đã xuất hiện ở phía trước chưa?\" — đúng việc của set.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        seen = set()\n        for x in nums:\n            if x in seen:        # đã gặp x ở phía trước\n                return True\n            seen.add(x)\n        return False             # duyệt hết, không có trùng\n\nsol = Solution()\nprint(sol.containsDuplicate([1, 2, 3, 1]))                     # True\nprint(sol.containsDuplicate([1, 2, 3, 4]))                     # False\nprint(sol.containsDuplicate([1, 1, 1, 3, 3, 4, 3, 2, 4, 2]))   # True\nprint(sol.containsDuplicate([7]))                              # False\nprint(sol.containsDuplicate([-5, 10, -5]))                     # True\n```\n\nCách viết một dòng `len(set(nums)) != len(nums)` cũng đúng và cũng O(n), nhưng luôn duyệt hết list kể cả khi phần tử trùng nằm ngay đầu; vòng lặp có return sớm thì dừng ngay.\n\n### Vì sao lời giải đúng\n\n**Invariant:** ở đầu mỗi vòng, `seen` chứa **đúng** các giá trị đứng trước vị trí hiện tại, và các giá trị đó đôi một khác nhau (nếu không, ta đã return từ trước).\n\n- Nếu `x in seen` → có một phần tử phía trước bằng `x` → tồn tại cặp trùng → `True` là đúng.\n- Nếu duyệt hết mà chưa return: mỗi phần tử khi được xét đều **không** bằng bất kỳ phần tử nào trước nó. Mọi cặp trùng (i < j) đều sẽ bị phát hiện tại j, nên không có cặp trùng nào → `False` là đúng.\n\nChạy từng bước với `nums = [1, 2, 3, 1]`:\n\n| i | x | seen trước khi xét | x in seen? | hành động |\n|---|---|---|---|---|\n| 0 | 1 | {} | không | add 1 |\n| 1 | 2 | {1} | không | add 2 |\n| 2 | 3 | {1, 2} | không | add 3 |\n| 3 | 1 | {1, 2, 3} | **có** | return True |\n\nTrường hợp biên: list một phần tử → không bao giờ trùng → `False`. Số âm hay số lớn không ảnh hưởng gì vì set chỉ cần giá trị hashable.\n\n### Độ phức tạp\n\n- **Time O(n)**: mỗi phần tử một lần `in` và một lần `add`, đều O(1) trung bình.\n- **Space O(n)**: worst case (không có trùng) set chứa cả n phần tử.\n\n### Lỗi hay gặp\n\n- Dùng list làm `seen` → mỗi `in` O(n), tổng quay về O(n²).\n- `add(x)` **trước** khi kiểm tra `x in seen` → mọi phần tử đều \"đã gặp chính nó\" → luôn trả `True`.\n- Viết `else: return False` bên trong vòng lặp → kết luận sai ngay ở phần tử đầu.\n- Sắp xếp tại chỗ `nums.sort()` khi người phỏng vấn không cho sửa input — hãy hỏi trước.\n- Tạo set rỗng bằng `{}` (đó là dict).\n\n### Nói thế nào khi phỏng vấn\n\n> \"The brute force compares every pair, which is O(n²). Instead, I scan the array once and keep a hash set of the values I have already seen. For each number, if it is already in the set, I have found a duplicate and can return true immediately; otherwise I add it. If the loop finishes, no number matched an earlier one, so there are no duplicates. This is O(n) time on average and O(n) extra space for the set.\"\n\n## Tóm tắt\n\n1. Set = không trùng, không thứ tự; `in` và `add` trung bình O(1) nhờ hash.\n2. Hash chọn ngăn để tra; collision khiến worst case là O(n), nhưng trung bình O(1). Phần tử phải hashable.\n3. \"Đã gặp chưa?\" → set; \"bao nhiêu lần / ở đâu?\" → dict.\n4. Mẫu `seen`: kiểm tra trước, rồi `add`. \"Có\" thì return sớm; \"không\" thì return sau vòng lặp.\n5. Contains Duplicate: một lượt duyệt với set, O(n) time, O(n) space.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "You have `visited = [\"Hue\", \"Hanoi\", \"Hue\"]`. (1) What does `set(visited)` contain? (2) Why is `\"Hue\" in cities_set` usually faster than `\"Hue\" in cities_list` for a large collection? (3) When would you need a dict instead of a set?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d02-code",
-   "day": 2,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding phát hiện ID trùng",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d02-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "ml_overfit",
-     "title": "Google — Overfitting",
-     "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
-    }
-   ],
-   "title_en": "Detect a repeated request ID",
-   "prompt_en": "Given a list of integer request IDs, return True if any ID appears more than once. Return False when all IDs are distinct. Keep the input unchanged and explain the extra memory your approach needs.",
-   "signature": "def has_duplicate(ids: list[int]) -> bool:",
-   "starter_code": "def has_duplicate(ids: list[int]) -> bool:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "[6, 9, 6, 2]",
-     "output": "True"
-    },
-    {
-     "input": "[1, 4, 7]",
-     "output": "False"
-    }
-   ],
-   "edge_cases": [
-    "Empty list",
-    "One ID",
-    "Duplicate at the end",
-    "All IDs equal"
-   ],
-   "constraints": "Input can be empty. Do not sort or modify the input in the first attempt.",
-   "exercise_id": "d02-code",
-   "criteria_public_vi": [
-    "Xử lý input rỗng",
-    "Nêu được worst input cần duyệt"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 217,
     "title": "Contains Duplicate",
     "url": "https://leetcode.com/problems/contains-duplicate/",
-    "use_vi": "Chính là bài coding bắt buộc của ngày; không thêm một bài độc lập."
-   }
-  },
-  {
-   "id": "d02-review",
-   "day": 2,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 1",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d02-concept",
-   "review_of": [
-    1
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_data",
      "title": "Python — Data structures",
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "Without opening your Day 1 code: in count_frequencies, what does each key and each value represent? What is the auxiliary space of that function in terms of the number of distinct values?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d02-ai",
    "day": 2,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "Chia dữ liệu và leakage",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Vì sao phải chia dữ liệu?\n\nMục tiêu của model là **làm tốt trên dữ liệu mới**, không phải \"thuộc bài\" dữ liệu cũ. Muốn đo điều đó, ta phải giữ lại một phần dữ liệu mà model **chưa từng thấy**.\n\n## Train / Validation / Test\n\n| Tập | Dùng để | Ví dụ tỉ lệ |\n|---|---|---|\n| **Train** | model học tham số | 70% |\n| **Validation** | **so sánh** model, chọn hyperparameter, chọn feature | 15% |\n| **Test** | **một lần cuối**: ước lượng hiệu năng thật | 15% |\n\nVí dụ quy trình: thử 3 model (A, B, C) → mỗi model học trên train → đo trên validation: A = 82%, B = 86%, C = 84% → chọn B → **chỉ khi đó** đo B trên test một lần: 85%. Con số 85% là ước lượng trung thực cho dữ liệu mới.\n\nNếu bạn nhìn điểm **test** để chọn giữa A, B, C, thì test đã đóng vai validation → điểm test bị **lạc quan quá mức** (bạn đã vô tình \"chọn theo đề thi\").\n\n**Cross-validation** (khi dữ liệu ít): chia train thành k phần, lần lượt dùng mỗi phần làm validation, lấy trung bình. Test vẫn để riêng.\n\n## Overfitting và Underfitting\n\n| | Train | Validation | Nghĩa là |\n|---|---|---|---|\n| **Underfitting** | kém (60%) | kém (58%) | model quá đơn giản / thiếu feature tốt |\n| **Vừa đủ** | tốt (88%) | gần bằng (85%) | khái quát tốt |\n| **Overfitting** | rất tốt (99%) | kém (70%) | model \"thuộc lòng\" cả nhiễu |\n\nVí dụ trực quan: học sinh học thuộc **đáp án** 50 đề cũ (99% trên đề cũ) nhưng gặp đề mới chỉ 70% → overfitting.\n\nCách giảm overfitting: thêm dữ liệu, đơn giản hóa model, **regularization** (Day 4), early stopping, bớt feature nhiễu.\n\n## Data leakage — \"rò rỉ dữ liệu\"\n\n**Định nghĩa:** thông tin **không có sẵn lúc dự đoán thật** lại lọt vào quá trình huấn luyện hoặc đánh giá → điểm đẹp giả tạo, triển khai thật thì kém.\n\nVí dụ cụ thể:\n\n1. **Thông tin tương lai:** dự báo lượng mưa ngày mai, nhưng feature \"tổng mưa của tuần\" có chứa cả ngày mai.\n2. **Feature là hệ quả của nhãn:** dự đoán bệnh nhân có bị bệnh X, nhưng dùng feature \"đã kê thuốc điều trị X\".\n3. **Tiền xử lý trên toàn bộ dữ liệu:** tính mean/std để chuẩn hóa trên **cả train lẫn test** trước khi chia → test \"rò\" vào train. Đúng: fit trên train, áp dụng sang val/test.\n4. **Chia ngẫu nhiên dữ liệu thời gian:** train chứa ngày 20/3, test chứa ngày 19/3 → model được \"nhìn trước tương lai\". Đúng: train là quá khứ, test là tương lai.\n5. **Dùng test để chọn model** (như trên).\n\nCâu hỏi kiểm tra leakage cho mỗi feature: **\"Vào đúng thời điểm cần dự đoán, giá trị này đã tồn tại chưa?\"**\n\n\n## Tóm tắt\n\n1. Train để học, validation để chọn, test để báo cáo một lần.\n2. Overfitting: train tốt, validation kém; underfitting: cả hai kém.\n3. Leakage = dùng thông tin không có lúc dự đoán thật.\n4. Dữ liệu thời gian: chia theo thời gian; tiền xử lý fit trên train.",
+   "minutes": 20,
+   "title_vi": "Chia dữ liệu, overfitting và leakage",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu vì sao phải chia dữ liệu thành **train / validation / test**, cách dùng đúng từng tập (kể cả cross-validation và dữ liệu theo thời gian), cách đọc cặp điểm train–validation để nhận ra **overfitting / underfitting**, và cách phát hiện **data leakage** — lỗi khiến model \"đẹp trên giấy, hỏng khi chạy thật\". Đây là chủ đề gần như chắc chắn bị hỏi.\n\n## 1. Vì sao phải chia dữ liệu?\n\nMục tiêu của model là **làm tốt trên dữ liệu mới**, không phải \"thuộc bài\" dữ liệu cũ. Muốn đo điều đó, ta phải giữ lại một phần dữ liệu mà model **chưa từng thấy**. Đo trên chính dữ liệu train giống như cho học sinh thi lại đúng đề đã chữa: điểm cao nhưng không nói lên gì.\n\n## 2. Train / Validation / Test\n\n| Tập | Dùng để | Ví dụ tỉ lệ |\n|---|---|---|\n| **Train** | model học tham số | 70% |\n| **Validation** | **so sánh** model, chọn hyperparameter, chọn feature | 15% |\n| **Test** | **một lần cuối**: ước lượng hiệu năng thật | 15% |\n\nVí dụ quy trình: thử 3 model (A, B, C) → mỗi model học trên train → đo trên validation: A = 82%, B = 86%, C = 84% → chọn B → **chỉ khi đó** đo B trên test một lần: 85%. Con số 85% là ước lượng trung thực cho dữ liệu mới.\n\nNếu bạn nhìn điểm **test** để chọn giữa A, B, C, thì test đã đóng vai validation → điểm test bị **lạc quan quá mức** (bạn đã vô tình \"chọn theo đề thi\").\n\nVới dữ liệu **theo thời gian** (doanh số, giá, log), không chia ngẫu nhiên mà cắt theo thời gian: quá khứ để train, giai đoạn sau để validation, giai đoạn cuối để test.\n\n```python\ndays = list(range(1, 21))          # 20 ngày, đã sắp theo thời gian\ntrain, val, test = days[:14], days[14:17], days[17:]\nprint(train[-1], val, test)        # 14 [15, 16, 17] [18, 19, 20]\n```\n\n**Cross-validation (k-fold)** khi dữ liệu ít: chia phần train thành k phần, lần lượt dùng mỗi phần làm validation, k−1 phần còn lại để học, rồi lấy trung bình k điểm. Mọi mẫu đều được dùng để đánh giá đúng một lần. Test vẫn để riêng.\n\n```python\ndef k_fold(n, k):\n    size = n // k\n    folds = []\n    for i in range(k):\n        val_idx = list(range(i * size, (i + 1) * size))\n        train_idx = [j for j in range(n) if j not in val_idx]\n        folds.append((train_idx, val_idx))\n    return folds\n\nfolds = k_fold(6, 3)\nprint(len(folds))     # 3\nprint(folds[1][0], folds[1][1])   # [0, 1, 4, 5] [2, 3]\n```\n\nLưu ý: với dữ liệu thời gian, k-fold thường được thay bằng **time-series split** (luôn train trên quá khứ, validate trên tương lai gần). Với lớp hiếm, dùng **stratified** split để mỗi phần có tỉ lệ lớp giống nhau.\n\n## 3. Overfitting và Underfitting\n\n| | Train | Validation | Nghĩa là |\n|---|---|---|---|\n| **Underfitting** | kém (60%) | kém (58%) | model quá đơn giản / thiếu feature tốt |\n| **Vừa đủ** | tốt (88%) | gần bằng (85%) | khái quát tốt |\n| **Overfitting** | rất tốt (99%) | kém (70%) | model \"thuộc lòng\" cả nhiễu |\n\nVí dụ trực quan: học sinh học thuộc **đáp án** 50 đề cũ (99% trên đề cũ) nhưng gặp đề mới chỉ 70% → overfitting.\n\nGóc nhìn **bias–variance**: underfitting = **bias cao** (model quá cứng, sai có hệ thống); overfitting = **variance cao** (model quá nhạy với dữ liệu train cụ thể, đổi dữ liệu là đổi kết quả).\n\n| Triệu chứng | Thử gì |\n|---|---|\n| Overfitting | thêm dữ liệu, đơn giản hóa model, regularization (Day 4), early stopping, bớt feature nhiễu |\n| Underfitting | model mạnh hơn, feature tốt hơn, giảm regularization, huấn luyện lâu hơn |\n\n## 4. Data leakage — \"rò rỉ dữ liệu\"\n\n**Định nghĩa:** thông tin **không có sẵn lúc dự đoán thật** lại lọt vào quá trình huấn luyện hoặc đánh giá → điểm đẹp giả tạo, triển khai thật thì kém.\n\nCác dạng hay gặp:\n\n1. **Thông tin tương lai:** dự báo lượng mưa ngày mai, nhưng feature \"tổng mưa của tuần\" có chứa cả ngày mai.\n2. **Feature là hệ quả của nhãn:** dự đoán bệnh nhân có bị bệnh X, nhưng dùng feature \"đã kê thuốc điều trị X\". Dự đoán khách rời dịch vụ, nhưng dùng \"đã gửi yêu cầu hủy\".\n3. **Tiền xử lý trên toàn bộ dữ liệu:** tính mean/std để chuẩn hóa trên **cả train lẫn test** trước khi chia → thông tin test \"rò\" vào train. Đúng: fit trên train, áp dụng sang val/test.\n4. **Chia ngẫu nhiên dữ liệu thời gian:** train chứa ngày 20/3, test chứa ngày 19/3 → model được \"nhìn trước tương lai\".\n5. **Trùng mẫu giữa các tập:** cùng một khách hàng/bệnh nhân xuất hiện ở cả train và test → nên chia theo **nhóm** (group split).\n6. **Dùng test để chọn model** (như mục 2).\n\nVí dụ dạng 3 bằng số: mean để chuẩn hóa phải tính từ train.\n\n```python\ntrain_vals = [10, 12, 14]\ntest_vals = [30, 32]\nmean_train = sum(train_vals) / len(train_vals)\nmean_all = sum(train_vals + test_vals) / len(train_vals + test_vals)\nprint(mean_train)   # 12.0\nprint(mean_all)     # 19.6\n```\n\nCon số 19.6 bị kéo lên bởi hai giá trị của test — nếu dùng nó để chuẩn hóa, model đã \"nhìn thấy\" test.\n\nCâu hỏi kiểm tra leakage cho mỗi feature: **\"Vào đúng thời điểm cần dự đoán, giá trị này đã tồn tại chưa?\"** Dấu hiệu nghi leakage: điểm validation **tốt bất thường** (ví dụ 0.99), hoặc một feature quan trọng vượt trội so với mọi feature khác.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. Why do we need separate validation and test sets?**\n\n> The validation set is used repeatedly to make decisions: choosing the model, hyperparameters and features. Because we optimize against it, its score becomes slightly optimistic. The test set is touched only once at the end, so it gives an honest estimate of performance on unseen data.\n\n**Q2. How do you detect overfitting and what do you do about it?**\n\n> I compare training and validation metrics: a large gap, such as 99% on train and 70% on validation, indicates overfitting. Learning curves where validation loss starts rising while training loss keeps falling show the same thing. To fix it I can get more data, simplify the model, add regularization, use early stopping or remove noisy features.\n\n**Q3. What is data leakage? Give an example.**\n\n> Data leakage is when information that would not be available at prediction time ends up in training or evaluation, so offline metrics look much better than real performance. A classic example is normalizing with the mean of the whole dataset before splitting, or using a feature like \"cancellation request submitted\" to predict churn. I check each feature by asking whether its value exists at the moment the prediction is made, and I am suspicious of scores that look too good.\n\n**Q4. How would you split time-series data?**\n\n> I split by time instead of randomly: train on the past, validate on the following period and test on the most recent period. A random split lets the model see the future, which leaks information. For cross-validation I use a rolling or expanding window so that each validation fold is always after its training data.\n\n## Tóm tắt\n\n1. Train để học, validation để chọn, test để báo cáo **một lần**.\n2. Cross-validation khi dữ liệu ít; dữ liệu thời gian thì chia theo thời gian.\n3. Overfitting: train tốt, validation kém (variance cao); underfitting: cả hai kém (bias cao).\n4. Leakage = dùng thông tin không có lúc dự đoán thật; tiền xử lý luôn fit trên train.\n5. Kiểm tra mỗi feature: \"lúc dự đoán, giá trị này đã có chưa?\".",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_overfit",
-     "title": "Google — Overfitting",
-     "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
-    }
-   ],
-   "prompt_en": "Why should the test set remain separate from model selection?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Train, validation, test",
     "Overfitting và underfitting",
     "Data leakage"
    ],
-   "focus_vi": "Theo dõi dữ liệu được dùng lúc chọn mô hình và lúc đánh giá cuối. Nhận diện việc nhìn trước dữ liệu tương lai hoặc dùng test set để chọn tham số."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Overfitting",
+     "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    }
+   ]
   },
   {
-   "id": "d02-en",
+   "id": "d02-se",
    "day": 2,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain why the data structure you chose fits this task.",
-   "exit_ticket_vi": "So sánh việc chỉ cần biết đã gặp với việc phải biết gặp bao nhiêu lần; ghi mức hỗ trợ đã dùng."
+   "minutes": 15,
+   "title_vi": "Git: commit, branch, merge, rebase",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nÔn **Git** ở mức một junior cần dùng hằng ngày và hay bị hỏi: ba \"khu vực\" (working directory, staging, commit), branch, **merge vs rebase**, xử lý **merge conflict**, quy trình **pull request** và code review, viết commit message tốt, và cách **hoàn tác** an toàn (`restore`, `revert`, `reset`) — đặc biệt là lệnh nào an toàn trên branch dùng chung.\n\n## 1. Ba khu vực: working directory → staging → commit\n\n```text\n working directory      staging area (index)        repository (.git)\n (file bạn đang sửa)    (ảnh chụp sẽ commit)         (lịch sử commit)\n        |   git add file    |      git commit -m \"...\"     |\n        | ----------------> | ---------------------------> |\n        | <------------------------- git restore file ---- |\n```\n\n- **Working directory**: file trên đĩa, bạn sửa tự do.\n- **Staging area**: nơi bạn *chọn* thay đổi nào sẽ vào commit kế tiếp. Nhờ vậy một lần sửa nhiều thứ vẫn có thể tách thành nhiều commit gọn gàng (`git add -p` để chọn từng đoạn).\n- **Commit**: ảnh chụp (snapshot) toàn bộ project tại một thời điểm, có tác giả, thời gian, message và con trỏ tới commit cha.\n\n`git status` cho biết file nào đang ở khu vực nào; `git diff` xem thay đổi chưa stage, `git diff --staged` xem thay đổi đã stage.\n\nGit lưu nội dung theo **hash** của nội dung (content-addressed). Ví dụ, mã định danh của một file (\"blob\") là SHA-1 của header + nội dung — đúng như lệnh `git hash-object`:\n\n```python\nimport hashlib\n\ndef git_blob_id(content: str) -> str:\n    data = content.encode()\n    return hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n\nprint(git_blob_id(\"hello\\n\"))                            # ce013625030ba8dba906f756967f9e9ca394464a\nprint(git_blob_id(\"hello\\n\") == git_blob_id(\"hello!\\n\"))  # False\nprint(len(git_blob_id(\"anything\")))                      # 40\n```\n\nHash của **commit** cũng tính từ nội dung của nó, *bao gồm hash của commit cha*. Hệ quả quan trọng: đổi bất kỳ thứ gì trong quá khứ (như khi rebase) sẽ tạo ra **commit mới với hash mới**.\n\n## 2. Branch, merge và rebase\n\n**Branch** chỉ là một con trỏ nhẹ trỏ tới một commit; `HEAD` trỏ tới branch bạn đang đứng. Tạo branch rẻ nên mỗi tính năng/bugfix nên có branch riêng: `git switch -c feature/login`.\n\nGiả sử bạn tách `feature` từ `main` ở commit B, sau đó `main` có thêm C:\n\n```text\nTrước:          A---B---C          main\n                     \\\n                      D---E        feature\n\ngit merge (đứng ở main, merge feature):\n                A---B---C---M      main   (M = merge commit, có 2 cha: C và E)\n                     \\     /\n                      D---E\n\ngit rebase main (đứng ở feature):\n                A---B---C          main\n                         \\\n                          D'--E'   feature  (D', E' là commit MỚI, hash mới)\n```\n\n| | Merge | Rebase |\n|---|---|---|\n| Lịch sử | giữ nguyên, có merge commit | thẳng, như thể bạn bắt đầu từ C |\n| Viết lại commit? | không | có (D, E → D', E') |\n| An toàn trên branch chung? | có | **không** nếu người khác đã kéo branch đó |\n| Ưu điểm | phản ánh đúng chuyện đã xảy ra | lịch sử gọn, dễ đọc, dễ `git bisect` |\n\n**Quy tắc vàng:** chỉ rebase branch **của riêng bạn** chưa ai dùng. Đừng rebase `main` hay branch đã push mà đồng đội đang làm trên đó. Nếu đã rebase branch riêng đã push, dùng `git push --force-with-lease` (an toàn hơn `--force` vì từ chối ghi đè khi remote có commit bạn chưa thấy).\n\n## 3. Merge conflict và cách giải quyết\n\nConflict xảy ra khi hai branch sửa **cùng một vùng** của cùng file và Git không tự quyết được. Git đánh dấu trong file:\n\n```text\n<<<<<<< HEAD\nTIMEOUT_SECONDS = 30\n=======\nTIMEOUT_SECONDS = 60\n>>>>>>> feature/slow-network\n```\n\nCác bước:\n1. `git status` để xem file nào đang conflict.\n2. Mở file, **hiểu ý định của cả hai bên** (đọc commit/PR liên quan, hỏi đồng đội nếu cần), sửa thành nội dung đúng và **xóa hết các dấu** `<<<<<<<`, `=======`, `>>>>>>>`.\n3. Chạy test / build để chắc kết quả đúng.\n4. `git add file` rồi `git commit` (khi merge) hoặc `git rebase --continue` (khi rebase).\n5. Rối quá? `git merge --abort` hoặc `git rebase --abort` để quay về trạng thái trước.\n\nGiảm conflict: branch sống ngắn, thường xuyên cập nhật từ `main`, PR nhỏ, không trộn reformat cả file vào cùng PR với thay đổi logic.\n\n## 4. Pull request và code review\n\nQuy trình phổ biến (GitHub flow):\n1. Tạo branch từ `main` mới nhất, commit nhỏ và có ý nghĩa.\n2. Push và mở **pull request (PR)**: mô tả *vì sao* thay đổi, *làm gì*, *test thế nào*, link ticket.\n3. CI chạy test/lint tự động; reviewer đọc và góp ý.\n4. Sửa theo góp ý (thêm commit), trả lời từng comment.\n5. Khi được approve và CI xanh → merge (merge commit, squash hoặc rebase tùy quy ước team), xóa branch.\n\nKhi **là reviewer**: kiểm tra tính đúng, edge case, test, khả năng đọc, bảo mật; góp ý về code chứ không về người; phân biệt \"bắt buộc sửa\" với \"gợi ý\" (nit). Khi **được review**: PR nhỏ (vài trăm dòng) được review nhanh và kỹ hơn PR khổng lồ.\n\n## 5. Commit message tốt\n\n```text\nFix crash when cart is empty at checkout\n\nCheckout called max() on an empty list of item prices, raising\nValueError for users who removed all items. Return early with a\nclear error message instead, and add a test for the empty cart.\n```\n\n- Dòng đầu ≤ ~50 ký tự, thể mệnh lệnh (\"Fix\", \"Add\", \"Remove\"), nói **cái gì** thay đổi.\n- Thân bài (sau một dòng trống) giải thích **vì sao**, không kể lại diff.\n- Mỗi commit một thay đổi logic. Tránh \"fix\", \"update\", \"wip\" trên lịch sử chung.\n\n## 6. Hoàn tác: restore, revert, reset\n\n| Tình huống | Lệnh | Viết lại lịch sử? | An toàn trên branch chung? |\n|---|---|---|---|\n| Bỏ thay đổi chưa stage của một file | `git restore file` | không (nhưng mất thay đổi đó!) | có |\n| Bỏ stage, giữ thay đổi | `git restore --staged file` | không | có |\n| Hủy một commit **đã push** | `git revert <hash>` | không — tạo commit mới đảo ngược | **có** |\n| Bỏ vài commit **chưa push**, giữ code | `git reset --soft HEAD~1` | có | không |\n| Xóa sạch về một commit | `git reset --hard <hash>` | có, mất thay đổi | không |\n\nGhi nhớ: **đã push lên branch chung → dùng `revert`**. `reset` chỉ dùng cho commit cục bộ. Lỡ `reset --hard`? `git reflog` thường vẫn giữ hash cũ để bạn quay lại.\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"What is the difference between git merge and git rebase?\"\n> Merge combines two branches by creating a merge commit with two parents, preserving the exact history. Rebase replays my commits on top of another branch, producing new commits with new hashes and a linear history. I use rebase to tidy my own local feature branch, and merge for shared branches, because rebasing commits others already have rewrites their history.\n\n### 2. \"How do you resolve a merge conflict?\"\n> I run `git status` to find the conflicted files, then open each one and look at both sides between the conflict markers. I make sure I understand the intent of both changes, edit the code to the correct combined result and remove the markers. Then I run the tests, `git add` the files and finish with `git commit` or `git rebase --continue`.\n\n### 3. \"You pushed a bad commit to main. How do you undo it?\"\n> I would use `git revert <hash>`, which creates a new commit that reverses the changes without rewriting history, so teammates who already pulled are not affected. I would avoid `git reset` plus force push on a shared branch because it removes commits other people may depend on.\n\n### 4. \"What makes a good pull request?\"\n> A good pull request is small and focused on one change, with a description of why it is needed, what it changes and how it was tested. It has passing CI, clear commit messages and tests for the new behaviour. Small PRs get faster and more careful reviews.\n\n## Tóm tắt\n\n1. Working directory → `git add` → staging → `git commit` → lịch sử; commit được định danh bằng hash nội dung.\n2. Merge giữ lịch sử, tạo merge commit; rebase tạo commit mới cho lịch sử thẳng — chỉ rebase branch riêng.\n3. Conflict: hiểu ý định hai bên, sửa, xóa dấu, chạy test, `add` rồi tiếp tục.\n4. PR nhỏ, mô tả rõ vì sao và test thế nào; commit message: dòng tóm tắt mệnh lệnh + thân giải thích vì sao.\n5. Đã push lên branch chung → `git revert`; `reset` chỉ cho commit chưa chia sẻ; cứu hộ bằng `git reflog`.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Staging và commit",
+    "Branch",
+    "Merge và rebase",
+    "Pull request"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Git — Recording changes",
+     "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    },
+    {
+     "title": "Git — Branching and merging",
+     "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+    },
+    {
+     "title": "Git — Rebasing",
+     "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+    }
+   ]
   },
   {
    "id": "d03-concept",
@@ -1973,195 +1188,85 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Dictionary, index và điều kiện một cặp hợp lệ",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Hash map và ý tưởng phần bù",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nDùng **dict (hash map)** để tra cứu nhanh \"giá trị tôi cần đã xuất hiện chưa, và ở đâu?\". Đây là ý tưởng của bài nổi tiếng nhất LeetCode: **Two Sum**. Hôm nay học ý tưởng qua một bài khác, rồi tự áp dụng vào bài code.\n\n## 1. Ôn dict: key → value\n\n```python\nwhere = {}                     # value -> index\nfor i, city in enumerate([\"Hue\", \"Hanoi\", \"Da Nang\"]):\n    where[city] = i\nprint(where)                   # {'Hue': 0, 'Hanoi': 1, 'Da Nang': 2}\nprint(where[\"Hanoi\"])          # 1   -> tra \"Hanoi ở đâu?\" trong O(1)\nprint(\"Hue\" in where)          # True\n```\n\nGhi nhớ: gán vào key đã có sẽ **ghi đè** value cũ.\n\n```python\nd = {}\nd[\"an\"] = 0\nd[\"an\"] = 2\nprint(d)   # {'an': 2}\n```\n\n## 2. Từ brute force đến hash map\n\n**Brute force** (vét cạn) = thử mọi khả năng. Đúng nhưng thường chậm. Trong phỏng vấn, nói brute force trước rồi cải tiến là cách trình bày tốt.\n\nBài ví dụ: **Đếm số cặp (i, j) với i < j sao cho `nums[i] + nums[j] == target`.**\n\n### Cách 1 — hai vòng lặp: O(n²)\n\n```python\ndef count_pairs_slow(nums, target):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):    # j > i: không dùng lại chính i\n            if nums[i] + nums[j] == target:\n                count += 1\n    return count\n```\n\n### Cách 2 — \"phần bù\" (complement) + dict: O(n)\n\nÝ tưởng: khi đứng ở số `x`, số còn thiếu là `target - x`. Nếu ta **nhớ những số đã đi qua** thì chỉ cần hỏi: \"đã gặp `target - x` chưa, gặp mấy lần?\"\n\n```python\ndef count_pairs_fast(nums, target):\n    seen_count = {}                    # giá trị đã gặp -> số lần gặp\n    pairs = 0\n    for x in nums:\n        need = target - x\n        pairs += seen_count.get(need, 0)        # 1) hỏi TRƯỚC\n        seen_count[x] = seen_count.get(x, 0) + 1  # 2) rồi mới ghi x vào\n    return pairs\n\nprint(count_pairs_fast([1, 5, 3, 3, 7], 6))   # 2\n```\n\nChạy từng bước với `nums = [1, 5, 3, 3, 7]`, `target = 6`:\n\n| x | need = 6 − x | seen_count trước khi xét | cộng thêm | pairs | seen_count sau |\n|---|---|---|---|---|---|\n| 1 | 5 | {} | 0 | 0 | {1:1} |\n| 5 | 1 | {1:1} | 1 | 1 | {1:1, 5:1} |\n| 3 | 3 | {1:1, 5:1} | 0 | 1 | {…, 3:1} |\n| 3 | 3 | {…, 3:1} | 1 | 2 | {…, 3:2} |\n| 7 | −1 | … | 0 | 2 | … |\n\nKiểm tra lại bằng tay: các cặp có tổng 6 là (1, 5) và (3, 3) → **2** cặp, khớp với bảng. Luôn **dry run** như vậy trước khi tin vào code.\n\n### Vì sao phải \"hỏi trước, ghi sau\"?\n\nNếu ghi `x` vào dict **trước** rồi mới hỏi, thì với `x = 3`, `need = 3` sẽ tìm thấy **chính nó** → đếm sai cặp (i, i). Thứ tự *hỏi → ghi* đảm bảo dict chỉ chứa các phần tử **đứng trước**.\n\n## 3. Khi đề cần **index** thay vì số lượng\n\nThay `value -> số lần` bằng `value -> index`:\n\n```python\nindex_of = {}          # giá trị -> index đã gặp\n# khi gặp need trong index_of: cặp là (index_of[need], i hiện tại)\n```\n\nĐây là phần bạn sẽ tự ráp trong bài code hôm nay. Tự hỏi: *nếu hai số bằng nhau (ví dụ [5, 5], target 10) thì thứ tự hỏi/ghi có còn quan trọng không?*\n\n## 4. Time–space trade-off\n\n| Cách | Time | Auxiliary space |\n|---|---|---|\n| Hai vòng lặp | O(n²) | O(1) |\n| Dict | O(n) | O(n) |\n\nĐổi thêm bộ nhớ để lấy tốc độ — câu này nên nói thành lời trong phỏng vấn.\n\n## 5. Hợp đồng của hàm\n\nTrước khi code, nói rõ: trả về **index** hay **giá trị**? Có chắc chắn tồn tại đáp án không? Được dùng một phần tử hai lần không? Input có được sửa không? Bài Two Sum: trả về **2 index khác nhau**, đúng **một** cặp hợp lệ, không sửa input.\n\n## Lỗi hay gặp\n\n- Ghi vào dict trước khi hỏi → ghép một phần tử với chính nó.\n- Trả về giá trị thay vì index.\n- `sort()` input để làm two pointers → mất index gốc.\n- Dùng `list.index(x)` bên trong vòng lặp → mỗi lần O(n), tổng O(n²).\n\n## Tóm tắt\n\n1. Brute force trước, rồi tối ưu.\n2. \"Phần bù\": `need = target - x`, tra trong dict những gì đã gặp.\n3. Hỏi trước, ghi sau.\n4. Dict `value -> count` để đếm; `value -> index` để trả vị trí.\n5. O(n²)/O(1) ↔ O(n)/O(n).",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nDùng **dict (hash map)** để trả lời nhanh câu hỏi *\"giá trị tôi cần đã xuất hiện chưa, và ở đâu?\"*. Hai ý tưởng chính: **phần bù (complement)** — thay vì đi tìm cặp, hãy tính ra số còn thiếu — và quy tắc **\"hỏi trước, ghi sau\"**. Cuối bài ta mổ xẻ bài nổi tiếng nhất LeetCode: **1. Two Sum** (Easy).\n\n## 1. Ôn dict: key → value\n\nDict lưu các cặp **key → value**. Tra, thêm, sửa theo key đều O(1) trung bình nhờ hash (Day 2).\n\n```python\nwhere = {}                     # thành phố -> vị trí trong list\nfor i, city in enumerate([\"Hue\", \"Hanoi\", \"Da Nang\"]):\n    where[city] = i\nprint(where)                   # {'Hue': 0, 'Hanoi': 1, 'Da Nang': 2}\nprint(where[\"Hanoi\"])          # 1\nprint(\"Hue\" in where)          # True\nprint(where.get(\"Vinh\", -1))   # -1\n```\n\nHai điều cần nhớ:\n\n- Gán vào key đã có sẽ **ghi đè** value cũ.\n- `d[k]` báo `KeyError` nếu chưa có key; `d.get(k, mặc_định)` thì không.\n\n```python\nd = {}\nd[\"an\"] = 0\nd[\"an\"] = 2\nprint(d)   # {'an': 2}\n```\n\n| Thao tác | Big O |\n|---|---|\n| `d[k]`, `d.get(k)`, `k in d` | O(1) trung bình |\n| `d[k] = v`, `del d[k]` | O(1) trung bình |\n| duyệt `for k, v in d.items()` | O(n) |\n| `v in d.values()` | O(n) — tìm theo **value** thì không nhanh! |\n\nChỉ **key** được hash. Muốn tra nhanh thứ gì, thứ đó phải là key.\n\n## 2. Ý tưởng phần bù (complement)\n\nBài toán dạng \"tìm hai phần tử có tổng = target\": cách tự nhiên là thử mọi cặp → O(n²). Đổi góc nhìn: khi đứng ở số `x`, ta **biết chính xác** số còn thiếu là `need = target - x`. Câu hỏi \"có cặp nào không?\" biến thành câu hỏi tra cứu \"**đã gặp `need` chưa?**\" — đúng việc dict làm trong O(1).\n\n```text\ntarget = 6, đang đứng ở x = 5  →  need = 6 − 5 = 1  →  \"đã gặp số 1 chưa?\"\n```\n\nNếu ta **ghi nhớ những số đã đi qua** vào dict, mỗi phần tử chỉ cần một lần tra.\n\n## 3. Ví dụ chi tiết: đếm số cặp có tổng bằng target\n\nĐề: đếm số cặp chỉ số (i, j) với i < j sao cho `nums[i] + nums[j] == target`. Dùng dict `giá trị → số lần đã gặp`:\n\n```python\ndef count_pairs(nums, target):\n    seen_count = {}                              # giá trị đã gặp -> số lần\n    pairs = 0\n    for x in nums:\n        need = target - x\n        pairs += seen_count.get(need, 0)         # 1) HỎI trước\n        seen_count[x] = seen_count.get(x, 0) + 1 # 2) rồi mới GHI x\n    return pairs\n\nprint(count_pairs([1, 5, 3, 3, 7], 6))   # 2\nprint(count_pairs([2, 2, 2], 4))         # 3\n```\n\nChạy từng bước với `nums = [1, 5, 3, 3, 7]`, `target = 6`:\n\n| x | need = 6 − x | seen_count trước khi xét | cộng thêm | pairs |\n|---|---|---|---|---|\n| 1 | 5 | {} | 0 | 0 |\n| 5 | 1 | {1: 1} | 1 | 1 |\n| 3 | 3 | {1: 1, 5: 1} | 0 | 1 |\n| 3 | 3 | {1: 1, 5: 1, 3: 1} | 1 | 2 |\n| 7 | −1 | {1: 1, 5: 1, 3: 2} | 0 | 2 |\n\nKiểm tra bằng tay: các cặp có tổng 6 là (1, 5) và (3, 3) → **2**. Luôn **dry run** như vậy trước khi tin vào code.\n\n## 4. Vì sao phải \"hỏi trước, ghi sau\"?\n\nNếu ghi `x` vào dict **trước** rồi mới hỏi, thì ở `x = 3` (need = 3) dict đã chứa chính phần tử này → ta ghép một phần tử với **chính nó**, tức cặp (i, i). Thứ tự *hỏi → ghi* đảm bảo một bất biến quan trọng:\n\n> Tại thời điểm hỏi, dict chỉ chứa các phần tử **đứng trước** vị trí hiện tại.\n\nNhờ vậy mọi cặp tìm được đều có i < j, và mỗi cặp được đếm **đúng một lần** — tại phần tử đứng sau của cặp.\n\n```python\ndef count_pairs_wrong(nums, target):\n    seen_count, pairs = {}, 0\n    for x in nums:\n        seen_count[x] = seen_count.get(x, 0) + 1   # ghi TRƯỚC: sai\n        pairs += seen_count.get(target - x, 0)\n    return pairs\n\nprint(count_pairs_wrong([3], 6))   # 1\n```\n\nChỉ có một phần tử mà lại \"tìm ra\" một cặp — bug kinh điển.\n\n## 5. Khi đề cần vị trí thay vì số lượng\n\nĐổi `value → số lần` thành `value → index`. Ví dụ: tìm cặp **đầu tiên** có hiệu `nums[j] - nums[i] == k` (i < j), trả về hai index:\n\n```python\ndef first_pair_with_diff(nums, k):\n    index_of = {}                       # giá trị -> index đã gặp\n    for j, x in enumerate(nums):\n        need = x - k                    # cần nums[i] = x - k\n        if need in index_of:\n            return [index_of[need], j]\n        index_of[x] = j\n    return []\n\nprint(first_pair_with_diff([4, 1, 7, 3], 3))   # [0, 2]\nprint(first_pair_with_diff([1, 2], 5))         # []\n```\n\n**Time–space trade-off:** hai vòng lặp tốn O(n²) time, O(1) space; dict tốn O(n) time, O(n) space. Đổi bộ nhớ lấy tốc độ — câu này nên nói thành lời trong phỏng vấn.\n\n## Ví dụ LeetCode: 1. Two Sum (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/two-sum/)\n\n### Đề bài nói gì\n\nCho list số nguyên `nums` và số `target`. Trả về **index của hai phần tử khác nhau** có tổng bằng `target`. Đề đảm bảo **có đúng một đáp án**, không được dùng một phần tử hai lần, trả về theo thứ tự nào cũng được. Ràng buộc: độ dài tới 10⁴, giá trị có thể âm; follow-up hỏi có làm được nhanh hơn O(n²) không.\n\n- `nums = [2, 7, 11, 15]`, `target = 9` → `[0, 1]` (2 + 7 = 9).\n- `nums = [3, 2, 4]`, `target = 6` → `[1, 2]` (không được trả `[0, 0]` dù 3 + 3 = 6).\n\n### Nhận diện pattern\n\n- \"Hai phần tử có **tổng** bằng target\" → phần bù: `need = target - x`.\n- Cần trả về **index** → dict `giá trị → index`, không phải set.\n- List **chưa sắp xếp** và cần index gốc → không sắp xếp để dùng two pointers (sắp xếp làm mất index).\n- \"Không dùng một phần tử hai lần\" → nhắc ta nhớ quy tắc hỏi trước, ghi sau.\n\n### Cách 1: brute force\n\n```python\ndef two_sum_slow(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):   # j > i: không dùng lại chính i\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n\nprint(two_sum_slow([2, 7, 11, 15], 9))   # [0, 1]\n```\n\nTime **O(n²)**, space O(1). Phần lãng phí: với mỗi `i`, vòng trong **dò lại cả list** để tìm một giá trị cụ thể (`target - nums[i]`). Dò theo giá trị là việc dict làm trong O(1).\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        index_of = {}                        # giá trị -> index đã gặp\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in index_of:             # hỏi trước\n                return [index_of[need], i]\n            index_of[x] = i                  # ghi sau\n        return []                            # đề đảm bảo không tới đây\n\nsol = Solution()\nprint(sol.twoSum([2, 7, 11, 15], 9))   # [0, 1]\nprint(sol.twoSum([3, 2, 4], 6))        # [1, 2]\nprint(sol.twoSum([3, 3], 6))           # [0, 1]\nprint(sol.twoSum([-1, -2, -3, -4, -5], -8))   # [2, 4]\n```\n\n### Vì sao lời giải đúng\n\n**Bất biến:** khi xét vị trí `i`, `index_of` chứa đúng các giá trị ở vị trí 0..i−1 (kèm index của chúng).\n\n- Gọi cặp đáp án là (a, b) với a < b. Khi vòng lặp tới `i = b`, phần tử ở `a` đã được ghi vào dict (vì a < b), và `need = target - nums[b] = nums[a]` → tìm thấy. Vậy ta **không bao giờ bỏ lỡ** đáp án.\n- Vì hỏi **trước** khi ghi `nums[i]`, dict chưa chứa chính `i` → không thể ghép một phần tử với chính nó. Đó là lý do `[3, 2, 4], 6` không trả `[0, 0]`.\n- Hai số bằng nhau như `[3, 3]`: ở i = 1, số 3 ở index 0 đã nằm trong dict → `[0, 1]`. Nếu có nhiều giá trị trùng, dict có thể ghi đè index cũ bằng index mới, nhưng vì đề có đúng một đáp án nên điều này không làm sai kết quả.\n\nChạy từng bước với `nums = [3, 2, 4]`, `target = 6`:\n\n| i | x | need | index_of trước khi hỏi | need có trong dict? | hành động |\n|---|---|---|---|---|---|\n| 0 | 3 | 3 | {} | không | ghi {3: 0} |\n| 1 | 2 | 4 | {3: 0} | không | ghi {3: 0, 2: 1} |\n| 2 | 4 | 2 | {3: 0, 2: 1} | **có**, index 1 | return [1, 2] |\n\n### Độ phức tạp\n\n- **Time O(n)**: duyệt một lần, mỗi bước một lần tra và một lần ghi dict, đều O(1) trung bình.\n- **Space O(n)**: worst case dict chứa gần hết n phần tử trước khi tìm thấy cặp.\n\n### Lỗi hay gặp\n\n- Ghi vào dict trước khi hỏi → ghép một phần tử với chính nó (`[0, 0]`).\n- Trả về **giá trị** thay vì **index**.\n- Sắp xếp `nums` để dùng two pointers → mất index gốc.\n- Dùng `nums.index(need)` hoặc `need in nums` trong vòng lặp → mỗi lần O(n), tổng O(n²).\n- Dựng dict đầy đủ trước rồi mới duyệt lần hai mà quên kiểm tra `index_of[need] != i`.\n\n### Nói thế nào khi phỏng vấn\n\n> \"The brute force checks every pair in O(n²). For each number x, the partner I need is exactly target minus x, so the question becomes a lookup: have I already seen that value, and at which index? I keep a hash map from value to index, and for each element I check for the complement before inserting the current element, which prevents using the same element twice. When the loop reaches the second element of the answer pair, the first one is already in the map, so the answer is never missed. This runs in O(n) time with O(n) extra space.\"\n\n## Tóm tắt\n\n1. Dict tra theo **key** O(1) trung bình; tra theo value thì O(n).\n2. Phần bù: `need = target - x` biến bài \"tìm cặp\" thành bài \"tra cứu\".\n3. Hỏi trước, ghi sau → dict chỉ chứa phần tử phía trước, không ghép phần tử với chính nó.\n4. `value → count` để đếm cặp; `value → index` để trả vị trí.\n5. Two Sum: O(n²)/O(1) với brute force ↔ O(n)/O(n) với hash map.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "Consider:\n\n```python\npositions = {}\nfor i, name in enumerate([\"an\", \"binh\", \"an\"]):\n    positions[name] = i\n```\n\n(1) What is `positions` after the loop, and why? (2) A \"valid pair\" of indices (i, j) for a target sum needs which conditions? State them in plain English.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d03-code",
-   "day": 3,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding Two Sum",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d03-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "ml_metrics",
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
-    }
-   ],
-   "title_en": "Find two readings that match a target",
-   "prompt_en": "Given integer readings and a target sum, return the indices of two different readings whose values add up to the target. Exactly one valid pair exists. You may return the two indices in either order. Keep the input unchanged.",
-   "signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
-   "starter_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "nums=[4, 9, 2, 6], target=11",
-     "output": "[1, 2]"
-    },
-    {
-     "input": "nums=[5, 5], target=10",
-     "output": "[0, 1]"
-    }
-   ],
-   "edge_cases": [
-    "Two equal values at different indices",
-    "Negative values",
-    "Only two elements",
-    "The pair uses the final element"
-   ],
-   "constraints": "At least two elements; exactly one valid pair; one element cannot be used twice. Treat integers as bounded-size values.",
-   "exercise_id": "d03-code",
-   "criteria_public_vi": [
-    "Trả về indices thay vì values",
-    "Không dùng một vị trí hai lần",
-    "Tự kiểm tra duplicate values",
-    "Phân tích được cách đơn giản và cách đang dùng"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 1,
     "title": "Two Sum",
     "url": "https://leetcode.com/problems/two-sum/",
-    "use_vi": "Bài coding chính, ưu tiên cao; không coi là bài mở rộng."
-   }
-  },
-  {
-   "id": "d03-review",
-   "day": 3,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 2",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d03-concept",
-   "review_of": [
-    2
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_data",
      "title": "Python — Data structures",
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "In one or two sentences each: when is a set enough, and when do you need a dict? Use has_duplicate and count_frequencies as your examples. Then name the worst-case input for has_duplicate.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d03-ai",
    "day": 3,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "Confusion matrix, precision, recall và F1",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Vì sao accuracy chưa đủ?\n\nHệ thống cảnh báo máy bơm sắp hỏng. Trong 1.000 máy chỉ 10 máy hỏng thật. Một model **luôn nói \"không hỏng\"** đạt accuracy 990/1000 = **99%** nhưng vô dụng — nó bỏ sót cả 10 máy. Khi lớp dương hiếm, cần metric khác.\n\n## Confusion matrix\n\nQuy ước: **positive (dương) = \"hỏng\"** — thứ ta muốn phát hiện.\n\n| | Thật: hỏng | Thật: bình thường |\n|---|---|---|\n| **Dự đoán: hỏng** | **TP** (true positive) — bắt đúng | **FP** (false positive) — báo động nhầm |\n| **Dự đoán: bình thường** | **FN** (false negative) — bỏ sót | **TN** (true negative) — đúng là bình thường |\n\nMẹo nhớ: chữ thứ hai (P/N) là **dự đoán**; chữ đầu (T/F) là dự đoán **đúng hay sai**.\n\n## Ví dụ tính đầy đủ\n\n100 máy, 10 máy hỏng thật. Model cảnh báo 12 máy, trong đó 8 máy hỏng thật.\n\n- TP = 8 (cảnh báo và hỏng thật)\n- FP = 12 − 8 = 4 (cảnh báo nhưng bình thường)\n- FN = 10 − 8 = 2 (hỏng mà không cảnh báo)\n- TN = 100 − 8 − 4 − 2 = 86\n\n| Metric | Công thức | Tính | Ý nghĩa |\n|---|---|---|---|\n| Accuracy | (TP+TN)/tổng | 94/100 = 0.94 | tỉ lệ đúng chung |\n| **Precision** | TP/(TP+FP) | 8/12 ≈ 0.67 | trong các **cảnh báo**, bao nhiêu là thật? |\n| **Recall** | TP/(TP+FN) | 8/10 = 0.80 | trong các **máy hỏng thật**, bắt được bao nhiêu? |\n| **F1** | 2·P·R/(P+R) | 2·0.67·0.8/1.47 ≈ 0.73 | cân bằng P và R |\n\n## Precision hay recall? — Hỏi về **chi phí lỗi**\n\n| Tình huống | Lỗi tốn kém hơn | Ưu tiên |\n|---|---|---|\n| Phát hiện hỏng hóc thiết bị an toàn | **FN** (bỏ sót → tai nạn) | **Recall** |\n| Sàng lọc ung thư bước đầu | FN | Recall |\n| Lọc spam vào thư mục rác | **FP** (email quan trọng bị giấu) | **Precision** |\n| Gợi ý \"mua thêm\" trên trang | FP làm khó chịu, chi phí thấp | thường cân bằng (F1) |\n\nKhông có câu trả lời tuyệt đối: nêu **giả định chi phí**, rồi chọn.\n\n## Ngưỡng quyết định (threshold)\n\nNhiều model trả ra **xác suất** (Day 5). Cảnh báo khi xác suất ≥ ngưỡng:\n- Hạ ngưỡng 0.5 → 0.3: cảnh báo nhiều hơn → **recall tăng, precision giảm**.\n- Tăng ngưỡng → ngược lại.\n\nVì vậy precision và recall thường **đánh đổi** nhau; chọn ngưỡng theo chi phí lỗi.\n\n\n## Tóm tắt\n\n1. Lớp hiếm → accuracy dễ đánh lừa.\n2. TP, FP, FN, TN: chữ sau là dự đoán, chữ trước là đúng/sai.\n3. Precision = độ tin của cảnh báo; Recall = độ phủ của lỗi thật.\n4. Chọn theo chi phí FN vs FP; chỉnh threshold.",
+   "minutes": 20,
+   "title_vi": "Confusion matrix, precision, recall, F1",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu vì sao **accuracy** đánh lừa khi dữ liệu mất cân bằng, đọc được **confusion matrix** (TP, FP, FN, TN), tính và giải thích **precision, recall, F1**, biết chọn metric theo **chi phí của từng loại lỗi**, và hiểu vì sao đổi **ngưỡng (threshold)** làm precision và recall đánh đổi nhau.\n\n## 1. Vì sao accuracy chưa đủ?\n\nHệ thống cảnh báo máy bơm sắp hỏng. Trong 1.000 máy chỉ 10 máy hỏng thật. Một model **luôn nói \"không hỏng\"** đạt accuracy 990/1000 = **99%** nhưng vô dụng — nó bỏ sót cả 10 máy. Khi lớp dương hiếm (gian lận, bệnh hiếm, hỏng hóc), cần metric nhìn riêng vào lớp đó.\n\n## 2. Confusion matrix\n\nQuy ước: **positive (dương) = \"hỏng\"** — thứ ta muốn phát hiện.\n\n| | Thật: hỏng | Thật: bình thường |\n|---|---|---|\n| **Dự đoán: hỏng** | **TP** (true positive) — bắt đúng | **FP** (false positive) — báo động nhầm |\n| **Dự đoán: bình thường** | **FN** (false negative) — bỏ sót | **TN** (true negative) — đúng là bình thường |\n\nMẹo nhớ: chữ thứ hai (P/N) là **dự đoán**; chữ đầu (T/F) là dự đoán **đúng hay sai**. FP còn gọi là lỗi loại I (báo động giả), FN là lỗi loại II (bỏ sót).\n\n## 3. Precision, Recall, F1 — ví dụ tính đầy đủ\n\n100 máy, 10 máy hỏng thật. Model cảnh báo 12 máy, trong đó 8 máy hỏng thật.\n\n- TP = 8 (cảnh báo và hỏng thật)\n- FP = 12 − 8 = 4 (cảnh báo nhưng bình thường)\n- FN = 10 − 8 = 2 (hỏng mà không cảnh báo)\n- TN = 100 − 8 − 4 − 2 = 86\n\n| Metric | Công thức | Tính | Ý nghĩa |\n|---|---|---|---|\n| Accuracy | (TP+TN)/tổng | 94/100 = 0.94 | tỉ lệ đúng chung |\n| **Precision** | TP/(TP+FP) | 8/12 ≈ 0.67 | trong các **cảnh báo**, bao nhiêu là thật? |\n| **Recall** | TP/(TP+FN) | 8/10 = 0.80 | trong các **máy hỏng thật**, bắt được bao nhiêu? |\n| **F1** | 2·P·R/(P+R) | ≈ 0.73 | trung bình điều hòa của P và R |\n\nF1 dùng **trung bình điều hòa** nên bị kéo về phía số nhỏ hơn: P = 1.0, R = 0.1 cho F1 ≈ 0.18 chứ không phải 0.55. Muốn F1 cao thì cả hai đều phải khá.\n\nCùng phép tính bằng code, kèm model \"luôn nói không hỏng\":\n\n```python\ndef confusion(y_true, y_pred):\n    tp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)\n    fp = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1)\n    fn = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 0)\n    tn = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 0)\n    return tp, fp, fn, tn\n\ndef report(y_true, y_pred):\n    tp, fp, fn, tn = confusion(y_true, y_pred)\n    acc = (tp + tn) / len(y_true)\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0\n    return [round(acc, 2), round(precision, 2), round(recall, 2), round(f1, 2)]\n\ny_true = [1] * 10 + [0] * 90\ny_pred = [1] * 8 + [0] * 2 + [1] * 4 + [0] * 86\nprint(list(confusion(y_true, y_pred)))   # [8, 4, 2, 86]\nprint(report(y_true, y_pred))        # [0.94, 0.67, 0.8, 0.73]\nprint(report(y_true, [0] * 100))     # [0.9, 0.0, 0.0, 0.0]\n```\n\nModel \"luôn nói không\" vẫn có accuracy 0.9 nhưng recall = 0 — đúng cái bẫy ở mục 1.\n\n## 4. Precision hay recall? — Hỏi về **chi phí lỗi**\n\n| Tình huống | Lỗi tốn kém hơn | Ưu tiên |\n|---|---|---|\n| Phát hiện hỏng hóc thiết bị an toàn | **FN** (bỏ sót → tai nạn) | **Recall** |\n| Sàng lọc ung thư bước đầu | FN (bệnh nhân không được khám thêm) | Recall |\n| Lọc spam vào thư mục rác | **FP** (email quan trọng bị giấu) | **Precision** |\n| Gợi ý \"mua thêm\" trên trang | FP làm khó chịu, chi phí thấp | thường cân bằng (F1) |\n\nKhông có câu trả lời tuyệt đối: nêu **giả định chi phí**, rồi chọn. Khi một bên quan trọng hơn nhưng vẫn muốn một con số, có thể dùng **F-beta** (F2 coi recall nặng hơn, F0.5 coi precision nặng hơn).\n\n## 5. Ngưỡng quyết định (threshold)\n\nNhiều model trả ra **xác suất** (Day 5). Cảnh báo khi xác suất ≥ ngưỡng. Ví dụ 10 máy với điểm model và nhãn thật:\n\n```python\nscores = [0.95, 0.85, 0.7, 0.6, 0.45, 0.4, 0.35, 0.2, 0.1, 0.05]\nlabels = [1, 1, 0, 1, 1, 0, 1, 0, 0, 0]\n\ndef at_threshold(th):\n    preds = [1 if s >= th else 0 for s in scores]\n    _, p, r, f1 = report(labels, preds)\n    return [p, r, f1]\n\nprint(at_threshold(0.8))   # [1.0, 0.4, 0.57]\nprint(at_threshold(0.5))   # [0.75, 0.6, 0.67]\nprint(at_threshold(0.3))   # [0.71, 1.0, 0.83]\n```\n\n| Ngưỡng | Precision | Recall | Nhận xét |\n|---|---|---|---|\n| 0.8 | 1.00 | 0.40 | cảnh báo ít, chắc chắn, bỏ sót nhiều |\n| 0.5 | 0.75 | 0.60 | mặc định |\n| 0.3 | 0.71 | 1.00 | bắt hết máy hỏng, thêm báo động nhầm |\n\nHạ ngưỡng → cảnh báo nhiều hơn → **recall tăng, precision thường giảm**. Vì vậy chọn ngưỡng trên **validation** theo chi phí lỗi, không mặc định 0.5. Để so sánh model **không phụ thuộc ngưỡng**, người ta dùng **ROC-AUC** hoặc **PR-AUC** (PR-AUC hợp hơn khi lớp dương rất hiếm).\n\nVới nhiều lớp: tính precision/recall cho từng lớp rồi lấy trung bình — **macro** (mỗi lớp nặng như nhau) hoặc **weighted/micro** (theo số mẫu).\n\n## Câu phỏng vấn thường gặp\n\n**Q1. Why can accuracy be misleading?**\n\n> On imbalanced data a trivial model can get high accuracy by always predicting the majority class. If only 1% of transactions are fraud, predicting \"not fraud\" every time gives 99% accuracy while catching zero fraud. That is why I look at the confusion matrix, precision and recall for the minority class.\n\n**Q2. Explain precision and recall.**\n\n> Precision is TP divided by all predicted positives: of the alerts I raised, how many were real. Recall is TP divided by all actual positives: of the real cases, how many I caught. Precision is hurt by false positives, recall is hurt by false negatives.\n\n**Q3. When would you prioritize recall over precision?**\n\n> When a false negative is much more expensive than a false positive, for example in cancer screening or detecting failures in safety equipment, where missing a case can be dangerous. A false alarm there only costs an extra check. For a spam filter it is the opposite: hiding an important email is worse, so I would favor precision.\n\n**Q4. What is the F1 score and why use the harmonic mean?**\n\n> F1 is the harmonic mean of precision and recall, 2PR divided by P plus R. The harmonic mean is dominated by the smaller value, so a model cannot get a high F1 by being great at one and terrible at the other. It is a useful single number when both error types matter and the classes are imbalanced.\n\n**Q5. How does changing the decision threshold affect the metrics?**\n\n> Lowering the threshold makes the model predict positive more often, which usually increases recall and decreases precision; raising it does the opposite. I pick the threshold on the validation set based on the business cost of false positives versus false negatives. To compare models independently of the threshold I use ROC-AUC or PR-AUC.\n\n## Tóm tắt\n\n1. Lớp hiếm → accuracy dễ đánh lừa; nhìn confusion matrix.\n2. TP, FP, FN, TN: chữ sau là dự đoán, chữ trước là đúng/sai.\n3. Precision = độ tin của cảnh báo; Recall = độ phủ của ca thật; F1 cân bằng hai cái.\n4. Chọn metric theo chi phí FN vs FP.\n5. Ngưỡng điều khiển đánh đổi precision–recall; chọn ngưỡng trên validation.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_metrics",
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
-    }
-   ],
-   "prompt_en": "For a fault-detection system, how would you decide whether precision or recall deserves more attention?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Confusion matrix",
     "False positive và false negative",
     "Precision, recall, F1"
    ],
-   "focus_vi": "Chọn một bài toán cảnh báo và hỏi lỗi nào gây thiệt hại lớn hơn. Tính một ví dụ nhỏ; chưa học ROC/AUC nếu precision và recall còn lẫn."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Classification metrics",
+     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    }
+   ]
   },
   {
-   "id": "d03-en",
+   "id": "d03-se",
    "day": 3,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain a simple correct approach first, then describe one possible improvement.",
-   "exit_ticket_vi": "Giữ lại test hai phần tử bằng nhau. Nếu chưa tối ưu được, ghi đúng phần đã làm độc lập và phần cần gợi ý."
+   "minutes": 15,
+   "title_vi": "Nguyên lý SOLID",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **SOLID** — 5 nguyên tắc thiết kế hướng đối tượng hay được hỏi nhất. Với mỗi nguyên tắc: ý tưởng một câu, một ví dụ \"chưa tốt\" và \"tốt hơn\" thật ngắn bằng Python, và bài học thực tế. Cuối bài là phần quan trọng không kém: **khi nào không nên áp dụng quá tay**.\n\n| Chữ | Tên | Một câu |\n|---|---|---|\n| S | Single Responsibility | mỗi class chỉ có một lý do để thay đổi |\n| O | Open/Closed | mở để mở rộng, đóng để sửa đổi |\n| L | Liskov Substitution | lớp con thay được lớp cha mà không làm hỏng chương trình |\n| I | Interface Segregation | đừng ép class phụ thuộc vào method nó không dùng |\n| D | Dependency Inversion | phụ thuộc vào abstraction, không vào chi tiết cụ thể |\n\n## 1. S — Single Responsibility Principle\n\n\"Một lý do để thay đổi\" nghĩa là một class phục vụ **một nhóm yêu cầu**. Nếu đổi format báo cáo và đổi cách gửi email đều phải sửa cùng một class, class đó đang gánh hai việc.\n\n```python\n# Chưa tốt: class ReportManager.run() vừa tính tổng, vừa định dạng, vừa gửi email\n\n# Tốt hơn: mỗi phần một trách nhiệm, ghép lại ở ngoài\ndef total_sales(sales: list[int]) -> int:\n    return sum(sales)\n\ndef format_report(total: int) -> str:\n    return f\"Total: {total}\"\n\nprint(total_sales([10, 20, 5]))                 # 35\nprint(format_report(total_sales([10, 20, 5])))  # 'Total: 35'\n```\n\n**Thực tế:** phần tính toán giờ test được mà không cần gửi email thật; đổi format không đụng tới logic.\n\n## 2. O — Open/Closed Principle\n\nThêm hành vi mới bằng cách **thêm code mới**, không phải sửa code đã chạy ổn. Dấu hiệu vi phạm: chuỗi `if/elif` theo loại, cứ thêm loại là phải mở hàm cũ ra sửa.\n\n```python\n# Chưa tốt: thêm loại giảm giá mới = sửa hàm này\ndef discount_bad(kind: str, price: float) -> float:\n    if kind == \"student\":\n        return price * 0.8\n    return price                         # ...rồi elif \"vip\", elif \"tet\", ...\n\n# Tốt hơn: mỗi chính sách là một object; thêm loại = thêm class\nclass StudentDiscount:\n    def apply(self, price: float) -> float:\n        return price * 0.8\n\nclass BlackFriday:                       # thêm mới, không sửa gì cũ\n    def apply(self, price: float) -> float:\n        return price - 50\n\ndef final_price(price: float, policy) -> float:\n    return policy.apply(price)\n\nprint([final_price(100, StudentDiscount()), final_price(100, BlackFriday())])   # [80.0, 50]\n```\n\n## 3. L — Liskov Substitution Principle\n\nBất kỳ chỗ nào dùng lớp cha, thay bằng lớp con phải **vẫn đúng**. Lớp con không được \"phá hợp đồng\": ném lỗi ở method lớp cha hứa hỗ trợ, đòi điều kiện đầu vào khắt khe hơn, hay trả kết quả trái kỳ vọng.\n\n```python\n# Chưa tốt: Penguin \"là một\" Bird nhưng phá hợp đồng fly()\nclass Bird:\n    def fly(self) -> str: return \"flying\"\n\nclass Penguin(Bird):\n    def fly(self) -> str: raise NotImplementedError(\"penguins can't fly\")\n\n# Tốt hơn: chỉ hứa những gì mọi lớp con làm được\nclass Animal:\n    def move(self) -> str:\n        return \"moving\"\n\nclass Sparrow(Animal):\n    def move(self) -> str:\n        return \"flying\"\n\nclass Emperor(Animal):\n    def move(self) -> str:\n        return \"swimming\"\n\nprint([a.move() for a in [Sparrow(), Emperor()]])   # ['flying', 'swimming']\n```\n\n## 4. I — Interface Segregation Principle\n\nNhiều interface nhỏ, đúng vai trò tốt hơn một interface \"to đùng\". Nếu một class phải cài đặt method chỉ để `raise NotImplementedError` hoặc để trống, interface đang quá rộng.\n\n```python\nfrom abc import ABC, abstractmethod\n\n# Chưa tốt (chỉ mô tả): class Machine có print(), scan(), fax()\n# -> máy in đơn giản bị ép cài scan() và fax() vô nghĩa.\n\n# Tốt hơn: tách theo vai trò, class chỉ nhận đúng vai nó làm được\nclass Printer(ABC):\n    @abstractmethod\n    def print_doc(self, doc: str) -> str: ...\n\nclass Scanner(ABC):\n    @abstractmethod\n    def scan(self) -> str: ...\n\nclass SimplePrinter(Printer):            # chỉ nhận vai Printer\n    def print_doc(self, doc: str) -> str:\n        return \"printed \" + doc\n\nprint([isinstance(SimplePrinter(), Printer), isinstance(SimplePrinter(), Scanner)])   # [True, False]\n```\n\n## 5. D — Dependency Inversion Principle\n\nLogic nghiệp vụ (high-level) không nên tự tạo chi tiết hạ tầng (low-level) như database cụ thể; cả hai cùng phụ thuộc vào một **abstraction**. Cách làm phổ biến nhất: **dependency injection** — truyền dependency vào qua constructor.\n\n```python\n# Chưa tốt: trong __init__ tự tạo self.db = MySQLDatabase(\"prod-host\") -> test cần DB thật\n# Tốt hơn: nhận bất kỳ object nào có save(); test truyền bản giả\nclass InMemoryRepo:\n    def __init__(self):\n        self.rows = []\n    def save(self, order: dict) -> None:\n        self.rows.append(order)\n\nclass OrderService:\n    def __init__(self, repo):\n        self.repo = repo\n    def place(self, item: str, qty: int) -> dict:\n        order = {\"item\": item, \"qty\": qty}\n        self.repo.save(order)\n        return order\n\nrepo = InMemoryRepo()\nOrderService(repo).place(\"book\", 2)\nprint(repo.rows)   # [{'item': 'book', 'qty': 2}]\n```\n\n\"Inversion\" nghĩa là chiều phụ thuộc bị đảo: thay vì nghiệp vụ phụ thuộc vào MySQL, MySQL adapter phải tuân theo interface mà nghiệp vụ định nghĩa.\n\n## 6. Đừng over-engineer\n\nSOLID là **công cụ để giảm chi phí thay đổi**, không phải luật bắt buộc mọi chỗ.\n\n- Có đúng **một** loại giảm giá và không ai nói sẽ có thêm? Một hàm `if` đơn giản là đủ. Áp dụng Open/Closed khi thay đổi **thực sự lặp lại** (quy tắc \"rule of three\": lần thứ ba mới trừu tượng hóa).\n- Mười class, năm interface cho một script 50 dòng làm code **khó đọc hơn**. Trong Python, hàm và duck typing thường thay được cho cả cây interface; `ABC` chỉ cần khi muốn ép buộc hợp đồng rõ ràng.\n- Dấu hiệu bạn đang làm quá: abstraction chỉ có đúng một cài đặt và không ai cần thay; phải nhảy qua 4 file để hiểu một tính năng nhỏ.\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"What does SOLID stand for?\"\n> Single Responsibility: a class should have one reason to change. Open/Closed: extend behaviour by adding code rather than modifying working code. Liskov Substitution: a subclass must be usable anywhere its parent is expected. Interface Segregation: prefer small, focused interfaces. Dependency Inversion: high-level logic depends on abstractions, not concrete details.\n\n### 2. \"Can you give an example of the Liskov Substitution Principle being violated?\"\n> A classic example is `Square` inheriting from `Rectangle`. Code that sets width and height independently and expects area to be width times height breaks when given a `Square`, because setting one side changes the other. So `Square` cannot safely substitute for `Rectangle`, and inheritance is the wrong model there.\n\n### 3. \"How does dependency injection help with testing?\"\n> With dependency injection, a class receives its dependencies, such as a repository or HTTP client, through its constructor instead of creating them itself. In tests I can pass an in-memory or fake implementation, so the test is fast, deterministic and does not need a real database or network. It also makes it easy to swap implementations in production.\n\n### 4. \"Can applying SOLID go too far?\"\n> Yes. Adding interfaces and layers for changes that never happen makes code harder to read and navigate. I start simple and introduce abstractions when there is a real need, for example a second implementation or a test that requires a fake. SOLID is a tool to reduce the cost of change, not a goal by itself.\n\n## Tóm tắt\n\n1. S: một class, một lý do để thay đổi — tách tính toán, định dạng, I/O.\n2. O: thêm hành vi bằng class/hàm mới thay vì sửa chuỗi `if/elif` cũ.\n3. L: lớp con phải giữ đúng hợp đồng của lớp cha; vi phạm thì đừng dùng kế thừa.\n4. I + D: interface nhỏ theo vai trò; nhận dependency qua constructor để dễ thay và dễ test.\n5. Áp dụng khi thay đổi thực sự lặp lại — tránh over-engineering.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Single responsibility",
+    "Open/closed",
+    "Liskov substitution",
+    "Interface segregation",
+    "Dependency inversion"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Wikipedia — SOLID",
+     "url": "https://en.wikipedia.org/wiki/SOLID"
+    }
+   ]
   },
   {
    "id": "d04-concept",
@@ -2170,196 +1275,86 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Two pointers bằng sơ đồ vị trí",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Two pointers từ hai đầu",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc kỹ thuật **two pointers** (hai con trỏ): dùng hai index di chuyển trên cùng một list/chuỗi để giải bài trong O(n) mà không cần bộ nhớ thêm. Kèm theo là vài hàm xử lý chuỗi hay dùng.\n\n## 1. Chuỗi trong Python (string)\n\n```python\ns = \"Hello, World 7\"\nprint(s[0], s[-1])          # H 7\nprint(len(s))               # 14\nprint(s.lower())            # hello, world 7\nprint(\"a\".isalnum(), \"7\".isalnum(), \",\".isalnum(), \" \".isalnum())  # True True False False\nprint(s[::-1])              # đảo chuỗi: '7 dlroW ,olleH' (tạo chuỗi MỚI, tốn O(n) bộ nhớ)\nchars = [c for c in s if c.isalpha()]   # list comprehension: lọc chữ cái\nprint(\"\".join(chars))       # HelloWorld\n```\n\nChuỗi là **immutable** (không sửa tại chỗ được): mọi thao tác \"sửa\" đều tạo chuỗi mới.\n\n## 2. Two pointers từ hai đầu\n\nĐặt `left` ở đầu, `right` ở cuối, rồi **di chuyển vào giữa** theo một quy tắc.\n\n```text\nindex:   0   1   2   3   4   5\nvalue:   1   3   4   6   8  11\n         L                   R\n```\n\nKhuôn mẫu:\n\n```python\n# khung (template)\nleft, right = 0, len(arr) - 1      # chú ý: right = len - 1, KHÔNG phải len\nwhile left < right:                # dừng khi hai con trỏ gặp nhau\n    # so sánh arr[left] và arr[right], quyết định di chuyển con trỏ nào\n    left += 1      # hoặc\n    right -= 1\n```\n\n**Invariant** (điều luôn đúng): mọi phần tử bên ngoài đoạn `[left, right]` đã được xử lý xong. Nói được câu này là giải thích được vì sao thuật toán đúng.\n\n## 3. Ví dụ chi tiết: list đã sắp xếp, có hai số tổng bằng target không?\n\n(Giống LeetCode 167 \"Two Sum II\", khác bài Two Sum thường vì list **đã sắp xếp**.)\n\nÝ tưởng: tổng hiện tại `arr[left] + arr[right]`:\n- **nhỏ hơn** target → cần số lớn hơn → `left += 1`\n- **lớn hơn** target → cần số nhỏ hơn → `right -= 1`\n- **bằng** → tìm thấy\n\n```python\ndef has_pair_sorted(arr, target):\n    left, right = 0, len(arr) - 1\n    while left < right:\n        total = arr[left] + arr[right]\n        if total == target:\n            return True\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return False\n\nprint(has_pair_sorted([1, 3, 4, 6, 8, 11], 10))   # True (4 + 6)\nprint(has_pair_sorted([1, 3, 4, 6, 8, 11], 2))    # False\n```\n\nChạy từng bước với target = 10:\n\n| left | right | arr[left] + arr[right] | so với 10 | di chuyển |\n|---|---|---|---|---|\n| 0 | 5 | 1 + 11 = 12 | lớn hơn | right → 4 |\n| 0 | 4 | 1 + 8 = 9 | nhỏ hơn | left → 1 |\n| 1 | 4 | 3 + 8 = 11 | lớn hơn | right → 3 |\n| 1 | 3 | 3 + 6 = 9 | nhỏ hơn | left → 2 |\n| 2 | 3 | 4 + 6 = 10 | **bằng** | return True |\n\nMỗi bước một con trỏ tiến vào ít nhất 1 ô → tối đa n bước → **O(n) time, O(1) space**.\n\n## 4. Bỏ qua phần tử không cần xét\n\nNhiều bài yêu cầu bỏ qua một số ký tự (dấu câu, khoảng trắng). Quy tắc an toàn: **mỗi vòng chỉ làm một việc** — hoặc bỏ qua bên trái, hoặc bỏ qua bên phải, hoặc so sánh — rồi quay lại kiểm tra `left < right`.\n\n```python\n# ví dụ: đếm số cặp đối xứng trùng nhau, chỉ xét chữ số\ns = \"1a2-2b1\"\nleft, right = 0, len(s) - 1\nmatches = 0\nwhile left < right:\n    if not s[left].isdigit():\n        left += 1\n    elif not s[right].isdigit():\n        right -= 1\n    else:\n        if s[left] == s[right]:\n            matches += 1\n        left += 1\n        right -= 1\nprint(matches)   # 2  ('1' với '1', '2' với '2')\n```\n\nVì mỗi vòng đều kiểm tra lại `left < right` nên không bao giờ đọc ra ngoài biên.\n\n## 5. Phương án đơn giản hơn (cũng được chấp nhận)\n\nTạo chuỗi \"sạch\" trước rồi mới so sánh: dễ viết đúng hơn nhưng tốn **O(n) bộ nhớ** thêm. Trong phỏng vấn: viết phiên bản đúng trước, sau đó nói \"tôi có thể giảm bộ nhớ xuống O(1) bằng two pointers\".\n\n## Lỗi hay gặp (off-by-one)\n\n- `right = len(s)` → `s[right]` lỗi IndexError.\n- Dùng `while left <= right` khi không cần → so sánh phần tử giữa với chính nó (thường vô hại nhưng thể hiện chưa hiểu điều kiện dừng).\n- Trong vòng bỏ qua ký tự, dùng `while` lồng mà quên kiểm tra `left < right` → chạy vượt nhau.\n- Quên đổi chữ hoa/thường (`\"A\" != \"a\"`).\n\n## Tóm tắt\n\n1. Two pointers: `left = 0`, `right = len - 1`, `while left < right`.\n2. Mỗi bước loại bỏ ít nhất một phần tử → O(n).\n3. Không tạo bản sao → O(1) bộ nhớ.\n4. Invariant: phần bên ngoài [left, right] đã xử lý xong.\n5. `isalnum()`, `lower()`, `[::-1]`, `\"\".join(...)` là các công cụ chuỗi hay dùng.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc kỹ thuật **two pointers** (hai con trỏ) đi từ **hai đầu** vào giữa: giải bài trên list/chuỗi trong O(n) mà chỉ tốn O(1) bộ nhớ thêm. Kèm theo là các công cụ **làm sạch chuỗi** hay dùng: `isalnum()`, `lower()`, `join`. Cuối bài ta mổ xẻ bài LeetCode Easy **125. Valid Palindrome**.\n\n## 1. Chuỗi trong Python\n\n```python\ns = \"Hello, World 7\"\nprint(s[0], s[-1])          # H 7\nprint(len(s))               # 14\nprint(s.lower())            # hello, world 7\nprint(\"a\".isalnum(), \"7\".isalnum(), \",\".isalnum(), \" \".isalnum())   # True True False False\nprint(s[::-1])              # 7 dlroW ,olleH\nchars = [c for c in s if c.isalnum()]\nprint(\"\".join(chars))       # HelloWorld7\n```\n\n- `c.isalnum()` → `True` nếu `c` là chữ cái hoặc chữ số; dấu câu, khoảng trắng → `False`.\n- `c.lower()` → đổi về chữ thường; chữ số và dấu câu giữ nguyên.\n- Chuỗi là **immutable** (không sửa tại chỗ được): `s[::-1]`, `s.lower()`, `\"\".join(...)` đều tạo **chuỗi mới**, tốn O(n) thời gian và O(n) bộ nhớ.\n- Ghép chuỗi bằng `+=` trong vòng lặp có thể tốn O(n²) ở worst case; gom vào list rồi `\"\".join(list)` một lần là O(n).\n\n## 2. Two pointers từ hai đầu\n\nĐặt `left` ở đầu, `right` ở cuối, rồi **di chuyển dần vào giữa** theo một quy tắc. Mỗi bước, ít nhất một con trỏ nhích vào trong, nên sau tối đa n bước hai con trỏ gặp nhau.\n\n```text\nindex:   0   1   2   3   4   5\nvalue:   1   3   4   6   8  11\n         L                   R\n```\n\n```python\n# khung (template)\nleft, right = 0, len(arr) - 1      # right = len - 1, KHÔNG phải len\nwhile left < right:                # dừng khi hai con trỏ gặp nhau\n    # so sánh arr[left] và arr[right], quyết định di chuyển con trỏ nào\n    left += 1                      # hoặc right -= 1, hoặc cả hai\n```\n\n**Invariant** (điều luôn đúng): mọi phần tử **bên ngoài** đoạn `[left, right]` đã được xử lý xong và không cần xem lại. Nói được câu này là giải thích được vì sao thuật toán đúng.\n\n**Khi nào nghĩ tới two pointers từ hai đầu?**\n\n- Dữ liệu **đã sắp xếp** và cần tìm cặp (tổng, hiệu).\n- Bài về **đối xứng**: palindrome, đảo ngược tại chỗ.\n- Đề yêu cầu **O(1) bộ nhớ thêm** cho bài trên list/chuỗi.\n\n## 3. Ví dụ chi tiết: list đã sắp xếp có cặp nào tổng bằng target?\n\nList **tăng dần**. Nhìn tổng `arr[left] + arr[right]`:\n\n- **nhỏ hơn** target → cần số lớn hơn → `left += 1` (bỏ `arr[left]`: nó cộng với số lớn nhất còn lại vẫn chưa đủ, nên không thể thuộc cặp nào).\n- **lớn hơn** target → cần số nhỏ hơn → `right -= 1` (lý luận đối xứng).\n- **bằng** → tìm thấy.\n\n```python\ndef has_pair_sorted(arr, target):\n    left, right = 0, len(arr) - 1\n    while left < right:\n        total = arr[left] + arr[right]\n        if total == target:\n            return True\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return False\n\nprint(has_pair_sorted([1, 3, 4, 6, 8, 11], 10))   # True\nprint(has_pair_sorted([1, 3, 4, 6, 8, 11], 2))    # False\n```\n\n| left | right | arr[left] + arr[right] | so với 10 | di chuyển |\n|---|---|---|---|---|\n| 0 | 5 | 1 + 11 = 12 | lớn hơn | right → 4 |\n| 0 | 4 | 1 + 8 = 9 | nhỏ hơn | left → 1 |\n| 1 | 4 | 3 + 8 = 11 | lớn hơn | right → 3 |\n| 1 | 3 | 3 + 6 = 9 | nhỏ hơn | left → 2 |\n| 2 | 3 | 4 + 6 = 10 | **bằng** | return True |\n\nMỗi bước một con trỏ tiến vào một ô → tối đa n bước → **O(n) time, O(1) space**. So với thử mọi cặp O(n²), ta loại được cả một \"hàng\" cặp chỉ bằng một phép so sánh.\n\n## 4. Bỏ qua phần tử không cần xét\n\nNhiều bài yêu cầu bỏ qua một số ký tự (dấu câu, khoảng trắng). Quy tắc an toàn: **mỗi vòng chỉ làm một việc** — hoặc bỏ qua bên trái, hoặc bỏ qua bên phải, hoặc so sánh — rồi quay lại kiểm tra `left < right`.\n\n```python\ns = \"1a2-2b1\"                 # chỉ xét chữ số\nleft, right = 0, len(s) - 1\nmatches = 0\nwhile left < right:\n    if not s[left].isdigit():\n        left += 1\n    elif not s[right].isdigit():\n        right -= 1\n    else:\n        if s[left] == s[right]:\n            matches += 1\n        left += 1\n        right -= 1\nprint(matches)   # 2\n```\n\nVì mỗi vòng đều kiểm tra lại `left < right`, con trỏ không bao giờ đi ra ngoài biên hay vượt qua nhau.\n\n## Ví dụ LeetCode: 125. Valid Palindrome (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/valid-palindrome/)\n\n### Đề bài nói gì\n\nCho chuỗi `s`. Hãy đổi mọi chữ hoa thành chữ thường và **bỏ mọi ký tự không phải chữ cái hay chữ số**. Nếu chuỗi còn lại đọc xuôi và đọc ngược giống nhau thì trả `True`, ngược lại `False`. Ràng buộc: độ dài tới 2 × 10⁵, chỉ gồm ký tự ASCII in được. Chuỗi rỗng sau khi làm sạch được coi là palindrome.\n\n- `\"A man, a plan, a canal: Panama\"` → làm sạch thành `\"amanaplanacanalpanama\"` → `True`.\n- `\"race a car\"` → `\"raceacar\"`, đọc ngược là `\"racaecar\"` → `False`.\n- `\" \"` → làm sạch thành `\"\"` → `True`.\n\n### Nhận diện pattern\n\n- **Palindrome** = so ký tự thứ k từ đầu với ký tự thứ k từ cuối → hai con trỏ từ hai đầu đi vào.\n- \"Bỏ ký tự không phải chữ/số\" → bước **bỏ qua** trong two pointers, dùng `isalnum()`.\n- \"Không phân biệt hoa thường\" → so sánh sau khi `lower()`.\n\n### Cách 1: brute force\n\nLàm sạch chuỗi trước, rồi so với bản đảo ngược:\n\n```python\ndef is_palindrome_simple(s):\n    cleaned = \"\".join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n\nprint(is_palindrome_simple(\"A man, a plan, a canal: Panama\"))   # True\nprint(is_palindrome_simple(\"race a car\"))                       # False\n```\n\nTime **O(n)**, space **O(n)** vì tạo hai chuỗi mới (`cleaned` và bản đảo). Cách này **đúng và dễ đọc** — trong phỏng vấn, viết nó trước là hoàn toàn ổn. Câu hỏi tiếp theo thường là: \"Bạn có làm được với O(1) bộ nhớ thêm không?\" Two pointers trả lời câu đó: so trực tiếp trên chuỗi gốc, không tạo bản sao.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        left, right = 0, len(s) - 1\n        while left < right:\n            if not s[left].isalnum():\n                left += 1                       # bỏ qua rác bên trái\n            elif not s[right].isalnum():\n                right -= 1                      # bỏ qua rác bên phải\n            elif s[left].lower() != s[right].lower():\n                return False                    # một cặp lệch là đủ kết luận\n            else:\n                left += 1\n                right -= 1\n        return True\n\nsol = Solution()\nprint(sol.isPalindrome(\"A man, a plan, a canal: Panama\"))   # True\nprint(sol.isPalindrome(\"race a car\"))                       # False\nprint(sol.isPalindrome(\" \"))                                # True\nprint(sol.isPalindrome(\"0P\"))                               # False\nprint(sol.isPalindrome(\"ab, c\"))                            # False\nprint(sol.isPalindrome(\"a, b.A\"))                           # True\n```\n\n### Vì sao lời giải đúng\n\n**Invariant:** mọi ký tự chữ/số nằm **bên ngoài** `[left, right]` đã được ghép cặp đối xứng và từng cặp đều khớp (không phân biệt hoa thường).\n\n- Bỏ qua ký tự không phải chữ/số không làm sai gì, vì đề bảo bỏ chúng đi.\n- Khi cả `s[left]` và `s[right]` đều là chữ/số, chúng chính là ký tự thứ k từ đầu và thứ k từ cuối **của chuỗi đã làm sạch** (mọi chữ/số ở ngoài đã được ghép cặp). Nếu chúng khác nhau thì chuỗi sạch không đối xứng → `False` ngay.\n- Vòng lặp dừng khi `left >= right`: phần còn lại có tối đa một ký tự (ký tự giữa), luôn đối xứng với chính nó → `True`.\n\nChạy từng bước với `s = \"a, b.A\"` (index: 0 `a`, 1 `,`, 2 khoảng trắng, 3 `b`, 4 `.`, 5 `A`):\n\n| left | right | s[left] | s[right] | hành động |\n|---|---|---|---|---|\n| 0 | 5 | a | A | khớp (a = a) → left 1, right 4 |\n| 1 | 4 | , | . | bên trái không phải chữ/số → left 2 |\n| 2 | 4 | (khoảng trắng) | . | bên trái bỏ qua → left 3 |\n| 3 | 4 | b | . | bên phải bỏ qua → right 3 |\n| 3 | 3 | — | — | left < right sai → return True |\n\nTrường hợp biên: `\" \"` → vòng đầu bỏ qua khoảng trắng, `left` vượt `right`, trả `True`. `\"0P\"` → `0` khác `p` → `False` (chú ý chữ số cũng phải so). Chuỗi rỗng → `right = -1`, không vào vòng lặp → `True`.\n\n### Độ phức tạp\n\n- **Time O(n)**: mỗi vòng, ít nhất một con trỏ nhích vào trong một ô, nên tổng số vòng ≤ n.\n- **Space O(1)**: chỉ có hai biến index; `s[left].lower()` tạo chuỗi một ký tự, là hằng số.\n\n### Lỗi hay gặp\n\n- `right = len(s)` thay vì `len(s) - 1` → `IndexError`.\n- Dùng vòng `while` lồng để bỏ qua ký tự mà quên điều kiện `left < right` trong vòng con → con trỏ chạy vượt nhau hoặc ra ngoài chuỗi.\n- Dùng `isalpha()` thay vì `isalnum()` → bỏ mất chữ số (`\"0P\"` sẽ thành `True` sai).\n- Quên `lower()` → `\"A\"` khác `\"a\"`.\n- Ghép chuỗi sạch bằng `cleaned += c` trong vòng lặp — đúng nhưng kém hiệu quả hơn `\"\".join(...)`.\n\n### Nói thế nào khi phỏng vấn\n\n> \"A simple solution builds a cleaned lowercase string and compares it with its reverse, which is O(n) time but O(n) extra space. To use O(1) extra space, I put one pointer at each end of the original string. If either side is not alphanumeric, I skip it; otherwise I compare the two characters case-insensitively and return false on the first mismatch. Everything outside the two pointers has already been matched, so when the pointers meet the string must be a palindrome. Each step moves at least one pointer, so it is O(n) time.\"\n\n## Tóm tắt\n\n1. Two pointers từ hai đầu: `left = 0`, `right = len - 1`, `while left < right`.\n2. Mỗi bước loại ít nhất một phần tử → O(n) time; không tạo bản sao → O(1) space.\n3. Invariant: phần bên ngoài `[left, right]` đã xử lý xong.\n4. Bỏ qua ký tự: mỗi vòng chỉ làm một việc, rồi kiểm tra lại `left < right`.\n5. Valid Palindrome: làm sạch + đảo chuỗi là O(n) space; two pointers với `isalnum()` và `lower()` là O(1) space.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    }
-   ],
-   "prompt_en": "For the list `[1, 3, 5, 7, 9]`, start with `left = 0` and `right = 4`. Both pointers move one step inward after each comparison while `left < right`. (1) Which (left, right) pairs are compared? (2) Which index is never compared, and why is that acceptable when checking whether a sequence is symmetric?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d04-code",
-   "day": 4,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding đối xứng",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d04-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "ml_overfit",
-     "title": "Google — Overfitting",
-     "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
-    }
-   ],
-   "title_en": "Check a cleaned message",
-   "prompt_en": "Return True if a message reads the same in both directions after ignoring non-alphanumeric characters and letter case. Only ASCII characters appear in the input. Keep the original string unchanged.",
-   "signature": "def is_palindrome(message: str) -> bool:",
-   "starter_code": "def is_palindrome(message: str) -> bool:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "'Never odd or even'",
-     "output": "True"
-    },
-    {
-     "input": "'solar'",
-     "output": "False"
-    }
-   ],
-   "edge_cases": [
-    "Empty string",
-    "Punctuation only",
-    "One remaining character",
-    "Even or odd cleaned length"
-   ],
-   "constraints": "Treat a message with no remaining letters or digits as a palindrome. First prioritize correctness; discuss extra space afterward.",
-   "exercise_id": "d04-code",
-   "criteria_public_vi": [
-    "Chuẩn hóa chữ hoa/thường đúng",
-    "Không truy cập ngoài biên",
-    "Mô tả được phần đã kiểm tra",
-    "Phân tích riêng chi phí tạo bản sao nếu có"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 125,
     "title": "Valid Palindrome",
     "url": "https://leetcode.com/problems/valid-palindrome/",
-    "use_vi": "Mở rộng việc chuẩn hóa ký tự sau khi phiên bản đơn giản đã chạy đúng; không bắt buộc thêm trong giờ."
-   }
-  },
-  {
-   "id": "d04-review",
-   "day": 4,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 3 và Day 1",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d04-concept",
-   "review_of": [
-    3,
-    1
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_data",
      "title": "Python — Data structures",
      "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "Explain how your Two Sum solution avoids using the same index twice. Then state the time and auxiliary space of count_frequencies from Day 1, with one short reason each.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d04-ai",
    "day": 4,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
+   "minutes": 20,
    "title_vi": "Baseline, overfitting và regularization",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Baseline — mốc so sánh bắt buộc\n\n**Baseline** là cách đơn giản nhất để dự đoán, dùng làm thước đo. Một model phức tạp **chỉ có giá trị khi thắng baseline** trên cùng tập validation, cùng metric.\n\nVí dụ: dự báo số khách mỗi ngày của quán cà phê. Validation gồm 3 ngày thật: 120, 90, 150 khách.\n\n| Cách dự đoán | Dự đoán | Sai số tuyệt đối | MAE |\n|---|---|---|---|\n| Baseline \"ngày mai = hôm nay\" | 100, 120, 90 | 20, 30, 60 | (20+30+60)/3 ≈ **36.7** |\n| Baseline \"trung bình cùng thứ 4 tuần trước\" | 115, 95, 140 | 5, 5, 10 | **6.7** |\n| Model phức tạp | 110, 100, 120 | 10, 10, 30 | **16.7** |\n\n→ Model phức tạp **thua** baseline theo thứ (6.7). Chưa có lý do dùng nó. (MAE = trung bình sai số tuyệt đối.)\n\nBaseline hay dùng:\n- Regression: trung bình, trung vị, \"giống kỳ trước\" (seasonal naive).\n- Classification: luôn đoán lớp phổ biến nhất; luật đơn giản.\n\n## Khi model phức tạp thua baseline — điều tra theo thứ tự\n\n1. **Pipeline/split có đúng không?** Train/validation chia sai, tiền xử lý khác nhau, feature lệch thời gian.\n2. **So train và validation:** train rất tốt, validation kém → **overfitting**. Cả hai kém → underfitting hoặc feature không đủ thông tin.\n3. **Phân phối có khác không?** Validation thuộc mùa khác, khu vực khác (distribution shift).\n4. **Đánh giá có công bằng không?** Cùng metric, cùng dữ liệu, cùng khoảng thời gian.\n5. Rồi mới **chỉnh model**: regularization, đơn giản hóa, thêm dữ liệu.\n\n## Regularization — ý tưởng\n\nModel nhiều tham số có thể dùng các tham số lớn để uốn theo từng điểm nhiễu. Regularization **thêm hình phạt cho sự phức tạp** vào hàm loss:\n\n```text\nloss_mới = sai_số_dự_đoán + λ × (độ_phức_tạp)\n```\n\n- **L2 (Ridge):** phạt tổng bình phương trọng số → trọng số nhỏ lại, model \"mượt\" hơn.\n- **L1 (Lasso):** phạt tổng trị tuyệt đối → nhiều trọng số về 0 → tự chọn feature.\n- Cây quyết định: giới hạn **độ sâu**, số mẫu tối thiểu mỗi lá.\n- **λ** (mức phạt) là hyperparameter → chọn bằng **validation**.\n\nλ quá lớn → underfitting; λ quá nhỏ → overfitting.\n\n## Ví dụ đọc kết quả\n\n| Cấu hình | Train MAE | Validation MAE | Nhận xét |\n|---|---|---|---|\n| Cây sâu 20 | 1.2 | 9.8 | overfitting rõ |\n| Cây sâu 6 | 5.0 | 6.1 | tốt hơn |\n| Cây sâu 2 | 8.7 | 8.9 | underfitting |\n\n\n## Tóm tắt\n\n1. Luôn có baseline, cùng metric, cùng validation.\n2. Thua baseline → kiểm tra pipeline, rồi overfit/underfit, rồi shift.\n3. Regularization = phạt độ phức tạp; λ chọn bằng validation.\n4. Không chọn model chỉ vì nó phức tạp hơn.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nBiết vì sao mọi dự án ML phải bắt đầu bằng **baseline**, cách điều tra khi model \"xịn\" lại thua baseline, và các công cụ chống overfitting: **regularization L1/L2** (hiểu bằng trực giác, không cần công thức nặng), **early stopping**, **dropout**, giới hạn độ phức tạp của model.\n\n## 1. Baseline — mốc so sánh bắt buộc\n\n**Baseline** là cách đơn giản nhất để dự đoán, dùng làm thước đo. Một model phức tạp **chỉ có giá trị khi thắng baseline** trên cùng tập validation, cùng metric.\n\nVí dụ: dự báo số khách mỗi ngày của quán cà phê. Validation gồm 3 ngày thật: 120, 90, 150 khách. Metric là **MAE** (trung bình sai số tuyệt đối).\n\n| Cách dự đoán | Dự đoán | Sai số tuyệt đối | MAE |\n|---|---|---|---|\n| Baseline \"ngày mai = hôm nay\" | 100, 120, 90 | 20, 30, 60 | **36.7** |\n| Baseline \"trung bình cùng thứ trong 4 tuần trước\" | 115, 95, 140 | 5, 5, 10 | **6.7** |\n| Model phức tạp | 110, 100, 120 | 10, 10, 30 | **16.7** |\n\n```python\ndef mae(actual, predicted):\n    return sum(abs(a - p) for a, p in zip(actual, predicted)) / len(actual)\n\nactual = [120, 90, 150]\nprint(round(mae(actual, [100, 120, 90]), 1))    # 36.7\nprint(round(mae(actual, [115, 95, 140]), 1))    # 6.7\nprint(round(mae(actual, [110, 100, 120]), 1))   # 16.7\n```\n\n→ Model phức tạp **thua** baseline theo thứ trong tuần (6.7). Chưa có lý do dùng nó: nó đắt hơn, khó giải thích hơn mà còn kém hơn.\n\nBaseline hay dùng:\n- Regression: trung bình, trung vị, \"giống kỳ trước\" (seasonal naive).\n- Classification: luôn đoán lớp phổ biến nhất; một luật đơn giản do người hiểu nghiệp vụ viết.\n- Model đơn giản: linear/logistic regression, một cây nông.\n- Hệ thống hiện tại (nếu đã có) — đây thường là baseline quan trọng nhất.\n\n## 2. Khi model phức tạp thua baseline — điều tra theo thứ tự\n\n1. **Pipeline/split có đúng không?** Train/validation chia sai, tiền xử lý khác nhau giữa train và validation, feature lệch thời gian.\n2. **So train và validation:** train rất tốt, validation kém → **overfitting**. Cả hai kém → underfitting hoặc feature không đủ thông tin.\n3. **Phân phối có khác không?** Validation thuộc mùa khác, khu vực khác (distribution shift).\n4. **Đánh giá có công bằng không?** Cùng metric, cùng dữ liệu, cùng khoảng thời gian.\n5. Rồi mới **chỉnh model**: regularization, đơn giản hóa, thêm dữ liệu, feature tốt hơn.\n\nThứ tự này quan trọng: chỉnh hyperparameter khi pipeline đang sai chỉ là mất thời gian.\n\n## 3. Regularization — phạt sự phức tạp\n\nModel nhiều tham số có thể dùng các trọng số rất lớn để uốn theo từng điểm nhiễu. Regularization **thêm hình phạt cho trọng số lớn** vào hàm loss:\n\n```text\nloss_mới = sai_số_dự_đoán + λ × (độ_lớn_của_trọng_số)\n```\n\n- **L2 (Ridge):** phạt tổng **bình phương** trọng số. Trọng số bị co nhỏ lại, nhưng hiếm khi về đúng 0 → model \"mượt\" hơn, ít phụ thuộc vào một feature duy nhất.\n- **L1 (Lasso):** phạt tổng **trị tuyệt đối**. Nhiều trọng số bị đẩy về **đúng 0** → model tự bỏ feature không cần (feature selection).\n- **λ** (mức phạt) là hyperparameter → chọn bằng **validation**. λ quá lớn → underfitting; λ quá nhỏ → gần như không có tác dụng, vẫn overfit.\n\nVì sao L1 ra số 0 còn L2 thì không? Trực giác: lực kéo của L2 **tỉ lệ với trọng số** (trọng số càng nhỏ, lực kéo càng yếu, nên chỉ tiến sát 0); lực kéo của L1 là **một lượng cố định** mỗi bước (nên chạm 0 thật). Mô phỏng chỉ riêng phần phạt, 12 bước:\n\n```python\nw_l2, w_l1, lr, lam = 1.0, 1.0, 0.1, 1.0\nfor step in range(12):\n    w_l2 = w_l2 - lr * 2 * lam * w_l2      # đạo hàm của λw² là 2λw\n    w_l1 = max(0.0, w_l1 - lr * lam)       # đạo hàm của λ|w| là λ (khi w > 0)\nprint(round(w_l2, 4), w_l1)   # 0.0687 0.0\n```\n\nTrong thực tế phần phạt cạnh tranh với phần sai số dự đoán: feature thực sự hữu ích sẽ giữ được trọng số khác 0, feature vô ích bị L1 loại bỏ.\n\n## 4. Các cách khác để chống overfitting\n\n| Kỹ thuật | Ý tưởng | Dùng với |\n|---|---|---|\n| **Early stopping** | theo dõi loss validation mỗi epoch, dừng khi nó không giảm nữa, giữ checkpoint tốt nhất | mạng neural, gradient boosting |\n| **Dropout** | lúc train, tắt ngẫu nhiên một tỉ lệ neuron (ví dụ 20–50%) → mạng không dựa vào vài neuron cụ thể; lúc inference thì bật hết | mạng neural |\n| **Giới hạn độ phức tạp** | độ sâu tối đa, số mẫu tối thiểu mỗi lá, ít tầng/ít neuron hơn | cây, mạng neural |\n| **Thêm dữ liệu / data augmentation** | nhiều ví dụ đa dạng hơn → khó học thuộc | mọi model; ảnh (lật, xoay, cắt) |\n| **Bớt feature nhiễu** | ít cơ hội học quy luật giả | mọi model |\n\nVí dụ đọc kết quả khi chỉnh độ sâu cây (MAE, càng nhỏ càng tốt):\n\n| Cấu hình | Train MAE | Validation MAE | Nhận xét |\n|---|---|---|---|\n| Cây sâu 20 | 1.2 | 9.8 | overfitting rõ |\n| Cây sâu 6 | 5.0 | 6.1 | tốt nhất trên validation → chọn |\n| Cây sâu 2 | 8.7 | 8.9 | underfitting |\n\nLưu ý: chọn theo **validation**, không theo train. Khoảng cách train–validation nhỏ và validation tốt nhất là điều ta muốn.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. Why do you need a baseline?**\n\n> A baseline tells me whether a model is actually adding value. I start with something simple, like predicting the mean, the majority class, last week's value or the current production system, and compare on the same validation set and metric. If a complex model cannot clearly beat it, it is not worth the extra cost and complexity, and it often means there is a bug or a data problem.\n\n**Q2. What is regularization? Compare L1 and L2.**\n\n> Regularization adds a penalty on model complexity to the loss so the model prefers simpler solutions and generalizes better. L2 penalizes the sum of squared weights, which shrinks all weights smoothly but rarely to exactly zero. L1 penalizes the sum of absolute values, which pushes many weights to exactly zero, so it also performs feature selection. The strength lambda is a hyperparameter tuned on validation data.\n\n**Q3. What is early stopping?**\n\n> During training I evaluate on the validation set after each epoch. When the validation loss stops improving for a few epochs, which is called patience, I stop and restore the best checkpoint. It prevents the model from continuing to fit noise in the training data.\n\n**Q4. What is dropout and why does it help?**\n\n> Dropout randomly sets a fraction of neurons to zero during each training step, so the network cannot rely on any single neuron and has to learn redundant, more robust features. It acts like training many smaller networks that share weights. At inference time dropout is turned off and all neurons are used.\n\n## Tóm tắt\n\n1. Luôn có baseline, cùng metric, cùng validation; hệ thống hiện tại cũng là baseline.\n2. Thua baseline → kiểm tra pipeline, rồi overfit/underfit, rồi distribution shift, cuối cùng mới chỉnh model.\n3. Regularization = phạt trọng số lớn; L2 co nhỏ, L1 đưa về 0; λ chọn bằng validation.\n4. Early stopping, dropout, giới hạn độ sâu, thêm dữ liệu đều giảm overfitting.\n5. Không chọn model chỉ vì nó phức tạp hơn.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Baseline",
+    "Overfitting",
+    "Regularization"
+   ],
+   "leetcode": null,
    "sources": [
     {
-     "key": "ml_overfit",
      "title": "Google — Overfitting",
      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
     }
-   ],
-   "prompt_en": "If a complex model performs worse than a simple baseline on validation data, what would you investigate?",
-   "topics": [
-    "Overfitting và underfitting",
-    "Baseline",
-    "Regularization ở mức ý tưởng"
-   ],
-   "focus_vi": "Dùng chênh lệch train/validation để nêu giả thuyết và kiểm tra dữ liệu. Hiểu baseline là mốc so sánh cần có trước mô hình phức tạp; chưa học nhiều loại cross-validation trong buổi này."
+   ]
   },
   {
-   "id": "d04-en",
+   "id": "d04-se",
    "day": 4,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Walk through your code with a four-character input.",
-   "exit_ticket_vi": "Viết một câu mô tả điều kiện vòng lặp và một lỗi off-by-one cần tránh."
+   "minutes": 15,
+   "title_vi": "Design pattern phổ biến",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\n**Design pattern** là lời giải đã được đặt tên cho các vấn đề thiết kế lặp đi lặp lại. Biết tên giúp bạn giao tiếp nhanh (\"chỗ này dùng Strategy\") và nhận ra cấu trúc trong framework. Hôm nay ôn 6 pattern junior hay được hỏi: **Singleton, Factory, Strategy, Observer, Adapter, Decorator** — mỗi cái: vấn đề nó giải quyết, ví dụ ngắn chạy được, và khi nào nên/không nên dùng. Ba nhóm kinh điển: **creational** (tạo object: Singleton, Factory), **behavioral** (phối hợp hành vi: Strategy, Observer), **structural** (ghép/bọc object: Adapter, Decorator).\n\n## 1. Singleton — và vì sao thường bị khuyên tránh\n\n**Vấn đề:** muốn cả chương trình chỉ có **đúng một** instance (ví dụ config, connection pool) và một điểm truy cập toàn cục.\n\n```python\nclass AppConfig:\n    _instance = None\n    def __new__(cls):\n        if cls._instance is None:\n            cls._instance = super().__new__(cls)\n            cls._instance.settings = {\"debug\": False}\n        return cls._instance\n\na, b = AppConfig(), AppConfig()\na.settings[\"debug\"] = True\nprint([a is b, b.settings[\"debug\"]])   # [True, True]\n```\n\n**Vì sao hay bị chê:**\n- Thực chất là **biến toàn cục** trá hình: ai cũng sửa được, và nó che giấu dependency (class gọi `AppConfig()` bên trong mà chữ ký không nói ra).\n- **Khó test**: trạng thái rò rỉ giữa các test, khó thay bằng bản giả; còn cần lock nếu nhiều thread cùng tạo.\n\n**Thay thế tốt hơn:** tạo một object duy nhất ở chỗ khởi động app rồi **truyền vào** (dependency injection, Day 3). Trong Python, một module cũng đã là singleton tự nhiên: `import config` ở đâu cũng nhận cùng một object.\n\n## 2. Factory — gom logic \"tạo object nào\" vào một chỗ\n\n**Vấn đề:** code gọi chỉ biết \"tôi cần một exporter cho định dạng X\", không muốn biết class cụ thể và cách khởi tạo.\n\n```python\nclass CsvExporter:\n    def export(self, rows: list[list]) -> str:\n        return \"\\n\".join(\",\".join(map(str, r)) for r in rows)\n\nclass TsvExporter:\n    def export(self, rows: list[list]) -> str:\n        return \"\\n\".join(\"\\t\".join(map(str, r)) for r in rows)\n\ndef make_exporter(fmt: str):\n    exporters = {\"csv\": CsvExporter, \"tsv\": TsvExporter}\n    if fmt not in exporters:\n        raise ValueError(f\"unknown format: {fmt}\")\n    return exporters[fmt]()\n\nprint(make_exporter(\"csv\").export([[1, 2], [3, 4]]).split(\"\\n\"))   # ['1,2', '3,4']\n```\n\n**Khi dùng:** việc chọn class phụ thuộc cấu hình/input lúc chạy, hoặc khởi tạo phức tạp. Thêm định dạng mới = thêm một dòng vào dict.\n\n## 3. Strategy — đổi thuật toán mà không đổi code gọi\n\n**Vấn đề:** cùng một việc (tính phí ship, sắp xếp, nén) có nhiều cách làm, chọn lúc chạy. Thay vì `if/elif`, gói mỗi cách thành một \"chiến lược\" có chung interface.\n\n```python\ndef standard_shipping(weight_kg: float) -> int:\n    return 20 + 5 * int(weight_kg)\n\ndef express_shipping(weight_kg: float) -> int:\n    return 50 + 10 * int(weight_kg)\n\ndef checkout_total(subtotal: int, weight_kg: float, shipping) -> int:\n    return subtotal + shipping(weight_kg)        # không biết, không cần biết chiến lược nào\n\nprint([checkout_total(100, 2, standard_shipping), checkout_total(100, 2, express_shipping)])   # [130, 170]\n```\n\nTrong Python, strategy thường chỉ là **một hàm** truyền vào — `sorted(items, key=...)` chính là Strategy. Không cần dựng class nếu không có trạng thái.\n\n## 4. Observer — \"khi có chuyện xảy ra, báo cho những ai quan tâm\"\n\n**Vấn đề:** một sự kiện (đơn hàng được đặt) cần kích hoạt nhiều việc (gửi email, trừ kho, ghi analytics), nhưng nơi phát sự kiện không nên biết hết những việc đó.\n\n```python\nclass EventBus:\n    def __init__(self):\n        self.subscribers = []\n    def subscribe(self, callback) -> None:\n        self.subscribers.append(callback)\n    def publish(self, event: str) -> None:\n        for callback in self.subscribers:\n            callback(event)\n\nlog = []\nbus = EventBus()\nbus.subscribe(lambda e: log.append(\"email:\" + e))\nbus.subscribe(lambda e: log.append(\"stock:\" + e))\nbus.publish(\"order#7\")\nprint(log)   # ['email:order#7', 'stock:order#7']\n```\n\nGặp ở: `addEventListener` trong UI, signal trong Django, pub/sub giữa các service (Kafka, Redis). **Cẩn thận:** quên unsubscribe gây rò rỉ bộ nhớ; quá nhiều listener làm luồng chạy khó lần theo.\n\n## 5. Adapter — cắm \"phích\" lệch chuẩn vào \"ổ\" của bạn\n\n**Vấn đề:** code của bạn mong một interface, nhưng thư viện bên thứ ba cung cấp interface khác. Adapter bọc thư viện đó và **dịch** lời gọi; đổi nhà cung cấp thì chỉ viết adapter mới, phần còn lại của app không biết gì.\n\n```python\nclass LegacyWeatherApi:                  # thư viện cũ: trả độ F, tên method khác\n    def get_temp_fahrenheit(self, city: str) -> float:\n        return 212.0\n\nclass WeatherAdapter:                    # interface app mong đợi: celsius(city)\n    def __init__(self, legacy: LegacyWeatherApi):\n        self.legacy = legacy\n    def celsius(self, city: str) -> float:\n        return round((self.legacy.get_temp_fahrenheit(city) - 32) * 5 / 9, 1)\n\nprint(WeatherAdapter(LegacyWeatherApi()).celsius(\"Hanoi\"))   # 100.0\n```\n\n## 6. Decorator pattern vs Python decorator\n\n**Decorator pattern (GoF):** bọc một **object** bằng một object khác có **cùng interface**, thêm hành vi trước/sau khi chuyển tiếp lời gọi. Có thể bọc nhiều lớp chồng nhau.\n\n```python\nclass PlainText:\n    def render(self, s: str) -> str: return s\n\nclass Bold:                              # cùng interface render(), bọc object khác\n    def __init__(self, inner):\n        self.inner = inner\n    def render(self, s: str) -> str:\n        return \"**\" + self.inner.render(s) + \"**\"\n\nprint(Bold(Bold(PlainText())).render(\"hi\"))   # '****hi****'\n```\n\n**Python decorator** (`@something`) là **cú pháp**: `@timer` trên `def f` nghĩa là `f = timer(f)`. Nó thường dùng để bọc **hàm** — đúng tinh thần Decorator pattern:\n\n```python\nimport functools\ndef count_calls(func):\n    @functools.wraps(func)               # giữ tên, docstring của hàm gốc\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\n@count_calls\ndef add(a: int, b: int) -> int:\n    return a + b\n\nadd(1, 2)\nprint([add(3, 4), add.calls, add.__name__])   # [7, 2, 'add']\n```\n\nNhưng hai khái niệm **không đồng nhất**: Python decorator có thể không bọc gì cả (ví dụ `@app.route(\"/\")` chỉ **đăng ký** hàm vào router, `@dataclass` sinh thêm method cho class), và Decorator pattern có thể cài đặt trong ngôn ngữ không có cú pháp `@`. Câu trả lời an toàn: *\"Python decorators are a language feature that is often used to implement the Decorator pattern for functions.\"*\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"Why is the Singleton pattern often considered an anti-pattern?\"\n> A Singleton is essentially global mutable state with a nicer name. It hides dependencies, because classes reach for it internally instead of receiving it, and it makes tests harder since state leaks between tests and it is hard to replace with a fake. I prefer creating one instance at startup and passing it in through dependency injection.\n\n### 2. \"What is the difference between the Strategy and Factory patterns?\"\n> Factory is a creational pattern: it decides which concrete object to create based on input or configuration. Strategy is a behavioral pattern: it lets you swap the algorithm an object uses at runtime through a common interface. They are often combined, for example a factory that returns the right shipping strategy for a country.\n\n### 3. \"Are Python decorators the same as the Decorator pattern?\"\n> They are related but not identical. The Decorator pattern wraps an object with another object of the same interface to add behaviour. Python's `@` syntax is a language feature that replaces a function or class with the result of calling the decorator on it; it is often used to wrap functions, which matches the pattern, but it can also just register or modify things, like `@app.route` or `@dataclass`.\n\n## Tóm tắt\n\n1. Singleton: một instance toàn cục — dễ thành biến global, khó test; ưu tiên tạo một lần rồi truyền vào.\n2. Factory gom quyết định \"tạo class nào\"; Strategy cho phép đổi thuật toán lúc chạy (trong Python thường là một hàm).\n3. Observer tách nơi phát sự kiện khỏi các phản ứng; nhớ unsubscribe.\n4. Adapter dịch interface của bên thứ ba sang interface app mong đợi.\n5. Decorator pattern bọc object cùng interface; Python `@decorator` là cú pháp, thường dùng để bọc hàm nhưng không chỉ có vậy.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Singleton",
+    "Factory",
+    "Strategy",
+    "Observer",
+    "Adapter",
+    "Decorator"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Refactoring.Guru — Design patterns",
+     "url": "https://refactoring.guru/design-patterns"
+    }
+   ]
   },
   {
    "id": "d05-concept",
@@ -2368,194 +1363,88 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "LIFO, FIFO, list và deque",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Stack, queue và deque",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **stack** (ngăn xếp, LIFO) và **queue** (hàng đợi, FIFO), biết dùng `list` và `collections.deque` trong Python, và nhận ra khi nào một bài cần stack.\n\n## 1. Stack — vào sau, ra trước (LIFO)\n\nHình ảnh: chồng đĩa. Đặt đĩa lên trên cùng, lấy đĩa trên cùng ra trước. Hoặc nút **Undo**: thao tác vừa làm sau cùng được hoàn tác đầu tiên.\n\n```python\nstack = []\nstack.append(\"A\")     # push\nstack.append(\"B\")\nstack.append(\"C\")\nprint(stack[-1])      # \"C\" -> xem đỉnh (peek), không lấy ra\nprint(stack.pop())    # \"C\" -> lấy đỉnh ra\nprint(stack)          # ['A', 'B']\nprint(len(stack) == 0, not stack)   # cách kiểm tra rỗng: `not stack` là True khi rỗng\n```\n\n`append` và `pop()` ở **cuối** list đều O(1).\n\n**Cẩn thận:** `[].pop()` gây `IndexError`. Luôn kiểm tra `if stack:` trước khi pop khi stack có thể rỗng.\n\n## 2. Queue — vào trước, ra trước (FIFO)\n\nHình ảnh: hàng người xếp hàng. Ai đến trước được phục vụ trước.\n\n```python\nfrom collections import deque\nq = deque()\nq.append(\"job1\")      # vào cuối hàng\nq.append(\"job2\")\nprint(q.popleft())    # \"job1\" -> người đầu hàng ra trước, O(1)\nprint(q)              # deque(['job2'])\n```\n\nĐừng dùng `list.pop(0)` làm queue: mỗi lần phải dời mọi phần tử còn lại → **O(n)**.\n\n## 3. Khi nào nghĩ tới stack?\n\n- Cần xử lý **phần tử mới nhất chưa hoàn tất** trước (cấu trúc lồng nhau, undo, quay lui).\n- Có cặp \"mở/đóng\", \"bắt đầu/kết thúc\".\n- Phải \"nhớ tạm\" rồi xử lý khi gặp phần tử sau.\n\n## 4. Ví dụ chi tiết: tính biểu thức hậu tố (Reverse Polish Notation)\n\n(Giống LeetCode 150.) Biểu thức `[\"2\", \"3\", \"+\", \"4\", \"*\"]` nghĩa là `(2 + 3) * 4 = 20`. Quy tắc: gặp **số** thì cất vào stack; gặp **phép toán** thì lấy **hai số trên cùng** ra, tính, rồi cất kết quả lại.\n\n```python\ndef eval_rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in {\"+\", \"-\", \"*\"}:\n            right = stack.pop()      # số trên cùng là toán hạng BÊN PHẢI\n            left = stack.pop()\n            if t == \"+\":\n                stack.append(left + right)\n            elif t == \"-\":\n                stack.append(left - right)\n            else:\n                stack.append(left * right)\n        else:\n            stack.append(int(t))\n    return stack[-1]\n\nprint(eval_rpn([\"2\", \"3\", \"+\", \"4\", \"*\"]))   # 20\nprint(eval_rpn([\"10\", \"4\", \"-\"]))            # 6\n```\n\nChạy từng bước với `[\"2\", \"3\", \"+\", \"4\", \"*\"]`:\n\n| token | hành động | stack sau đó |\n|---|---|---|\n| \"2\" | push 2 | [2] |\n| \"3\" | push 3 | [2, 3] |\n| \"+\" | pop 3, pop 2, push 2+3 | [5] |\n| \"4\" | push 4 | [5, 4] |\n| \"*\" | pop 4, pop 5, push 5*4 | [20] |\n\n**Stack đang giữ gì?** Các giá trị **đã tính xong nhưng chưa được dùng**. Câu hỏi \"stack đang giữ gì tại mỗi thời điểm\" là câu phỏng vấn viên rất hay hỏi.\n\nĐộ phức tạp: mỗi token push/pop hằng số lần → **O(n) time**, stack tối đa n phần tử → **O(n) space**.\n\n## 5. Ba câu hỏi luôn tự hỏi khi dùng stack\n\n1. **Push cái gì?** (giá trị, ký tự, index?)\n2. **Khi nào pop?** Có thể pop khi stack rỗng không → xử lý thế nào?\n3. **Hết input thì stack phải ở trạng thái nào?** (rỗng? còn đúng 1 phần tử?)\n\nCâu 2 và 3 là nơi sinh ra hầu hết bug với stack.\n\n## 6. Dict ánh xạ cặp\n\nKhi có các cặp tương ứng, dùng dict cho gọn thay vì nhiều `if`:\n\n```python\nclosing_of = {\"<\": \">\", \"«\": \"»\"}\nprint(closing_of[\"<\"])   # \">\"\n```\n\n## Lỗi hay gặp\n\n- Pop khi stack rỗng.\n- Lấy nhầm thứ tự toán hạng (`left - right` vs `right - left`).\n- Quên kiểm tra trạng thái stack sau vòng lặp.\n- Chỉ **đếm** số lượng thay vì dùng stack khi bài cần **thứ tự lồng nhau** (đếm không phân biệt được `([)]` với `([])`).\n\n## Tóm tắt\n\n1. Stack = LIFO, dùng list: `append`, `pop()`, `[-1]`, `if stack`.\n2. Queue = FIFO, dùng `deque`: `append`, `popleft()`.\n3. Stack giữ những thứ \"đang chờ\" được xử lý.\n4. Ba câu hỏi: push gì, pop khi nào (rỗng?), cuối cùng còn gì.\n5. Thường O(n) time, O(n) space.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **stack** (ngăn xếp, LIFO) và **queue** (hàng đợi, FIFO), biết khi nào dùng `list` và khi nào phải dùng `collections.deque` trong Python, và nhận ra dấu hiệu một bài cần stack. Cuối bài ta mổ xẻ bài LeetCode Easy **20. Valid Parentheses** — bài stack kinh điển nhất.\n\n## 1. Stack — vào sau, ra trước (LIFO)\n\nLIFO = *Last In, First Out*. Hình ảnh: chồng đĩa — đặt đĩa lên trên cùng, lấy đĩa trên cùng ra trước. Hoặc nút **Undo**: thao tác vừa làm sau cùng được hoàn tác đầu tiên.\n\nTrong Python, `list` là một stack tốt, miễn là chỉ thao tác ở **cuối** list:\n\n```python\nstack = []\nstack.append(\"A\")     # push\nstack.append(\"B\")\nstack.append(\"C\")\nprint(stack[-1])      # C\nprint(stack.pop())    # C\nprint(stack)          # ['A', 'B']\nprint(not stack)      # False\n```\n\n- `append` (push), `pop()` (lấy đỉnh), `stack[-1]` (peek — xem đỉnh, không lấy ra): đều **O(1)**.\n- `not stack` là `True` khi stack rỗng — cách kiểm tra rỗng chuẩn trong Python.\n- `[].pop()` gây `IndexError`. Luôn kiểm tra `if stack:` trước khi pop nếu stack có thể rỗng.\n\n## 2. Queue — vào trước, ra trước (FIFO)\n\nFIFO = *First In, First Out*. Hình ảnh: hàng người xếp hàng mua vé — ai đến trước được phục vụ trước.\n\n```python\nfrom collections import deque\n\nq = deque()\nq.append(\"job1\")      # vào cuối hàng\nq.append(\"job2\")\nq.append(\"job3\")\nprint(q.popleft())    # job1\nprint(len(q))         # 2\nprint(q[0])           # job2\n```\n\n## 3. list hay deque?\n\n`list` lưu các phần tử liền nhau trong bộ nhớ. Lấy phần tử **đầu** (`pop(0)`) buộc Python dời tất cả phần tử còn lại lên một ô → O(n). `deque` (double-ended queue) được thiết kế để thêm/bớt ở **cả hai đầu** trong O(1).\n\n| Thao tác | list | deque |\n|---|---|---|\n| thêm/bớt ở cuối: `append`, `pop()` | O(1) | O(1) |\n| bớt ở đầu: `pop(0)` / `popleft()` | **O(n)** | O(1) |\n| thêm ở đầu: `insert(0, x)` / `appendleft(x)` | **O(n)** | O(1) |\n| đọc giữa: `x[i]` | O(1) | O(n) ở giữa, O(1) ở hai đầu |\n\nQuy tắc: **stack → list**; **queue → deque**. Dùng `list.pop(0)` làm queue với n phần tử sẽ tốn O(n²) tổng cộng.\n\nVí dụ queue: mô phỏng máy in xử lý lần lượt, mỗi lượt in tối đa 2 trang rồi đưa tài liệu chưa xong về **cuối hàng**:\n\n```python\nfrom collections import deque\n\ndef print_order(docs):\n    q = deque(docs)                # mỗi phần tử: (tên, số trang)\n    finished = []\n    while q:\n        name, pages = q.popleft()\n        if pages <= 2:\n            finished.append(name)\n        else:\n            q.append((name, pages - 2))   # chưa xong -> xếp lại cuối hàng\n    return finished\n\nprint(print_order([(\"A\", 3), (\"B\", 1), (\"C\", 5)]))   # ['B', 'A', 'C']\n```\n\n## 4. Khi nào nghĩ tới stack?\n\n- Có cặp **mở/đóng**, **bắt đầu/kết thúc** lồng nhau: ngoặc, thẻ HTML, hàm gọi hàm.\n- Cần xử lý **phần tử mới nhất chưa hoàn tất** trước (undo, quay lui).\n- Phải \"nhớ tạm\" một giá trị rồi dùng khi gặp phần tử sau.\n\n## 5. Ví dụ chi tiết: tính biểu thức hậu tố (Reverse Polish Notation)\n\nBiểu thức `[\"2\", \"3\", \"+\", \"4\", \"*\"]` nghĩa là `(2 + 3) * 4 = 20`. Quy tắc: gặp **số** thì cất vào stack; gặp **phép toán** thì lấy **hai số trên cùng** ra, tính, rồi cất kết quả lại.\n\n```python\ndef eval_rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in {\"+\", \"-\", \"*\"}:\n            right = stack.pop()      # số trên cùng là toán hạng BÊN PHẢI\n            left = stack.pop()\n            if t == \"+\":\n                stack.append(left + right)\n            elif t == \"-\":\n                stack.append(left - right)\n            else:\n                stack.append(left * right)\n        else:\n            stack.append(int(t))\n    return stack[-1]\n\nprint(eval_rpn([\"2\", \"3\", \"+\", \"4\", \"*\"]))   # 20\nprint(eval_rpn([\"10\", \"4\", \"-\"]))            # 6\n```\n\n| token | hành động | stack sau đó |\n|---|---|---|\n| \"2\" | push 2 | [2] |\n| \"3\" | push 3 | [2, 3] |\n| \"+\" | pop 3, pop 2, push 2 + 3 | [5] |\n| \"4\" | push 4 | [5, 4] |\n| \"*\" | pop 4, pop 5, push 5 × 4 | [20] |\n\n**Stack đang giữ gì?** Các giá trị **đã tính xong nhưng chưa được dùng**. \"Tại mỗi thời điểm stack đang giữ gì?\" là câu phỏng vấn viên rất hay hỏi — trả lời được câu này là hiểu thuật toán.\n\n**Ba câu hỏi luôn tự hỏi khi dùng stack:**\n\n1. **Push cái gì?** (giá trị, ký tự, index?)\n2. **Khi nào pop?** Có thể pop khi stack rỗng không → xử lý thế nào?\n3. **Hết input thì stack phải ở trạng thái nào?** (rỗng? còn đúng 1 phần tử?)\n\nCâu 2 và 3 là nơi sinh ra hầu hết bug với stack.\n\n## Ví dụ LeetCode: 20. Valid Parentheses (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/valid-parentheses/)\n\n### Đề bài nói gì\n\nCho chuỗi `s` chỉ gồm sáu ký tự `( ) [ ] { }`. Chuỗi **hợp lệ** khi: mỗi ngoặc mở được đóng bởi ngoặc **cùng loại**, ngoặc được đóng **theo đúng thứ tự** (mở sau thì đóng trước), và mỗi ngoặc đóng đều có ngoặc mở tương ứng. Độ dài tới 10⁴.\n\n- `\"()[]{}\"` → `True`.\n- `\"{[()]}\"` → `True` (lồng nhau đúng thứ tự).\n- `\"([)]\"` → `False` (`[` mở sau nhưng `)` lại đóng trước nó).\n- `\"(]\"` → `False`.\n\n### Nhận diện pattern\n\n- Cặp **mở/đóng lồng nhau** → stack.\n- \"Mở sau thì đóng trước\" chính là LIFO: ngoặc đóng gặp được phải khớp với ngoặc mở **gần nhất chưa được đóng** — đúng là đỉnh stack.\n- Chỉ **đếm** số ngoặc mở/đóng là không đủ: `\"([)]\"` có số lượng cân bằng nhưng sai thứ tự.\n\n### Cách 1: brute force\n\nMột cặp hợp lệ trong cùng luôn có dạng `()`, `[]` hoặc `{}` đứng sát nhau. Xóa chúng lặp đi lặp lại; chuỗi hợp lệ khi và chỉ khi cuối cùng rỗng:\n\n```python\ndef is_valid_slow(s):\n    while \"()\" in s or \"[]\" in s or \"{}\" in s:\n        s = s.replace(\"()\", \"\").replace(\"[]\", \"\").replace(\"{}\", \"\")\n    return s == \"\"\n\nprint(is_valid_slow(\"{[()]}\"))   # True\nprint(is_valid_slow(\"([)]\"))     # False\n```\n\nMỗi vòng `while` quét và tạo lại chuỗi O(n), và với chuỗi lồng sâu như `\"((((...))))\"` mỗi vòng chỉ xóa được một cặp → tới n/2 vòng → **O(n²)**. Lãng phí ở chỗ ta quét lại cả chuỗi chỉ để tìm \"ngoặc mở gần nhất\" — thứ mà stack giữ sẵn ở đỉnh.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        opening_of = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}   # ngoặc đóng -> ngoặc mở tương ứng\n        stack = []\n        for ch in s:\n            if ch in opening_of:                       # ch là ngoặc đóng\n                if not stack or stack[-1] != opening_of[ch]:\n                    return False\n                stack.pop()\n            else:                                      # ch là ngoặc mở\n                stack.append(ch)\n        return not stack                               # còn ngoặc mở chưa đóng -> sai\n\nsol = Solution()\nprint(sol.isValid(\"()[]{}\"))   # True\nprint(sol.isValid(\"{[()]}\"))   # True\nprint(sol.isValid(\"([)]\"))     # False\nprint(sol.isValid(\"(]\"))       # False\nprint(sol.isValid(\"]\"))        # False\nprint(sol.isValid(\"((\"))       # False\n```\n\n### Vì sao lời giải đúng\n\n**Invariant:** stack chứa các ngoặc mở **chưa được đóng**, theo đúng thứ tự xuất hiện; đỉnh stack là ngoặc mở **gần nhất** chưa đóng.\n\n- Gặp ngoặc đóng: theo luật \"mở sau đóng trước\", nó **bắt buộc** phải đóng ngoặc mở gần nhất chưa đóng, tức đỉnh stack. Stack rỗng (không có gì để đóng) hoặc đỉnh khác loại → chuỗi chắc chắn sai, return `False` ngay.\n- Khớp thì pop: cặp đó đã hoàn tất, ngoặc mở bên dưới trở thành \"gần nhất chưa đóng\".\n- Hết chuỗi: nếu stack còn phần tử, có ngoặc mở không bao giờ được đóng → `False`. Stack rỗng → mọi ngoặc đều đã ghép đúng cặp → `True`.\n\nChạy từng bước với `\"{[()]}\"` và `\"([)]\"`:\n\n| chuỗi | ch | loại | đỉnh stack | hành động | stack sau |\n|---|---|---|---|---|---|\n| {[()]} | { | mở | — | push | [{] |\n| {[()]} | [ | mở | { | push | [{, [] |\n| {[()]} | ( | mở | [ | push | [{, [, (] |\n| {[()]} | ) | đóng | ( | khớp, pop | [{, [] |\n| {[()]} | ] | đóng | [ | khớp, pop | [{] |\n| {[()]} | } | đóng | { | khớp, pop | [] → True |\n| ([)] | ( | mở | — | push | [(] |\n| ([)] | [ | mở | ( | push | [(, [] |\n| ([)] | ) | đóng | [ | **không khớp** | return False |\n\nTrường hợp biên: `\"]\"` → gặp ngoặc đóng khi stack rỗng → `False` (không pop khi rỗng nên không lỗi). `\"((\"` → hết chuỗi stack còn 2 phần tử → `False`. Chuỗi độ dài lẻ không bao giờ hợp lệ — có thể thêm `if len(s) % 2: return False` để dừng sớm.\n\n### Độ phức tạp\n\n- **Time O(n)**: mỗi ký tự được push tối đa một lần và pop tối đa một lần, mỗi thao tác O(1).\n- **Space O(n)**: worst case toàn ngoặc mở, stack chứa cả n ký tự.\n\n### Lỗi hay gặp\n\n- Pop hoặc đọc `stack[-1]` khi stack rỗng → `IndexError` với input như `\"]\"`.\n- Quên kiểm tra stack rỗng **sau** vòng lặp → `\"((\"` bị coi là hợp lệ.\n- Chỉ dùng bộ đếm thay vì stack → không phân biệt được `\"([)]\"` và `\"([])\"`.\n- Dict ánh xạ ngược chiều (mở → đóng) rồi tra nhầm chiều khi gặp ngoặc đóng.\n\n### Nói thế nào khi phỏng vấn\n\n> \"Brackets must close in the reverse order they were opened, which is exactly last-in, first-out, so I use a stack. I scan the string and push every opening bracket. For a closing bracket, the top of the stack must be the matching opening bracket; if the stack is empty or the top does not match, I return false, otherwise I pop. At the end, the string is valid only if the stack is empty, meaning every opening bracket was closed. Each character is pushed and popped at most once, so it is O(n) time and O(n) space.\"\n\n## Tóm tắt\n\n1. Stack = LIFO, dùng list: `append`, `pop()`, `[-1]`, `if stack`.\n2. Queue = FIFO, dùng `deque`: `append`, `popleft()`; không dùng `list.pop(0)` (O(n)).\n3. Stack giữ những thứ \"đang chờ\" được hoàn tất; đỉnh là thứ mới nhất.\n4. Ba câu hỏi: push gì, pop khi nào (rỗng thì sao), cuối cùng stack còn gì.\n5. Valid Parentheses: ngoặc đóng phải khớp đỉnh stack, cuối cùng stack rỗng; O(n) time, O(n) space.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "You push \"A\", \"B\", \"C\" onto a stack, pop once, then push \"D\". (1) What is popped next? (2) If the same operations used a queue (enqueue instead of push, dequeue instead of pop), what is dequeued next? (3) Why is `list.pop(0)` a poor choice for a large queue in Python?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d05-code",
-   "day": 5,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding dấu ngoặc",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d05-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    },
-    {
-     "key": "ml_logistic",
-     "title": "Google — Logistic regression",
-     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
-    }
-   ],
-   "title_en": "Validate bracket commands",
-   "prompt_en": "A command string contains only (), [] and {}. Return True if every opening bracket is closed by the same bracket type in the correct nesting order. Return False otherwise.",
-   "signature": "def valid_brackets(commands: str) -> bool:",
-   "starter_code": "def valid_brackets(commands: str) -> bool:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "'{[()]}'",
-     "output": "True"
-    },
-    {
-     "input": "'([)]'",
-     "output": "False"
-    }
-   ],
-   "edge_cases": [
-    "Empty string",
-    "Closing bracket first",
-    "Unclosed opening bracket",
-    "Adjacent complete pairs"
-   ],
-   "constraints": "Only the six bracket characters occur. The empty string is valid.",
-   "exercise_id": "d05-code",
-   "criteria_public_vi": [
-    "Phân biệt đủ số ngoặc với đúng thứ tự",
-    "Đặt tên biến thể hiện ý nghĩa"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 20,
     "title": "Valid Parentheses",
     "url": "https://leetcode.com/problems/valid-parentheses/",
-    "use_vi": "Bài đối chiếu/nộp trực tiếp; không cần học Min Stack trong buổi bắt buộc."
-   }
-  },
-  {
-   "id": "d05-review",
-   "day": 5,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 4 và Day 2",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d05-concept",
-   "review_of": [
-    4,
-    2
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+     "title": "Python — collections.deque",
+     "url": "https://docs.python.org/3/library/collections.html#collections.deque"
     }
-   ],
-   "prompt_en": "Describe the loop condition in your palindrome solution and one off-by-one error it prevents. Then explain in one sentence why a set is enough for has_duplicate.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d05-ai",
    "day": 5,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "Linear, logistic regression và ý nghĩa đầu ra",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Linear regression — dự đoán một con số\n\nModel là một **tổng có trọng số** của các feature, cộng thêm bias:\n\n```text\nŷ = w₁·x₁ + w₂·x₂ + … + b\n```\n\nVí dụ giá thuê căn hộ (triệu đồng/tháng) với x₁ = diện tích (m²), x₂ = số phòng ngủ:\n\n```text\nŷ = 0.12·diện_tích + 1.5·số_phòng + 2\n```\n\nCăn 50 m², 2 phòng: ŷ = 0.12·50 + 1.5·2 + 2 = 6 + 3 + 2 = **11 triệu**.\n\n- **w (weight)**: mỗi m² thêm 0.12 triệu (nếu các yếu tố khác giữ nguyên).\n- **b (bias)**: giá trị nền.\n- Học bằng cách giảm **loss**, thường là MSE = trung bình (y − ŷ)².\n\n## Logistic regression — dự đoán xác suất để phân loại\n\nBước 1: tính **điểm tuyến tính** giống hệt linear regression: `z = w·x + b`. z có thể là bất kỳ số thực nào.\nBước 2: đưa z qua hàm **sigmoid** để ép về khoảng (0, 1):\n\n```text\nσ(z) = 1 / (1 + e^(−z))\n```\n\n| z | σ(z) |\n|---|---|\n| −4 | 0.018 |\n| −1 | 0.27 |\n| 0 | 0.5 |\n| 1 | 0.73 |\n| 4 | 0.982 |\n\nBước 3: so với **ngưỡng** (thường 0.5) để ra lớp.\n\n### Ví dụ tính tay: email spam\n\nFeature: x₁ = số link, x₂ = có chữ \"free\" (1/0). Model đã học: w₁ = 0.8, w₂ = 1.5, b = −3.\n\n- Email A: 3 link, có \"free\" → z = 0.8·3 + 1.5·1 − 3 = 0.9 → σ ≈ **0.71** → ≥ 0.5 → **spam**.\n- Email B: 1 link, không \"free\" → z = 0.8 − 3 = −2.2 → σ ≈ **0.10** → **không spam**.\n\n```python\nimport math\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\nprint(round(sigmoid(0.9), 2), round(sigmoid(-2.2), 2))   # 0.71 0.1\n```\n\n## Vì sao tên là \"regression\" mà dùng cho classification?\n\nVì model vẫn **hồi quy tuyến tính** một đại lượng liên tục — chính là **log-odds** `log(p / (1 − p)) = z` — rồi mới chuyển thành xác suất và quyết định lớp. Đầu ra trực tiếp là **xác suất**, không phải nhãn.\n\nLoss của logistic regression là **log loss / cross-entropy**: phạt nặng khi model rất tự tin mà sai (ví dụ nói 0.99 spam nhưng thật ra không).\n\n## Regularization (nối với Day 4)\n\nCả hai model đều có thể thêm L1/L2 để trọng số không quá lớn. Mức phạt chọn bằng validation.\n\n## So sánh nhanh\n\n| | Linear regression | Logistic regression |\n|---|---|---|\n| Bài toán | regression | classification (nhị phân) |\n| Đầu ra | số thực bất kỳ | xác suất 0–1 |\n| Hàm cuối | không có | sigmoid |\n| Loss | MSE | log loss |\n| Quyết định | dùng trực tiếp | so ngưỡng |\n\n\n## Tóm tắt\n\n1. Linear: ŷ = w·x + b, dự đoán số.\n2. Logistic: σ(w·x + b) = xác suất; ngưỡng → lớp.\n3. Tên \"regression\" vì hồi quy log-odds.\n4. Ngưỡng điều chỉnh theo chi phí lỗi (Day 3).",
+   "minutes": 20,
+   "title_vi": "Linear và logistic regression",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu hai model nền tảng nhất: **linear regression** (dự đoán một con số) và **logistic regression** (dự đoán xác suất để phân loại). Biết đọc ý nghĩa đầu ra và trọng số của chúng, và vì sao mỗi model đi với một hàm loss riêng: **MSE** cho linear, **log loss (cross-entropy)** cho logistic.\n\n## 1. Linear regression — dự đoán một con số\n\nModel là một **tổng có trọng số** của các feature, cộng thêm bias:\n\n```text\nŷ = w₁·x₁ + w₂·x₂ + … + b\n```\n\nVí dụ giá thuê căn hộ (triệu đồng/tháng) với x₁ = diện tích (m²), x₂ = số phòng ngủ:\n\n```text\nŷ = 0.12·diện_tích + 1.5·số_phòng + 2\n```\n\nCăn 50 m², 2 phòng: ŷ = 0.12·50 + 1.5·2 + 2 = 6 + 3 + 2 = **11 triệu**.\n\n```python\ndef predict_rent(area, rooms):\n    return 0.12 * area + 1.5 * rooms + 2\n\nprint(round(predict_rent(50, 2), 2))   # 11.0\nprint(round(predict_rent(60, 2), 2))   # 12.2\n```\n\nĐọc kết quả:\n- **w (weight)**: mỗi m² thêm 0.12 triệu, **khi các feature khác giữ nguyên** (60 m² so với 50 m²: thêm 1.2 triệu).\n- **b (bias / intercept)**: giá trị nền khi mọi feature bằng 0 (thường không có ý nghĩa thực tế, chỉ để dịch đường thẳng).\n- Đầu ra ŷ là **một số thực bất kỳ**, cùng đơn vị với nhãn.\n\nCẩn thận khi diễn giải trọng số: độ lớn phụ thuộc **đơn vị/thang đo** của feature (đổi m² sang cm² thì w nhỏ đi 10.000 lần), và khi hai feature tương quan mạnh (diện tích và số phòng) thì trọng số của từng cái không còn ổn định.\n\n### Loss: MSE\n\nModel học bằng cách chọn w, b làm **MSE** (mean squared error) nhỏ nhất:\n\n```text\nMSE = trung bình của (y − ŷ)²\n```\n\n```python\ndef mse(y_true, y_pred):\n    return sum((y - p) ** 2 for y, p in zip(y_true, y_pred)) / len(y_true)\n\nprint(round(mse([11, 9, 14], [12, 9, 12]), 2))   # 1.67\n```\n\nBình phương làm lỗi lớn bị phạt nặng (sai 2 tốn 4, sai 10 tốn 100) → MSE nhạy với outlier. Nếu muốn ít nhạy hơn thì dùng MAE. Linear regression với MSE có thể giải trực tiếp bằng công thức (normal equation) hoặc bằng gradient descent (Day 6).\n\n## 2. Logistic regression — dự đoán xác suất để phân loại\n\nBước 1: tính **điểm tuyến tính** giống hệt linear regression: `z = w·x + b`. z có thể là bất kỳ số thực nào.\nBước 2: đưa z qua hàm **sigmoid** để ép về khoảng (0, 1):\n\n```text\nσ(z) = 1 / (1 + e^(−z))\n```\n\n| z | σ(z) |\n|---|---|\n| −4 | 0.018 |\n| −1 | 0.269 |\n| 0 | 0.5 |\n| 1 | 0.731 |\n| 4 | 0.982 |\n\nBước 3: so với **ngưỡng** (mặc định 0.5, nhưng nên chọn theo chi phí lỗi — Day 3) để ra lớp.\n\n### Ví dụ tính tay: email spam\n\nFeature: x₁ = số link, x₂ = có chữ \"free\" (1/0). Model đã học: w₁ = 0.8, w₂ = 1.5, b = −3.\n\n- Email A: 3 link, có \"free\" → z = 0.8·3 + 1.5·1 − 3 = 0.9 → σ ≈ **0.71** → ≥ 0.5 → **spam**.\n- Email B: 1 link, không \"free\" → z = 0.8 − 3 = −2.2 → σ ≈ **0.10** → **không spam**.\n\n```python\nimport math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\nprint(round(sigmoid(0.9), 2), round(sigmoid(-2.2), 2))   # 0.71 0.1\nprint(round(sigmoid(0), 2))                                # 0.5\n```\n\n### Đầu ra có nghĩa là gì?\n\n- Đầu ra trực tiếp là **xác suất** P(spam | email), không phải nhãn. Nhãn chỉ xuất hiện sau khi so ngưỡng.\n- z chính là **log-odds**: `z = log(p / (1 − p))`. Vì vậy tên là \"regression\": model hồi quy **tuyến tính** một đại lượng liên tục (log-odds), rồi mới chuyển thành xác suất.\n- Trọng số w₂ = 1.5 nghĩa là có chữ \"free\" làm log-odds tăng 1.5, tức **odds** spam nhân lên e^1.5 ≈ 4.5 lần.\n- Xác suất chỉ đáng tin nếu model được **calibrated** (trong các email model nói 0.7, khoảng 70% là spam thật). Logistic regression thường khá calibrated; nhiều model khác thì không.\n\nNhiều lớp (chó/mèo/chim): dùng **softmax regression** — một điểm z cho mỗi lớp, softmax biến thành các xác suất cộng lại bằng 1 (Day 8).\n\n## 3. Log loss — vì sao không dùng MSE cho logistic?\n\nLoss của logistic regression là **log loss / binary cross-entropy**:\n\n```text\nloss = −[ y·log(p) + (1 − y)·log(1 − p) ]\n```\n\nNó phạt **rất nặng** khi model tự tin mà sai:\n\n```python\ndef log_loss(y, p):\n    return -(y * math.log(p) + (1 - y) * math.log(1 - p))\n\nprint(round(log_loss(1, 0.9), 2))    # 0.11\nprint(round(log_loss(1, 0.5), 2))    # 0.69\nprint(round(log_loss(1, 0.01), 2))   # 4.61\n```\n\n| Nhãn thật | Model nói p(spam) | Log loss |\n|---|---|---|\n| spam | 0.9 (đúng, tự tin) | 0.11 |\n| spam | 0.5 (lưỡng lự) | 0.69 |\n| spam | 0.01 (sai, rất tự tin) | 4.61 |\n\nLý do không dùng MSE: với sigmoid, MSE tạo ra bề mặt loss **không lồi** và gradient rất nhỏ khi model sai nặng (học chậm). Log loss với logistic regression là **lồi** — có một đáy duy nhất — và chính là việc tối đa hóa likelihood của dữ liệu.\n\n## 4. So sánh nhanh\n\n| | Linear regression | Logistic regression |\n|---|---|---|\n| Bài toán | regression | classification (nhị phân) |\n| Đầu ra | số thực bất kỳ | xác suất trong (0, 1) |\n| Hàm cuối | không có | sigmoid |\n| Loss | MSE | log loss (cross-entropy) |\n| Quyết định | dùng trực tiếp | so ngưỡng |\n| Regularization | L1/L2 (Day 4) | L1/L2 (Day 4) |\n\nCả hai đều là baseline tuyệt vời: nhanh, dễ giải thích, khó overfit nặng.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. How does linear regression work?**\n\n> Linear regression predicts a number as a weighted sum of the features plus a bias. It learns the weights by minimizing the mean squared error between predictions and true values, either with a closed-form solution or gradient descent. Each weight is the expected change in the output for a one-unit change in that feature, holding the others fixed.\n\n**Q2. Why is logistic regression called regression if it is used for classification?**\n\n> Because it fits a linear model to the log-odds of the positive class, which is a continuous quantity. The sigmoid then turns the log-odds into a probability between 0 and 1, and only when we apply a threshold do we get a class label. So the regression part is the linear model, and classification is a decision made on top of it.\n\n**Q3. What does the output of logistic regression mean?**\n\n> It is the estimated probability that the example belongs to the positive class, given its features. For example 0.71 means the model thinks there is about a 71% chance the email is spam. I then choose a threshold based on the cost of false positives versus false negatives instead of always using 0.5.\n\n**Q4. Why use log loss instead of MSE for logistic regression?**\n\n> Log loss heavily penalizes confident wrong predictions, for example predicting 0.01 for a true positive costs about 4.6, while a correct confident prediction costs almost nothing. Combined with the sigmoid it gives a convex loss with useful gradients, whereas MSE with a sigmoid is non-convex and learns slowly when the model is badly wrong. Minimizing log loss is also equivalent to maximum likelihood estimation.\n\n## Tóm tắt\n\n1. Linear: ŷ = w·x + b, dự đoán số, học bằng MSE.\n2. Logistic: σ(w·x + b) = xác suất; ngưỡng → lớp; z là log-odds.\n3. Trọng số đọc \"khi các feature khác giữ nguyên\", nhưng cẩn thận với thang đo và feature tương quan.\n4. Log loss phạt nặng dự đoán tự tin mà sai; lồi với logistic regression.\n5. Ngưỡng điều chỉnh theo chi phí lỗi (Day 3).",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_logistic",
-     "title": "Google — Logistic regression",
-     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
-    }
-   ],
-   "prompt_en": "Why is logistic regression commonly used for classification despite its name?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Linear regression",
     "Logistic regression",
-    "Regularization"
+    "Loss function"
    ],
-   "focus_vi": "Nói được loại mục tiêu của hai mô hình dù tên đều có regression; hiểu regularization là một cách hạn chế độ phức tạp theo giả định của mô hình."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Logistic regression",
+     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    }
+   ]
   },
   {
-   "id": "d05-en",
+   "id": "d05-se",
    "day": 5,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain why one invalid example should be rejected.",
-   "exit_ticket_vi": "Mô tả stack đang giữ thông tin gì; ghi lại một cặp thuật ngữ AI còn lẫn."
+   "minutes": 15,
+   "title_vi": "Networking: DNS, TCP/UDP, HTTPS",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nNắm **mạng máy tính ở mức một developer cần**: chuyện gì xảy ra khi gõ một URL vào trình duyệt (DNS, TCP handshake, TLS/HTTPS, HTTP request/response, render), IP và port, **TCP vs UDP**, và phân biệt **latency vs bandwidth**. Đây là câu hỏi \"kinh điển\" vì nó cho thấy bạn hiểu cả hệ thống từ đầu đến cuối.\n\n## 1. Giải phẫu một URL, IP và port\n\n```python\nfrom urllib.parse import urlsplit\n\nu = urlsplit(\"https://shop.example.com:8443/products/42?color=red#reviews\")\nprint([u.scheme, u.hostname, u.port])    # ['https', 'shop.example.com', 8443]\nprint([u.path, u.query, u.fragment])     # ['/products/42', 'color=red', 'reviews']\nprint(urlsplit(\"https://example.com/\").port)   # None\n```\n\n- **scheme** (`https`) quyết định giao thức; khi không ghi port, dùng port mặc định (`https` → 443, `http` → 80).\n- **hostname** là tên dễ nhớ; máy tính cần **IP address** — \"địa chỉ nhà\" của một máy trên mạng. IPv4 dài 32 bit (`142.250.66.78`), IPv6 dài 128 bit (`2001:db8::1`).\n- **port** (0–65535) là \"số phòng\" trong nhà: chỉ ra **tiến trình nào** trên máy đó nhận dữ liệu. Một kết nối được xác định bởi (IP nguồn, port nguồn, IP đích, port đích, giao thức).\n- **fragment** (`#reviews`) không bao giờ được gửi lên server; trình duyệt tự dùng để cuộn trang.\n\nPort hay gặp: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 5432 PostgreSQL, 6379 Redis. Dải IP **private** (`10.x`, `172.16–31.x`, `192.168.x`) chỉ dùng trong mạng nội bộ; ra Internet phải qua **NAT** của router.\n\n```python\nimport ipaddress\nprint([ipaddress.ip_address(\"192.168.1.10\").is_private, ipaddress.ip_address(\"8.8.8.8\").is_private])   # [True, False]\n```\n\n## 2. Gõ URL và nhấn Enter: toàn cảnh\n\n```text\nTrình duyệt                                                    Server\n   | 1. DNS: shop.example.com -> 93.184.216.34                   |\n   |    (cache trình duyệt -> OS -> resolver -> root -> .com     |\n   |     -> authoritative name server)                           |\n   |                                                             |\n   | 2. TCP handshake (port 443)                                 |\n   |---------------- SYN --------------------------------------->|\n   |<--------------- SYN-ACK ------------------------------------|\n   |---------------- ACK --------------------------------------->|\n   |                                                             |\n   | 3. TLS handshake: ClientHello -> ServerHello + certificate, |\n   |    hai bên thống nhất khóa phiên (session key)              |\n   |                                                             |\n   | 4. HTTP request (đã mã hóa): GET /products/42               |\n   |------------------------------------------------------------>|\n   |<------------ 5. HTTP response: 200 OK + HTML ---------------|\n   |                                                             |\n   | 6. Parse HTML, tải thêm CSS/JS/ảnh, render ra màn hình      |\n```\n\n**Bước 1 — DNS.** Trình duyệt hỏi \"tên này ứng với IP nào?\". Thứ tự: cache của trình duyệt → cache hệ điều hành (và file `hosts`) → **recursive resolver** (của nhà mạng hoặc `8.8.8.8`). Nếu resolver chưa biết, nó hỏi lần lượt **root server** → server của **TLD** (`.com`) → **authoritative name server** của domain, rồi cache kết quả theo **TTL**. Đó là lý do đổi DNS cần thời gian mới \"lan\" hết.\n\n**Bước 2 — TCP 3-way handshake.** SYN → SYN-ACK → ACK để hai bên đồng ý mở kết nối và thống nhất số thứ tự gói tin. Tốn 1 vòng đi-về (**RTT**) trước khi gửi được dữ liệu.\n\n**Bước 3 — TLS (chữ \"S\" trong HTTPS).** Server gửi **certificate**; trình duyệt kiểm tra certificate được một **CA** tin cậy ký và đúng tên miền (chống giả mạo). Hai bên dùng mã hóa bất đối xứng để thỏa thuận một **khóa đối xứng** chung, rồi mã hóa toàn bộ dữ liệu sau đó bằng khóa này (nhanh hơn). TLS 1.3 chỉ tốn thêm 1 RTT. Kết quả: **bảo mật** (không ai đọc trộm), **toàn vẹn** (không ai sửa được), **xác thực** (đúng là server thật).\n\n**Bước 4–5 — HTTP.**\n\n```http\nGET /products/42?color=red HTTP/1.1\nHost: shop.example.com\nAccept: text/html\nCookie: session=abc123\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nCache-Control: max-age=60\n\n<!doctype html><html>...</html>\n```\n\n**Bước 6 — Render (mức cao).** Trình duyệt parse HTML thành **DOM**, CSS thành **CSSOM**, chạy JavaScript, tính layout rồi vẽ (paint). Mỗi CSS/JS/ảnh được tham chiếu lại có thể là một request nữa — nhờ **keep-alive** và HTTP/2 chúng dùng lại kết nối đã mở thay vì handshake lại từ đầu.\n\nNgoài đời còn có thể xen vào: CDN trả nội dung từ server gần người dùng, load balancer chia tải, redirect `301` từ `http` sang `https`.\n\n## 3. TCP vs UDP\n\n| | TCP | UDP |\n|---|---|---|\n| Kết nối | có (handshake trước) | không, cứ gửi |\n| Độ tin cậy | đảm bảo tới nơi, gửi lại gói mất | không đảm bảo, gói có thể mất |\n| Thứ tự | đúng thứ tự | có thể lộn xộn |\n| Kiểm soát tắc nghẽn | có (tự giảm tốc khi mạng nghẽn) | không |\n| Overhead / độ trễ | cao hơn | thấp |\n| Dùng cho | web (HTTP/1.1, HTTP/2), email, SSH, database | DNS, video call, game online, streaming, HTTP/3 (QUIC) |\n\nVí dụ trực giác: TCP như gửi thư bảo đảm có báo nhận; UDP như phát loa — nhanh, nhưng ai nghe sót thì thôi. Trong video call, một khung hình đến trễ thì vô dụng, nên thà bỏ qua còn hơn chờ gửi lại → UDP. **HTTP/3** chạy trên **QUIC** (dựa trên UDP) nhưng tự cài đặt độ tin cậy và mã hóa ở tầng trên để tránh một số hạn chế của TCP.\n\n## 4. Latency vs bandwidth\n\n- **Latency** (độ trễ): thời gian một gói tin đi từ A tới B (thường đo bằng **RTT** — đi và về). Phụ thuộc khoảng cách vật lý, số chặng, hàng đợi. Đơn vị: ms.\n- **Bandwidth** (băng thông): lượng dữ liệu truyền được mỗi giây. Đơn vị: Mbps.\n- Hình ảnh: đường ống nước — latency là **độ dài ống**, bandwidth là **độ to của ống**.\n\nƯớc lượng thô: thời gian ≈ số vòng đi-về × RTT + kích thước / bandwidth.\n\n```python\ndef transfer_ms(size_mb: float, bandwidth_mbps: float, rtt_ms: float, round_trips: int = 1) -> int:\n    return round(round_trips * rtt_ms + size_mb * 8 / bandwidth_mbps * 1000)\n\nprint(transfer_ms(0.01, 100, 100))      # 101\nprint(transfer_ms(0.01, 1000, 100))     # 100\nprint(transfer_ms(500, 100, 100))       # 40100\n```\n\nVới response API nhỏ (10 KB), tăng băng thông gấp 10 gần như **không giúp gì** — latency chiếm hết. Với file 500 MB, băng thông mới là nút thắt. Vì vậy để web nhanh hơn, ta **giảm số vòng đi-về** (gộp request, dùng lại kết nối, cache, CDN đặt server gần người dùng) chứ không chỉ \"mua mạng to hơn\".\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"What happens when you type a URL into the browser and press Enter?\"\n> The browser parses the URL and resolves the domain to an IP address through DNS, checking local caches first and then a recursive resolver. It opens a TCP connection with a three-way handshake to port 443, then performs a TLS handshake where it verifies the server certificate and agrees on a session key. It sends an encrypted HTTP GET request, receives a response with a status code, headers and HTML, then parses the HTML, fetches CSS, JavaScript and images, and renders the page.\n\n### 2. \"What is the difference between TCP and UDP?\"\n> TCP is connection-oriented and reliable: it guarantees delivery and ordering, retransmits lost packets and controls congestion, at the cost of extra latency. UDP is connectionless and has no delivery or ordering guarantees, but it is lightweight and fast. TCP fits web pages, APIs and databases, while UDP fits DNS, video calls and games where late data is useless.\n\n### 3. \"What is the difference between latency and bandwidth?\"\n> Latency is how long it takes for data to travel from one point to another, usually measured as round-trip time in milliseconds. Bandwidth is how much data can be transferred per second. For many small requests latency dominates, so reducing round trips with caching, connection reuse and CDNs helps more than increasing bandwidth.\n\n### 4. \"How does HTTPS keep data secure?\"\n> HTTPS is HTTP over TLS. During the handshake the server presents a certificate signed by a trusted certificate authority, so the client can verify it is talking to the real domain. The two sides then agree on a symmetric session key and encrypt all traffic, which provides confidentiality and integrity against eavesdropping and tampering.\n\n## Tóm tắt\n\n1. URL = scheme + host + port + path + query (+ fragment không gửi lên server); IP xác định máy, port xác định tiến trình.\n2. Thứ tự khi mở trang: DNS → TCP handshake → TLS handshake → HTTP request/response → parse và render.\n3. HTTPS = HTTP + TLS: certificate xác thực server, khóa phiên mã hóa dữ liệu.\n4. TCP tin cậy, có thứ tự nhưng chậm hơn; UDP nhanh, không đảm bảo — chọn theo việc dữ liệu đến muộn còn giá trị không.\n5. Latency là thời gian đi-về, bandwidth là lưu lượng; request nhỏ bị chi phối bởi latency, nên giảm số vòng đi-về.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "DNS",
+    "TCP và UDP",
+    "TLS/HTTPS",
+    "Từ URL đến trang web"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Cloudflare — What is DNS?",
+     "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    }
+   ]
   },
   {
    "id": "d06-concept",
@@ -2564,197 +1453,90 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Điều kiện áp dụng và khoảng tìm kiếm",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Binary search và điều kiện dừng",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **binary search** (tìm kiếm nhị phân): khi dữ liệu **đã sắp xếp**, mỗi lần so sánh loại bỏ được **một nửa** → chỉ cần khoảng log₂(n) bước. Quan trọng nhất hôm nay là **giữ biên trái/phải đúng**, vì đây là bài dễ sai off-by-one nhất.\n\n## 1. Trực giác\n\nĐoán số từ 1 đến 100, mỗi lần được trả lời \"lớn hơn / nhỏ hơn\". Cách tốt nhất: đoán 50 → còn 50 khả năng → đoán 25 hoặc 75 → ... Chỉ cần tối đa 7 lần (2⁷ = 128 ≥ 100).\n\n| n | số lần chia đôi tối đa ≈ log₂ n |\n|---|---|\n| 16 | 4 |\n| 1.000 | 10 |\n| 1.000.000 | 20 |\n\n## 2. Điều kiện bắt buộc\n\nDữ liệu phải **có thứ tự** (hoặc có tính đơn điệu: một phía \"sai\" hết, phía kia \"đúng\" hết). Nếu chưa sắp xếp: sort tốn O(n log n) — chỉ đáng khi tìm nhiều lần.\n\n## 3. Quy ước khoảng đóng [left, right]\n\nChọn **một** quy ước và giữ nhất quán. Khuyên dùng khoảng đóng:\n\n- `left = 0`, `right = len(a) - 1` — cả hai đầu đều **có thể** là đáp án.\n- Lặp **khi `left <= right`** — khoảng còn ít nhất 1 phần tử.\n- Sau khi xét `mid`, **loại `mid`** ra: `left = mid + 1` hoặc `right = mid - 1`.\n\nNếu viết `left = mid` (không +1) thì có lúc khoảng không nhỏ đi → **lặp vô hạn**.\n\n## 4. Ví dụ chi tiết: căn bậc hai làm tròn xuống\n\n(Giống LeetCode 69.) Cho số nguyên `x ≥ 0`, trả về số nguyên lớn nhất `r` sao cho `r * r <= x`. Ví dụ `x = 20 → 4` (vì 4² = 16 ≤ 20 < 25 = 5²).\n\nKhông có list nào cả! Ta tìm kiếm trên **khoảng đáp án** `[0, x]`: với `m` nhỏ thì `m*m <= x` (đúng), với `m` lớn thì sai — tính đơn điệu cho phép chia đôi.\n\n```python\ndef floor_sqrt(x):\n    left, right = 0, x\n    best = 0                      # đáp án tốt nhất tìm được tới giờ\n    while left <= right:\n        mid = (left + right) // 2\n        if mid * mid <= x:\n            best = mid            # mid hợp lệ, thử số lớn hơn\n            left = mid + 1\n        else:\n            right = mid - 1       # mid quá lớn\n    return best\n\nfor x in [0, 1, 20, 25, 99]:\n    print(x, floor_sqrt(x))       # 0 0 / 1 1 / 20 4 / 25 5 / 99 9\n```\n\nChạy từng bước với `x = 20`:\n\n| left | right | mid | mid² | ≤ 20? | best | khoảng mới |\n|---|---|---|---|---|---|---|\n| 0 | 20 | 10 | 100 | không | 0 | right = 9 |\n| 0 | 9 | 4 | 16 | có | 4 | left = 5 |\n| 5 | 9 | 7 | 49 | không | 4 | right = 6 |\n| 5 | 6 | 5 | 25 | không | 4 | right = 4 |\n| 5 | 4 | — | — | — | 4 | dừng (left > right) |\n\nMỗi vòng, khoảng `[left, right]` **nhỏ đi**, và đáp án không bao giờ bị loại nhầm. Time **O(log x)**, space **O(1)**.\n\n## 5. Khi tìm một giá trị cụ thể trong list đã sắp xếp\n\nCấu trúc y hệt, chỉ khác phần so sánh: so `a[mid]` với giá trị cần tìm — bằng thì trả `mid` (index), nhỏ hơn thì bỏ nửa trái, lớn hơn thì bỏ nửa phải. Khi vòng lặp kết thúc mà chưa thấy → không có. Bài code hôm nay bạn tự viết phần này.\n\n**Nhớ:** trả về **index** (`mid`), không phải giá trị `a[mid]`.\n\n## 6. Bảng tự kiểm tra biên (luôn thử 5 trường hợp)\n\n| Trường hợp | Ví dụ | Kỳ vọng |\n|---|---|---|\n| Rỗng | `[]` | không vào vòng lặp (right = −1) |\n| Một phần tử | `[5]` tìm 5 / tìm 4 | 0 / không thấy |\n| Ở đầu | phần tử nhỏ nhất | index 0 |\n| Ở cuối | phần tử lớn nhất | index n−1 |\n| Ngoài khoảng | nhỏ hơn hết / lớn hơn hết | không thấy |\n\n## 7. Nói O(log n) bằng lời\n\n> \"Each comparison halves the remaining search range, so after k steps there are about n / 2^k candidates left. The search ends when that reaches 1, which takes about log₂ n steps.\"\n\n## Lỗi hay gặp\n\n- `while left < right` với khoảng đóng → bỏ sót phần tử cuối cùng.\n- `left = mid` hoặc `right = mid` với khoảng đóng → lặp vô hạn.\n- Trả về giá trị thay vì index.\n- Áp dụng khi dữ liệu chưa sắp xếp.\n\n## Tóm tắt\n\n1. Cần dữ liệu có thứ tự/đơn điệu.\n2. Khoảng đóng: `left=0, right=n-1, while left<=right`, loại `mid` mỗi lần.\n3. `mid = (left + right) // 2`.\n4. O(log n) time, O(1) space.\n5. Luôn thử 5 trường hợp biên.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **binary search** (tìm kiếm nhị phân): khi dữ liệu **đã sắp xếp** (hoặc có tính **đơn điệu**), mỗi lần so sánh loại bỏ được **một nửa** số ứng viên → chỉ cần khoảng log₂ n bước. Trọng tâm hôm nay là viết đúng `lo`, `hi`, `mid` và điều kiện vòng lặp, vì đây là chỗ dễ sai off-by-one và lặp vô hạn nhất. Cuối bài ta mổ xẻ bài LeetCode Easy **704. Binary Search**.\n\n## 1. Trực giác\n\nTrò chơi đoán số từ 1 đến 100, mỗi lần đoán được trả lời \"lớn hơn\" hoặc \"nhỏ hơn\". Cách tốt nhất: đoán 50 → còn 50 khả năng → đoán 25 hoặc 75 → ... Chỉ cần tối đa 7 lần, vì 2⁷ = 128 ≥ 100.\n\n| n | số lần chia đôi tối đa ≈ log₂ n |\n|---|---|\n| 16 | 4 |\n| 1.000 | 10 |\n| 1.000.000 | 20 |\n| 1.000.000.000 | 30 |\n\nTìm tuần tự (linear search) trên 1 tỷ phần tử cần tới 1 tỷ bước; binary search cần khoảng 30.\n\n**Vì sao là O(log n)?** Sau mỗi bước, số ứng viên còn lại giảm một nửa: n → n/2 → n/4 → … → n/2ᵏ. Quá trình dừng khi còn khoảng 1 ứng viên, tức 2ᵏ ≈ n, nghĩa là k ≈ log₂ n.\n\n## 2. Điều kiện bắt buộc: có thứ tự hoặc đơn điệu\n\nBinary search chỉ đúng khi nhìn một phần tử ở giữa là **biết chắc** đáp án nằm ở nửa nào.\n\n- List **đã sắp xếp**: nếu `nums[mid] < target` thì mọi phần tử bên trái `mid` còn nhỏ hơn nữa → bỏ cả nửa trái.\n- Tổng quát hơn, **tính đơn điệu**: một điều kiện `ok(x)` sai với mọi x nhỏ và đúng với mọi x lớn (hoặc ngược lại), ví dụ `F F F F T T T`. Ta đi tìm \"ranh giới\" giữa F và T.\n\nNếu dữ liệu chưa sắp xếp: sắp xếp tốn O(n log n) — chỉ đáng khi phải tìm nhiều lần. Tìm một lần thì duyệt tuần tự O(n) còn rẻ hơn.\n\n## 3. lo, hi, mid với khoảng đóng [lo, hi]\n\nChọn **một** quy ước và giữ nhất quán từ đầu tới cuối. Khuyên dùng **khoảng đóng**: mọi index trong `[lo, hi]` (kể cả hai đầu) đều **vẫn có thể** là đáp án.\n\n```python\n# khung (template)\nlo, hi = 0, len(nums) - 1          # cả hai đầu đều là ứng viên\nwhile lo <= hi:                    # khoảng còn ít nhất 1 phần tử\n    mid = (lo + hi) // 2\n    if nums[mid] == target:\n        return mid\n    elif nums[mid] < target:\n        lo = mid + 1               # mid đã xét xong -> loại luôn mid\n    else:\n        hi = mid - 1\nreturn -1                          # khoảng rỗng: không có\n```\n\nBa quy tắc ăn khớp với nhau:\n\n| Quy tắc | Vì sao |\n|---|---|\n| `hi = len(nums) - 1`, không phải `len(nums)` | khoảng đóng: `hi` phải là một index hợp lệ |\n| `while lo <= hi` | khi `lo == hi` khoảng vẫn còn 1 phần tử cần xét; dùng `<` sẽ bỏ sót nó |\n| `lo = mid + 1` / `hi = mid - 1` | `mid` đã xét xong; giữ lại `mid` có thể khiến khoảng không nhỏ đi → **lặp vô hạn** |\n\n**Tại sao `lo = mid` gây lặp vô hạn?** Khi `lo = 3, hi = 4` thì `mid = 3`. Nếu nhánh đó gán `lo = mid = 3`, khoảng vẫn là `[3, 4]` — vòng sau y hệt vòng trước, mãi mãi.\n\n**`mid = (lo + hi) // 2`** luôn nằm trong `[lo, hi]` và làm tròn xuống. Trong Java/C++ người ta viết `lo + (hi - lo) / 2` để tránh tràn số nguyên; Python không bị tràn số, nhưng biết điều này sẽ có ích khi phỏng vấn.\n\n## 4. Ví dụ chi tiết: tìm trên khoảng đáp án — căn bậc hai làm tròn xuống\n\nCho số nguyên `x ≥ 0`, trả về số nguyên lớn nhất `r` sao cho `r * r <= x`. Ví dụ `x = 20 → 4` (vì 4² = 16 ≤ 20 < 25 = 5²).\n\nKhông có list nào cả! Ta tìm trên **khoảng đáp án** `[0, x]`: điều kiện `m * m <= x` đúng với m nhỏ và sai với m lớn (`T T T T F F F`) — đơn điệu, nên chia đôi được.\n\n```python\ndef floor_sqrt(x):\n    lo, hi = 0, x\n    best = 0                      # đáp án tốt nhất tìm được tới giờ\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if mid * mid <= x:\n            best = mid            # mid hợp lệ, thử số lớn hơn\n            lo = mid + 1\n        else:\n            hi = mid - 1          # mid quá lớn\n    return best\n\nprint(floor_sqrt(20))   # 4\nprint(floor_sqrt(25))   # 5\nprint(floor_sqrt(0))    # 0\nprint(floor_sqrt(1))    # 1\n```\n\nChạy từng bước với `x = 20`:\n\n| lo | hi | mid | mid² | ≤ 20? | best | khoảng mới |\n|---|---|---|---|---|---|---|\n| 0 | 20 | 10 | 100 | không | 0 | hi = 9 |\n| 0 | 9 | 4 | 16 | có | 4 | lo = 5 |\n| 5 | 9 | 7 | 49 | không | 4 | hi = 6 |\n| 5 | 6 | 5 | 25 | không | 4 | hi = 4 |\n| 5 | 4 | — | — | — | 4 | dừng (lo > hi) |\n\nMỗi vòng khoảng `[lo, hi]` nhỏ đi ít nhất 1, và không bao giờ loại nhầm đáp án. Time **O(log x)**, space **O(1)**.\n\nThư viện chuẩn có module `bisect` làm sẵn binary search trên list đã sắp xếp:\n\n```python\nfrom bisect import bisect_left\n\na = [1, 3, 5, 7]\nprint(bisect_left(a, 5))   # 2\nprint(bisect_left(a, 4))   # 2\nprint(bisect_left(a, 9))   # 4\n```\n\n`bisect_left` trả về vị trí **đầu tiên** có thể chèn giá trị mà list vẫn sắp xếp. Trong phỏng vấn thường được yêu cầu tự viết, nhưng biết `bisect` là điểm cộng.\n\n## Ví dụ LeetCode: 704. Binary Search (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/binary-search/)\n\n### Đề bài nói gì\n\nCho list số nguyên `nums` **đã sắp xếp tăng dần**, các phần tử **khác nhau**, và một số `target`. Trả về **index** của `target` nếu có, ngược lại trả `-1`. Đề **yêu cầu** thuật toán O(log n). Độ dài tới 10⁴.\n\n- `nums = [-1, 0, 3, 5, 9, 12]`, `target = 9` → `4`.\n- `nums = [-1, 0, 3, 5, 9, 12]`, `target = 2` → `-1`.\n\n### Nhận diện pattern\n\n- \"**Đã sắp xếp**\" + \"tìm vị trí\" → binary search gần như chắc chắn.\n- Đề ghi rõ \"**O(log n)**\" → chỉ có chia đôi mới đạt được.\n- Phần tử khác nhau → nếu tìm thấy thì index là duy nhất, không phải lo tìm vị trí đầu/cuối.\n\n### Cách 1: brute force\n\n```python\ndef search_linear(nums, target):\n    for i, x in enumerate(nums):\n        if x == target:\n            return i\n    return -1\n\nprint(search_linear([-1, 0, 3, 5, 9, 12], 9))   # 4\n```\n\nTime **O(n)**. Đúng, nhưng **không dùng** thông tin \"đã sắp xếp\": khi thấy `nums[i] < target`, ta chỉ loại được một phần tử, trong khi thứ tự cho phép loại cả một nửa. Và đề yêu cầu O(log n), nên cách này không đạt.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1        # target chỉ có thể ở bên phải mid\n            else:\n                hi = mid - 1        # target chỉ có thể ở bên trái mid\n        return -1\n\nsol = Solution()\nprint(sol.search([-1, 0, 3, 5, 9, 12], 9))   # 4\nprint(sol.search([-1, 0, 3, 5, 9, 12], 2))   # -1\nprint(sol.search([5], 5))                    # 0\nprint(sol.search([5], 4))                    # -1\nprint(sol.search([], 1))                     # -1\nprint(sol.search([1, 3, 5, 7], 1))           # 0\nprint(sol.search([1, 3, 5, 7], 7))           # 3\n```\n\n### Vì sao lời giải đúng\n\n**Invariant:** nếu `target` có trong `nums`, thì index của nó luôn nằm trong `[lo, hi]`.\n\n- Ban đầu `[lo, hi] = [0, n − 1]` là cả list → đúng.\n- Nếu `nums[mid] < target`: list tăng dần nên mọi index ≤ mid đều có giá trị < target → bỏ chúng an toàn bằng `lo = mid + 1`. Trường hợp `nums[mid] > target` đối xứng.\n- Mỗi vòng khoảng nhỏ đi ít nhất 1 (vì luôn loại `mid`) → vòng lặp chắc chắn dừng.\n- Khi `lo > hi`, khoảng rỗng; theo invariant, nếu target có trong list thì nó phải nằm trong khoảng rỗng — vô lý → không có → trả `-1`.\n\nChạy từng bước với `nums = [-1, 0, 3, 5, 9, 12]`, `target = 2` (trường hợp không tìm thấy, khó hơn):\n\n| lo | hi | mid | nums[mid] | so với 2 | cập nhật |\n|---|---|---|---|---|---|\n| 0 | 5 | 2 | 3 | lớn hơn | hi = 1 |\n| 0 | 1 | 0 | −1 | nhỏ hơn | lo = 1 |\n| 1 | 1 | 1 | 0 | nhỏ hơn | lo = 2 |\n| 2 | 1 | — | — | lo > hi | return −1 |\n\nChú ý dòng thứ ba: `lo == hi == 1` vẫn phải xét — đó là lý do dùng `lo <= hi`. Với `target = 9`: vòng đầu `mid = 2` (3 < 9) → `lo = 3`; vòng hai `mid = 4`, `nums[4] = 9` → trả `4`.\n\nTrường hợp biên: list rỗng → `hi = -1`, không vào vòng lặp → `-1`. Một phần tử → `lo = hi = 0`, xét đúng một lần. Target ở đầu hoặc cuối → khoảng co dần về đúng vị trí đó.\n\n### Độ phức tạp\n\n- **Time O(log n)**: mỗi vòng loại ít nhất một nửa khoảng.\n- **Space O(1)**: chỉ có ba biến `lo`, `hi`, `mid`.\n\n### Lỗi hay gặp\n\n- `while lo < hi` với khoảng đóng → bỏ sót phần tử cuối cùng (`[5]` tìm 5 trả `-1`).\n- `lo = mid` hoặc `hi = mid` với khoảng đóng → lặp vô hạn khi khoảng còn 2 phần tử.\n- `hi = len(nums)` → `nums[mid]` có thể `IndexError`.\n- Trả về giá trị `nums[mid]` thay vì index `mid`.\n- Áp dụng lên list chưa sắp xếp → kết quả sai mà không báo lỗi.\n\n### Nói thế nào khi phỏng vấn\n\n> \"Since the array is sorted, comparing the target with the middle element tells me which half can still contain it, so I can discard the other half. I keep a closed range lo to hi with the invariant that if the target exists, its index is inside this range. While lo is at most hi, I check mid; if it is smaller than the target I move lo to mid plus one, otherwise I move hi to mid minus one. Every step removes at least half of the candidates, so the time is O(log n), and the space is O(1).\"\n\n## Tóm tắt\n\n1. Điều kiện bắt buộc: dữ liệu có thứ tự hoặc điều kiện đơn điệu (`F F F T T T`).\n2. Khoảng đóng: `lo = 0`, `hi = n - 1`, `while lo <= hi`, luôn loại `mid` (`mid ± 1`).\n3. Invariant: nếu đáp án tồn tại thì nó nằm trong `[lo, hi]`.\n4. Mỗi bước chia đôi → O(log n) time, O(1) space.\n5. Luôn thử: rỗng, 1 phần tử, đáp án ở đầu, ở cuối, và không có.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_errors",
-     "title": "Python — Errors and exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
-    }
-   ],
-   "prompt_en": "A sorted list has 16 items. (1) In the worst case, about how many times can binary search halve the search range before only one candidate remains? (2) What would go wrong if the list were not sorted? (3) If the input were unsorted, why is \"sort first, then binary search\" not automatically cheaper than a single linear scan for one lookup?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d06-code",
-   "day": 6,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding tìm ID",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d06-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_errors",
-     "title": "Python — Errors and exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
-    },
-    {
-     "key": "ml_gradient",
-     "title": "Google — Gradient descent",
-     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
-    }
-   ],
-   "title_en": "Find a sensor ID",
-   "prompt_en": "Given a sorted list of distinct integer sensor IDs, return the index of target. Return -1 if target is absent. Do not use list.index(), the in operator, or bisect for the search.",
-   "signature": "def find_id(ids: list[int], target: int) -> int:",
-   "starter_code": "def find_id(ids: list[int], target: int) -> int:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "ids=[2, 6, 11, 18], target=11",
-     "output": "2"
-    },
-    {
-     "input": "ids=[2, 6, 11, 18], target=9",
-     "output": "-1"
-    }
-   ],
-   "edge_cases": [
-    "Empty input",
-    "One item",
-    "Target at either end",
-    "Target outside the range"
-   ],
-   "constraints": "The list is already sorted in ascending order and contains no duplicates.",
-   "exercise_id": "d06-code",
-   "criteria_public_vi": [
-    "Vòng lặp luôn giảm phạm vi",
-    "Không nhầm index với giá trị",
-    "Biên trái/phải có quy ước nhất quán",
-    "Giải thích số lần chia phạm vi"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 704,
     "title": "Binary Search",
     "url": "https://leetcode.com/problems/binary-search/",
-    "use_vi": "Bài đối chiếu chính. Search Insert Position chỉ là mở rộng sau buổi."
-   }
-  },
-  {
-   "id": "d06-review",
-   "day": 6,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 5 và Day 3",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d06-concept",
-   "review_of": [
-    5,
-    3
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_errors",
-     "title": "Python — Errors and exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
+     "title": "Python — bisect",
+     "url": "https://docs.python.org/3/library/bisect.html"
     }
-   ],
-   "prompt_en": "What information does the stack hold in your bracket validator at any moment? Then explain why the brute-force Two Sum is O(n²).",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d06-ai",
    "day": 6,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "Gradient descent, learning rate và training",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Training là gì? — giảm loss bằng cách chỉnh tham số\n\n- **Loss**: một con số đo model sai bao nhiêu (càng nhỏ càng tốt).\n- **Gradient**: đạo hàm của loss theo tham số — cho biết **hướng** làm loss tăng nhanh nhất.\n- **Gradient descent**: đi **ngược** gradient một bước nhỏ, lặp lại.\n\n```text\nw_mới = w_cũ − learning_rate × gradient\n```\n\nHình dung: đứng trên sườn đồi trong sương mù, chỉ cảm nhận được độ dốc dưới chân; mỗi bước đi xuống dốc một đoạn.\n\n## Ví dụ tính tay với 1 tham số\n\nGiả sử loss(w) = (w − 3)². Đáp án tốt nhất là w = 3. Gradient = 2·(w − 3).\n\nBắt đầu w = 0, learning rate **0.1**:\n\n| bước | w | gradient = 2(w−3) | w mới = w − 0.1·grad | loss |\n|---|---|---|---|---|\n| 0 | 0.00 | −6.00 | 0.60 | 9.00 |\n| 1 | 0.60 | −4.80 | 1.08 | 5.76 |\n| 2 | 1.08 | −3.84 | 1.46 | 3.69 |\n| 3 | 1.46 | −3.07 | 1.77 | 2.36 |\n\nw tiến dần về 3, loss giảm đều.\n\n```python\nw, lr = 0.0, 0.1\nfor step in range(4):\n    grad = 2 * (w - 3)\n    w = w - lr * grad\n    print(step, round(w, 2), round((w - 3) ** 2, 2))\n```\n\n## Learning rate quá lớn hoặc quá nhỏ\n\nCùng bài trên:\n\n- **lr = 1.1 (quá lớn):** w: 0 → 6.6 → −1.32 → 8.18 … nhảy qua đáy và **càng lúc càng xa** → loss tăng vọt (**diverge**), có thể ra NaN.\n- **lr = 0.001 (quá nhỏ):** w: 0 → 0.006 → 0.012 … loss giảm **rất chậm**, cần hàng nghìn bước.\n- **lr vừa (0.1–0.5):** giảm nhanh và ổn định.\n\n| Đường loss theo thời gian | Chẩn đoán |\n|---|---|\n| giảm đều rồi phẳng | ổn |\n| dao động lên xuống, không giảm | lr hơi lớn |\n| tăng vọt / NaN | lr quá lớn |\n| giảm cực chậm | lr quá nhỏ |\n\nCách xử lý: thử vài giá trị theo thang log (0.1, 0.01, 0.001), dùng **learning rate schedule** (giảm dần theo thời gian), theo dõi cả loss validation.\n\n## Optimizer\n\nQuy tắc cập nhật tham số:\n- **SGD**: gradient descent trên từng batch nhỏ (Day 9).\n- **Momentum**: nhớ hướng đi trước để đi mượt hơn.\n- **Adam**: tự điều chỉnh bước cho từng tham số; mặc định phổ biến. (Chỉ cần biết tên và vai trò.)\n\n\n## Tóm tắt\n\n1. Training = giảm loss bằng gradient descent.\n2. `w ← w − lr·gradient`.\n3. lr lớn → dao động/diverge; lr nhỏ → chậm.\n4. Đọc đường loss để chẩn đoán; Adam là optimizer phổ biến.",
+   "minutes": 20,
+   "title_vi": "Gradient descent và learning rate",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu \"training\" thực chất là gì: dùng **gradient** để biết nên chỉnh tham số theo hướng nào, lặp lại **gradient descent** từng bước nhỏ, chọn **learning rate** hợp lý và đọc đường loss để chẩn đoán. Cuối bài là các **optimizer** phổ biến (SGD, momentum, Adam) ở mức trực giác — đủ để giải thích trong phỏng vấn.\n\n## 1. Training = giảm loss bằng cách chỉnh tham số\n\n- **Loss**: một con số đo model sai bao nhiêu (càng nhỏ càng tốt), ví dụ MSE (Day 5).\n- **Gradient**: vector đạo hàm của loss theo từng tham số — cho biết **hướng làm loss tăng nhanh nhất** và độ dốc ở đó.\n- **Gradient descent**: đi **ngược** gradient một bước nhỏ, lặp lại cho tới khi loss không giảm nữa.\n\n```text\nw_mới = w_cũ − learning_rate × gradient\n```\n\nHình dung: đứng trên sườn đồi trong sương mù, chỉ cảm nhận được độ dốc dưới chân; mỗi bước đi xuống dốc một đoạn. Gradient âm (dốc đi xuống khi w tăng) → tăng w; gradient dương → giảm w. Dấu trừ trong công thức lo việc đó.\n\nVới model thật có hàng triệu tham số, gradient là một vector hàng triệu phần tử, mỗi phần tử nói \"chỉnh tham số này lên hay xuống, mạnh hay nhẹ\". Thư viện tính nó tự động bằng backpropagation (Day 9).\n\n## 2. Ví dụ tính tay với 1 tham số\n\nGiả sử loss(w) = (w − 3)². Đáp án tốt nhất là w = 3. Gradient = 2·(w − 3).\n\nBắt đầu w = 0, learning rate **0.1**:\n\n| bước | w trước | gradient = 2(w−3) | w sau = w − 0.1·grad | loss sau |\n|---|---|---|---|---|\n| 0 | 0.00 | −6.00 | 0.60 | 5.76 |\n| 1 | 0.60 | −4.80 | 1.08 | 3.69 |\n| 2 | 1.08 | −3.84 | 1.46 | 2.36 |\n| 3 | 1.46 | −3.07 | 1.77 | 1.51 |\n\nw tiến dần về 3, loss giảm đều. Để ý bước càng về sau càng ngắn: gần đáy, dốc thoải hơn nên gradient nhỏ hơn.\n\n```python\nw, lr = 0.0, 0.1\nfor step in range(4):\n    grad = 2 * (w - 3)\n    w = w - lr * grad\n    print(step, round(w, 2), round((w - 3) ** 2, 2))   # 0 0.6 5.76 / 1 1.08 3.69 / 2 1.46 2.36 / 3 1.77 1.51\n```\n\n## 3. Learning rate quá lớn hoặc quá nhỏ\n\nCùng bài trên:\n\n- **lr = 1.1 (quá lớn):** w: 0 → 6.6 → −1.32 → 8.18 … nhảy qua đáy và **càng lúc càng xa** → loss tăng vọt (**diverge**), trong mạng thật có thể ra NaN.\n- **lr = 0.001 (quá nhỏ):** w: 0 → 0.006 → 0.012 … loss giảm **rất chậm**, cần hàng nghìn bước.\n- **lr vừa (khoảng 0.1–0.5 cho bài này):** giảm nhanh và ổn định.\n\n```python\nw = 0.0\nhistory = []\nfor step in range(3):\n    w = w - 1.1 * 2 * (w - 3)\n    history.append(round(w, 2))\nprint(history)   # [6.6, -1.32, 8.18]\n```\n\n| Đường loss theo thời gian | Chẩn đoán |\n|---|---|\n| giảm đều rồi phẳng | ổn |\n| dao động lên xuống, không giảm | lr hơi lớn |\n| tăng vọt / NaN | lr quá lớn |\n| giảm cực chậm | lr quá nhỏ |\n\nCách xử lý: thử vài giá trị theo thang log (0.1, 0.01, 0.001), dùng **learning rate schedule** (giảm dần theo thời gian, hoặc warmup rồi giảm), theo dõi cả loss validation.\n\nVới loss phức tạp (mạng neural), bề mặt loss có nhiều thung lũng, vùng phẳng và điểm yên ngựa (saddle point); gradient descent không đảm bảo tìm được đáy tốt nhất toàn cục, nhưng trong thực tế các đáy tìm được thường đủ tốt.\n\n## 4. Biến thể theo lượng dữ liệu mỗi bước\n\n| Biến thể | Mỗi bước dùng | Ưu | Nhược |\n|---|---|---|---|\n| **Batch gradient descent** | toàn bộ dữ liệu | gradient chính xác | mỗi bước rất chậm với dữ liệu lớn |\n| **Stochastic GD (SGD)** | 1 ví dụ | bước rất rẻ | gradient rất \"ồn\" |\n| **Mini-batch GD** | một nhóm nhỏ (32–512) | cân bằng, tận dụng GPU | — (mặc định trong thực tế) |\n\nNgày nay khi người ta nói \"SGD\" thường là **mini-batch SGD** (chi tiết batch/epoch ở Day 9).\n\n## 5. Optimizer: SGD, Momentum, Adam\n\n**Optimizer** là quy tắc dùng gradient để cập nhật tham số.\n\n- **SGD**: đúng công thức `w ← w − lr·gradient` trên từng mini-batch.\n- **Momentum**: giữ một \"vận tốc\" là trung bình chạy của các gradient trước đó: `v ← β·v + gradient`, `w ← w − lr·v` (β thường 0.9). Giống hòn bi lăn xuống dốc: đi nhanh hơn ở đoạn dốc đều, ít bị giật qua lại ở thung lũng hẹp.\n- **Adam**: kết hợp momentum với việc **tự điều chỉnh bước cho từng tham số** — tham số có gradient thường xuyên lớn thì bước nhỏ lại, tham số có gradient nhỏ thì bước lớn hơn. Ít phải chỉnh lr; lr mặc định hay dùng là 0.001. Là lựa chọn mặc định phổ biến cho mạng neural (biến thể AdamW thêm weight decay đúng cách).\n\nMomentum giúp rõ nhất khi bước nhỏ: cùng bài (w − 3)², lr = 0.01, đếm số bước tới khi |w − 3| < 0.01:\n\n```python\ndef steps_to_converge(lr, beta, tol=0.01):\n    w, v = 0.0, 0.0\n    for i in range(1, 10001):\n        grad = 2 * (w - 3)\n        v = beta * v + grad\n        w = w - lr * v\n        if abs(w - 3) < tol:\n            return i\n    return None\n\nprint(steps_to_converge(0.01, 0.0))   # 283\nprint(steps_to_converge(0.01, 0.9))   # 37\n```\n\nβ = 0 là SGD thường; β = 0.9 là momentum — nhanh hơn khoảng 7 lần ở ví dụ này.\n\n| Optimizer | Ý tưởng một câu | Khi nào hay dùng |\n|---|---|---|\n| SGD | đi ngược gradient với bước cố định | model đơn giản; đôi khi cho khái quát tốt nếu chỉnh kỹ |\n| SGD + momentum | cộng dồn hướng đi trước để đi mượt và nhanh hơn | thị giác máy tính (CNN) |\n| Adam / AdamW | momentum + bước riêng cho từng tham số | mặc định cho đa số mạng, Transformer |\n\n## Câu phỏng vấn thường gặp\n\n**Q1. What is gradient descent?**\n\n> Gradient descent is an iterative optimization method that minimizes a loss function. At each step I compute the gradient of the loss with respect to the parameters, which points in the direction of steepest increase, and move the parameters a small step in the opposite direction. The step size is controlled by the learning rate, and I repeat until the loss stops improving.\n\n**Q2. What happens if the learning rate is too high or too low?**\n\n> If it is too high, the updates overshoot the minimum, so the loss oscillates or even diverges to infinity or NaN. If it is too low, training is very slow and may get stuck on a plateau. I usually search over a log scale, like 0.1, 0.01 and 0.001, watch the loss curves, and often use a schedule that decreases the learning rate over time.\n\n**Q3. What is the difference between batch, stochastic and mini-batch gradient descent?**\n\n> Batch gradient descent computes the gradient on the whole dataset per update, which is accurate but slow. Stochastic gradient descent uses a single example, which is cheap but noisy. Mini-batch uses a small group like 64 examples, which balances noise and speed and uses GPUs efficiently, so it is what we use in practice.\n\n**Q4. How do momentum and Adam improve on plain SGD?**\n\n> Momentum keeps a running average of past gradients, so the updates build up speed in consistent directions and dampen oscillations. Adam combines momentum with a per-parameter adaptive step size based on the recent magnitude of each parameter's gradients. In practice Adam converges quickly with little tuning, which is why it is the default for most deep learning models.\n\n## Tóm tắt\n\n1. Training = giảm loss; gradient chỉ hướng loss tăng nhanh nhất, ta đi ngược lại.\n2. `w ← w − lr·gradient`, lặp nhiều lần.\n3. lr lớn → dao động/diverge; lr nhỏ → chậm; đọc đường loss để chẩn đoán.\n4. Thực tế dùng mini-batch; \"SGD\" thường nghĩa là mini-batch SGD.\n5. Momentum cộng dồn hướng đi; Adam thêm bước riêng cho từng tham số và là mặc định phổ biến.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_gradient",
-     "title": "Google — Gradient descent",
-     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
-    }
-   ],
-   "prompt_en": "What might happen if the learning rate is too high or too low?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Gradient",
     "Gradient descent",
     "Learning rate",
     "Optimizer"
    ],
-   "focus_vi": "Diễn đạt training như điều chỉnh tham số để giảm loss. Hiểu learning rate quá lớn hoặc quá nhỏ ảnh hưởng việc học; Adam chỉ là tên mở rộng nếu còn giờ."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Gradient descent",
+     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+    }
+   ]
   },
   {
-   "id": "d06-en",
+   "id": "d06-se",
    "day": 6,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain the assumption that makes binary search possible.",
-   "exit_ticket_vi": "Lưu test chỉ có một phần tử và cách nói O(log n) bằng lời."
+   "minutes": 15,
+   "title_vi": "Process, thread và concurrency",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **process vs thread**, **concurrency vs parallelism**, hai lỗi kinh điển khi nhiều luồng chạy cùng lúc — **race condition** và **deadlock** — cùng cách phòng tránh, **GIL** của Python ở mức cao, và quy tắc chọn **threads / processes / asyncio** theo bài toán I/O-bound hay CPU-bound.\n\n## 1. Process vs thread\n\n- **Process** (tiến trình): một chương trình đang chạy, có **vùng nhớ riêng** do hệ điều hành cấp. Mở hai tab Chrome có thể là hai process.\n- **Thread** (luồng): một \"dòng thực thi\" bên trong process. Các thread của cùng process **dùng chung bộ nhớ** (biến, heap) nhưng mỗi thread có stack riêng.\n\n| | Process | Thread |\n|---|---|---|\n| Bộ nhớ | riêng biệt | dùng chung với thread khác cùng process |\n| Chi phí tạo / chuyển đổi | cao hơn | thấp hơn |\n| Giao tiếp | qua IPC: pipe, socket, queue, file | đọc/ghi biến chung (nhanh nhưng nguy hiểm) |\n| Một bên crash | process khác không ảnh hưởng | có thể kéo sập cả process |\n| Rủi ro chính | tốn RAM, giao tiếp chậm | race condition, deadlock |\n\n## 2. Concurrency vs parallelism\n\n```text\nConcurrency (1 core, xen kẽ):   A A B B A C C B A ...   -> nhiều việc \"đang dở\" cùng lúc\nParallelism (nhiều core):       core 1: A A A A A\n                                core 2: B B B B B       -> nhiều việc chạy THẬT cùng lúc\n```\n\n- **Concurrency** là cách **tổ chức** chương trình để xử lý nhiều việc trong cùng khoảng thời gian, kể cả khi chỉ có một core (luân phiên khi một việc đang chờ).\n- **Parallelism** là **thực thi** đồng thời trên nhiều core.\n- Ví dụ: một đầu bếp vừa đợi nước sôi vừa thái rau = concurrency; hai đầu bếp cùng nấu = parallelism.\n\n## 3. Race condition\n\nXảy ra khi nhiều thread cùng đọc-ghi **dữ liệu chung** và kết quả phụ thuộc vào thứ tự xen kẽ ngẫu nhiên. `count += 1` trông như một bước nhưng thực ra là ba: **đọc** → **cộng** → **ghi**. Mô phỏng (chạy tuần tự, nên kết quả cố định) hai thread xen kẽ xấu:\n\n```python\ncount = 0\na_read = count          # thread A đọc 0\nb_read = count          # thread B cũng đọc 0 (A chưa kịp ghi)\ncount = a_read + 1      # A ghi 1\ncount = b_read + 1      # B ghi 1 -> ghi đè, mất một lần cộng\nprint(count)            # 1\n```\n\nHai lần cộng nhưng kết quả là 1 — đó là **lost update**. Với thread thật, lỗi này xuất hiện lúc có lúc không, rất khó tái hiện. Cách sửa: biến đoạn đọc-cộng-ghi thành **critical section** chỉ một thread được vào tại một thời điểm, bằng **Lock** (mutex):\n\n```python\nimport threading\n\ncounter = 0\ncounter_lock = threading.Lock()\n\ndef add_many(times: int) -> None:\n    global counter\n    for _ in range(times):\n        with counter_lock:            # acquire ... release, kể cả khi có exception\n            counter += 1\n\nthreads = [threading.Thread(target=add_many, args=(100_000,)) for _ in range(4)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()                          # chờ tất cả xong rồi mới đọc kết quả\nprint(counter)                        # 400000\n```\n\nCó lock, kết quả **luôn** là 400000. Các cách khác để tránh race: không chia sẻ dữ liệu (mỗi thread tự tính phần mình rồi gộp), dùng cấu trúc thread-safe như `queue.Queue`, hoặc dữ liệu bất biến. Lưu ý: giữ lock **càng ngắn càng tốt** để không biến chương trình thành tuần tự.\n\n## 4. Deadlock\n\nHai (hay nhiều) thread **chờ nhau mãi mãi**: thread 1 giữ khóa A và chờ khóa B; thread 2 giữ khóa B và chờ khóa A.\n\n```text\nThread 1: giữ A ──chờ──> B\n              ^           |\n              |           v\nThread 2: chờ A <──giữ── B         -> vòng chờ, không ai nhả\n```\n\nDeadlock chỉ xảy ra khi **cả 4 điều kiện** (Coffman) cùng đúng:\n1. **Mutual exclusion**: tài nguyên chỉ một thread dùng tại một thời điểm.\n2. **Hold and wait**: đang giữ một tài nguyên vẫn chờ thêm tài nguyên khác.\n3. **No preemption**: không thể cưỡng chế lấy lại tài nguyên đang bị giữ.\n4. **Circular wait**: có vòng chờ khép kín.\n\nPhá một điều kiện là hết deadlock. Cách thực tế:\n- **Thứ tự khóa cố định**: mọi thread luôn lấy A trước rồi mới B (phá circular wait). Ví dụ chuyển tiền: luôn khóa tài khoản có id nhỏ hơn trước.\n- **Timeout**: `lock.acquire(timeout=...)` thất bại thì nhả hết và thử lại (phá hold and wait).\n- Dùng ít lock hơn, hoặc dùng công cụ cấp cao (queue, transaction của database).\n\n```python\nlock_a = threading.Lock()\nlock_a.acquire()                       # ai đó đang giữ lock_a\nprint(lock_a.acquire(timeout=0.1))     # False\nlock_a.release()\n```\n\nThay vì treo mãi, `acquire` với timeout trả về `False` để chương trình xử lý tiếp (log, nhả các lock khác, thử lại).\n\n## 5. GIL của Python, I/O-bound vs CPU-bound\n\n**GIL (Global Interpreter Lock)** trong CPython: tại một thời điểm chỉ **một thread** được chạy Python bytecode. Hệ quả:\n- Thread **không** tăng tốc code **CPU-bound** thuần Python (tính toán nặng) — nhiều thread vẫn chạy lần lượt.\n- Thread **vẫn hữu ích** cho **I/O-bound** (gọi API, đọc file, query DB): khi chờ I/O, thread nhả GIL cho thread khác chạy.\n- GIL **không** bảo vệ bạn khỏi race condition: `counter += 1` vẫn có thể bị xen giữa các bước, nên vẫn cần lock.\n- Thư viện như NumPy nhả GIL khi tính trong C. Python 3.13+ có bản build thử nghiệm *free-threaded* không có GIL, nhưng bản mặc định vẫn có.\n\n| Loại việc | Đặc điểm | Nên dùng |\n|---|---|---|\n| I/O-bound, vài chục tác vụ | phần lớn thời gian chờ mạng/đĩa | `threading` / `ThreadPoolExecutor` |\n| I/O-bound, hàng nghìn kết nối | chờ nhiều, cần nhẹ | `asyncio` (một thread, event loop) |\n| CPU-bound | tính toán liên tục | `multiprocessing` / `ProcessPoolExecutor` (mỗi process một GIL, chạy song song trên nhiều core) |\n\n**asyncio**: một thread chạy **event loop**; mỗi `await` là điểm task tự nguyện nhường quyền cho task khác (cooperative multitasking). Ví dụ dưới, `await asyncio.sleep(0)` mô phỏng \"đang chờ I/O\":\n\n```python\nimport asyncio\n\nfinished = []\n\nasync def task(name: str, waits: int) -> str:\n    for _ in range(waits):\n        await asyncio.sleep(0)         # nhường event loop cho task khác\n    finished.append(name)\n    return name\n\nasync def main() -> list[str]:\n    return await asyncio.gather(task(\"slow\", 3), task(\"fast\", 1))\n\nprint(asyncio.run(main()))   # ['slow', 'fast']\nprint(finished)              # ['fast', 'slow']\n```\n\n`gather` trả kết quả theo **thứ tự truyền vào**, nhưng task `fast` **xong trước** vì hai task xen kẽ trên cùng một thread. Lỗi hay gặp: gọi hàm blocking (`time.sleep`, `requests.get`) trong `async def` — nó chặn cả event loop, mọi task khác đứng chờ.\n\n## Câu phỏng vấn thường gặp\n\n### 1. \"What is the difference between a process and a thread?\"\n> A process is a running program with its own memory space, isolated from other processes by the operating system. A thread is a unit of execution inside a process; threads of the same process share memory, which makes communication cheap but introduces race conditions. Processes are heavier to create but a crash in one does not bring down the others.\n\n### 2. \"What is a race condition and how do you prevent it?\"\n> A race condition happens when multiple threads access shared data concurrently and the result depends on the timing of their interleaving, for example two threads incrementing a counter and losing an update. I prevent it by protecting the critical section with a lock, by using thread-safe structures like a queue, or by avoiding shared mutable state altogether. I also keep the locked section as small as possible.\n\n### 3. \"What causes a deadlock and how can you avoid it?\"\n> A deadlock requires four conditions at the same time: mutual exclusion, hold and wait, no preemption and circular wait. The most practical prevention is to always acquire locks in the same global order, which breaks circular wait. Timeouts on lock acquisition and using fewer, coarser locks also help.\n\n### 4. \"Python has the GIL. When would you use threads, processes or asyncio?\"\n> The GIL allows only one thread to execute Python bytecode at a time, so threads do not speed up CPU-bound Python code. For I/O-bound work like HTTP calls I use threads or asyncio, since threads release the GIL while waiting and asyncio handles thousands of connections in one thread. For CPU-bound work I use multiprocessing, because each process has its own interpreter and GIL and can run on a separate core.\n\n## Tóm tắt\n\n1. Process có bộ nhớ riêng; thread chia sẻ bộ nhớ trong process — nhẹ hơn nhưng dễ race.\n2. Concurrency là xen kẽ nhiều việc; parallelism là chạy thật cùng lúc trên nhiều core.\n3. Race condition: đọc-cộng-ghi bị xen kẽ → dùng Lock, queue hoặc tránh dữ liệu chung.\n4. Deadlock cần đủ 4 điều kiện Coffman; khóa theo thứ tự cố định và dùng timeout để tránh.\n5. GIL: threads/asyncio cho I/O-bound, processes cho CPU-bound; đừng gọi hàm blocking trong `async def`.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Process và thread",
+    "Race condition và lock",
+    "Deadlock",
+    "GIL",
+    "asyncio"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Python — threading",
+     "url": "https://docs.python.org/3/library/threading.html"
+    },
+    {
+     "title": "Python — asyncio",
+     "url": "https://docs.python.org/3/library/asyncio.html"
+    }
+   ]
   },
   {
    "id": "d07-concept",
@@ -2763,402 +1545,84 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Chọn một điểm yếu từ nhật ký",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Một lần duyệt và giá trị tốt nhất tới hiện tại",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHôm nay **không học pattern mới**. Ta tổng hợp lại toàn bộ tuần 1 thành một bảng \"nhìn đề → chọn cách làm\", rồi làm lại bài yếu nhất mà không nhìn ghi chú.\n\n## 1. Bảng tổng hợp tuần 1\n\n| Dấu hiệu trong đề | Pattern | Cấu trúc giữ | Time / Space |\n|---|---|---|---|\n| \"đếm số lần\", \"tần suất\" | Frequency map | dict giá trị → số lần | O(n) / O(k) |\n| \"có trùng không\", \"đã xuất hiện chưa\" | Set membership | set đã gặp | O(n) / O(n) |\n| \"hai phần tử có tổng / hiệu = …\", cần index | Hash map + phần bù | dict giá trị → index | O(n) / O(n) |\n| list/chuỗi **đã sắp xếp** hoặc so sánh hai đầu, đối xứng | Two pointers | left, right | O(n) / O(1) |\n| cặp mở/đóng, lồng nhau, undo | Stack | list làm stack | O(n) / O(n) |\n| xử lý theo thứ tự đến | Queue | deque | O(n) / O(n) |\n| dữ liệu **đã sắp xếp**, tìm vị trí / giá trị | Binary search | left, right, mid | O(log n) / O(1) |\n\n## 2. Mỗi pattern một khung code để nhớ\n\n```python\n# khung (template)\n# Frequency map\ncounts = {}\nfor x in items:\n    counts[x] = counts.get(x, 0) + 1\n\n# Set \"đã gặp\"\nseen = set()\nfor x in items:\n    if x in seen:\n        pass            # xử lý trùng\n    seen.add(x)\n\n# Hash map + phần bù (hỏi trước, ghi sau)\nindex_of = {}\nfor i, x in enumerate(items):\n    need = 10 - x       # ví dụ target = 10\n    if need in index_of:\n        pass            # cặp (index_of[need], i)\n    index_of[x] = i\n\n# Two pointers\nleft, right = 0, len(items) - 1\nwhile left < right:\n    left += 1           # hoặc right -= 1 tùy điều kiện\n```\n\n(Stack và binary search: xem lại khung ở Day 5 và Day 6 trong mục Lộ trình.)\n\n## 3. Quy trình 6 bước cho MỌI bài coding\n\n1. **Đọc và nhắc lại đề bằng lời của mình** (input, output, ràng buộc).\n2. **Ví dụ nhỏ bằng tay** — kể cả một edge case.\n3. **Brute force** trước, nói độ phức tạp.\n4. **Cải tiến**: phần nào đang lặp lại? Cấu trúc nào trả lời câu hỏi đó trong O(1)?\n5. **Code** theo khung: khởi tạo → duyệt → cập nhật → trả về.\n6. **Dry run + test biên**: rỗng, 1 phần tử, trùng lặp, số âm, đáp án ở cuối.\n\n## 4. Ví dụ áp dụng quy trình: \"phần tử xuất hiện nhiều hơn n/2 lần\"\n\nĐề (giống LeetCode 169): list luôn có một phần tử chiếm **hơn một nửa**; trả về phần tử đó.\n\n1. Input list số nguyên, output một số; chắc chắn tồn tại.\n2. `[2, 2, 1, 2, 3] → 2`.\n3. Brute force: với mỗi phần tử, đếm lại toàn bộ list → O(n²).\n4. Phần lặp lại là \"đếm\" → frequency map, O(n).\n5. Code:\n\n```python\ndef majority(nums):\n    counts = {}\n    for x in nums:\n        counts[x] = counts.get(x, 0) + 1\n        if counts[x] > len(nums) // 2:\n            return x\n    return None   # không xảy ra theo đề, nhưng viết rõ cho an toàn\n\nprint(majority([2, 2, 1, 2, 3]))   # 2\nprint(majority([7]))               # 7\n```\n\n6. Dry run `[2, 2, 1, 2, 3]`: n // 2 = 2; đếm 2 → 1, 2 → 2, 1 → 1, 2 → **3 > 2** → trả 2. Time O(n), space O(k).\n\n## 5. Cách làm lại bài yếu nhất (hôm nay)\n\n- Mở **Lịch sử & ôn tập** xem bài nào cần nhiều gợi ý nhất.\n- Làm biến thể của bài đó **trên editor trống**, không mở code cũ.\n- Hết giờ mà chưa xong: lưu nháp + ghi điểm kẹt, không kéo dài buổi.\n\n## Tóm tắt\n\n1. 6 pattern tuần 1: frequency map, set, hash map + phần bù, two pointers, stack/queue, binary search.\n2. Dấu hiệu \"đã sắp xếp\" → two pointers hoặc binary search.\n3. Dấu hiệu \"đã gặp / bao nhiêu lần / ở đâu\" → set hoặc dict.\n4. Quy trình 6 bước, luôn có brute force và dry run.\n5. Nếu list/dict/vòng lặp còn yếu: ôn lại Day 1–3 trước khi sang tuần 2.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc cách **duyệt một lượt (one pass) với trạng thái chạy (running state)**: vừa đi qua list vừa cập nhật vài biến tóm tắt những gì đã thấy — tổng tới giờ, lớn nhất tới giờ, nhỏ nhất tới giờ. Từ đó ta trả lời các câu hỏi dạng \"cặp tốt nhất với i < j\" mà không cần thử mọi cặp O(n²), và làm quen với trực giác **greedy**. Cuối bài ta mổ xẻ bài LeetCode Easy **121. Best Time to Buy and Sell Stock**, rồi ôn lại cách nhận diện các pattern của Day 1–7.\n\n## 1. Running state là gì?\n\nNhiều bài không cần nhớ **toàn bộ** quá khứ, chỉ cần nhớ **một con số tóm tắt** quá khứ. Khi gặp phần tử mới, ta cập nhật con số đó trong O(1).\n\n| Câu hỏi về phần đã đi qua | Biến trạng thái | Cập nhật khi gặp x |\n|---|---|---|\n| Tổng tới giờ | `total` | `total += x` |\n| Lớn nhất tới giờ | `max_so_far` | `max_so_far = max(max_so_far, x)` |\n| Nhỏ nhất tới giờ | `min_so_far` | `min_so_far = min(min_so_far, x)` |\n| Đã gặp những giá trị nào | `seen` (set, Day 2) | `seen.add(x)` |\n| Mỗi giá trị gặp mấy lần | `counts` (dict, Day 1) | `counts[x] = counts.get(x, 0) + 1` |\n\nBa dòng đầu chỉ tốn **O(1) bộ nhớ** — đó là sức mạnh của running state.\n\n## 2. Ví dụ chi tiết: đếm \"ngày kỷ lục\"\n\nCho nhiệt độ từng ngày. Một ngày là **kỷ lục** nếu nóng hơn **mọi ngày trước nó** (ngày đầu tiên luôn là kỷ lục). Đếm số ngày kỷ lục.\n\nBrute force: với mỗi ngày j, so với mọi ngày i < j → O(n²). Nhưng \"nóng hơn mọi ngày trước\" chỉ cần so với **một** con số: nhiệt độ cao nhất trước đó.\n\n```python\ndef count_records(temps):\n    max_so_far = float(\"-inf\")     # chưa có ngày nào: nhỏ hơn mọi số\n    records = 0\n    for t in temps:\n        if t > max_so_far:         # 1) so với quá khứ (chưa gồm ngày hôm nay)\n            records += 1\n        max_so_far = max(max_so_far, t)   # 2) rồi mới đưa hôm nay vào quá khứ\n    return records\n\nprint(count_records([3, 1, 4, 4, 2, 6]))   # 3\nprint(count_records([5, 4, 3]))            # 1\nprint(count_records([]))                   # 0\n```\n\nChạy từng bước với `[3, 1, 4, 4, 2, 6]`:\n\n| t | max_so_far trước | t > max? | records | max_so_far sau |\n|---|---|---|---|---|\n| 3 | −∞ | có | 1 | 3 |\n| 1 | 3 | không | 1 | 3 |\n| 4 | 3 | có | 2 | 4 |\n| 4 | 4 | không (bằng) | 2 | 4 |\n| 2 | 4 | không | 2 | 4 |\n| 6 | 4 | có | 3 | 6 |\n\nĐể ý thứ tự **so sánh trước, cập nhật sau** — giống \"hỏi trước, ghi sau\" của Two Sum (Day 3). Lý do cũng giống: lúc so sánh, trạng thái chỉ được phép tóm tắt các phần tử **đứng trước**.\n\n## 3. \"Cặp tốt nhất với i < j\" mà không cần O(n²)\n\nRất nhiều bài có dạng: chọn i < j sao cho một giá trị `f(nums[i], nums[j])` lớn nhất. Brute force thử n(n − 1)/2 cặp. Mẹo tư duy:\n\n1. **Cố định j** (phần tử bên phải), coi như đang đứng ở j trong vòng lặp.\n2. Hỏi: trong các i < j, **i nào tốt nhất** cho j này?\n3. Nếu câu trả lời chỉ phụ thuộc vào **một con số tóm tắt** phần đã đi qua (min, max, tổng...), hãy giữ con số đó làm running state.\n\n| Mục tiêu (i < j) | i tốt nhất cho mỗi j | Running state |\n|---|---|---|\n| max `nums[j] − nums[i]` | `nums[i]` nhỏ nhất phía trước | `min_so_far` |\n| max `nums[i] − nums[j]` | `nums[i]` lớn nhất phía trước | `max_so_far` |\n| max `nums[i] + nums[j]` | `nums[i]` lớn nhất phía trước | `max_so_far` |\n| có cặp `nums[i] + nums[j] == target` | đúng giá trị `target − nums[j]` | dict/set (Day 3) |\n\nMỗi j chỉ tốn O(1) để tìm partner tốt nhất → cả bài O(n).\n\n## 4. Trực giác greedy\n\n**Greedy** (tham lam) = tại mỗi bước chọn phương án **tốt nhất ở thời điểm đó**, không quay lại sửa. Greedy không phải lúc nào cũng đúng, nên luôn phải có một lý do vì sao lựa chọn cục bộ **không làm mất** đáp án tối ưu.\n\nỞ bảng trên, việc \"luôn giữ giá trị nhỏ nhất phía trước\" là greedy an toàn: với một j cố định, đổi i sang bất kỳ vị trí nào có `nums[i]` lớn hơn chỉ làm hiệu nhỏ đi. Đó là một **sự thật toán học**, không phải một canh bạc — và chính câu lý giải này là điều phỏng vấn viên muốn nghe.\n\n## Ví dụ LeetCode: 121. Best Time to Buy and Sell Stock (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)\n\n### Đề bài nói gì\n\nCho list `prices`, `prices[i]` là giá một cổ phiếu ở ngày i. Bạn được **mua một lần** vào một ngày và **bán một lần** vào một ngày **sau đó**. Trả về lợi nhuận lớn nhất có thể; nếu không có cách nào lời thì trả `0` (tức là không giao dịch). Độ dài tới 10⁵.\n\n- `prices = [7, 1, 5, 3, 6, 4]` → `5` (mua giá 1 ở ngày 1, bán giá 6 ở ngày 4). Không được \"mua 7 bán 1\" vì đó là lỗ, và không được bán trước khi mua.\n- `prices = [7, 6, 4, 3, 1]` → `0` (giá chỉ giảm, không giao dịch).\n\n### Nhận diện pattern\n\n- \"Mua trước, bán sau\" = chọn cặp **i < j**, tối đa hóa `prices[j] − prices[i]` → đúng dòng đầu của bảng ở mục 3.\n- n tới 10⁵ → thử mọi cặp (khoảng 5 × 10⁹) là quá chậm; cần O(n).\n- Với mỗi ngày bán j, ngày mua tốt nhất là ngày **rẻ nhất trước j** → running state `min_price`.\n\n### Cách 1: brute force\n\n```python\ndef max_profit_slow(prices):\n    best = 0\n    for i in range(len(prices)):              # ngày mua\n        for j in range(i + 1, len(prices)):   # ngày bán, luôn sau ngày mua\n            best = max(best, prices[j] - prices[i])\n    return best\n\nprint(max_profit_slow([7, 1, 5, 3, 6, 4]))   # 5\n```\n\nTime **O(n²)**, space O(1). Lãng phí ở đâu? Với mỗi ngày bán j, vòng trong thực chất đang đi tìm **giá nhỏ nhất trước j** — một thứ mà ta có thể mang theo trong một biến, thay vì tính lại từ đầu.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        min_price = float(\"inf\")     # giá mua rẻ nhất trong các ngày đã qua\n        best = 0                     # lợi nhuận tốt nhất tới giờ; 0 = không giao dịch\n        for p in prices:\n            if p < min_price:\n                min_price = p        # ngày mua tốt hơn cho các ngày bán về sau\n            else:\n                best = max(best, p - min_price)   # thử bán hôm nay\n        return best\n\nsol = Solution()\nprint(sol.maxProfit([7, 1, 5, 3, 6, 4]))   # 5\nprint(sol.maxProfit([7, 6, 4, 3, 1]))      # 0\nprint(sol.maxProfit([2, 4, 1]))            # 2\nprint(sol.maxProfit([3]))                  # 0\nprint(sol.maxProfit([1, 2]))               # 1\n```\n\n### Vì sao lời giải đúng\n\n**Invariant:** sau khi xử lý ngày j, `min_price` là giá thấp nhất trong các ngày 0..j, và `best` là lợi nhuận lớn nhất trong mọi cặp (mua i, bán k) với i < k ≤ j (hoặc 0).\n\n- Đáp án tối ưu bán vào một ngày j nào đó. Với ngày j cố định, lợi nhuận `prices[j] − prices[i]` lớn nhất khi `prices[i]` **nhỏ nhất** trong các ngày trước j — đó chính là `min_price` lúc vòng lặp tới j. Vậy ở mỗi ngày ta đã thử **ngày mua tốt nhất có thể**, không bỏ sót cặp tối ưu nào.\n- Nếu `p < min_price`, bán hôm nay chắc chắn lỗ (giá hôm nay thấp hơn mọi ngày trước), nên chỉ cần cập nhật `min_price`. Ngược lại `min_price` vẫn là của một ngày **trước** hôm nay → luôn đúng thứ tự \"mua trước, bán sau\".\n- `best` bắt đầu từ 0 nên khi giá chỉ giảm, kết quả là 0 đúng như đề.\n\nChạy từng bước với `[7, 1, 5, 3, 6, 4]`:\n\n| ngày | p | min_price trước | hành động | min_price sau | best |\n|---|---|---|---|---|---|\n| 0 | 7 | ∞ | 7 < ∞ → cập nhật min | 7 | 0 |\n| 1 | 1 | 7 | 1 < 7 → cập nhật min | 1 | 0 |\n| 2 | 5 | 1 | bán thử: 5 − 1 = 4 | 1 | 4 |\n| 3 | 3 | 1 | bán thử: 3 − 1 = 2 | 1 | 4 |\n| 4 | 6 | 1 | bán thử: 6 − 1 = 5 | 1 | 5 |\n| 5 | 4 | 1 | bán thử: 4 − 1 = 3 | 1 | 5 |\n\nVới `[2, 4, 1]`: lợi nhuận 2 (mua 2 bán 4) được ghi nhận **trước khi** giá 1 xuất hiện; giá 1 ở cuối chỉ làm `min_price` giảm, không có ngày bán nào sau nó, nên `best` vẫn là 2. Một ngày duy nhất → không có cặp nào → 0.\n\n### Độ phức tạp\n\n- **Time O(n)**: duyệt một lần, mỗi ngày O(1).\n- **Space O(1)**: chỉ hai biến `min_price` và `best`.\n\n### Lỗi hay gặp\n\n- Lấy `max(prices) − min(prices)` → sai khi ngày giá thấp nhất nằm **sau** ngày giá cao nhất (`[2, 4, 1]` sẽ ra 3).\n- Cập nhật `min_price` bằng giá hôm nay rồi mới tính `p − min_price`: vẫn đúng, vì nếu hôm nay là giá rẻ nhất thì đó là \"mua và bán cùng ngày\" với lợi nhuận 0 — nhưng phải giải thích được điều này khi bị hỏi.\n- Khởi tạo `best = float(\"-inf\")` hoặc `prices[1] − prices[0]` → trả số âm thay vì 0.\n- Truy cập `prices[0]` khi chưa chắc list khác rỗng (đề này có ít nhất 1 phần tử, nhưng nên nhắc khi phỏng vấn).\n\n### Nói thế nào khi phỏng vấn\n\n> \"The brute force tries every buy day and every later sell day, which is O(n²). If I fix the sell day, the best buy day is simply the cheapest day before it, so I only need to carry the minimum price seen so far. I scan the prices once: each day I either update the running minimum or compute the profit of selling today against that minimum and keep the best. Because the minimum always comes from an earlier day, buy-before-sell is respected, and starting the answer at zero handles prices that only go down. This is O(n) time and O(1) space.\"\n\n## Nhận diện pattern Day 1–7\n\n| Dấu hiệu trong đề | Pattern | Ví dụ LeetCode |\n|---|---|---|\n| \"cùng ký tự / cùng số lần\", \"tần suất\" | Frequency map (dict đếm) | 242. Valid Anagram |\n| \"có trùng không\", \"đã xuất hiện chưa\" | Set membership + return sớm | 217. Contains Duplicate |\n| \"hai phần tử có tổng = target\", cần index | Hash map + phần bù | 1. Two Sum |\n| đối xứng, đã sắp xếp, yêu cầu O(1) bộ nhớ | Two pointers từ hai đầu | 125. Valid Palindrome |\n| cặp mở/đóng lồng nhau, \"gần nhất chưa xong\" | Stack | 20. Valid Parentheses |\n| đã sắp xếp / đơn điệu, yêu cầu O(log n) | Binary search | 704. Binary Search |\n| cặp tốt nhất i < j, \"trước đó\", \"tới giờ\" | One pass + running state | 121. Best Time to Buy and Sell Stock |\n\nSau khi đọc, hãy tự làm lại cả bảy bài trên LeetCode mà không nhìn lời giải; với mỗi bài, nói thành lời câu \"vì sao đúng\" trước khi chạy code.\n\n## Tóm tắt\n\n1. Running state: tóm tắt quá khứ bằng vài biến (tổng, min, max), cập nhật O(1) mỗi bước.\n2. So sánh với trạng thái trước, rồi mới đưa phần tử hiện tại vào trạng thái.\n3. \"Cặp tốt nhất i < j\": cố định j, hỏi i tốt nhất là gì, giữ nó làm running state → O(n).\n4. Greedy chỉ đáng tin khi giải thích được vì sao lựa chọn cục bộ không làm mất đáp án.\n5. Best Time to Buy and Sell Stock: giữ `min_price` và `best`, O(n) time, O(1) space.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Look at your review log for Days 1–6. Pick one weak point. In English, describe (1) what went wrong or where you needed a hint, (2) the rule or check you will use next time, and (3) which variant problem below you will retry and why.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d07-code",
-   "day": 7,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Một bài coding độc lập",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d07-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": "Chọn một biến thể của bài yếu nhất trong Days 1–6. Nếu chưa có nhật ký đánh giá, dùng đề Two Sum mặc định. Chỉ làm một bài.",
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
+   "leetcode": {
+    "id": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "ml_metrics",
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
-    }
-   ],
-   "title_en": "Independent retry of a core problem",
-   "prompt_en": "Given integer readings and a target sum, return the indices of two different readings whose values add up to the target. Exactly one valid pair exists. You may return the two indices in either order. Keep the input unchanged.",
-   "signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
-   "starter_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "nums=[1, 8, 5, 6], target=9",
-     "output": "[0, 1]"
-    },
-    {
-     "input": "nums=[-3, 8, 4, 6], target=1",
-     "output": "[0, 2]"
-    }
-   ],
-   "edge_cases": [
-    "Two equal values at different indices",
-    "Negative values",
-    "Only two elements",
-    "The pair uses the final element"
-   ],
-   "constraints": "At least two elements; exactly one valid pair; one element cannot be used twice. Treat integers as bounded-size values.",
-   "exercise_id": "d07-code",
-   "criteria_public_vi": [
-    "Trả về indices thay vì values",
-    "Không dùng một vị trí hai lần",
-    "Tự kiểm tra duplicate values",
-    "Phân tích được cách đơn giản và cách đang dùng"
-   ],
-   "leetcode": {
-    "id": 1,
-    "title": "Two Sum",
-    "url": "https://leetcode.com/problems/two-sum/",
-    "use_vi": "Phương án mặc định để làm lại; thay bằng bài yếu nhất nếu nhật ký chỉ rõ."
-   },
-   "variants": [
-    {
-     "variant_id": "d07-code",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": null,
-     "title_en": "Independent retry of a core problem",
-     "prompt_en": "Given integer readings and a target sum, return the indices of two different readings whose values add up to the target. Exactly one valid pair exists. You may return the two indices in either order. Keep the input unchanged.",
-     "signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
-     "starter_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "nums=[1, 8, 5, 6], target=9",
-       "output": "[0, 1]"
-      },
-      {
-       "input": "nums=[-3, 8, 4, 6], target=1",
-       "output": "[0, 2]"
-      }
-     ],
-     "edge_cases": [
-      "Two equal values at different indices",
-      "Negative values",
-      "Only two elements",
-      "The pair uses the final element"
-     ],
-     "constraints": "At least two elements; exactly one valid pair; one element cannot be used twice. Treat integers as bounded-size values.",
-     "criteria_public_vi": [
-      "Trả về indices thay vì values",
-      "Không dùng một vị trí hai lần",
-      "Tự kiểm tra duplicate values",
-      "Phân tích được cách đơn giản và cách đang dùng"
-     ],
-     "is_default": true
-    },
-    {
-     "variant_id": "cv-first-repeat",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Set và phát hiện trùng lặp (Day 2)",
-     "pattern_day": 2,
-     "title_en": "First repeated badge scan",
-     "prompt_en": "Badge IDs are scanned at a door in order. Return the first ID whose second scan happens earliest in the list. Return None if no ID is scanned twice. Keep the input unchanged.",
-     "signature": "def first_repeat(scans: list[int]) -> int | None:",
-     "starter_code": "def first_repeat(scans: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "[5, 2, 7, 2, 5]",
-       "output": "2"
-      },
-      {
-       "input": "[1, 2, 3]",
-       "output": "None"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One scan",
-      "Repeat at the very end",
-      "The same ID scanned three times"
-     ],
-     "constraints": "Do not sort the input. Treat integers as bounded-size values.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-pair-difference",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Hash map và Two Sum (Day 3)",
-     "pattern_day": 3,
-     "title_en": "Two readings with a given gap",
-     "prompt_en": "Given integer readings and a non-negative integer gap, return the indices [i, j] of two different readings such that readings[j] - readings[i] == gap. Exactly one valid pair exists. Keep the input unchanged.",
-     "signature": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:",
-     "starter_code": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "readings=[10, 4, 7, 15], gap=3",
-       "output": "[1, 2]"
-      },
-      {
-       "input": "readings=[6, 6], gap=0",
-       "output": "[0, 1] or [1, 0]"
-      }
-     ],
-     "edge_cases": [
-      "gap = 0 with equal values",
-      "The larger value appears before the smaller one",
-      "Negative readings",
-      "Only two readings"
-     ],
-     "constraints": "At least two readings; exactly one valid pair; the two indices must differ. The order of i and j is determined by which value is larger, except when gap = 0.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-reverse-in-place",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Two pointers (Day 4)",
-     "pattern_day": 4,
-     "title_en": "Reverse a playlist in place",
-     "prompt_en": "Reverse a list of song titles in place using constant extra memory. Do not create a reversed copy and do not call reverse() or reversed(). Return None.",
-     "signature": "def reverse_playlist(songs: list[str]) -> None:",
-     "starter_code": "def reverse_playlist(songs: list[str]) -> None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "['intro', 'rain', 'night']",
-       "output": "songs becomes ['night', 'rain', 'intro']"
-      },
-      {
-       "input": "[]",
-       "output": "songs stays []"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One song",
-      "Even length",
-      "Odd length"
-     ],
-     "constraints": "Modify the given list; O(1) auxiliary space.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-backspace",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Stack (Day 5)",
-     "pattern_day": 5,
-     "title_en": "Apply backspaces to typed text",
-     "prompt_en": "A string records keystrokes: lowercase letters are typed characters and \"#\" is a backspace that deletes the most recent remaining character (it does nothing if there is none). Return the final text.",
-     "signature": "def apply_backspaces(keys: str) -> str:",
-     "starter_code": "def apply_backspaces(keys: str) -> str:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "'ab#c'",
-       "output": "'ac'"
-      },
-      {
-       "input": "'#a##b'",
-       "output": "'b'"
-      }
-     ],
-     "edge_cases": [
-      "Empty string",
-      "Backspace at the start",
-      "More backspaces than letters",
-      "No backspaces"
-     ],
-     "constraints": "Only lowercase letters and \"#\" occur.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-insert-position",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Binary search (Day 6)",
-     "pattern_day": 6,
-     "title_en": "Where would a new reading go?",
-     "prompt_en": "Given a sorted list of distinct integer timestamps and a new timestamp, return the index where the new timestamp is or would be inserted to keep the list sorted. Use binary search; do not use bisect or a linear scan.",
-     "signature": "def insert_position(times: list[int], new_time: int) -> int:",
-     "starter_code": "def insert_position(times: list[int], new_time: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "times=[3, 8, 12], new_time=9",
-       "output": "2"
-      },
-      {
-       "input": "times=[3, 8, 12], new_time=8",
-       "output": "1"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "Smaller than every value",
-      "Larger than every value",
-      "Equal to an existing value"
-     ],
-     "constraints": "Sorted ascending, no duplicates.",
-     "criteria_public_vi": []
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
    ]
   },
   {
-   "id": "d07-review",
-   "day": 7,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 6 và Day 4",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d07-concept",
-   "review_of": [
-    6,
-    4
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "State the loop condition you used in binary search and what it says about the search range. Then describe how the two pointers move in your palindrome check when one side is punctuation.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
    "id": "d07-ai",
    "day": 7,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
-   "title_vi": "Ôn AI tuần 1",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Ôn tập AI tuần 1 — ba ý hay nhầm nhất\n\n### 1. Leakage\n\nCâu hỏi kiểm tra cho **từng feature**: *\"Vào đúng thời điểm cần dự đoán, giá trị này đã tồn tại chưa?\"*\n\n| Feature (dự đoán khách hàng có rời bỏ dịch vụ tháng sau) | Có sẵn lúc dự đoán? | Kết luận |\n|---|---|---|\n| số lần đăng nhập 30 ngày qua | có | dùng được |\n| \"đã gửi yêu cầu hủy\" | **không** (xảy ra khi đã quyết định rời) | leakage |\n| tổng tiền chi tiêu cả năm (gồm tháng sau) | **không** | leakage |\n\n### 2. Overfitting và cách chẩn đoán bằng con số\n\n| Train | Validation | Chẩn đoán | Thử gì |\n|---|---|---|---|\n| 0.99 | 0.70 | overfitting | regularization, model đơn giản hơn, thêm dữ liệu |\n| 0.65 | 0.63 | underfitting | feature tốt hơn, model mạnh hơn |\n| 0.90 | 0.60, nhưng validation là **mùa khác** | có thể **distribution shift** | so sánh phân phối, chia lại theo thời gian |\n| 0.99 | 0.98, triển khai thật 0.70 | nghi **leakage** | kiểm tra từng feature |\n\nĐừng khẳng định **một** nguyên nhân khi chưa có bằng chứng — nêu vài giả thuyết và **cách kiểm tra** từng cái.\n\n### 3. Chọn metric theo mục tiêu\n\n- Regression: **MAE** (dễ giải thích theo đơn vị), **RMSE** (phạt nặng lỗi lớn).\n- Classification lớp hiếm: **precision / recall / F1**, không chỉ accuracy.\n- Luôn so với **baseline**.\n\n## Decision tree (nếu còn thời gian)\n\nCây quyết định là chuỗi câu hỏi có/không chia dữ liệu:\n\n```text\nnhiệt độ > 30?\n ├─ có → cuối tuần?\n │        ├─ có → dự đoán: 180 khách\n │        └─ không → 140 khách\n └─ không → 90 khách\n```\n\n- Mỗi nút chọn câu hỏi giúp **tách dữ liệu tốt nhất** (các nhóm con đồng nhất hơn).\n- Lá = dự đoán (trung bình với regression, lớp chiếm đa số với classification).\n- **Cây quá sâu** → mỗi lá chỉ còn vài mẫu → học thuộc nhiễu → overfitting. Giới hạn độ sâu là một dạng regularization.\n- Nhiều cây kết hợp: **random forest**, **gradient boosting** — thường là baseline mạnh cho dữ liệu dạng bảng.\n\n\n## Tóm tắt\n\n1. Leakage: hỏi \"giá trị này có sẵn lúc dự đoán không?\".\n2. Đọc cặp số train/validation để đưa giả thuyết.\n3. Metric theo mục tiêu, luôn so với baseline.\n4. Decision tree: chuỗi câu hỏi chia dữ liệu; sâu quá thì overfit.",
+   "minutes": 20,
+   "title_vi": "Decision tree, random forest, boosting",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **decision tree** chọn câu hỏi chia dữ liệu như thế nào (Gini / entropy), vì sao cây sâu dễ overfit, và hai cách ghép nhiều cây thành model mạnh: **random forest** (bagging, giảm variance) và **gradient boosting** (các cây nối tiếp sửa lỗi của nhau — XGBoost, LightGBM). Đây là nhóm model \"mặc định\" cho dữ liệu dạng bảng, rất hay bị hỏi trong phỏng vấn.\n\n## 1. Decision tree — chuỗi câu hỏi có/không\n\n```text\nnhiệt độ ≤ 21?\n ├─ có  → không đi dã ngoại\n └─ không → nhiệt độ ≤ 31?\n            ├─ có  → đi dã ngoại\n            └─ không → không đi\n```\n\n- Mỗi **nút** là một câu hỏi về một feature (\"nhiệt độ ≤ 21?\").\n- Mỗi **lá** là một dự đoán: lớp chiếm đa số (classification) hoặc trung bình nhãn (regression) của các mẫu rơi vào lá đó.\n- Dự đoán = đi từ gốc xuống lá theo câu trả lời — dễ giải thích cho người không chuyên.\n\n## 2. Chọn câu hỏi chia thế nào? — Gini và entropy\n\nMột nút \"tốt\" là nút **thuần** (pure): gần như toàn một lớp. Hai cách đo độ \"lẫn lộn\" (impurity):\n\n- **Gini impurity** = 1 − Σ pᵢ², với pᵢ là tỉ lệ lớp i. Bằng 0 khi thuần; với 2 lớp, lớn nhất 0.5 khi chia đôi 50/50.\n- **Entropy** = −Σ pᵢ·log₂ pᵢ. Bằng 0 khi thuần; với 2 lớp, lớn nhất 1.0 khi 50/50.\n\nHai thước đo cho kết quả gần như nhau trong thực tế; Gini tính nhanh hơn một chút (không cần log).\n\n```python\nimport math\n\ndef gini(labels):\n    n = len(labels)\n    if n == 0:\n        return 0.0\n    return 1 - sum((labels.count(c) / n) ** 2 for c in set(labels))\n\ndef entropy(labels):\n    n = len(labels)\n    return -sum((labels.count(c) / n) * math.log2(labels.count(c) / n) for c in set(labels))\n\nprint(gini([1, 1, 1, 1]), gini([1, 1, 0, 0]), round(gini([1, 1, 1, 0]), 3))   # 0.0 0.5 0.375\nprint(entropy([1, 1, 0, 0]), round(entropy([1, 1, 1, 0]), 3))   # 1.0 0.811\n```\n\n**Cách cây chọn split:** thử mọi feature và mọi ngưỡng, tính impurity **trung bình có trọng số** của hai nhánh con (nhánh nhiều mẫu nặng hơn), chọn split làm impurity giảm nhiều nhất (giảm entropy gọi là **information gain**). Đây là thuật toán **tham lam**: tốt nhất tại bước này, không nhìn trước.\n\nVí dụ: 7 ngày, feature là nhiệt độ, nhãn 1 = đi dã ngoại.\n\n```python\nrows = [(18, 0), (21, 0), (24, 1), (26, 1), (28, 1), (31, 1), (34, 0)]\n\ndef split_gini(rows, threshold):\n    left = [y for x, y in rows if x <= threshold]\n    right = [y for x, y in rows if x > threshold]\n    n = len(rows)\n    return len(left) / n * gini(left) + len(right) / n * gini(right)\n\nprint(round(gini([y for _, y in rows]), 3))   # 0.49\nprint(round(split_gini(rows, 21), 3), round(split_gini(rows, 31), 3))   # 0.229 0.381\nbest = min((x for x, _ in rows[:-1]), key=lambda t: split_gini(rows, t))\nprint(best)                                   # 21\n```\n\n| Ngưỡng | Nhánh trái | Nhánh phải | Gini có trọng số |\n|---|---|---|---|\n| ≤ 21 | [0, 0] — thuần | [1, 1, 1, 1, 0] — Gini 0.32 | **0.229** (tốt nhất) |\n| ≤ 31 | [0, 0, 1, 1, 1, 1] — Gini 0.444 | [0] — thuần | 0.381 |\n\nGốc có Gini 0.49; split \"≤ 21\" giảm xuống 0.229. Nhánh phải vẫn lẫn → cây tiếp tục chia nhánh đó ở \"≤ 31\" và được hai lá thuần — đúng như sơ đồ ở mục 1. Với regression, thay Gini bằng **variance/MSE** trong mỗi nhánh.\n\n## 3. Độ sâu và overfitting\n\nNếu cứ chia mãi, mỗi lá chỉ còn 1 mẫu → train đúng 100% nhưng cây đã **học thuộc cả nhiễu** → overfitting, variance rất cao (đổi vài mẫu là cây đổi hẳn hình dạng). Kiểm soát bằng các hyperparameter chọn trên validation: `max_depth` (độ sâu tối đa), `min_samples_leaf` (số mẫu tối thiểu mỗi lá), hoặc pruning (tỉa nhánh không giúp ích). Cây quá nông thì ngược lại: underfitting. Một cây đơn lẻ khó vừa chính xác vừa ổn định — đó là lý do ghép nhiều cây.\n\n## 4. Random forest — nhiều cây độc lập, lấy trung bình\n\n1. **Bagging (bootstrap aggregating):** mỗi cây học trên một mẫu **bootstrap** — rút ngẫu nhiên *có hoàn lại* từ tập train, cùng kích thước.\n2. **Feature randomness:** tại mỗi split, cây chỉ được xét một **tập con ngẫu nhiên** các feature (ví dụ √số_feature).\n3. **Gộp:** regression lấy trung bình; classification bỏ phiếu đa số.\n\nVì sao trung bình giảm variance? Nếu n cây có sai số với variance σ² và tương quan ρ với nhau, variance của trung bình là **ρ·σ² + (1 − ρ)·σ²/n**. Nhiều cây làm phần sau nhỏ dần, nhưng phần ρ·σ² còn lại → cần các cây **ít giống nhau**. Feature randomness chính là để giảm ρ: không phải cây nào cũng chia theo feature mạnh nhất trước.\n\n```python\ndef var_of_mean(sigma2, n, rho):\n    return rho * sigma2 + (1 - rho) * sigma2 / n\n\nprint(var_of_mean(1.0, 100, 0.0), round(var_of_mean(1.0, 100, 0.1), 3), var_of_mean(1.0, 100, 0.5))   # 0.01 0.109 0.505\n```\n\nMỗi cây trong forest thường để **sâu** (bias thấp, variance cao); lấy trung bình lo phần variance. Thêm cây hầu như không gây overfit, chỉ tốn thời gian hơn.\n\n## 5. Gradient boosting — các cây nối tiếp sửa lỗi\n\nÝ tưởng: bắt đầu bằng dự đoán đơn giản (trung bình), rồi **mỗi cây mới học phần còn sai (residual)** của tổng các cây trước, cộng vào với hệ số nhỏ (learning rate). Các cây thường **nông** (độ sâu 3–8). Boosting chủ yếu **giảm bias**; nhiều vòng quá thì overfit → dùng early stopping trên validation.\n\nVí dụ thu nhỏ: mỗi \"cây\" là một stump (cây 1 câu hỏi) học residual, learning rate 0.5.\n\n```python\nxs = [1, 2, 3, 4, 5, 6]\nys = [5.0, 6.0, 7.0, 20.0, 21.0, 22.0]\n\ndef fit_stump(xs, residuals):\n    best = None\n    for t in xs[:-1]:\n        left = [r for x, r in zip(xs, residuals) if x <= t]\n        right = [r for x, r in zip(xs, residuals) if x > t]\n        lm, rm = sum(left) / len(left), sum(right) / len(right)\n        err = sum((r - lm) ** 2 for r in left) + sum((r - rm) ** 2 for r in right)\n        if best is None or err < best[0]:\n            best = (err, t, lm, rm)\n    _, t, lm, rm = best\n    return lambda x: lm if x <= t else rm\n\ndef sse(ys, preds):\n    return sum((y - p) ** 2 for y, p in zip(ys, preds))\n\npreds = [sum(ys) / len(ys)] * len(xs)\nprint(round(sse(ys, preds), 1))   # 341.5\nfor i in range(3):\n    residuals = [y - p for y, p in zip(ys, preds)]\n    tree = fit_stump(xs, residuals)\n    preds = [p + 0.5 * tree(x) for p, x in zip(preds, xs)]\n    print(i + 1, round(sse(ys, preds), 2))   # 1 88.38 / 2 25.09 / 3 9.27\n```\n\nSai số giảm dần qua từng vòng. (Tên \"gradient\" vì residual chính là gradient âm của MSE; với loss khác, mỗi cây học theo gradient của loss đó.) Thư viện phổ biến: **XGBoost**, **LightGBM**, **CatBoost** (xử lý tốt feature dạng category).\n\n| | Một cây | Random forest | Gradient boosting |\n|---|---|---|---|\n| Cách ghép | — | song song, độc lập, lấy trung bình | nối tiếp, cây sau sửa lỗi cây trước |\n| Chủ yếu giảm | — | variance | bias |\n| Cây con | tùy | sâu | nông |\n| Rủi ro | overfit nếu sâu | ít overfit, ít cần chỉnh | overfit nếu nhiều vòng/lr lớn → early stopping |\n\n## 6. Vì sao tree ensemble là baseline mạnh cho dữ liệu bảng\n\n- Không cần chuẩn hóa feature (split chỉ quan tâm thứ tự giá trị); chịu được outlier; XGBoost/LightGBM xử lý sẵn giá trị thiếu.\n- Tự học **phi tuyến** và **tương tác** giữa feature (ví dụ \"nóng **và** cuối tuần\"); huấn luyện nhanh trên CPU, ít phải chỉnh mà đã tốt. Với ảnh, âm thanh, văn bản thì deep learning mạnh hơn; với bảng (giao dịch, khách hàng, cảm biến) thì boosting thường thắng hoặc ngang mạng neural.\n\n**Feature importance — cẩn thận khi diễn giải:**\n- Importance dựa trên impurity (mặc định) **thiên vị** feature liên tục hoặc nhiều giá trị khác nhau (ví dụ ID).\n- Hai feature tương quan mạnh **chia nhau** importance → mỗi cái trông yếu hơn thực tế.\n- Importance cho biết model **dùng** gì, không phải **quan hệ nhân quả**.\n- Đáng tin hơn: **permutation importance** trên validation (xáo trộn một feature, xem metric giảm bao nhiêu) hoặc **SHAP**.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. How does a decision tree decide where to split?**\n\n> At each node it tries every feature and candidate threshold and measures how pure the resulting child nodes are, using Gini impurity or entropy for classification and variance for regression. It picks the split with the largest weighted decrease in impurity, which for entropy is called information gain. This is a greedy procedure, repeated recursively until a stopping rule such as max depth or minimum samples per leaf is reached.\n\n**Q2. Why do deep decision trees overfit and how do you control it?**\n\n> A deep tree can keep splitting until each leaf contains only a few examples, so it memorizes noise and has very high variance. I control it with max depth, minimum samples per leaf or pruning, tuned on validation data. In practice I usually prefer an ensemble like a random forest, which keeps deep trees but averages away much of the variance.\n\n**Q3. What is the difference between random forest and gradient boosting?**\n\n> A random forest trains many deep trees independently on bootstrap samples with random feature subsets and averages them, which mainly reduces variance. Gradient boosting trains shallow trees sequentially, each one fitting the residual errors of the current ensemble, which mainly reduces bias. Boosting is usually more accurate on tabular data but needs more tuning and early stopping to avoid overfitting.\n\n**Q4. Can you trust the feature importance from a tree model?**\n\n> Only with care. Impurity-based importance is biased towards high-cardinality and continuous features, and correlated features split the importance between them. It also only shows what the model uses, not causation. I prefer permutation importance on a validation set or SHAP values when I need a reliable explanation.\n\n## Tóm tắt\n\n1. Cây chọn split tham lam: giảm Gini/entropy (regression: variance) nhiều nhất.\n2. Cây sâu → học thuộc nhiễu; kiểm soát bằng max_depth, min_samples_leaf, pruning.\n3. Random forest = bagging + feature ngẫu nhiên → giảm variance nhờ các cây ít tương quan.\n4. Gradient boosting = cây nông nối tiếp học residual → giảm bias; XGBoost, LightGBM, CatBoost.\n5. Tree ensemble là baseline mạnh cho dữ liệu bảng; feature importance cần diễn giải thận trọng.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Decision tree",
+    "Random forest",
+    "Gradient boosting"
+   ],
+   "leetcode": null,
    "sources": [
     {
-     "key": "ml_metrics",
-     "title": "Google — Classification metrics",
-     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+     "title": "Google — Decision forests",
+     "url": "https://developers.google.com/machine-learning/decision-forests"
     }
-   ],
-   "prompt_en": "Your validation score is much worse than your training score. What would you investigate first?",
-   "topics": [
-    "Data leakage",
-    "Overfitting",
-    "Metric theo mục tiêu",
-    "Decision tree chỉ nếu còn thời gian"
-   ],
-   "focus_vi": "Ôn ba câu người học từng sai. Chỉ giới thiệu decision tree như các quyết định chia dữ liệu nếu phần chia dữ liệu và metric đã rõ."
+   ]
   },
   {
    "id": "d07-se",
    "day": 7,
-   "order": 5,
+   "order": 3,
    "phase": "se",
    "slot": "se",
    "kind": "text",
-   "minutes": 10,
+   "minutes": 15,
    "title_vi": "Clean code và type hints",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Code dễ đọc, dễ test — 5 thay đổi cụ thể\n\n### Trước\n\n```python\ndef f(d, x):\n    for k in d:\n        if d[k] > x:\n            print(k)\n```\n\n### Sau\n\n```python\ndef products_above(prices: dict[str, float], limit: float) -> list[str]:\n    \"\"\"Return the names of products whose price is above `limit`.\"\"\"\n    return [name for name, price in prices.items() if price > limit]\n```\n\n| Thay đổi | Vì sao |\n|---|---|\n| Tên nói lên mục đích (`products_above`, `prices`, `limit`) | đọc là hiểu, không cần đoán `d`, `x` |\n| **Type hints** | thể hiện hợp đồng; IDE/mypy bắt lỗi sớm |\n| Docstring một dòng | nói *làm gì*, không lặp lại *làm thế nào* |\n| **Trả về** thay vì `print` | dùng lại được, viết test bằng `assert` được |\n| Không sửa input, không biến toàn cục | không có side effect bất ngờ |\n\nTest giờ chỉ là một dòng:\n\n```python\nassert products_above({\"tea\": 3.0, \"cake\": 5.5}, 4) == [\"cake\"]\n```\n\n## Hàm nhỏ, một trách nhiệm\n\nHàm vừa đọc file, vừa tính toán, vừa in kết quả → khó test. Tách thành `load_rows()`, `compute_totals(rows)`, `format_report(totals)`. Phần tính toán (giữa) là **hàm thuần** — cùng input luôn cùng output — dễ test nhất.\n\n## Đặt tên — quy tắc nhanh\n\n- Biến/hàm: `snake_case`; class: `PascalCase`; hằng số: `UPPER_CASE`.\n- Boolean bắt đầu bằng `is_`, `has_`, `can_`: `is_valid`, `has_duplicate`.\n- Tránh viết tắt khó hiểu (`tmp2`, `dct`); tên vòng lặp ngắn (`i`, `x`) chỉ khi phạm vi rất nhỏ.\n\n## Git ở mức thực hành\n\n```bash\ngit status                  # xem file nào thay đổi\ngit diff                    # xem chính xác dòng nào đổi — đọc trước khi commit\ngit add products.py\ngit commit -m \"Return product names instead of printing them\"\ngit log --oneline -5        # 5 commit gần nhất\n```\n\n- Mỗi commit là **một thay đổi nhỏ, có ý nghĩa**; thông điệp nói *thay đổi gì và vì sao*.\n- Làm tính năng trên **branch** riêng, mở **pull request** để người khác review.\n\n\n## Tóm tắt\n\n1. Tên rõ + type hints + docstring ngắn.\n2. Trả về giá trị, không print, không side effect.\n3. Hàm nhỏ một trách nhiệm; phần tính toán là hàm thuần.\n4. Git: `status`, `diff`, commit nhỏ có thông điệp rõ, branch + PR.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nViết code mà **người khác đọc là hiểu, sửa không sợ, test được ngay**. Ta đi qua một ví dụ \"trước/sau\" với 5 thay đổi cụ thể, cách tách hàm theo trách nhiệm, quy tắc đặt tên và type hints, rồi vài thói quen Git nhỏ mà interviewer hay hỏi. Phỏng vấn junior thường không hỏi \"clean code là gì\" một cách trừu tượng — họ đưa một đoạn code xấu và hỏi \"bạn sẽ sửa gì?\".\n\n## 1. Trước và sau: 5 thay đổi cụ thể\n\n### Trước\n\n```python\ndef f(d, x):\n    for k in d:\n        if d[k] > x:\n            print(k)\n```\n\nĐọc xong vẫn phải đoán: `d` là gì? `x` là gì? Hàm trả về gì? (Không gì cả — nó chỉ in.)\n\n### Sau\n\n```python\ndef products_above(prices: dict[str, float], limit: float) -> list[str]:\n    \"\"\"Return the names of products whose price is above `limit`.\"\"\"\n    return [name for name, price in prices.items() if price > limit]\n\nprint(products_above({\"tea\": 3.0, \"cake\": 5.5, \"pie\": 4.5}, 4))   # ['cake', 'pie']\nprint(products_above({}, 4))   # []\n```\n\n| Thay đổi | Vì sao |\n|---|---|\n| Tên nói lên mục đích (`products_above`, `prices`, `limit`) | đọc là hiểu, không cần đoán `d`, `x` |\n| **Type hints** | thể hiện hợp đồng của hàm; IDE/mypy bắt lỗi sớm |\n| Docstring một dòng | nói hàm *làm gì*, không lặp lại *làm thế nào* |\n| **Trả về** thay vì `print` | dùng lại được, viết test bằng `assert` được |\n| Không sửa input, không dùng biến toàn cục | không có side effect bất ngờ |\n\nNhờ trả về giá trị, test chỉ còn một dòng:\n\n```python\nassert products_above({\"tea\": 3.0, \"cake\": 5.5}, 4) == [\"cake\"]\n```\n\n## 2. Hàm nhỏ, một trách nhiệm\n\nMột hàm vừa đọc file, vừa tính toán, vừa in báo cáo thì **khó test** (phải tạo file thật, phải bắt stdout) và **khó sửa** (đổi định dạng in có thể làm hỏng phép tính). Tách thành ba phần:\n\n```text\nload_rows(path)        → đọc dữ liệu (I/O)\ncompute_totals(rows)   → tính toán (hàm thuần)\nformat_report(totals)  → trình bày (chuỗi)\n```\n\nPhần giữa là **hàm thuần (pure function)**: cùng input luôn cho cùng output, không đụng vào thế giới bên ngoài. Đây là phần dễ test nhất, nên hãy dồn logic vào đó.\n\n```python\ndef compute_totals(rows: list[tuple[str, float]]) -> dict[str, float]:\n    \"\"\"Sum amounts per customer.\"\"\"\n    totals: dict[str, float] = {}\n    for customer, amount in rows:\n        totals[customer] = totals.get(customer, 0) + amount\n    return totals\n\ndef format_report(totals: dict[str, float]) -> str:\n    return \"; \".join(f\"{name}={total:g}\" for name, total in sorted(totals.items()))\n\nrows = [(\"an\", 120), (\"binh\", 200), (\"an\", 80)]\nprint(compute_totals(rows))   # {'an': 200, 'binh': 200}\nprint(format_report(compute_totals(rows)))   # 'an=200; binh=200'\n```\n\nDấu hiệu một hàm đang làm quá nhiều: tên có chữ \"and\" (`load_and_compute`), dài hơn một màn hình, hoặc bạn phải viết comment \"phần 1\", \"phần 2\" bên trong.\n\n## 3. Đặt tên và type hints — quy tắc nhanh\n\n- Biến/hàm: `snake_case`; class: `PascalCase`; hằng số: `UPPER_CASE` (theo PEP 8).\n- Boolean bắt đầu bằng `is_`, `has_`, `can_`: `is_valid`, `has_duplicate`.\n- Hàm là **động từ** (`compute_totals`), dữ liệu là **danh từ** (`totals`).\n- Tránh viết tắt khó hiểu (`tmp2`, `dct`); tên ngắn (`i`, `x`) chỉ khi phạm vi rất nhỏ.\n- Thay \"magic number\" bằng hằng có tên: `MAX_RETRIES = 3` thay vì số `3` rải rác.\n\nType hints **không** làm Python kiểm tra kiểu lúc chạy — chúng là tài liệu mà công cụ (mypy, IDE) đọc được:\n\n```python\ndef safe_ratio(a: float, b: float) -> float | None:\n    \"\"\"Return a / b, or None when b is zero.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n\nprint(safe_ratio(6, 4))   # 1.5\nprint(safe_ratio(1, 0))   # None\n```\n\n`float | None` nói rõ cho người gọi: \"nhớ xử lý trường hợp None\". Đó là giá trị lớn nhất của type hints.\n\n## 4. Lỗi hay gặp\n\n- **Comment giải thích code khó hiểu** thay vì sửa cho dễ hiểu. Comment tốt giải thích *vì sao*, không phải *cái gì*.\n- **Sửa input của người gọi** (ví dụ `items.sort()` trên list được truyền vào) → bug ở nơi khác rất khó tìm. Dùng `sorted(items)` để tạo bản mới.\n- **Default argument là list/dict** (`def add(x, acc=[])`) → list đó được dùng chung giữa các lần gọi. Dùng `acc=None` rồi tạo mới bên trong.\n- **Bắt mọi exception** (`except Exception: pass`) → nuốt lỗi, bug biến mất không dấu vết.\n\n## 5. Thói quen Git nhỏ nhưng quan trọng\n\n```bash\ngit switch -c fix/products-return-list   # tạo branch riêng cho thay đổi\ngit status                               # file nào đã thay đổi\ngit diff                                 # chính xác dòng nào đổi — đọc trước khi commit\ngit add products.py\ngit commit -m \"Return product names instead of printing them\"\ngit log --oneline -5                     # 5 commit gần nhất\ngit push -u origin fix/products-return-list   # rồi mở pull request\n```\n\n- Mỗi commit là **một thay đổi nhỏ, có ý nghĩa**; thông điệp ở thể mệnh lệnh, nói *thay đổi gì* (và *vì sao* nếu không hiển nhiên).\n- Không commit file bí mật (`.env`, key), file sinh ra (`__pycache__/`, `.venv/`) — đưa vào `.gitignore`.\n- Làm tính năng trên **branch**, mở **pull request** để review; giữ PR nhỏ để người review đọc kỹ được.\n- Gặp conflict: đọc cả hai phía, giữ đúng ý định của cả hai, chạy lại test rồi mới commit.\n\n## Câu phỏng vấn thường gặp\n\n**\"What makes code clean, in your opinion?\"**\n\n> Clean code is code that another developer can read, change and test without fear. Concretely, that means names that reveal intent, small functions with a single responsibility, and functions that return values instead of printing or mutating global state. I also add type hints and a short docstring so the contract of each function is clear. Finally, I keep the logic in pure functions so it is easy to unit test.\n\n**\"Here is a 200-line function. How would you refactor it?\"**\n\n> First I would make sure there are tests around its current behaviour, so I can refactor safely. Then I would identify the separate responsibilities — usually input/output, business logic and formatting — and extract each into a well-named function. I would do it in small steps, running the tests after each step, and commit each step separately so the history is easy to review.\n\n**\"What are type hints good for in Python if they are not enforced at runtime?\"**\n\n> They document the contract of a function, for example that it may return `None`, so callers know what to handle. Tools like mypy and the IDE use them to catch bugs before the code runs, and they make refactoring safer. They do not change runtime behaviour, so for untrusted input I still validate explicitly.\n\n**\"What does a good commit look like?\"**\n\n> A good commit contains one logical change, small enough to review and to revert on its own. Its message is a short imperative summary like \"Return product names instead of printing them\", with more context in the body if the reason is not obvious. I check `git diff` before committing so I do not include debug code or unrelated changes.\n\n## Tóm tắt\n\n1. Tên rõ + type hints + docstring ngắn: người đọc hiểu hợp đồng của hàm ngay.\n2. Trả về giá trị thay vì `print`; không sửa input, không biến toàn cục.\n3. Hàm nhỏ, một trách nhiệm; dồn logic vào hàm thuần để dễ test.\n4. Tránh default argument mutable, `except: pass`, magic number.\n5. Git: branch riêng, đọc `git diff`, commit nhỏ có thông điệp rõ, PR nhỏ để review.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "git",
-     "title": "Git — Recording changes",
-     "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
-    }
-   ],
-   "prompt_en": "How would you make one of your functions easier for another engineer to read and test?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Naming",
     "Small functions",
     "Type hints",
     "Side effects"
    ],
-   "focus_vi": null
-  },
-  {
-   "id": "d07-en",
-   "day": 7,
-   "order": 6,
-   "phase": "english",
-   "slot": "english",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và điều chỉnh tuần 2",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Describe one mistake you made this week and how you found it.",
-   "exit_ticket_vi": "Ghi hai mục cần ôn và một mục tự làm được. Nếu list/dict/loop còn yếu, dành buổi kế tiếp để sửa trước khi thêm pattern."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Git — Recording changes",
+     "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    }
+   ]
   },
   {
    "id": "d08-concept",
@@ -3167,232 +1631,84 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Cửa sổ có kích thước cố định",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Sliding window kích thước cố định",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc **sliding window** (cửa sổ trượt) với kích thước cố định k: thay vì tính lại từ đầu cho từng đoạn, ta **cập nhật** khi cửa sổ dịch một bước. Từ O(n·k) xuống O(n).\n\n## 1. Đoạn liên tiếp (subarray) khác dãy con (subsequence)\n\nVới `[a, b, c, d]`:\n- `[b, c]` là **đoạn liên tiếp** (các phần tử đứng sát nhau).\n- `[a, c]` là **dãy con** nhưng **không** liên tiếp.\n\nSliding window chỉ dành cho **đoạn liên tiếp**. Đọc đề thấy chữ *contiguous*, *substring*, *consecutive*, *window of size k* → nghĩ tới sliding window.\n\nSố cửa sổ dài k trong list dài n: **n − k + 1**.\n\n## 2. Ý tưởng: cái gì thay đổi khi cửa sổ dịch?\n\n```text\ntemps:   2   5   1   4   6        k = 3\n        [2   5   1]               tổng 8\n            [5   1   4]           bỏ 2, thêm 4 → 8 − 2 + 4 = 10\n                [1   4   6]       bỏ 5, thêm 6 → 10 − 5 + 6 = 11\n```\n\nHai cửa sổ liền nhau chung k − 1 phần tử. Chỉ có **1 phần tử rời đi** (bên trái) và **1 phần tử đi vào** (bên phải).\n\n## 3. Khuôn mẫu cửa sổ cố định\n\n```python\n# 1) tính trạng thái của cửa sổ đầu tiên: items[0 .. k-1]\n# 2) ghi nhận kết quả cho cửa sổ đầu\n# 3) for i in range(k, len(items)):\n#        phần tử vào  = items[i]\n#        phần tử ra   = items[i - k]\n#        cập nhật trạng thái, ghi nhận kết quả\n```\n\nChỉ số quan trọng: khi phần tử mới là `items[i]` thì phần tử vừa rời là `items[i - k]`.\n\n## 4. Ví dụ chi tiết: nhiều nguyên âm nhất trong đoạn dài k\n\n(Giống LeetCode 1456.) Cho chuỗi `s` và số `k`, trả về **số nguyên âm lớn nhất** trong mọi đoạn con liên tiếp dài k.\n\n**Brute force:** với mỗi vị trí bắt đầu, đếm lại k ký tự → O(n·k).\n\n**Sliding window:** trạng thái = số nguyên âm trong cửa sổ hiện tại.\n\n```python\ndef max_vowels(s, k):\n    vowels = set(\"aeiou\")\n    count = sum(1 for c in s[:k] if c in vowels)   # cửa sổ đầu\n    best = count\n    for i in range(k, len(s)):\n        if s[i] in vowels:          # ký tự đi vào\n            count += 1\n        if s[i - k] in vowels:      # ký tự rời đi\n            count -= 1\n        best = max(best, count)\n    return best\n\nprint(max_vowels(\"abciiidef\", 3))   # 3  (\"iii\")\nprint(max_vowels(\"rhythm\", 2))      # 0\n```\n\nChạy từng bước với `s = \"abciiidef\"`, `k = 3`:\n\n| i | vào s[i] | ra s[i−3] | count | best |\n|---|---|---|---|---|\n| (đầu) | \"abc\" | — | 1 | 1 |\n| 3 | i (+1) | a (−1) | 1 | 1 |\n| 4 | i (+1) | b | 2 | 2 |\n| 5 | i (+1) | c | 3 | 3 |\n| 6 | d | i (−1) | 2 | 3 |\n| 7 | e (+1) | i (−1) | 2 | 3 |\n| 8 | f | i (−1) | 1 | 3 |\n\nMỗi ký tự vào cửa sổ đúng 1 lần và ra tối đa 1 lần → **O(n) time, O(1) space**.\n\n## 5. Giá trị khởi tạo cho \"lớn nhất / nhỏ nhất\"\n\nHãy khởi tạo `best` bằng **kết quả của cửa sổ đầu tiên**, không phải 0. Nếu dữ liệu có thể âm (ví dụ nhiệt độ −7, −3, −5), khởi tạo `best = 0` sẽ cho kết quả sai vì không cửa sổ nào đạt 0.\n\nLựa chọn khác: `best = float(\"-inf\")` (âm vô cùng) rồi cập nhật ngay ở cửa sổ đầu.\n\n## 6. Trung bình và số thực\n\n`sum / k` trong Python 3 cho số thực (`7 / 2 == 3.5`). So sánh số thực trong test bằng sai số nhỏ: `abs(a - b) < 1e-9`. Mẹo: so sánh **tổng** cho tới cuối, chỉ chia cho k một lần khi trả kết quả.\n\n## Lỗi hay gặp\n\n- Bỏ sót cửa sổ đầu hoặc cửa sổ cuối (sai biên `range`).\n- Lấy nhầm phần tử rời đi (`items[i - k + 1]` thay vì `items[i - k]`).\n- Khởi tạo `best = 0` khi dữ liệu có thể âm.\n- Dùng `sum(items[i:i+k])` trong vòng lặp → quay lại O(n·k).\n\n## Tóm tắt\n\n1. Chỉ dùng cho đoạn **liên tiếp**.\n2. Dịch một bước: một phần tử vào (`items[i]`), một phần tử ra (`items[i-k]`).\n3. Khởi tạo bằng cửa sổ đầu tiên.\n4. O(n) time, O(1) space.\n5. Có n − k + 1 cửa sổ; thử k = 1 và k = n.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc **sliding window** (cửa sổ trượt) với kích thước **cố định k**: thay vì tính lại từ đầu cho từng đoạn liên tiếp, ta **cập nhật** trạng thái khi cửa sổ dịch một bước — thêm phần tử mới bên phải, bỏ phần tử cũ bên trái. Từ O(n·k) xuống O(n). Bài LeetCode Easy mổ xẻ hôm nay: **643. Maximum Average Subarray I**.\n\n## 1. Đoạn liên tiếp (subarray) khác dãy con (subsequence)\n\nVới `[a, b, c, d]`:\n\n- `[b, c]` là **đoạn liên tiếp** (subarray / substring): các phần tử đứng sát nhau.\n- `[a, c]` là **dãy con** (subsequence) nhưng **không** liên tiếp.\n\nSliding window chỉ dành cho **đoạn liên tiếp**. Trong list dài n, số cửa sổ dài k là **n − k + 1**. Ví dụ n = 5, k = 3 → 3 cửa sổ.\n\n## 2. Vì sao tính lại từng cửa sổ là O(n·k)?\n\nCách ngây thơ: với mỗi vị trí bắt đầu `i`, tính `sum(nums[i:i+k])`. Mỗi lần `sum` duyệt k phần tử, có n − k + 1 cửa sổ → khoảng **(n − k + 1)·k** phép cộng. Khi k ≈ n/2, đó là khoảng n²/4 → thực chất **O(n²)**.\n\nĐiểm lãng phí: hai cửa sổ liền nhau **chung k − 1 phần tử**. Ta cộng đi cộng lại những phần tử đó.\n\n```text\nnums:   2   5   1   4   6        k = 3\n       [2   5   1]               tổng 8\n           [5   1   4]           bỏ 2, thêm 4 → 8 − 2 + 4 = 10\n               [1   4   6]       bỏ 5, thêm 6 → 10 − 5 + 6 = 11\n```\n\nKhi dịch một bước, chỉ có **1 phần tử ra** (bên trái) và **1 phần tử vào** (bên phải). Cập nhật tổng tốn O(1).\n\n## 3. Khuôn mẫu cửa sổ cố định\n\n1. Tính trạng thái của cửa sổ đầu tiên `nums[0 .. k-1]`.\n2. Ghi nhận kết quả cho cửa sổ đầu.\n3. Với `i` từ `k` tới `n − 1`: phần tử vào là `nums[i]`, phần tử ra là `nums[i - k]`; cập nhật trạng thái rồi ghi nhận kết quả.\n\n**Invariant (bất biến)**: ở đầu mỗi vòng lặp, biến `window` luôn bằng **tổng đúng k phần tử** `nums[i-k .. i-1]`. Sau lệnh `window += nums[i] - nums[i - k]`, nó bằng tổng `nums[i-k+1 .. i]` — đúng cửa sổ mới. Giữ được bất biến này thì kết quả chắc chắn đúng.\n\n```python\ndef window_sums_slow(nums, k):\n    return [sum(nums[i:i + k]) for i in range(len(nums) - k + 1)]\n\ndef window_sums(nums, k):\n    window = sum(nums[:k])          # cửa sổ đầu tiên\n    out = [window]\n    for i in range(k, len(nums)):\n        window += nums[i]           # phần tử vào\n        window -= nums[i - k]       # phần tử ra\n        out.append(window)\n    return out\n\nprint(window_sums_slow([2, 5, 1, 4, 6], 3))   # [8, 10, 11]\nprint(window_sums([2, 5, 1, 4, 6], 3))        # [8, 10, 11]\nprint(window_sums([7, 3], 2))                 # [10]\n```\n\nTrace với `nums = [2, 5, 1, 4, 6]`, `k = 3`:\n\n| i | vào nums[i] | ra nums[i−3] | window | cửa sổ đang chứa |\n|---|---|---|---|---|\n| (đầu) | — | — | 8 | [2, 5, 1] |\n| 3 | 4 | 2 | 10 | [5, 1, 4] |\n| 4 | 6 | 5 | 11 | [1, 4, 6] |\n\n## 4. Khi nào nghĩ tới sliding window cố định?\n\n- Đề nói **contiguous subarray**, **substring**, **consecutive**, **window of size k**, \"k ngày liên tiếp\".\n- Đề hỏi max / min / trung bình / đếm thứ gì đó **trên mọi đoạn dài đúng k**.\n- Trạng thái của cửa sổ cập nhật được khi thêm 1 và bớt 1 phần tử: tổng, số lượng nguyên âm, dict đếm ký tự...\n\nNếu đề hỏi \"dãy con\" (không liên tiếp) thì **không** phải sliding window.\n\n## 5. Lỗi hay gặp của pattern\n\n- Lấy nhầm phần tử ra: `nums[i - k + 1]` thay vì `nums[i - k]`.\n- Quên ghi nhận cửa sổ đầu tiên (chỉ cập nhật `best` bên trong vòng lặp).\n- Khởi tạo `best = 0` trong khi dữ liệu có thể âm → không cửa sổ nào đạt 0, kết quả sai.\n- Vẫn gọi `sum(nums[i:i+k])` trong vòng lặp → quay lại O(n·k).\n\n## Ví dụ LeetCode: 643. Maximum Average Subarray I (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/)\n\n### Đề bài nói gì\n\nCho list số nguyên `nums` (dài n) và số nguyên `k` (1 ≤ k ≤ n). Trong tất cả các đoạn **liên tiếp** dài đúng k, tìm đoạn có **trung bình cộng lớn nhất** và trả về giá trị trung bình đó (số thực). Giá trị trong `nums` có thể âm; n có thể tới 10⁵.\n\n- `nums = [1, 12, -5, -6, 50, 3]`, `k = 4` → các đoạn dài 4 có tổng 2, 51, 42 → lớn nhất là 51 → trả `51 / 4 = 12.75`.\n- `nums = [5]`, `k = 1` → `5.0`.\n\n### Nhận diện pattern\n\n- \"đoạn **liên tiếp** dài **đúng k**\" → cửa sổ kích thước cố định.\n- \"trung bình lớn nhất\" = \"tổng lớn nhất\" chia k (k cố định nên chia sau cùng cũng được) → trạng thái cần giữ chỉ là **tổng cửa sổ**.\n- n tới 10⁵ → O(n·k) có thể tới ~10¹⁰ phép tính, quá chậm; cần O(n).\n\n### Cách 1: brute force\n\nVới mỗi vị trí bắt đầu, tính lại tổng k phần tử, giữ tổng lớn nhất.\n\n```python\ndef find_max_average_slow(nums, k):\n    best = max(sum(nums[i:i + k]) for i in range(len(nums) - k + 1))\n    return best / k\n\nprint(find_max_average_slow([1, 12, -5, -6, 50, 3], 4))   # 12.75\n```\n\nTime **O(n·k)**, space O(1) (không tính slice tạm). Đúng nhưng chậm, vì mỗi cửa sổ cộng lại k − 1 phần tử đã cộng ở cửa sổ trước.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def findMaxAverage(self, nums: list[int], k: int) -> float:\n        window = sum(nums[:k])            # tổng cửa sổ đầu tiên\n        best = window                     # khởi tạo bằng cửa sổ đầu, không phải 0\n        for i in range(k, len(nums)):\n            window += nums[i] - nums[i - k]   # thêm phần tử vào, bỏ phần tử ra\n            best = max(best, window)\n        return best / k                   # chỉ chia một lần ở cuối\n\ns = Solution()\nprint(s.findMaxAverage([1, 12, -5, -6, 50, 3], 4))   # 12.75\nprint(s.findMaxAverage([5], 1))                       # 5.0\nprint(s.findMaxAverage([-1, -3, -2], 2))              # -2.0\nprint(s.findMaxAverage([4, 0, 4, 3, 3], 5))           # 2.8\n```\n\n### Vì sao lời giải đúng\n\n- **Bất biến:** sau mỗi lần cập nhật ở bước `i`, `window` bằng đúng tổng của `nums[i-k+1 .. i]`. Đúng ở cửa sổ đầu (tính trực tiếp), và mỗi bước chỉ thêm đúng phần tử mới và bỏ đúng phần tử vừa rơi khỏi cửa sổ.\n- Vòng lặp đi qua **mọi** cửa sổ: cửa sổ đầu (trước vòng lặp) và n − k cửa sổ còn lại → tổng cộng n − k + 1, không sót cái nào.\n- `best` là max của tất cả tổng đã thấy → là tổng lớn nhất. Vì k cố định, tổng lớn nhất ⇔ trung bình lớn nhất.\n\nTrace với `nums = [1, 12, -5, -6, 50, 3]`, `k = 4`:\n\n| i | vào nums[i] | ra nums[i−4] | window | best |\n|---|---|---|---|---|\n| (đầu) | — | — | 1 + 12 − 5 − 6 = 2 | 2 |\n| 4 | 50 | 1 | 2 + 50 − 1 = 51 | 51 |\n| 5 | 3 | 12 | 51 + 3 − 12 = 42 | 51 |\n\nKết quả `51 / 4 = 12.75`.\n\nEdge cases: k = n → vòng lặp không chạy, trả tổng cả list chia n. k = 1 → mỗi cửa sổ là một phần tử, trả phần tử lớn nhất. Toàn số âm → `best` khởi tạo bằng cửa sổ đầu nên vẫn đúng (ví dụ `[-1, -3, -2]` cho −2.0).\n\n### Độ phức tạp\n\n- **Time O(n):** tính cửa sổ đầu O(k), sau đó mỗi phần tử còn lại được xử lý O(1); tổng O(k + (n − k)) = O(n).\n- **Space O(1):** chỉ giữ vài biến `window`, `best`, `i`.\n\n### Lỗi hay gặp\n\n- `best = 0` → sai khi mọi tổng đều âm.\n- Chia cho k trong mỗi vòng rồi so sánh số thực: không sai nhưng thừa; so sánh tổng nguyên rồi chia một lần là sạch hơn.\n- Dùng `//` thay vì `/` → mất phần thập phân (`51 // 4 == 12`).\n- `range(k, len(nums) - 1)` → bỏ sót cửa sổ cuối.\n\n### Nói thế nào khi phỏng vấn\n\n> The brute force recomputes the sum of every window of size k, which is O(n·k). Since two neighbouring windows share k − 1 elements, I keep a running window sum: when the window slides one step I add the new element on the right and subtract the element that falls off the left, so each update is O(1). I initialise the best sum with the first window instead of zero, because all numbers might be negative. Maximising the sum is the same as maximising the average because k is fixed, so I divide by k only once at the end. This runs in O(n) time and O(1) extra space.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Tóm tắt\n\n1. Sliding window chỉ dùng cho đoạn **liên tiếp**; có n − k + 1 cửa sổ dài k.\n2. Tính lại từng cửa sổ là O(n·k); cập nhật \"thêm vào, bỏ ra\" là O(n).\n3. Phần tử vào là `nums[i]`, phần tử ra là `nums[i - k]`.\n4. Bất biến: `window` luôn bằng tổng của đúng k phần tử hiện tại.\n5. Khởi tạo kết quả bằng cửa sổ đầu, không phải 0.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "pytest",
-     "title": "pytest — Get started",
-     "url": "https://docs.pytest.org/en/stable/getting-started.html"
-    }
-   ],
-   "prompt_en": "For `temps = [2, 5, 1, 4, 6]` and windows of 3 consecutive days: (1) list each window and its sum. (2) When the window moves one step to the right, which value leaves and which value enters? (3) Is `[2, 1, 6]` a contiguous block of this list? Why or why not?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d08-code",
-   "day": 8,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding trung bình đoạn liên tiếp",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d08-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "pytest",
-     "title": "pytest — Get started",
-     "url": "https://docs.pytest.org/en/stable/getting-started.html"
-    },
-    {
-     "key": "ml_nn",
-     "title": "Google — Neural network layers",
-     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
-    }
-   ],
-   "title_en": "Best average reading block",
-   "prompt_en": "Given integer readings and a valid window size k, return the largest average among all contiguous blocks of exactly k readings. The readings may be negative.",
-   "signature": "def best_block_average(readings: list[int], k: int) -> float:",
-   "starter_code": "def best_block_average(readings: list[int], k: int) -> float:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "readings=[3, -2, 5, 1], k=2",
-     "output": "3.0"
-    },
-    {
-     "input": "readings=[-7, -3, -5], k=2",
-     "output": "-4.0"
-    }
-   ],
-   "edge_cases": [
-    "k=1",
-    "k equals input length",
-    "All negative values",
-    "Multiple equally good blocks"
-   ],
-   "constraints": "1 <= k <= len(readings). Compare floating-point results with a small tolerance.",
-   "exercise_id": "d08-code",
-   "criteria_public_vi": [
-    "Chọn đúng đoạn liên tiếp",
-    "Giải thích trạng thái cửa sổ",
-    "Nêu rõ mọi phần tử có bị đọc lại nhiều lần không"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 643,
     "title": "Maximum Average Subarray I",
     "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
-    "use_vi": "Bài coding chính của ngày; phần thực hành và LeetCode là cùng một mục tiêu."
-   }
-  },
-  {
-   "id": "d08-review",
-   "day": 8,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 7, 5 và 1",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d08-concept",
-   "review_of": [
-    7,
-    5,
-    1
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "pytest",
-     "title": "pytest — Get started",
-     "url": "https://docs.pytest.org/en/stable/getting-started.html"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "In one sentence, how do you check that brackets are closed in the correct nesting order? In one more sentence, what does n mean when you say a function is O(n)?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d08-ai",
    "day": 8,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
-   "title_vi": "Neural network, forward pass và activation",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Một neuron làm gì?\n\n```text\nz = w₁·x₁ + w₂·x₂ + b        (tổng có trọng số + bias)\na = activation(z)            (hàm kích hoạt)\n```\n\nVí dụ: x = (2, 1), w = (0.5, −1), b = 0.2\n→ z = 0.5·2 + (−1)·1 + 0.2 = **0.2**\n→ với ReLU: a = max(0, 0.2) = **0.2**.\n\n## Các activation hay gặp\n\n| Hàm | Công thức | Đầu ra | Dùng ở đâu |\n|---|---|---|---|\n| ReLU | max(0, z) | [0, ∞) | tầng ẩn (phổ biến nhất) |\n| Sigmoid | 1/(1+e^(−z)) | (0, 1) | đầu ra xác suất nhị phân |\n| Tanh | (e^z − e^(−z))/(e^z + e^(−z)) | (−1, 1) | tầng ẩn (cũ hơn) |\n| Softmax | e^(zᵢ)/Σe^(zⱼ) | xác suất cộng lại = 1 | đầu ra nhiều lớp |\n\n## Mạng nhiều tầng và forward pass\n\n```text\ninput (x)  →  tầng ẩn (nhiều neuron)  →  tầng ra  →  dự đoán\n```\n\n**Forward pass** = tính lần lượt từ input qua từng tầng tới đầu ra.\n\n### Ví dụ tính tay: mạng 2 input → 2 neuron ẩn (ReLU) → 1 đầu ra\n\nx = (1, 2)\n\nTầng ẩn:\n- h₁ = ReLU(0.5·1 + 0.5·2 − 1) = ReLU(0.5) = **0.5**\n- h₂ = ReLU(−1·1 + 0.5·2 + 0) = ReLU(0) = **0**\n\nTầng ra (không activation, regression):\n- ŷ = 2·h₁ + 3·h₂ + 0.1 = 2·0.5 + 0 + 0.1 = **1.1**\n\n```python\ndef relu(z):\n    return max(0.0, z)\nx1, x2 = 1, 2\nh1 = relu(0.5 * x1 + 0.5 * x2 - 1)\nh2 = relu(-1 * x1 + 0.5 * x2 + 0)\ny = 2 * h1 + 3 * h2 + 0.1\nprint(h1, h2, round(y, 2))   # 0.5 0.0 1.1\n```\n\n## Vì sao cần activation **phi tuyến**?\n\nNếu bỏ activation, mỗi tầng chỉ là phép biến đổi tuyến tính. Ghép hai phép tuyến tính vẫn là **một** phép tuyến tính:\n\n```text\ntầng 1: h = W₁x + b₁\ntầng 2: y = W₂h + b₂ = W₂W₁x + (W₂b₁ + b₂) = W'x + b'\n```\n\n→ mạng 100 tầng tuyến tính **không mạnh hơn** 1 tầng. Activation phi tuyến (ReLU, sigmoid…) cho phép mạng ghép nhiều \"mảnh\" đơn giản thành đường cong, ngưỡng, tương tác giữa các feature — ví dụ bài XOR mà một đường thẳng không tách được.\n\n\n## Tóm tắt\n\n1. Neuron: z = w·x + b, rồi activation.\n2. Forward pass: tính tầng này qua tầng khác tới dự đoán.\n3. ReLU cho tầng ẩn; sigmoid/softmax cho xác suất đầu ra.\n4. Không có phi tuyến → cả mạng sụp về một phép tuyến tính.",
+   "minutes": 20,
+   "title_vi": "Neural network, forward pass, activation",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu một mạng neural từ viên gạch nhỏ nhất: **neuron** với **weights** và **bias**, cách ghép neuron thành **tầng (layer)**, cách tính **forward pass** từ input tới dự đoán, các **activation function** phổ biến và vì sao bắt buộc phải có activation **phi tuyến**. Có thể tự tính tay một mạng nhỏ là đủ để trả lời tự tin trong phỏng vấn.\n\n## 1. Một neuron làm gì?\n\n```text\nz = w₁·x₁ + w₂·x₂ + b        (tổng có trọng số + bias)\na = activation(z)            (hàm kích hoạt)\n```\n\n- **Weights (w)**: mức độ ảnh hưởng của mỗi input; dương là \"đẩy lên\", âm là \"kéo xuống\".\n- **Bias (b)**: dịch ngưỡng kích hoạt — cho phép neuron \"bật\" ngay cả khi input nhỏ, hoặc khó bật hơn.\n- Weights và bias là **tham số** được học (Day 6, Day 9). Nhìn kỹ: phần z chính là linear regression (Day 5); thêm sigmoid làm activation thì neuron chính là logistic regression.\n\nVí dụ: x = (2, 1), w = (0.5, −1), b = 0.2\n→ z = 0.5·2 + (−1)·1 + 0.2 = **0.2**\n→ với ReLU: a = max(0, 0.2) = **0.2**.\n\n## 2. Các activation hay gặp\n\n| Hàm | Công thức | Đầu ra | Dùng ở đâu |\n|---|---|---|---|\n| ReLU | max(0, z) | [0, ∞) | tầng ẩn (phổ biến nhất) |\n| Sigmoid | 1/(1+e^(−z)) | (0, 1) | đầu ra xác suất nhị phân |\n| Tanh | (e^z − e^(−z))/(e^z + e^(−z)) | (−1, 1) | tầng ẩn (cũ hơn), RNN |\n| Softmax | e^(zᵢ)/Σe^(zⱼ) | các xác suất cộng lại = 1 | đầu ra nhiều lớp |\n| GELU | biến thể \"mềm\" của ReLU | ≈ [−0.17, ∞) | Transformer (Day 13) |\n\nVì sao ReLU phổ biến ở tầng ẩn? Tính rất rẻ, và với z > 0 đạo hàm luôn bằng 1 nên gradient không bị \"teo\" dần qua nhiều tầng như sigmoid/tanh (đạo hàm sigmoid tối đa chỉ 0.25 — vấn đề **vanishing gradient**). Nhược điểm: neuron có z luôn âm thì gradient bằng 0 mãi (\"dead ReLU\"); Leaky ReLU khắc phục bằng độ dốc nhỏ cho z < 0.\n\n**Softmax** biến một vector điểm (gọi là **logits**) thành phân phối xác suất. Điểm cao hơn → xác suất cao hơn, nhưng không phải \"thắng tuyệt đối\":\n\n```python\nimport math\n\ndef softmax(scores):\n    exps = [math.exp(s) for s in scores]\n    total = sum(exps)\n    return [e / total for e in exps]\n\nprobs = softmax([2.0, 1.0, 0.1])     # logits cho 3 lớp: mèo, chó, chim\nprint([round(p, 3) for p in probs])  # [0.659, 0.242, 0.099]\nprint(round(sum(probs), 3))          # 1.0\n```\n\n## 3. Mạng nhiều tầng và forward pass\n\n```text\ninput (x)  →  tầng ẩn 1  →  tầng ẩn 2  →  tầng ra  →  dự đoán\n```\n\n- Mỗi tầng **dense / fully connected**: mỗi neuron nhận **tất cả** đầu ra của tầng trước.\n- **Forward pass** = tính lần lượt từ input qua từng tầng tới đầu ra. Đây là việc model làm khi **inference**, và là bước đầu tiên của mỗi bước **training**.\n- Tầng ra chọn theo bài toán: regression → 1 neuron không activation; nhị phân → 1 neuron + sigmoid; nhiều lớp → k neuron + softmax.\n\n### Ví dụ tính tay: 2 input → 2 neuron ẩn (ReLU) → 1 đầu ra\n\nx = (1, 2)\n\nTầng ẩn:\n- h₁ = ReLU(0.5·1 + 0.5·2 − 1) = ReLU(0.5) = **0.5**\n- h₂ = ReLU(−1·1 + 0.5·2 + 0) = ReLU(0) = **0**\n\nTầng ra (không activation, regression):\n- ŷ = 2·h₁ + 3·h₂ + 0.1 = 2·0.5 + 0 + 0.1 = **1.1**\n\nViết thành hàm `dense` dùng lại được — mỗi hàng của W là trọng số của một neuron:\n\n```python\ndef relu(z):\n    return max(0.0, z)\n\ndef identity(z):\n    return z\n\ndef dense(x, W, b, activation):\n    return [activation(sum(w * xi for w, xi in zip(row, x)) + bias) for row, bias in zip(W, b)]\n\nx = [1, 2]\nh = dense(x, W=[[0.5, 0.5], [-1, 0.5]], b=[-1, 0], activation=relu)\ny = dense(h, W=[[2, 3]], b=[0.1], activation=identity)\nprint(h)                          # [0.5, 0.0]\nprint([round(v, 2) for v in y])   # [1.1]\n```\n\nTrong thư viện thật (PyTorch, NumPy), một tầng là một phép **nhân ma trận** `W·x + b` rồi activation, chạy cho cả batch cùng lúc trên GPU.\n\n**Đếm tham số** — câu hỏi hay gặp. Tầng dense từ n input ra m neuron có n·m weights + m bias. Mạng phân loại ảnh 28×28 = 784 pixel → 128 neuron ẩn → 10 lớp:\n\n```python\ndef dense_params(n_in, n_out):\n    return n_in * n_out + n_out\n\nprint(dense_params(784, 128))                           # 100480\nprint(dense_params(784, 128) + dense_params(128, 10))   # 101770\n```\n\n## 4. Vì sao cần activation **phi tuyến**?\n\nNếu bỏ activation, mỗi tầng chỉ là phép biến đổi tuyến tính. Ghép hai phép tuyến tính vẫn là **một** phép tuyến tính:\n\n```text\ntầng 1: h = W₁x + b₁\ntầng 2: y = W₂h + b₂ = W₂W₁x + (W₂b₁ + b₂) = W'x + b'\n```\n\n→ mạng 100 tầng tuyến tính **không mạnh hơn** 1 tầng. Activation phi tuyến cho phép mạng ghép nhiều \"mảnh\" đơn giản thành đường cong, ngưỡng, tương tác giữa feature.\n\nVí dụ kinh điển **XOR**: đầu ra 1 khi đúng một trong hai input bằng 1. Không đường thẳng nào tách được 4 điểm này, nhưng 2 neuron ReLU làm được:\n\n```python\ndef xor_net(a, b):\n    h1 = max(0, a + b)        # đếm số input bằng 1\n    h2 = max(0, a + b - 1)    # chỉ bật khi cả hai bằng 1\n    return h1 - 2 * h2\n\nprint([xor_net(a, b) for a, b in [(0, 0), (0, 1), (1, 0), (1, 1)]])   # [0, 1, 1, 0]\n```\n\nỞ đây trọng số được chọn tay; mạng thật **tự học** những trọng số như vậy bằng backpropagation (Day 9).\n\n## Câu phỏng vấn thường gặp\n\n**Q1. What does a single neuron compute?**\n\n> A neuron takes a weighted sum of its inputs, adds a bias, and passes the result through an activation function. The weights control how much each input matters and the bias shifts the activation threshold. With a sigmoid activation, a single neuron is exactly logistic regression.\n\n**Q2. Why do neural networks need non-linear activation functions?**\n\n> Without them, every layer is a linear transformation, and a composition of linear transformations is still linear, so a deep network would be no more expressive than a single linear model. Non-linear activations like ReLU let the network combine simple pieces into complex functions, for example to solve XOR, which no linear model can separate.\n\n**Q3. Why is ReLU so popular for hidden layers?**\n\n> It is very cheap to compute, and its gradient is 1 for positive inputs, so gradients do not shrink layer after layer the way they do with sigmoid or tanh, which reduces the vanishing gradient problem. Its weakness is that neurons stuck in the negative region get zero gradient, which variants like Leaky ReLU or GELU address.\n\n**Q4. What is a forward pass?**\n\n> The forward pass computes the network's output from an input by applying each layer in order: multiply by the weights, add the bias, apply the activation, and feed the result to the next layer. It is all that happens at inference time. During training, it is followed by computing the loss and a backward pass to get gradients.\n\n**Q5. When would you use softmax versus sigmoid at the output?**\n\n> I use sigmoid for binary classification or multi-label problems, where each output is an independent yes or no probability. I use softmax for multi-class problems where exactly one class is correct, because it turns the logits into probabilities that sum to one.\n\n## Tóm tắt\n\n1. Neuron: z = w·x + b, rồi activation; weights và bias là tham số được học.\n2. Forward pass: tính tầng này qua tầng khác tới dự đoán; một tầng là W·x + b rồi activation.\n3. ReLU cho tầng ẩn; sigmoid cho xác suất nhị phân; softmax cho nhiều lớp.\n4. Tầng dense n → m có n·m + m tham số.\n5. Không có phi tuyến → cả mạng sụp về một phép tuyến tính (không giải được XOR).",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_nn",
-     "title": "Google — Neural network layers",
-     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
-    }
-   ],
-   "prompt_en": "Why do neural networks use nonlinear activation functions?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Neuron",
     "Weights và bias",
     "Forward pass",
     "Activation"
    ],
-   "focus_vi": "Theo dõi input đi qua một mô hình nhỏ và tạo prediction. Giải thích activation ở mức vai trò; không bắt đầu bằng ma trận lớn hay công thức đạo hàm."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Neural network layers",
+     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+    }
+   ]
   },
   {
    "id": "d08-se",
    "day": 8,
-   "order": 5,
+   "order": 3,
    "phase": "se",
    "slot": "se",
    "kind": "text",
-   "minutes": 10,
+   "minutes": 15,
    "title_vi": "Unit test và edge cases",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Unit test là gì?\n\nMột đoạn code nhỏ kiểm tra **một hành vi** của một hàm, chạy tự động. Mục tiêu: bắt lỗi **trước** khi người dùng gặp, và giữ cho lần sửa sau không làm hỏng cái đang đúng (regression).\n\n## Arrange – Act – Assert với pytest\n\n```python\n# file: stats.py\ndef average(values: list[float]) -> float:\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    return sum(values) / len(values)\n```\n\n```python\n# file: test_stats.py\nimport pytest\nfrom stats import average\n\ndef test_average_of_three_numbers():\n    readings = [4, 1, 3]            # Arrange: chuẩn bị dữ liệu\n    result = average(readings)       # Act: gọi hàm\n    assert result == pytest.approx(8 / 3)   # Assert: kiểm tra (số thực dùng approx)\n\ndef test_average_of_negative_numbers():\n    assert average([-2, -4]) == -3\n\ndef test_average_rejects_empty_list():\n    with pytest.raises(ValueError):\n        average([])\n```\n\nChạy: `pytest -q` → pytest tự tìm file `test_*.py` và hàm `test_*`.\n\n## Chọn test thế nào? — mỗi test nhắm một lỗi\n\n| Loại test | Ví dụ | Bắt lỗi gì |\n|---|---|---|\n| ví dụ bình thường | `[4, 1, 3]` | logic chính |\n| rỗng | `[]` | crash / chia cho 0 |\n| một phần tử | `[5]` | biên vòng lặp |\n| giá trị âm | `[-2, -4]` | khởi tạo sai (ví dụ `best = 0`) |\n| giá trị trùng / hòa | `[2, 2]` | luật hòa |\n| biên kích thước | k = 1, k = n | off-by-one |\n| input không đổi | so input trước/sau | side effect |\n\nTên test nên mô tả hành vi: `test_average_rejects_empty_list` tốt hơn `test2`.\n\n## Số thực\n\n`0.1 + 0.2 == 0.3` là **False** trong Python. So sánh bằng sai số: `pytest.approx(...)` hoặc `abs(a - b) < 1e-9`.\n\n## Test không thay thế suy nghĩ\n\nTest chỉ chứng minh code đúng **với các input đã thử**. Vì vậy chọn test theo **các lỗi có thể xảy ra**, không chỉ copy ví dụ trong đề.\n\n\n## Tóm tắt\n\n1. Arrange – Act – Assert.\n2. `pytest -q`; `pytest.approx` cho số thực; `pytest.raises` cho lỗi.\n3. Mỗi test nhắm một lỗi cụ thể; tên test mô tả hành vi.\n4. Bộ tối thiểu: bình thường, rỗng, 1 phần tử, âm, trùng, biên.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **unit test** là gì, viết test theo mẫu **Arrange – Act – Assert** với `pytest`, biết **chọn test case** sao cho mỗi test nhắm một lỗi cụ thể, và phân biệt unit / integration / end-to-end test. Cuối bài là các câu interviewer hay hỏi về testing kèm câu trả lời mẫu bằng tiếng Anh.\n\n## 1. Unit test là gì và để làm gì?\n\nMột **unit test** là một đoạn code nhỏ, chạy tự động, kiểm tra **một hành vi** của một đơn vị nhỏ (thường là một hàm hoặc một class), không cần database hay mạng thật.\n\nHai mục tiêu chính:\n- Bắt lỗi **trước** khi người dùng gặp.\n- Chống **regression**: lần sửa sau không làm hỏng cái đang đúng. Test là \"lưới an toàn\" để bạn dám refactor.\n\nTest tốt có các tính chất: **nhanh** (mili giây), **độc lập** (thứ tự chạy không quan trọng), **lặp lại được** (không phụ thuộc giờ hệ thống, random, mạng), và **tên mô tả hành vi**.\n\n## 2. Arrange – Act – Assert với pytest\n\n```python\n# file: stats.py\ndef average(values: list[float]) -> float:\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    return sum(values) / len(values)\n```\n\n```python\n# file: test_stats.py\nimport pytest\nfrom stats import average\n\ndef test_average_of_three_numbers():\n    readings = [4, 1, 3]                     # Arrange: chuẩn bị dữ liệu\n    result = average(readings)               # Act: gọi hàm\n    assert result == pytest.approx(8 / 3)    # Assert: kiểm tra (số thực dùng approx)\n\ndef test_average_of_negative_numbers():\n    assert average([-2, -4]) == -3\n\ndef test_average_rejects_empty_list():\n    with pytest.raises(ValueError):\n        average([])\n\n@pytest.mark.parametrize(\"values, expected\", [([5], 5), ([2, 2], 2), ([1, 2], 1.5)])\ndef test_average_small_inputs(values, expected):\n    assert average(values) == expected\n```\n\nChạy: `pytest -q` → pytest tự tìm file `test_*.py` và hàm `test_*`. `parametrize` giúp chạy cùng một test với nhiều bộ dữ liệu mà không copy code.\n\nKhông có pytest? Thư viện chuẩn có `unittest`, ý tưởng giống hệt:\n\n```python\nimport io\nimport unittest\n\ndef average(values: list[float]) -> float:\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    return sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_three_numbers(self):\n        self.assertAlmostEqual(average([4, 1, 3]), 8 / 3)\n\n    def test_rejects_empty_list(self):\n        with self.assertRaises(ValueError):\n            average([])\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(AverageTests)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(result.testsRun)   # 2\nprint(result.wasSuccessful())   # True\n```\n\n## 3. Chọn test thế nào? — mỗi test nhắm một lỗi\n\nVí dụ một hàm có bug kinh điển: khởi tạo `best = 0`.\n\n```python\ndef largest(values: list[int]) -> int:\n    best = 0                      # BUG: sai khi mọi số đều âm\n    for v in values:\n        if v > best:\n            best = v\n    return best\n\nprint(largest([3, 9, 4]))   # 9\nprint(largest([-5, -2, -8]))   # 0\n```\n\nTest với ví dụ \"đẹp\" `[3, 9, 4]` vẫn qua; chỉ test **toàn số âm** mới lộ bug (đáng lẽ là -2). Bài học: chọn test theo **các lỗi có thể xảy ra**, không chỉ copy ví dụ trong đề.\n\n| Loại test | Ví dụ | Bắt lỗi gì |\n|---|---|---|\n| ví dụ bình thường | `[4, 1, 3]` | logic chính |\n| rỗng | `[]` | crash / chia cho 0 |\n| một phần tử | `[5]` | biên vòng lặp |\n| giá trị âm | `[-2, -4]` | khởi tạo sai (ví dụ `best = 0`) |\n| giá trị trùng / hòa | `[2, 2]` | luật hòa |\n| biên kích thước | k = 1, k = n | off-by-one |\n| input không đổi | so input trước/sau | side effect |\n\nTên test nên mô tả hành vi: `test_average_rejects_empty_list` tốt hơn `test2` — khi test fail, tên đã nói cái gì hỏng.\n\n## 4. Số thực và những thứ không xác định\n\n```python\nimport math\nprint(0.1 + 0.2 == 0.3)   # False\nprint(math.isclose(0.1 + 0.2, 0.3))   # True\n```\n\nSo sánh số thực bằng sai số: `pytest.approx(...)`, `math.isclose`, hoặc `abs(a - b) < 1e-9`. Tương tự, code phụ thuộc **thời gian, random, mạng** thì truyền chúng vào như tham số (ví dụ truyền `now` hoặc `seed`) để test cố định được.\n\n## 5. Unit, integration, end-to-end và test double\n\n| Loại | Kiểm tra | Tốc độ | Số lượng nên có |\n|---|---|---|---|\n| Unit | một hàm/class, phụ thuộc được giả lập | rất nhanh | nhiều nhất |\n| Integration | vài thành phần thật cùng nhau (code + database thật) | trung bình | vừa phải |\n| End-to-end | cả hệ thống như người dùng thật (UI → API → DB) | chậm, dễ \"flaky\" | ít |\n\nĐây là **test pyramid**: đáy rộng là unit test, đỉnh hẹp là E2E.\n\nKhi hàm gọi database hay API bên ngoài, unit test dùng **test double**: **stub** trả dữ liệu cố định, **mock** còn ghi lại \"đã được gọi với tham số gì\" để assert. Trong Python có `unittest.mock`. Đừng mock quá tay: nếu phải mock 5 thứ để test một hàm, đó là dấu hiệu hàm đang làm quá nhiều việc.\n\n## Câu phỏng vấn thường gặp\n\n**\"What is the difference between a unit test and an integration test?\"**\n\n> A unit test checks one small piece of logic, like a single function, in isolation, with external dependencies replaced by fakes, so it is fast and points directly to the bug. An integration test checks that several real components work together, for example my code with a real database. I want many unit tests and fewer integration and end-to-end tests, following the test pyramid.\n\n**\"How do you decide which test cases to write?\"**\n\n> I start with a normal case, then think about how the code could break: empty input, a single element, negative numbers, duplicates, and boundary sizes like k equal to 1 or n. Each test targets one specific possible bug and has a name that describes the behaviour. I also test error cases, for example that invalid input raises the right exception.\n\n**\"What is mocking and when would you use it?\"**\n\n> Mocking means replacing a real dependency, like an HTTP client or a database, with a fake object that returns controlled data and records how it was called. I use it in unit tests to make them fast and deterministic. I avoid over-mocking, because tests that mock everything only test the mocks, so I still keep some integration tests with real components.\n\n**\"Does 100% code coverage mean the code is correct?\"**\n\n> No. Coverage only tells you which lines were executed, not whether the assertions checked the right things or whether important inputs were tried. A function can be fully covered and still fail on negative numbers. Coverage is useful to find untested code, but test quality matters more than the percentage.\n\n## Tóm tắt\n\n1. Unit test kiểm tra một hành vi nhỏ, chạy nhanh, độc lập, lặp lại được; là lưới an toàn chống regression.\n2. Arrange – Act – Assert; `pytest -q`, `pytest.approx` cho số thực, `pytest.raises` cho lỗi, `parametrize` cho nhiều bộ dữ liệu.\n3. Mỗi test nhắm một lỗi cụ thể: rỗng, 1 phần tử, số âm, trùng, biên; tên test mô tả hành vi.\n4. Test pyramid: nhiều unit, ít integration, rất ít E2E; dùng mock/stub có chừng mực.\n5. Coverage cao không có nghĩa là code đúng.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "pytest",
-     "title": "pytest — Get started",
-     "url": "https://docs.pytest.org/en/stable/getting-started.html"
-    }
-   ],
-   "prompt_en": "Which tests would you write for your fixed-window function, and what bug does each test target?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Unit test",
-    "Assert",
     "Arrange, act, assert",
     "Boundary cases"
    ],
-   "focus_vi": null
-  },
-  {
-   "id": "d08-en",
-   "day": 8,
-   "order": 6,
-   "phase": "english",
-   "slot": "english",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Describe what changes when the window moves by one position.",
-   "exit_ticket_vi": "Giữ lại một test toàn số âm và một câu giải thích vì sao test đó cần thiết."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "pytest — Get started",
+     "url": "https://docs.pytest.org/en/stable/getting-started.html"
+    }
+   ]
   },
   {
    "id": "d09-concept",
@@ -3401,385 +1717,83 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Node, next và tham chiếu",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Linked list: node, next và tham chiếu",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **linked list** (danh sách liên kết): các node nối với nhau bằng tham chiếu `next`. Tập trung vào kỹ năng quan trọng nhất: **đổi mũi tên mà không làm mất phần còn lại của danh sách**.\n\n## 1. Node và danh sách\n\n```python\nclass Node:\n    def __init__(self, value, next=None):\n        self.value = value\n        self.next = next       # tham chiếu tới node kế tiếp, hoặc None\n\n# Tạo danh sách 5 -> 8 -> 1 -> None (xây từ cuối lên)\nhead = Node(5, Node(8, Node(1)))\n```\n\n```text\nhead\n │\n ▼\n[5|•]──▶[8|•]──▶[1|•]──▶ None\n```\n\n- `head` là node đầu; danh sách rỗng thì `head is None`.\n- Khác list Python: **không truy cập theo index** được. Muốn tới node thứ k phải đi qua k node → O(k).\n\n## 2. Duyệt danh sách (traversal)\n\n```python\ndef to_python_list(head):\n    out = []\n    node = head\n    while node is not None:     # dừng khi đi qua node cuối\n        out.append(node.value)\n        node = node.next        # bước sang node kế\n    return out\n\nprint(to_python_list(head))     # [5, 8, 1]\n```\n\nKhung `while node is not None: ...; node = node.next` dùng trong gần như mọi bài linked list.\n\n## 3. Đổi mũi tên — ví dụ chèn và xóa\n\n**Chèn vào đầu** (O(1)):\n\n```python\nhead = Node(3, head)            # 3 -> 5 -> 8 -> 1\n```\n\n**Xóa node đứng sau `prev`:**\n\n```python\nprev = head                     # node 3\nprev.next = prev.next.next      # bỏ qua node 5: 3 -> 8 -> 1\nprint(to_python_list(head))     # [3, 8, 1]\n```\n\nNode 5 vẫn tồn tại trong bộ nhớ nếu còn biến nào trỏ tới nó, nhưng **không còn đi tới được từ head**.\n\n**Quy tắc vàng:** trước khi ghi đè `x.next`, hãy tự hỏi *\"phần sau `x` còn ai giữ không?\"*. Nếu không, lưu nó vào một biến tạm trước:\n\n```python\n# khung (template)\nafter = x.next      # giữ lại phần còn lại\nx.next = something_else\n# ... vẫn đi tiếp được nhờ `after`\n```\n\n## 4. Ví dụ chi tiết: tìm node ở giữa (fast & slow)\n\n(Giống LeetCode 876.) Trả về node giữa; nếu có hai node giữa, trả node thứ hai.\n\nÝ tưởng: con trỏ `slow` đi 1 bước, `fast` đi 2 bước. Khi `fast` tới cuối, `slow` ở giữa.\n\n```python\ndef middle(head):\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n    return slow\n\nlst = Node(1, Node(2, Node(3, Node(4, Node(5)))))\nprint(middle(lst).value)        # 3\nlst = Node(1, Node(2, Node(3, Node(4))))\nprint(middle(lst).value)        # 3\n```\n\nChạy từng bước với `1 → 2 → 3 → 4 → 5`:\n\n| vòng | slow | fast | điều kiện tiếp tục |\n|---|---|---|---|\n| bắt đầu | 1 | 1 | fast và fast.next tồn tại |\n| 1 | 2 | 3 | có |\n| 2 | 3 | 5 | fast.next là None → dừng |\n\nKết quả node 3. Time O(n), space O(1).\n\n**Chú ý điều kiện:** phải kiểm tra `fast is not None` **trước** `fast.next is not None`, nếu không sẽ lỗi `AttributeError: 'NoneType' object has no attribute 'next'`.\n\n## 5. Dry run bằng hình là bắt buộc\n\nVới bài linked list, hãy vẽ 3 node và các biến (`prev`, `current`, `after`…) dưới dạng nhãn dán, rồi sau **mỗi dòng code** vẽ lại mũi tên. Hôm nay bài code yêu cầu **đảo ngược** danh sách: hãy tự nghĩ xem cần bao nhiêu biến tạm và đổi mũi tên theo thứ tự nào để không mất phần chưa duyệt.\n\n## 6. Edge cases luôn thử\n\n- Danh sách rỗng (`head is None`).\n- Một node.\n- Hai node.\n- Giá trị trùng ở các node khác nhau (node khác nhau dù value giống nhau).\n\n## Lỗi hay gặp\n\n- Ghi đè `next` trước khi lưu phần còn lại → mất danh sách.\n- Quên cập nhật `head` khi node đầu thay đổi → trả về head cũ.\n- Tạo vòng (cycle) ngoài ý muốn: node cuối mới vẫn trỏ ngược vào danh sách.\n- Truy cập `.next` của `None`.\n\n## Tóm tắt\n\n1. Node = value + next; danh sách kết thúc ở `None`.\n2. Duyệt: `while node is not None: node = node.next`.\n3. Đổi mũi tên: lưu phần còn lại vào biến tạm trước.\n4. Fast/slow tìm node giữa trong O(n), O(1).\n5. Vẽ hình, thử rỗng / 1 node / 2 node.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **linked list** (danh sách liên kết): các node nối với nhau bằng tham chiếu `next`. Kỹ năng quan trọng nhất là **đổi mũi tên mà không làm mất phần còn lại của danh sách**, và luôn **vẽ con trỏ ra giấy**. Bài LeetCode Easy mổ xẻ hôm nay: **206. Reverse Linked List** — bài linked list được hỏi nhiều nhất.\n\n## 1. Node, next, head, None\n\nMột node gồm hai phần: **giá trị** (`val`) và **tham chiếu tới node kế tiếp** (`next`). Node cuối có `next = None`. Biến `head` giữ node đầu tiên; danh sách rỗng thì `head is None`.\n\n```text\nhead\n │\n ▼\n[1|•]──▶[2|•]──▶[3|•]──▶ None\n```\n\nLeetCode dùng class `ListNode` như dưới. Hai hàm phụ `build` và `to_list` giúp tạo danh sách từ list Python và in ra cho dễ đọc (chỉ là helper để thử code, không phải một phần của lời giải).\n\n```python\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build(values):\n    head = None\n    for v in reversed(values):      # xây từ cuối lên: node mới trỏ vào head cũ\n        head = ListNode(v, head)\n    return head\n\ndef to_list(head):\n    out = []\n    node = head\n    while node is not None:         # khung duyệt chuẩn\n        out.append(node.val)\n        node = node.next\n    return out\n\nhead = build([1, 2, 3])\nprint(to_list(head))        # [1, 2, 3]\nprint(head.next.val)        # 2\nprint(to_list(build([])))   # []\n```\n\n## 2. Big O của các thao tác\n\n| Thao tác | Python list | Linked list |\n|---|---|---|\n| Truy cập phần tử thứ k | O(1) | O(k) — phải đi qua k node |\n| Chèn / xóa ở đầu | O(n) — dời mọi phần tử | O(1) — đổi một mũi tên |\n| Chèn / xóa sau một node đang cầm | O(n) | O(1) |\n| Tìm một giá trị | O(n) | O(n) |\n\nLinked list không có index. Bù lại, chèn/xóa khi đã đứng ở đúng chỗ chỉ là đổi vài mũi tên.\n\n## 3. Tham chiếu (reference) chứ không phải bản sao (copy)\n\nTrong Python, `a = b` với object **không copy** node — cả hai tên cùng trỏ vào **một** node. Sửa qua tên này thì nhìn thấy qua tên kia.\n\n```python\na = build([1, 2, 3])\nb = a                    # b và a cùng trỏ vào node 1\nb.val = 99\nprint(a.val)             # 99\nprint(a is b)            # True\nc = ListNode(99)\nprint(a.val == c.val, a is c)   # True False\n```\n\nHệ quả: `node = node.next` chỉ **dời nhãn** `node` sang node kế, không sửa danh sách. Còn `node.next = ...` mới **thật sự đổi mũi tên** trong danh sách.\n\n## 4. Đổi mũi tên: quy tắc \"lưu trước, ghi đè sau\"\n\nXóa node đứng sau `prev`:\n\n```python\nhead = build([3, 5, 8])\nprev = head                     # node 3\nprev.next = prev.next.next      # bỏ qua node 5\nprint(to_list(head))            # [3, 8]\n```\n\n**Quy tắc vàng:** trước khi ghi đè `x.next`, hãy hỏi *\"phần sau `x` còn ai giữ không?\"*. Nếu không, lưu vào biến tạm trước, nếu không phần đó sẽ **mất vĩnh viễn** (không còn đường đi tới).\n\n## 5. Vẽ con trỏ\n\nVới mọi bài linked list: vẽ 3 node, dán nhãn các biến (`prev`, `curr`, `nxt`) lên node chúng đang trỏ, rồi sau **mỗi dòng code** vẽ lại mũi tên. Edge cases luôn thử: danh sách rỗng, 1 node, 2 node.\n\nNhận diện pattern: đề cho `ListNode`, `head`, `next`; yêu cầu đảo, xóa, chèn, ghép, tìm node giữa... mà không được dùng index.\n\n## Ví dụ LeetCode: 206. Reverse Linked List (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/reverse-linked-list/)\n\n### Đề bài nói gì\n\nCho `head` của một singly linked list (có thể rỗng, tối đa 5000 node). Đảo ngược chiều mọi mũi tên và trả về **head mới**.\n\n- `1 → 2 → 3 → 4 → 5` → `5 → 4 → 3 → 2 → 1` (trả về node 5).\n- Danh sách rỗng → trả `None`.\n\n### Nhận diện pattern\n\n- Đầu vào là `ListNode`/`head` → thao tác con trỏ trên linked list.\n- \"Đảo ngược\" = mỗi node phải trỏ về node **đứng trước** nó. Nhưng singly linked list không có mũi tên ngược → ta phải **tự nhớ** node trước bằng một biến `prev` khi đi dọc danh sách.\n- Mỗi lần đổi `curr.next` ta làm mất đường tới phần sau → cần biến tạm `nxt` (quy tắc mục 4).\n\n### Cách 1: brute force\n\nĐọc mọi giá trị vào list Python, rồi tạo danh sách mới theo thứ tự ngược.\n\n```python\ndef reverse_copy(head):\n    values = to_list(head)\n    return build(values[::-1])\n\nprint(to_list(reverse_copy(build([1, 2, 3]))))   # [3, 2, 1]\n```\n\nTime O(n) nhưng **space O(n)** và tạo node mới thay vì đảo danh sách gốc. Người phỏng vấn gần như luôn muốn đảo **tại chỗ** với O(1) bộ nhớ thêm.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def reverseList(self, head):\n        prev = None                 # phần đã đảo (lúc đầu rỗng)\n        curr = head                 # node đang xử lý\n        while curr is not None:\n            nxt = curr.next         # 1) lưu phần còn lại\n            curr.next = prev        # 2) đảo mũi tên của curr\n            prev = curr             # 3) phần đã đảo giờ bắt đầu ở curr\n            curr = nxt              # 4) đi tiếp sang phần chưa đảo\n        return prev                 # prev là head mới\n\ns = Solution()\nprint(to_list(s.reverseList(build([1, 2, 3, 4, 5]))))   # [5, 4, 3, 2, 1]\nprint(to_list(s.reverseList(build([1, 2]))))            # [2, 1]\nprint(to_list(s.reverseList(build([7]))))               # [7]\nprint(s.reverseList(None))                              # None\n```\n\nBản đệ quy (biết để nói, không bắt buộc): đảo phần sau `head` trước, rồi cho node kế trỏ ngược về `head`. Tốn **O(n) call stack**, và với 5000 node vẫn chạy được nhưng danh sách quá dài có thể gặp `RecursionError` trong Python.\n\n```python\ndef reverse_rec(head):\n    if head is None or head.next is None:\n        return head\n    new_head = reverse_rec(head.next)   # đảo phần sau\n    head.next.next = head               # node kế trỏ ngược về head\n    head.next = None                    # head giờ là node cuối\n    return new_head\n\nprint(to_list(reverse_rec(build([1, 2, 3]))))   # [3, 2, 1]\n```\n\n### Vì sao lời giải đúng\n\n**Bất biến:** ở đầu mỗi vòng lặp, danh sách bị tách thành hai mảnh rời nhau:\n\n- `prev` là head của phần **đã đảo** (gồm các node đã đi qua, theo thứ tự ngược);\n- `curr` là head của phần **chưa đảo** (vẫn đúng chiều cũ).\n\nMỗi vòng chuyển đúng một node (`curr`) từ mảnh \"chưa đảo\" sang đầu mảnh \"đã đảo\". Nhờ lưu `nxt` **trước** khi ghi đè `curr.next`, ta không bao giờ mất mảnh chưa đảo. Khi `curr is None`, mảnh chưa đảo rỗng → `prev` giữ toàn bộ danh sách đã đảo.\n\nTrace với `1 → 2 → 3` (trạng thái **cuối** mỗi vòng):\n\n| vòng | nxt | đổi mũi tên | prev (đã đảo) | curr (chưa đảo) |\n|---|---|---|---|---|\n| bắt đầu | — | — | None | 1 → 2 → 3 |\n| 1 | 2 | 1 → None | 1 | 2 → 3 |\n| 2 | 3 | 2 → 1 | 2 → 1 | 3 |\n| 3 | None | 3 → 2 | 3 → 2 → 1 | None |\n\nEdge cases: `head is None` → vòng lặp không chạy, trả `prev = None`. Một node → một vòng, node đó trỏ về `None` và được trả về.\n\n### Độ phức tạp\n\n- **Time O(n):** mỗi node được xử lý đúng một lần, mỗi lần O(1).\n- **Space O(1):** chỉ ba biến `prev`, `curr`, `nxt`; không tạo node mới.\n\n### Lỗi hay gặp\n\n- Gán `curr.next = prev` trước khi lưu `nxt` → mất toàn bộ phần sau.\n- Trả về `head` (giờ là node cuối) thay vì `prev`.\n- Quên rằng node đầu cũ phải trỏ về `None` → tạo vòng (cycle) giữa node 1 và node 2 (hay gặp trong bản đệ quy nếu thiếu `head.next = None`).\n- Viết điều kiện `while curr.next is not None` → bỏ sót node cuối và lỗi với danh sách rỗng.\n\n### Nói thế nào khi phỏng vấn\n\n> I walk through the list once with two pointers: prev, the head of the part that is already reversed, and curr, the head of the part that is not reversed yet. For each node I first save curr.next, then point curr.next back to prev, and then move both pointers one step forward. Saving the next node before overwriting the pointer is what keeps the rest of the list reachable. When curr becomes None, prev is the new head. This is O(n) time and O(1) extra space; a recursive version also works but uses O(n) stack space.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải — và vẽ trace ra giấy trước.\n\n## Tóm tắt\n\n1. Node = `val` + `next`; danh sách kết thúc ở `None`; `head is None` là danh sách rỗng.\n2. Gán biến là chia sẻ tham chiếu, không copy; `node = node.next` dời nhãn, `node.next = ...` đổi mũi tên.\n3. Trước khi ghi đè `next`, lưu phần còn lại vào biến tạm.\n4. Đảo danh sách: `prev`, `curr`, `nxt` — O(n) time, O(1) space; trả về `prev`.\n5. Luôn vẽ con trỏ và thử rỗng / 1 node / 2 node.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "Given nodes `a -> b -> c -> None`, you run `a.next = c`. (1) What does the list starting at `a` look like now? (2) What happened to `b`? (3) Describe a situation where this kind of change would cause a bug.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d09-code",
-   "day": 9,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding đảo linked list",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d09-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": "Nếu nền tảng list/dict/loop chưa ổn (xem nhật ký Day 7), thay bằng một lần làm lại bài core. Chỉ làm một bài.",
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    },
-    {
-     "key": "ml_backprop",
-     "title": "Google — Backpropagation",
-     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
-    }
-   ],
-   "title_en": "Reverse a route chain",
-   "prompt_en": "You are given the head of a singly linked list. Reverse its links and return the new head. Reuse the existing nodes; do not copy the values into a Python list. A Node has value and next fields.",
-   "signature": "def reverse_chain(head: Node | None) -> Node | None:",
-   "starter_code": "class Node:\n    def __init__(self, value: int, next: \"Node | None\" = None):\n        self.value = value\n        self.next = next\n\ndef reverse_chain(head: Node | None) -> Node | None:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "5 -> 8 -> 1 -> None",
-     "output": "1 -> 8 -> 5 -> None"
-    },
-    {
-     "input": "None",
-     "output": "None"
-    }
-   ],
-   "edge_cases": [
-    "No nodes",
-    "One node",
-    "Two nodes",
-    "Repeated values in different nodes"
-   ],
-   "constraints": "The input has no cycle. Node definitions and test helpers are provided.",
-   "exercise_id": "d09-code",
-   "criteria_public_vi": [
-    "Trả về head mới",
-    "Tự dry run với ba node"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 206,
     "title": "Reverse Linked List",
     "url": "https://leetcode.com/problems/reverse-linked-list/",
-    "use_vi": "Bài đối chiếu nếu giữ nội dung linked list; bỏ khi cần ôn nền tảng."
+    "difficulty": "Easy"
    },
-   "variants": [
+   "sources": [
     {
-     "variant_id": "d09-code",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": null,
-     "title_en": "Reverse a route chain",
-     "prompt_en": "You are given the head of a singly linked list. Reverse its links and return the new head. Reuse the existing nodes; do not copy the values into a Python list. A Node has value and next fields.",
-     "signature": "def reverse_chain(head: Node | None) -> Node | None:",
-     "starter_code": "class Node:\n    def __init__(self, value: int, next: \"Node | None\" = None):\n        self.value = value\n        self.next = next\n\ndef reverse_chain(head: Node | None) -> Node | None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "5 -> 8 -> 1 -> None",
-       "output": "1 -> 8 -> 5 -> None"
-      },
-      {
-       "input": "None",
-       "output": "None"
-      }
-     ],
-     "edge_cases": [
-      "No nodes",
-      "One node",
-      "Two nodes",
-      "Repeated values in different nodes"
-     ],
-     "constraints": "The input has no cycle. Node definitions and test helpers are provided.",
-     "criteria_public_vi": [
-      "Trả về head mới",
-      "Tự dry run với ba node"
-     ],
-     "is_default": true
-    },
-    {
-     "variant_id": "cv-first-repeat",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Set và phát hiện trùng lặp (Day 2)",
-     "pattern_day": 2,
-     "title_en": "First repeated badge scan",
-     "prompt_en": "Badge IDs are scanned at a door in order. Return the first ID whose second scan happens earliest in the list. Return None if no ID is scanned twice. Keep the input unchanged.",
-     "signature": "def first_repeat(scans: list[int]) -> int | None:",
-     "starter_code": "def first_repeat(scans: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "[5, 2, 7, 2, 5]",
-       "output": "2"
-      },
-      {
-       "input": "[1, 2, 3]",
-       "output": "None"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One scan",
-      "Repeat at the very end",
-      "The same ID scanned three times"
-     ],
-     "constraints": "Do not sort the input. Treat integers as bounded-size values.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-pair-difference",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Hash map và Two Sum (Day 3)",
-     "pattern_day": 3,
-     "title_en": "Two readings with a given gap",
-     "prompt_en": "Given integer readings and a non-negative integer gap, return the indices [i, j] of two different readings such that readings[j] - readings[i] == gap. Exactly one valid pair exists. Keep the input unchanged.",
-     "signature": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:",
-     "starter_code": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "readings=[10, 4, 7, 15], gap=3",
-       "output": "[1, 2]"
-      },
-      {
-       "input": "readings=[6, 6], gap=0",
-       "output": "[0, 1] or [1, 0]"
-      }
-     ],
-     "edge_cases": [
-      "gap = 0 with equal values",
-      "The larger value appears before the smaller one",
-      "Negative readings",
-      "Only two readings"
-     ],
-     "constraints": "At least two readings; exactly one valid pair; the two indices must differ. The order of i and j is determined by which value is larger, except when gap = 0.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-backspace",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Stack (Day 5)",
-     "pattern_day": 5,
-     "title_en": "Apply backspaces to typed text",
-     "prompt_en": "A string records keystrokes: lowercase letters are typed characters and \"#\" is a backspace that deletes the most recent remaining character (it does nothing if there is none). Return the final text.",
-     "signature": "def apply_backspaces(keys: str) -> str:",
-     "starter_code": "def apply_backspaces(keys: str) -> str:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "'ab#c'",
-       "output": "'ac'"
-      },
-      {
-       "input": "'#a##b'",
-       "output": "'b'"
-      }
-     ],
-     "edge_cases": [
-      "Empty string",
-      "Backspace at the start",
-      "More backspaces than letters",
-      "No backspaces"
-     ],
-     "constraints": "Only lowercase letters and \"#\" occur.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-insert-position",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Binary search (Day 6)",
-     "pattern_day": 6,
-     "title_en": "Where would a new reading go?",
-     "prompt_en": "Given a sorted list of distinct integer timestamps and a new timestamp, return the index where the new timestamp is or would be inserted to keep the list sorted. Use binary search; do not use bisect or a linear scan.",
-     "signature": "def insert_position(times: list[int], new_time: int) -> int:",
-     "starter_code": "def insert_position(times: list[int], new_time: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "times=[3, 8, 12], new_time=9",
-       "output": "2"
-      },
-      {
-       "input": "times=[3, 8, 12], new_time=8",
-       "output": "1"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "Smaller than every value",
-      "Larger than every value",
-      "Equal to an existing value"
-     ],
-     "constraints": "Sorted ascending, no duplicates.",
-     "criteria_public_vi": []
+     "title": "Python — Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
     }
    ]
   },
   {
-   "id": "d09-review",
-   "day": 9,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 8, 6 và 2",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d09-concept",
-   "review_of": [
-    8,
-    6,
-    2
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "Why would starting the best window sum at 0 be wrong for all-negative readings? Then give the worst-case number of comparisons for binary search on 1,000 items, approximately.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
    "id": "d09-ai",
    "day": 9,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
-   "title_vi": "Backpropagation ở mức ý tưởng, batch và epoch",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Một bước huấn luyện mạng neural gồm 4 việc\n\n1. **Forward:** đưa input qua mạng → dự đoán ŷ (Day 8).\n2. **Loss:** so ŷ với nhãn y. Ví dụ MSE = (y − ŷ)².\n3. **Backward (backpropagation):** tính **gradient của loss theo từng tham số**, đi **ngược** từ đầu ra về đầu vào bằng **quy tắc dây chuyền** (chain rule).\n4. **Update:** optimizer chỉnh tham số: `w ← w − lr·gradient` (Day 6).\n\nBackpropagation chỉ là cách **tính gradient hiệu quả**; việc cập nhật là của optimizer.\n\n## Ví dụ nhỏ: một tham số, một mẫu\n\nModel ŷ = w·x, mẫu x = 2, y = 10, w = 3, lr = 0.05.\n\n- Forward: ŷ = 3·2 = 6\n- Loss: (10 − 6)² = 16\n- Backward: dLoss/dw = 2·(ŷ − y)·x = 2·(6 − 10)·2 = **−16** (chain rule: loss phụ thuộc ŷ, ŷ phụ thuộc w)\n- Update: w = 3 − 0.05·(−16) = **3.8** → ŷ mới = 7.6, loss mới = 5.76 (giảm)\n\n```python\nw, x, y, lr = 3.0, 2.0, 10.0, 0.05\ny_hat = w * x\ngrad = 2 * (y_hat - y) * x\nw = w - lr * grad\nprint(grad, w, (y - w * x) ** 2)   # -16.0 3.8 5.76 (có thể in 5.760000000000002)\n```\n\nTrong mạng nhiều tầng, chain rule nối các đạo hàm qua từng tầng; thư viện (PyTorch, TensorFlow) tính tự động.\n\n## Batch, epoch, iteration — bằng con số\n\nDữ liệu 10.000 ví dụ, **batch size = 100**.\n\n| Thuật ngữ | Ý nghĩa | Ở ví dụ này |\n|---|---|---|\n| **Batch** | nhóm ví dụ dùng cho **một** lần tính gradient và cập nhật | 100 ví dụ |\n| **Iteration / step** | một lần cập nhật tham số | 1 batch = 1 step |\n| **Epoch** | đi qua **toàn bộ** dữ liệu một lần | 10.000 / 100 = **100 step** |\n\nHuấn luyện 5 epoch = 500 lần cập nhật.\n\nBatch **không liên quan** tới số tầng của mạng.\n\n## Chọn batch size\n\n| Batch nhỏ (16–64) | Batch lớn (512+) |\n|---|---|\n| gradient \"ồn\" hơn, đôi khi khái quát tốt | gradient ổn định, tận dụng GPU |\n| ít bộ nhớ | tốn bộ nhớ |\n| nhiều bước mỗi epoch | ít bước mỗi epoch |\n\n## Theo dõi khi huấn luyện\n\nVẽ **loss train và loss validation theo epoch**:\n- cả hai giảm → tiếp tục;\n- train giảm, validation bắt đầu **tăng** → overfitting → dừng sớm (early stopping) tại epoch validation tốt nhất.\n\n\n## Tóm tắt\n\n1. Forward → loss → backward (gradient) → update.\n2. Backprop dùng chain rule để tính gradient; optimizer mới cập nhật.\n3. Batch = một lần cập nhật; epoch = hết dữ liệu một lần.\n4. Theo dõi loss validation để dừng sớm.",
+   "minutes": 20,
+   "title_vi": "Backpropagation, batch và epoch",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu một bước huấn luyện mạng neural diễn ra thế nào: forward → loss → **backpropagation** → update. Backprop ở mức **ý tưởng**: dùng chain rule để biết mỗi tham số góp bao nhiêu vào loss. Sau đó nắm chắc các từ hay bị hỏi: **batch, mini-batch, iteration, epoch**, cách chọn batch size và cách theo dõi quá trình train.\n\n## 1. Một bước huấn luyện gồm 4 việc\n\n1. **Forward:** đưa input qua mạng → dự đoán ŷ (Day 8).\n2. **Loss:** so ŷ với nhãn y. Ví dụ MSE = (y − ŷ)², hoặc cross-entropy cho phân loại.\n3. **Backward (backpropagation):** tính **gradient của loss theo từng tham số**, đi **ngược** từ đầu ra về đầu vào bằng **quy tắc dây chuyền** (chain rule).\n4. **Update:** optimizer chỉnh tham số, ví dụ `w ← w − lr·gradient` (Day 6).\n\nBackpropagation chỉ là **cách tính gradient hiệu quả**; việc cập nhật là của optimizer (SGD, Adam…). Hai khái niệm này hay bị nói lẫn trong phỏng vấn.\n\n## 2. Ví dụ nhỏ: một tham số, một mẫu\n\nModel ŷ = w·x, mẫu x = 2, y = 10, w = 3, lr = 0.05.\n\n- Forward: ŷ = 3·2 = 6\n- Loss: (10 − 6)² = 16\n- Backward: dLoss/dw = dLoss/dŷ · dŷ/dw = 2·(ŷ − y) · x = 2·(6 − 10)·2 = **−16**\n- Update: w = 3 − 0.05·(−16) = **3.8** → ŷ mới = 7.6, loss mới = 5.76 (giảm)\n\n```python\nw, x, y, lr = 3.0, 2.0, 10.0, 0.05\ny_hat = w * x\ngrad = 2 * (y_hat - y) * x\nw = w - lr * grad\nprint(grad, w, round((y - w * x) ** 2, 2))   # -16.0 3.8 5.76\n```\n\n## 3. Chain rule qua hai tầng — ý tưởng của backprop\n\nMạng hai \"tầng\" đơn giản: h = w₁·x, ŷ = w₂·h, loss = (ŷ − y)². Mẫu x = 1, y = 6, w₁ = 2, w₂ = 1.5.\n\nForward: h = 2, ŷ = 3, loss = 9.\n\nBackward — đi **ngược** từ loss, mỗi bước nhân thêm một đạo hàm cục bộ:\n\n| Bước | Đạo hàm | Giá trị |\n|---|---|---|\n| loss theo ŷ | 2·(ŷ − y) | 2·(3 − 6) = −6 |\n| loss theo w₂ | (loss theo ŷ) · h | −6 · 2 = **−12** |\n| loss theo h | (loss theo ŷ) · w₂ | −6 · 1.5 = −9 |\n| loss theo w₁ | (loss theo h) · x | −9 · 1 = **−9** |\n\nĐiểm mấu chốt: \"loss theo ŷ\" được tính **một lần** rồi dùng lại cho mọi tham số phía trước. Mạng thật có hàng triệu tham số, nhưng backprop chỉ tốn cỡ một lần forward nữa — nhờ tái sử dụng kết quả trung gian như vậy.\n\nKiểm tra bằng **numerical gradient** (nhích tham số một chút, xem loss đổi bao nhiêu) — cách người ta kiểm tra code backprop tự viết:\n\n```python\nx, y, w1, w2 = 1.0, 6.0, 2.0, 1.5\nh = w1 * x\ny_hat = w2 * h\nd_yhat = 2 * (y_hat - y)\ngrad_w2 = d_yhat * h\ngrad_w1 = d_yhat * w2 * x\nprint(grad_w1, grad_w2)   # -9.0 -12.0\n\ndef loss(a, b):\n    return (b * a * x - y) ** 2\n\neps = 1e-6\nnum_w1 = (loss(w1 + eps, w2) - loss(w1 - eps, w2)) / (2 * eps)\nnum_w2 = (loss(w1, w2 + eps) - loss(w1, w2 - eps)) / (2 * eps)\nprint(round(num_w1, 3), round(num_w2, 3))   # -9.0 -12.0\n```\n\nTrong thực tế, PyTorch/TensorFlow ghi lại các phép tính ở forward pass (computational graph) và tự chạy backward (**autograd**) — bạn không phải viết đạo hàm tay. Nếu qua nhiều tầng các đạo hàm cục bộ đều nhỏ hơn 1, tích của chúng teo về 0 (**vanishing gradient**); đều lớn hơn 1 thì phình to (**exploding gradient**) — lý do dùng ReLU, khởi tạo trọng số cẩn thận, normalization, residual connection và gradient clipping.\n\n## 4. Batch, mini-batch, iteration, epoch — bằng con số\n\nDữ liệu 10.000 ví dụ, **batch size = 100**.\n\n| Thuật ngữ | Ý nghĩa | Ở ví dụ này |\n|---|---|---|\n| **Batch / mini-batch** | nhóm ví dụ dùng cho **một** lần tính gradient và cập nhật | 100 ví dụ |\n| **Iteration / step** | một lần cập nhật tham số | 1 batch = 1 step |\n| **Epoch** | đi qua **toàn bộ** dữ liệu một lần | 10.000 / 100 = **100 step** |\n\nHuấn luyện 5 epoch = 500 lần cập nhật. Nếu số ví dụ không chia hết, batch cuối nhỏ hơn: 10.050 ví dụ → 101 step, batch cuối có 50 ví dụ.\n\n```python\nimport math\n\nn, batch_size = 10050, 100\nprint(math.ceil(n / batch_size), n % batch_size)   # 101 50\n```\n\nGradient của một mini-batch là **trung bình** gradient của các ví dụ trong batch — một ước lượng \"ồn\" nhưng rẻ của gradient trên toàn bộ dữ liệu. Batch **không liên quan** tới số tầng của mạng. Thông thường dữ liệu được **xáo trộn (shuffle)** lại mỗi epoch để các batch khác nhau giữa các epoch.\n\nVòng huấn luyện mini-batch hoàn chỉnh, học quy luật y = 2x:\n\n```python\nxs = [1.0, 2.0, 3.0, 4.0]\nys = [2.0, 4.0, 6.0, 8.0]\nw, lr, batch_size = 0.0, 0.02, 2\n\nfor epoch in range(5):\n    for start in range(0, len(xs), batch_size):          # 2 step mỗi epoch\n        bx, by = xs[start:start + batch_size], ys[start:start + batch_size]\n        grad = sum(2 * (w * a - b) * a for a, b in zip(bx, by)) / len(bx)\n        w = w - lr * grad\n    print(epoch + 1, round(w, 3))   # 1 1.1 / 2 1.595 / 3 1.818 / 4 1.918 / 5 1.963\n```\n\nw tiến dần về 2 qua từng epoch — đúng 4 việc ở mục 1, lặp lại.\n\n## 5. Chọn batch size và theo dõi khi huấn luyện\n\n| Batch nhỏ (16–64) | Batch lớn (512+) |\n|---|---|\n| gradient \"ồn\" hơn, đôi khi khái quát tốt hơn | gradient ổn định, tận dụng GPU |\n| ít bộ nhớ | tốn bộ nhớ GPU |\n| nhiều bước mỗi epoch | ít bước mỗi epoch; thường cần tăng lr |\n\nVẽ **loss train và loss validation theo epoch**:\n- cả hai giảm → tiếp tục;\n- train giảm, validation bắt đầu **tăng** → overfitting → **early stopping** tại epoch validation tốt nhất (Day 4);\n- train không giảm → lr sai, bug trong dữ liệu/nhãn, hoặc model quá nhỏ. Mẹo debug: thử overfit **một batch nhỏ** — nếu không làm được loss về gần 0 thì pipeline có lỗi.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. Explain backpropagation in simple terms.**\n\n> Backpropagation is an efficient way to compute the gradient of the loss with respect to every parameter. After the forward pass, it starts from the loss and moves backwards layer by layer, using the chain rule to multiply local derivatives and reusing intermediate results. The optimizer then uses those gradients to update the weights. Frameworks like PyTorch do this automatically with autograd.\n\n**Q2. What is the difference between an epoch, a batch and an iteration?**\n\n> A batch is the group of examples used to compute one gradient update, and one iteration is one such update. An epoch is one full pass over the training data. With 10,000 examples and a batch size of 100, one epoch is 100 iterations.\n\n**Q3. How do you choose the batch size?**\n\n> It is mostly constrained by GPU memory and is a trade-off. Smaller batches give noisier gradients, which can act as regularization but use the hardware less efficiently. Larger batches are faster per epoch and more stable but may need a larger learning rate and can generalize slightly worse. I usually start with something like 32 to 256 and adjust.\n\n**Q4. What are vanishing and exploding gradients?**\n\n> During backpropagation the gradient is a product of many local derivatives. If they are mostly smaller than one, the gradient shrinks towards zero in early layers and they stop learning. If they are larger than one, it blows up and training becomes unstable. Fixes include ReLU activations, careful initialization, normalization layers, residual connections and gradient clipping.\n\n## Tóm tắt\n\n1. Mỗi bước: forward → loss → backward (gradient) → update.\n2. Backprop dùng chain rule, đi ngược từ loss và tái sử dụng kết quả trung gian; optimizer mới cập nhật.\n3. Batch = nhóm cho một lần cập nhật; iteration = một lần cập nhật; epoch = hết dữ liệu một lần.\n4. Vanishing/exploding gradient: tích nhiều đạo hàm teo về 0 hoặc phình to.\n5. Theo dõi loss train/validation để dừng sớm; không giảm được trên một batch nhỏ → có bug.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_backprop",
-     "title": "Google — Backpropagation",
-     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
-    }
-   ],
-   "prompt_en": "What is the difference between a batch and an epoch during training?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Backpropagation",
-    "Gradient",
     "Batch",
     "Epoch"
    ],
-   "focus_vi": "Phân biệt tạo prediction, tính loss, tính gradient và cập nhật tham số. Hiểu batch/epoch bằng quy mô dữ liệu cụ thể; không yêu cầu chứng minh chain rule."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Backpropagation",
+     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+    }
+   ]
   },
   {
    "id": "d09-se",
    "day": 9,
-   "order": 5,
+   "order": 3,
    "phase": "se",
    "slot": "se",
    "kind": "text",
-   "minutes": 10,
+   "minutes": 15,
    "title_vi": "Inheritance và composition",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## Inheritance (kế thừa) — quan hệ \"là một\" (is-a)\n\n```python\nclass Shape:\n    def area(self) -> float:\n        raise NotImplementedError\n\nclass Rectangle(Shape):                 # Rectangle LÀ MỘT Shape\n    def __init__(self, w: float, h: float):\n        self.w, self.h = w, h\n    def area(self) -> float:\n        return self.w * self.h\n\nclass Circle(Shape):\n    def __init__(self, r: float):\n        self.r = r\n    def area(self) -> float:\n        return 3.14159 * self.r ** 2\n\nshapes = [Rectangle(2, 3), Circle(1)]\nprint([round(s.area(), 2) for s in shapes])   # [6, 3.14]\n```\n\nLợi ích: code dùng `Shape` chạy được với mọi lớp con (**polymorphism**).\nKiểm tra đúng: **mọi chỗ dùng lớp cha, thay bằng lớp con vẫn đúng**.\n\n## Composition (kết hợp) — quan hệ \"có một / dùng một\" (has-a)\n\n```python\nclass FileStorage:\n    def save(self, name: str, data: str) -> str:\n        return f\"saved {name} to disk\"\n\nclass MemoryStorage:                    # dùng trong test\n    def __init__(self):\n        self.items = {}\n    def save(self, name: str, data: str) -> str:\n        self.items[name] = data\n        return f\"saved {name} in memory\"\n\nclass ReportService:\n    def __init__(self, storage):        # ReportService CÓ MỘT storage\n        self.storage = storage\n    def publish(self, title: str) -> str:\n        return self.storage.save(title, \"report body\")\n\nprint(ReportService(FileStorage()).publish(\"Q4\"))     # saved Q4 to disk\nprint(ReportService(MemoryStorage()).publish(\"Q4\"))   # saved Q4 in memory\n```\n\n`ReportService` **không phải** là một loại storage — nó **dùng** storage. Với composition:\n- **thay thành phần** dễ dàng (đổi FileStorage ↔ database);\n- **test dễ**: truyền `MemoryStorage` thay vì ghi file thật;\n- tránh cây kế thừa sâu, mong manh khi lớp cha thay đổi.\n\n## Chọn cái nào?\n\n| Câu hỏi | Nếu đúng → |\n|---|---|\n| \"X **là một** Y\" và dùng X ở mọi chỗ cần Y đều hợp lý? | inheritance |\n| \"X **có / dùng** Y\"? Cần thay Y khi chạy hoặc khi test? | composition |\n\nQuy tắc phổ biến: **ưu tiên composition**, dùng inheritance khi quan hệ is-a thật sự rõ.\n\n## Trách nhiệm của object\n\nMỗi class nên có **một lý do để thay đổi**. `ReportService` lo nội dung báo cáo; `Storage` lo lưu ở đâu.\n\n\n## Tóm tắt\n\n1. Inheritance = is-a; polymorphism qua lớp cha.\n2. Composition = has-a; truyền thành phần vào `__init__`.\n3. Composition dễ thay thế và dễ test.\n4. Mỗi class một trách nhiệm.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nPhân biệt **inheritance (kế thừa, quan hệ \"là một\")** và **composition (kết hợp, quan hệ \"có một / dùng một\")**, hiểu vì sao lời khuyên phổ biến là *\"favor composition over inheritance\"*, và biết giải thích polymorphism, abstract class, dependency injection bằng ví dụ nhỏ. Đây là chủ đề OOP mà gần như buổi phỏng vấn junior nào cũng chạm tới.\n\n## 1. Inheritance — quan hệ \"là một\" (is-a)\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self) -> float:\n        ...\n\nclass Rectangle(Shape):                 # Rectangle LÀ MỘT Shape\n    def __init__(self, w: float, h: float):\n        self.w, self.h = w, h\n\n    def area(self) -> float:\n        return self.w * self.h\n\nclass Circle(Shape):\n    def __init__(self, r: float):\n        self.r = r\n\n    def area(self) -> float:\n        return 3.14159 * self.r ** 2\n\nshapes = [Rectangle(2, 3), Circle(1)]\nprint([round(s.area(), 2) for s in shapes])   # [6, 3.14]\n```\n\n- **Polymorphism**: code chỉ biết `Shape` (gọi `s.area()`) chạy được với mọi lớp con. Thêm `Triangle` không phải sửa vòng lặp.\n- **Abstract base class** (`ABC` + `@abstractmethod`): lớp cha định nghĩa \"hợp đồng\"; không tạo được `Shape()` trực tiếp, và lớp con quên viết `area` sẽ báo lỗi ngay khi khởi tạo.\n\n```python\ntry:\n    Shape()\nexcept TypeError:\n    print(\"cannot instantiate\")   # 'cannot instantiate'\n```\n\nPhép thử cho inheritance đúng là **Liskov Substitution Principle**: *mọi chỗ dùng lớp cha, thay bằng lớp con vẫn đúng*.\n\n## 2. Khi inheritance đi sai\n\nVí dụ kinh điển: \"hình vuông **là một** hình chữ nhật\" — đúng trong toán, nhưng sai trong code nếu hình chữ nhật cho đổi chiều rộng độc lập:\n\n```python\nclass MutableRect:\n    def __init__(self, w: int, h: int):\n        self.w, self.h = w, h\n    def set_width(self, w: int) -> None:\n        self.w = w\n    def area(self) -> int:\n        return self.w * self.h\n\nclass Square(MutableRect):\n    def __init__(self, side: int):\n        super().__init__(side, side)\n    def set_width(self, w: int) -> None:   # giữ cho vuông: đổi cả hai cạnh\n        self.w = self.h = w\n\ndef stretch(r: MutableRect) -> int:\n    r.set_width(10)            # người gọi kỳ vọng: chỉ chiều rộng đổi\n    return r.area()\n\nprint(stretch(MutableRect(2, 3)))   # 30\nprint(stretch(Square(3)))   # 100\n```\n\nCode viết cho `MutableRect` kỳ vọng 10 × 3 = 30, nhưng `Square` trả 100 → vi phạm Liskov. Các vấn đề khác của inheritance: cây kế thừa sâu khó đọc, lớp con phụ thuộc chi tiết bên trong lớp cha (**fragile base class**: sửa cha làm hỏng con).\n\n## 3. Composition — quan hệ \"có một / dùng một\" (has-a)\n\n```python\nclass FileStorage:\n    def save(self, name: str, data: str) -> str:\n        return f\"saved {name} to disk\"\n\nclass MemoryStorage:                    # dùng trong test\n    def __init__(self):\n        self.items: dict[str, str] = {}\n    def save(self, name: str, data: str) -> str:\n        self.items[name] = data\n        return f\"saved {name} in memory\"\n\nclass ReportService:\n    def __init__(self, storage):        # ReportService CÓ MỘT storage\n        self.storage = storage\n    def publish(self, title: str) -> str:\n        return self.storage.save(title, \"report body\")\n\nprint(ReportService(FileStorage()).publish(\"Q4\"))     # 'saved Q4 to disk'\nmemory = MemoryStorage()\nprint(ReportService(memory).publish(\"Q4\"))   # 'saved Q4 in memory'\nprint(memory.items)   # {'Q4': 'report body'}\n```\n\n`ReportService` **không phải** là một loại storage — nó **dùng** storage. Việc truyền thành phần từ ngoài vào qua `__init__` gọi là **dependency injection**. Lợi ích:\n- **thay thành phần** dễ dàng (FileStorage ↔ S3 ↔ database) mà không sửa `ReportService`;\n- **test dễ**: truyền `MemoryStorage` thay vì ghi file thật;\n- tránh cây kế thừa sâu, mong manh khi lớp cha thay đổi.\n\nPython dùng **duck typing**: `ReportService` không cần biết class cụ thể, chỉ cần object có method `save`. Muốn ghi rõ hợp đồng cho type checker thì dùng `typing.Protocol`.\n\n## 4. Chọn cái nào?\n\n| Câu hỏi | Nếu đúng → |\n|---|---|\n| \"X **là một** Y\" và dùng X ở mọi chỗ cần Y đều hợp lý? | inheritance |\n| \"X **có / dùng** Y\"? Cần thay Y khi chạy hoặc khi test? | composition |\n| Chỉ muốn **tái sử dụng vài hàm** của Y? | composition (hoặc hàm dùng chung), không kế thừa |\n\n| | Inheritance | Composition |\n|---|---|---|\n| Quan hệ | is-a | has-a / uses-a |\n| Gắn kết | chặt (biết chi tiết lớp cha) | lỏng (chỉ biết interface) |\n| Thay đổi lúc chạy | không | có (truyền object khác) |\n| Test | phải dựng cả lớp cha | truyền fake vào |\n\nQuy tắc phổ biến: **ưu tiên composition**, dùng inheritance khi quan hệ is-a thật sự rõ và nông (1–2 tầng), thường là kế thừa từ một abstract class.\n\n## 5. Một lý do để thay đổi\n\nMỗi class nên có **một trách nhiệm** (Single Responsibility — chữ S trong SOLID). `ReportService` lo nội dung báo cáo; storage lo lưu ở đâu. Khi đổi nơi lưu, chỉ một class thay đổi.\n\n## Câu phỏng vấn thường gặp\n\n**\"What is the difference between inheritance and composition?\"**\n\n> Inheritance models an \"is-a\" relationship: a subclass reuses and extends the behaviour of its parent, and can be used anywhere the parent is expected. Composition models a \"has-a\" relationship: an object holds other objects and delegates work to them. Inheritance couples the child tightly to the parent's implementation, while composition only depends on the interface of the component.\n\n**\"Why do people say 'favor composition over inheritance'?\"**\n\n> Because composition is more flexible and easier to test. You can swap a component at runtime or inject a fake in tests, and changes inside one component do not break the others. Deep inheritance trees are fragile: a change in the base class can silently break subclasses. I still use inheritance for clear, shallow is-a relationships, usually from an abstract base class.\n\n**\"What is polymorphism? Give an example.\"**\n\n> Polymorphism means code can work with objects of different classes through a common interface. For example, a function that loops over a list of `Shape` objects and calls `area()` works for rectangles and circles without knowing their concrete types. Adding a new shape does not require changing that function.\n\n**\"What is the Liskov Substitution Principle?\"**\n\n> It says that objects of a subclass should be usable wherever the parent class is expected without breaking correctness. The classic violation is a `Square` that inherits from a mutable `Rectangle`: setting the width also changes the height, so code written for rectangles gets wrong results. If a subclass cannot keep the parent's promises, inheritance is the wrong tool.\n\n## Tóm tắt\n\n1. Inheritance = is-a; polymorphism qua lớp cha hoặc abstract class.\n2. Kiểm tra bằng Liskov: thay lớp con vào chỗ lớp cha vẫn phải đúng (Square/Rectangle là phản ví dụ).\n3. Composition = has-a; truyền thành phần vào `__init__` (dependency injection).\n4. Composition gắn kết lỏng, dễ thay thế, dễ test → thường được ưu tiên.\n5. Mỗi class một trách nhiệm.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "When might composition be a better choice than inheritance?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Inheritance",
     "Composition",
     "Trách nhiệm của object"
    ],
-   "focus_vi": null
-  },
-  {
-   "id": "d09-en",
-   "day": 9,
-   "order": 6,
-   "phase": "english",
-   "slot": "english",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain one reference change without relying on variable names alone.",
-   "exit_ticket_vi": "Tự dry run ba node; ghi một lỗi tham chiếu nếu có. Không làm thêm cycle detection trong buổi."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Python — Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
+    }
+   ]
   },
   {
    "id": "d10-concept",
@@ -3788,198 +1802,85 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Base case và call stack",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Recursion, call stack và độ sâu cây",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **recursion** (đệ quy): một hàm gọi chính nó trên dữ liệu nhỏ hơn. Áp dụng vào **binary tree** (cây nhị phân), nơi đệ quy tự nhiên nhất.\n\n## 1. Đệ quy gồm hai phần\n\n1. **Base case** — trường hợp nhỏ nhất, trả lời ngay, **không gọi lại**.\n2. **Recursive case** — chia bài thành bài **nhỏ hơn**, gọi lại chính hàm đó, rồi ghép kết quả.\n\n```python\ndef total(values):\n    if not values:                       # base case: list rỗng\n        return 0\n    return values[0] + total(values[1:]) # phần tử đầu + tổng phần còn lại\n\nprint(total([3, 1, 4]))   # 8\n```\n\n## 2. Call stack — đệ quy chạy như thế nào?\n\nMỗi lời gọi chưa kết thúc nằm chờ trên **call stack**:\n\n```text\ntotal([3, 1, 4])\n = 3 + total([1, 4])\n         = 1 + total([4])\n                 = 4 + total([])\n                         = 0            ← base case, bắt đầu trả về\n                 = 4 + 0 = 4\n         = 1 + 4 = 5\n = 3 + 5 = 8\n```\n\n- Lúc sâu nhất có **4** lời gọi đang chờ → bộ nhớ call stack tỉ lệ với **độ sâu** đệ quy.\n- Python giới hạn độ sâu khoảng 1000 → quá sâu sẽ báo `RecursionError`.\n- Thiếu base case → gọi mãi → `RecursionError`.\n\n## 3. Binary tree\n\n```python\nclass TreeNode:\n    def __init__(self, value=0, left=None, right=None):\n        self.value = value\n        self.left = left\n        self.right = right\n\n#        1\n#       / \\\n#      2   3\n#     /\n#    4\nroot = TreeNode(1, TreeNode(2, TreeNode(4)), TreeNode(3))\n```\n\nThuật ngữ: **root** (gốc), **leaf** (lá — không có con), **subtree** (cây con), **height/depth** (số node trên đường dài nhất từ gốc tới lá). Cây rỗng là `None`.\n\nMỗi node là gốc của một cây con nhỏ hơn → đệ quy rất hợp.\n\n## 4. Ví dụ chi tiết: đếm số node của cây\n\nCâu hỏi then chốt: *\"Nếu tôi đã biết đáp án của cây con trái và cây con phải, đáp án của cả cây là gì?\"*\n\n- Base case: cây rỗng (`None`) có **0** node.\n- Recursive case: `1` (node hiện tại) + số node cây trái + số node cây phải.\n\n```python\ndef count_nodes(node):\n    if node is None:\n        return 0\n    return 1 + count_nodes(node.left) + count_nodes(node.right)\n\nprint(count_nodes(root))   # 4\nprint(count_nodes(None))   # 0\n```\n\nDòng gọi với cây trên:\n\n| Lời gọi | trái | phải | trả về |\n|---|---|---|---|\n| count(4) | count(None)=0 | count(None)=0 | 1 |\n| count(2) | count(4)=1 | count(None)=0 | 2 |\n| count(3) | 0 | 0 | 1 |\n| count(1) | count(2)=2 | count(3)=1 | 1 + 2 + 1 = **4** |\n\nĐộ phức tạp: mỗi node được thăm đúng 1 lần → **O(n) time**; call stack sâu bằng chiều cao h của cây → **O(h) space** (cây cân bằng h ≈ log n; cây lệch về một phía h = n).\n\n## 5. Từ \"đếm\" sang các câu hỏi khác\n\nCùng khung, chỉ đổi cách **ghép** kết quả hai cây con:\n\n| Câu hỏi | Base case (None) | Ghép |\n|---|---|---|\n| Đếm node | 0 | 1 + trái + phải |\n| Tổng giá trị | 0 | node.value + trái + phải |\n| Có giá trị x không | False | node.value == x **or** trái **or** phải |\n\nBài code hôm nay hỏi **độ sâu lớn nhất**: hãy tự quyết định base case trả gì và ghép hai cây con bằng phép nào. Đọc kỹ định nghĩa đề: độ sâu tính bằng **số node**, không phải số cạnh.\n\n## 6. Ba câu tự hỏi khi viết đệ quy\n\n1. Trường hợp nhỏ nhất là gì, trả lời bao nhiêu?\n2. Bài toán con nhỏ hơn là gì?\n3. Ghép đáp án bài con thế nào?\n\n## Lỗi hay gặp\n\n- Base case trả sai giá trị (ví dụ trả 1 cho `None` → lệch 1).\n- Chỉ đi một nhánh (quên `right`).\n- Truy cập `node.left` khi `node` là `None` (kiểm tra base case trước).\n- Nói space O(1) — quên call stack.\n\n## Tóm tắt\n\n1. Đệ quy = base case + bài con nhỏ hơn + ghép.\n2. Call stack tốn bộ nhớ theo độ sâu.\n3. Cây: `None` là base case tự nhiên.\n4. Duyệt cây đệ quy: O(n) time, O(h) space.\n5. Vẽ cây 3–4 node và lần theo từng lời gọi.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu **recursion** (đệ quy): một hàm gọi chính nó trên bài toán **nhỏ hơn**, cho tới khi gặp trường hợp đủ nhỏ để trả lời ngay. Sau đó áp dụng vào **binary tree** (cây nhị phân) — nơi đệ quy tự nhiên nhất, vì mỗi cây con lại là một cây. Bài LeetCode Easy mổ xẻ hôm nay: **104. Maximum Depth of Binary Tree**.\n\n## 1. Đệ quy gồm hai phần\n\n1. **Base case** — trường hợp nhỏ nhất, trả lời ngay, **không gọi lại**.\n2. **Recursive case** — đưa bài về bài **nhỏ hơn**, gọi lại chính hàm đó, rồi **ghép** kết quả.\n\n```python\ndef total(values):\n    if not values:                         # base case: list rỗng có tổng 0\n        return 0\n    return values[0] + total(values[1:])   # phần tử đầu + tổng phần còn lại\n\nprint(total([3, 1, 4]))   # 8\nprint(total([]))          # 0\n```\n\nNếu thiếu base case, hoặc bài con **không nhỏ đi**, hàm gọi mãi cho tới khi Python báo `RecursionError`.\n\n## 2. Call stack — đệ quy chạy như thế nào?\n\nMỗi lời gọi chưa xong nằm chờ trên **call stack** (ngăn xếp lời gọi), giữ biến riêng của nó. Lời gọi sâu nhất trả về trước, rồi từng tầng \"mở\" ra:\n\n```text\ntotal([3, 1, 4])\n = 3 + total([1, 4])\n         = 1 + total([4])\n                 = 4 + total([])\n                         = 0            ← base case, bắt đầu trả về\n                 = 4 + 0 = 4\n         = 1 + 4 = 5\n = 3 + 5 = 8\n```\n\n- Lúc sâu nhất có 4 lời gọi đang chờ → bộ nhớ call stack tỉ lệ với **độ sâu đệ quy**. Đây là lý do đệ quy **không** phải O(1) space.\n- Python giới hạn độ sâu mặc định khoảng 1000 tầng.\n\n## 3. \"Tin vào đệ quy\" (trust the recursion)\n\nĐừng cố lần theo mọi tầng trong đầu. Hãy viết hàm như sau:\n\n- Giả sử hàm **đã đúng** cho mọi input nhỏ hơn.\n- Chỉ cần hỏi: *\"Nếu tôi có sẵn đáp án của bài con, tôi ghép ra đáp án của bài lớn thế nào?\"*\n- Kiểm tra base case đúng, và bài con thật sự nhỏ hơn.\n\nĐây là cách nghĩ quy nạp (induction): đúng ở base case + đúng ở bước ghép ⇒ đúng với mọi input.\n\n## 4. Binary tree: node, left, right, depth, height\n\nMỗi node có giá trị và tối đa hai con: `left`, `right`. Cây rỗng là `None`. Thuật ngữ:\n\n| Thuật ngữ | Nghĩa |\n|---|---|\n| root | node gốc, không có cha |\n| leaf | node lá, không có con nào |\n| subtree | cây con: một node cùng mọi hậu duệ của nó |\n| depth của một node | số node trên đường từ root tới node đó (root có depth 1, theo quy ước của LeetCode 104) |\n| height / max depth của cây | depth lớn nhất trong cây = số node trên đường dài nhất từ root tới một lá |\n\nLeetCode dùng class `TreeNode` như dưới, và mô tả cây bằng list theo **từng tầng** (level order), với `None` cho chỗ trống. Hàm `build_tree` chỉ là helper để dựng cây từ list đó — đọc lướt là đủ.\n\n```python\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(values):\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    waiting = deque([root])             # các node đang chờ được gắn con\n    i = 1\n    while i < len(values):\n        node = waiting.popleft()\n        for side in (\"left\", \"right\"):\n            if i < len(values) and values[i] is not None:\n                child = TreeNode(values[i])\n                setattr(node, side, child)\n                waiting.append(child)\n            i += 1\n    return root\n\n#        3\n#       / \\\n#      9   20\n#         /  \\\n#        15   7\nroot = build_tree([3, 9, 20, None, None, 15, 7])\nprint(root.val, root.left.val, root.right.left.val)   # 3 9 15\n```\n\nMỗi node là gốc của một cây con nhỏ hơn → hàm trên cây gần như luôn có dạng: base case `None`, rồi gọi đệ quy cho `left` và `right` và ghép lại.\n\n## 5. Ví dụ khởi động: đếm số node\n\n```python\ndef count_nodes(node):\n    if node is None:              # cây rỗng có 0 node\n        return 0\n    return 1 + count_nodes(node.left) + count_nodes(node.right)\n\nprint(count_nodes(root))   # 5\nprint(count_nodes(None))   # 0\n```\n\nCùng khung, chỉ đổi cách ghép: tổng giá trị là `node.val + trái + phải`; \"có giá trị x không\" là `node.val == x or trái or phải`.\n\nNhận diện pattern: đề cho `TreeNode`, `root`, `left/right`, hỏi một con số / một thuộc tính của **cả cây** → đệ quy: hỏi cây trái, hỏi cây phải, ghép.\n\n## Ví dụ LeetCode: 104. Maximum Depth of Binary Tree (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/maximum-depth-of-binary-tree/)\n\n### Đề bài nói gì\n\nCho `root` của một cây nhị phân (có thể rỗng, tối đa 10⁴ node). Trả về **độ sâu lớn nhất**: số node trên đường dài nhất đi từ root xuống một lá. Chú ý: đếm **node**, không phải cạnh.\n\n- `[3, 9, 20, None, None, 15, 7]` (cây vẽ ở mục 4) → `3` (đường 3 → 20 → 15).\n- `[1, None, 2]` → `2`. Cây rỗng → `0`.\n\n### Nhận diện pattern\n\n- Input là cây, hỏi một thuộc tính của **cả cây** → đệ quy trên cây con.\n- Câu hỏi then chốt: *\"Nếu biết độ sâu lớn nhất của cây trái và cây phải, độ sâu của cả cây là gì?\"* — đường dài nhất đi qua root rồi rẽ vào **một** trong hai cây con, nên lấy cây con sâu hơn rồi cộng 1 (cho chính root).\n\n### Cách 1: brute force\n\nLiệt kê mọi đường từ root xuống từng lá (ví dụ lưu cả đường đi dưới dạng list), rồi lấy độ dài lớn nhất. Vẫn đúng, nhưng phải copy đường đi cho mỗi lá: tốn thêm O(n·h) bộ nhớ/thời gian (h là chiều cao), và code dài hơn. Không có gì phải \"tối ưu thuật toán\" ở bài này — điểm cần thể hiện là viết đệ quy gọn, không dư thừa.\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def maxDepth(self, root) -> int:\n        if root is None:                     # base case: cây rỗng sâu 0\n            return 0\n        left = self.maxDepth(root.left)      # tin: trả đúng độ sâu cây trái\n        right = self.maxDepth(root.right)    # tin: trả đúng độ sâu cây phải\n        return 1 + max(left, right)          # +1 cho chính node này\n\ns = Solution()\nprint(s.maxDepth(build_tree([3, 9, 20, None, None, 15, 7])))   # 3\nprint(s.maxDepth(build_tree([1, None, 2])))                    # 2\nprint(s.maxDepth(build_tree([])))                              # 0\nprint(s.maxDepth(build_tree([1, 2, None, 3, None, 4])))        # 4\n```\n\n### Vì sao lời giải đúng\n\n- **Base case:** cây rỗng không có node nào → độ sâu 0. Một lá có hai con `None` → `1 + max(0, 0) = 1`, đúng.\n- **Bước ghép:** mọi đường từ root xuống lá đều đi qua root rồi nằm trọn trong cây trái hoặc cây phải. Đường dài nhất qua trái có `1 + left` node, qua phải có `1 + right` node → lấy max.\n- Theo \"tin vào đệ quy\": nếu hai lời gọi con trả đúng thì kết quả ở node này đúng; base case đúng ⇒ cả cây đúng.\n\nTrace với cây `[3, 9, 20, None, None, 15, 7]` (thứ tự các lời gọi **trả về**):\n\n| Lời gọi | left | right | trả về |\n|---|---|---|---|\n| maxDepth(9) | 0 (None) | 0 (None) | 1 |\n| maxDepth(15) | 0 | 0 | 1 |\n| maxDepth(7) | 0 | 0 | 1 |\n| maxDepth(20) | 1 (từ 15) | 1 (từ 7) | 2 |\n| maxDepth(3) | 1 (từ 9) | 2 (từ 20) | **3** |\n\nCây lệch hẳn về một phía (ví dụ `[1, 2, None, 3, None, 4]`, giống một linked list) vẫn đúng: mỗi tầng cộng 1, cho 4.\n\n### Độ phức tạp\n\n- **Time O(n):** mỗi node được gọi đúng một lần, mỗi lời gọi làm việc O(1).\n- **Space O(h):** call stack sâu bằng chiều cao h. Cây cân bằng h ≈ log n; cây lệch h = n → tệ nhất O(n).\n\n### Lỗi hay gặp\n\n- Base case trả 1 cho `None` → mọi kết quả lệch thêm 1.\n- Đếm cạnh thay vì đếm node (đề này đếm node).\n- Dùng `left + right` thay vì `max(left, right)` → đó là đếm node theo hai nhánh, không phải độ sâu.\n- Truy cập `root.left` trước khi kiểm tra `root is None` → `AttributeError`.\n- Nói space O(1) — quên call stack.\n\n### Nói thế nào khi phỏng vấn\n\n> I solve it recursively. The base case is an empty tree, which has depth zero. For a non-empty node, I trust the recursive calls to return the maximum depth of the left and right subtrees, and the answer for this node is one plus the larger of the two, because the longest root-to-leaf path goes through exactly one of the subtrees. Every node is visited once, so time is O(n), and the extra space is the recursion stack, O(h), where h is the height of the tree — O(n) in the worst case of a skewed tree.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Tóm tắt\n\n1. Đệ quy = base case + bài con nhỏ hơn + bước ghép.\n2. Call stack tốn bộ nhớ theo độ sâu đệ quy — đệ quy không phải O(1) space.\n3. \"Tin vào đệ quy\": giả sử lời gọi con đúng, chỉ lo base case và bước ghép.\n4. Cây: base case `None`; gọi cho `left`, `right` rồi ghép.\n5. Max depth = `1 + max(trái, phải)`; O(n) time, O(h) space.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    }
-   ],
-   "prompt_en": "Consider:\n\n```python\ndef count_down(n):\n    if n == 0:\n        return\n    print(n)\n    count_down(n - 1)\n```\n\n(1) What does `count_down(3)` print? (2) What happens if the `if n == 0: return` lines are removed? (3) How many calls are on the call stack at the deepest point of `count_down(3)`?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d10-code",
-   "day": 10,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding độ sâu cây",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d10-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
-    },
-    {
-     "key": "ml_embeddings",
-     "title": "Google — Embeddings",
-     "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
-    }
-   ],
-   "title_en": "Measure tree depth",
-   "prompt_en": "Return the maximum depth of a binary tree. Depth is the number of nodes on the longest path from the root to a leaf. An empty tree has depth 0. A TreeNode has left and right fields.",
-   "signature": "def max_depth(root: TreeNode | None) -> int:",
-   "starter_code": "class TreeNode:\n    def __init__(self, left: \"TreeNode | None\" = None, right: \"TreeNode | None\" = None):\n        self.left = left\n        self.right = right\n\ndef max_depth(root: TreeNode | None) -> int:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "A root with two leaf children",
-     "output": "2"
-    },
-    {
-     "input": "An empty tree",
-     "output": "0"
-    }
-   ],
-   "edge_cases": [
-    "Empty tree",
-    "One node",
-    "Only left children",
-    "Unequal branch depths"
-   ],
-   "constraints": "The structure is a finite tree without cycles. The platform supplies TreeNode and tree-building helpers.",
-   "exercise_id": "d10-code",
-   "criteria_public_vi": [
-    "Base case kết thúc đúng",
-    "Không nhầm số node với số cạnh",
-    "Giải thích một bài toán con",
-    "Nhận ra call stack dùng bộ nhớ"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 104,
     "title": "Maximum Depth of Binary Tree",
     "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
-    "use_vi": "Bài đối chiếu chính; không bắt buộc Invert Tree hay Validate BST."
-   }
-  },
-  {
-   "id": "d10-review",
-   "day": 10,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 9, 7 và 3",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d10-concept",
-   "review_of": [
-    9,
-    7,
-    3
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+    "difficulty": "Easy"
+   },
    "sources": [
     {
-     "key": "python_classes",
-     "title": "Python — Classes",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
     }
-   ],
-   "prompt_en": "In your linked-list reversal, which reference must you save before changing a node's next, and why? Then say which value your Two Sum dictionary maps to which.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d10-ai",
    "day": 10,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 25,
-   "title_vi": "Token, embedding, pretraining và fine-tuning",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Từ văn bản đến con số\n\nModel chỉ làm việc với số. Quy trình:\n\n```text\n\"Unbelievable results!\" → tokens → token IDs → embeddings (vector) → model\n```\n\n### Token\n\nToken là mảnh văn bản model xử lý — có thể là **một từ, một phần từ, hoặc dấu câu**:\n\n```text\n\"Unbelievable results!\" → [\"Un\", \"believ\", \"able\", \" results\", \"!\"]\n```\n\n- Token **không phải lúc nào cũng bằng một từ**; tiếng Việt có dấu thường tốn nhiều token hơn tiếng Anh cho cùng ý.\n- Giới hạn **context window** và **chi phí API** đều tính bằng token.\n\n### Embedding\n\nMỗi token (hoặc cả câu) được biểu diễn bằng một **vector số**, ví dụ 768 chiều. Ý nghĩa gần nhau → vector gần nhau.\n\nVí dụ minh họa 2 chiều (thật thì nhiều chiều hơn):\n\n| từ | vector |\n|---|---|\n| \"mèo\" | (0.9, 0.8) |\n| \"chó\" | (0.8, 0.9) |\n| \"ô tô\" | (−0.7, 0.1) |\n\n\"mèo\" và \"chó\" gần nhau; \"ô tô\" xa. Độ gần thường đo bằng **cosine similarity**. Embedding câu là nền tảng của **tìm kiếm ngữ nghĩa** trong RAG (Day 11).\n\n### Attention (ý tưởng)\n\nKhi xử lý một token, Transformer tính mức **\"chú ý\"** tới các token khác trong ngữ cảnh. Trong câu *\"Con mèo không ăn vì **nó** no\"*, khi xử lý \"nó\", attention đặt trọng số cao vào \"mèo\". Nhờ vậy model hiểu quan hệ xa trong câu. (Chi tiết công thức Q, K, V không bắt buộc cho phỏng vấn này.)\n\n## Pretraining → Fine-tuning → Prompting\n\n| Cách | Tham số model có đổi không? | Khi nào thông tin vào hệ thống | Hợp với |\n|---|---|---|---|\n| **Pretraining** | có (học từ đầu, dữ liệu khổng lồ) | lúc huấn luyện | nhà cung cấp model |\n| **Fine-tuning** | **có** (huấn luyện thêm trên dữ liệu riêng) | lúc huấn luyện thêm | dạy **phong cách, định dạng, tác vụ** ổn định |\n| **Prompt / ngữ cảnh** (gồm RAG) | **không** | **lúc gọi model** | **kiến thức hay thay đổi**, cần trích nguồn |\n\n### Ví dụ chọn cách\n\n- Muốn chatbot trả lời đúng **chính sách nghỉ phép mới cập nhật tuần này** → đưa tài liệu vào **ngữ cảnh/RAG** (dễ cập nhật, trích được nguồn). Fine-tune thì phải huấn luyện lại mỗi lần chính sách đổi.\n- Muốn model luôn trả lời theo **mẫu JSON riêng của công ty** cho hàng nghìn ticket → **fine-tuning** có thể đáng (hoặc thử prompt với ví dụ trước).\n- Thứ tự thử thường là: **prompt tốt → RAG → fine-tuning**.\n\n\n## Tóm tắt\n\n1. Token ≠ từ; giới hạn và chi phí tính bằng token.\n2. Embedding = vector; nghĩa gần → vector gần.\n3. Attention: token \"nhìn\" các token khác để hiểu ngữ cảnh.\n4. Fine-tuning đổi tham số; prompt/RAG thì không.",
+   "minutes": 20,
+   "title_vi": "Token, embedding, pretraining, fine-tuning",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu cách một mô hình ngôn ngữ \"nhìn\" văn bản: **token** và **token ID**, **embedding** (vector biểu diễn nghĩa, đo độ gần bằng cosine similarity), rồi vòng đời của một LLM: **pretraining** → **fine-tuning** (và instruction tuning) → **prompting/RAG**. Mục tiêu thực tế: biết chọn giữa prompt, RAG và fine-tuning cho một bài toán cụ thể.\n\n## 1. Từ văn bản đến con số\n\nModel chỉ làm việc với số. Quy trình:\n\n```text\n\"Unbelievable results!\" → tokens → token IDs → embeddings (vector) → model\n```\n\n### Token\n\nToken là mảnh văn bản model xử lý — có thể là **một từ, một phần từ, hoặc dấu câu**:\n\n```text\n\"Unbelievable results!\" → [\"Un\", \"believ\", \"able\", \" results\", \"!\"]\n```\n\n- Tokenizer hiện đại (BPE, WordPiece, SentencePiece) **học bộ từ vựng subword từ dữ liệu**: chuỗi hay gặp thành một token, từ hiếm bị tách thành nhiều mảnh. Nhờ vậy không bao giờ gặp từ \"lạ\" hoàn toàn.\n- Token **không phải lúc nào cũng bằng một từ**. Quy tắc ước lượng với tiếng Anh: 1 token ≈ 4 ký tự ≈ 0.75 từ. Tiếng Việt có dấu thường tốn **nhiều token hơn** cho cùng ý.\n- Giới hạn **context window** và **chi phí API** đều tính bằng token.\n- Mỗi token trong từ vựng có một **ID** (số nguyên); model thật sự nhận vào dãy ID.\n\nMô phỏng thu nhỏ: tách tham lam theo mảnh dài nhất có trong từ vựng (tokenizer thật phức tạp hơn, nhưng kết quả cùng tinh thần):\n\n```python\nvocab = {\"un\": 0, \"believ\": 1, \"able\": 2, \" result\": 3, \"s\": 4, \"!\": 5}\n\ndef tokenize(text):\n    tokens, i = [], 0\n    while i < len(text):\n        for length in range(len(text) - i, 0, -1):\n            piece = text[i:i + length]\n            if piece in vocab:\n                tokens.append(piece)\n                i += length\n                break\n        else:\n            raise ValueError(\"unknown character: \" + text[i])\n    return tokens\n\ntokens = tokenize(\"unbelievable results!\")\nprint(tokens)                       # ['un', 'believ', 'able', ' result', 's', '!']\nprint([vocab[t] for t in tokens])   # [0, 1, 2, 3, 4, 5]\nprint(tokenize(\"unable!\"))          # ['un', 'able', '!']\n```\n\n### Embedding\n\nMỗi token ID được tra ra một **vector số** (ví dụ 768 hay 4096 chiều) từ một bảng embedding — bảng này cũng là tham số được học. Sau khi học, **ý nghĩa gần nhau → vector gần nhau**. Ngoài embedding từng token, còn có **embedding cả câu/đoạn** do các embedding model tạo ra — nền tảng của tìm kiếm ngữ nghĩa và RAG (Day 11).\n\nVí dụ minh họa 2 chiều (thật thì nhiều chiều hơn):\n\n| từ | vector |\n|---|---|\n| \"mèo\" | (0.9, 0.8) |\n| \"chó\" | (0.8, 0.9) |\n| \"ô tô\" | (−0.7, 0.1) |\n\nĐộ gần thường đo bằng **cosine similarity** = tích vô hướng chia tích độ dài, nằm trong [−1, 1]: gần 1 là cùng hướng (cùng nghĩa), gần 0 là không liên quan.\n\n```python\nimport math\n\ndef cosine(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))\n\ncat, dog, car = (0.9, 0.8), (0.8, 0.9), (-0.7, 0.1)\nprint(round(cosine(cat, dog), 2))   # 0.99\nprint(round(cosine(cat, car), 2))   # -0.65\n```\n\nSau bước embedding, Transformer dùng **attention** để mỗi token \"nhìn\" các token khác trong ngữ cảnh và cập nhật nghĩa của mình (chi tiết ở Day 13).\n\n## 2. Pretraining — học ngôn ngữ từ dữ liệu khổng lồ\n\n- **Mục tiêu:** đoán **token tiếp theo** (next-token prediction) trên hàng nghìn tỷ token văn bản (web, sách, code). Không cần gắn nhãn tay: nhãn chính là token tiếp theo trong văn bản → **self-supervised** (Day 1).\n- Kết quả là **base model**: biết ngữ pháp, kiến thức, cách lập luận, nhưng chỉ giỏi \"viết tiếp\", chưa giỏi làm theo hướng dẫn.\n- Cực kỳ tốn kém (hàng nghìn GPU, nhiều tuần) → chỉ nhà cung cấp model làm.\n- Kiến thức bị \"đóng băng\" tại thời điểm dữ liệu được thu thập (**knowledge cutoff**).\n\n## 3. Fine-tuning — huấn luyện thêm trên dữ liệu riêng\n\n- **Instruction tuning / post-training:** fine-tune base model trên các cặp (yêu cầu, câu trả lời tốt), rồi thường thêm học từ phản hồi của con người (RLHF hoặc biến thể) → **chat model** biết làm theo hướng dẫn, từ chối yêu cầu nguy hiểm.\n- **Fine-tuning cho tác vụ riêng:** vài trăm đến vài nghìn ví dụ có nhãn của bạn → model học **phong cách, định dạng, tác vụ** ổn định (phân loại ticket, trích xuất JSON theo mẫu).\n- **Full fine-tuning** cập nhật mọi tham số (tốn kém); **parameter-efficient fine-tuning** như **LoRA** chỉ học thêm một lượng nhỏ tham số → rẻ hơn nhiều, phổ biến trong thực tế.\n- Rủi ro: cần dữ liệu chất lượng, có thể làm model quên bớt khả năng chung, mỗi lần kiến thức đổi lại phải train lại.\n\n## 4. Pretraining vs Fine-tuning vs Prompting/RAG\n\n| Cách | Tham số model có đổi không? | Khi nào thông tin vào hệ thống | Hợp với |\n|---|---|---|---|\n| **Pretraining** | có (học từ đầu, dữ liệu khổng lồ) | lúc huấn luyện | nhà cung cấp model |\n| **Fine-tuning** | **có** (huấn luyện thêm trên dữ liệu riêng) | lúc huấn luyện thêm | dạy **phong cách, định dạng, tác vụ** ổn định |\n| **Prompt / ngữ cảnh** (gồm RAG) | **không** | **lúc gọi model** | **kiến thức hay thay đổi**, cần trích nguồn |\n\nVí dụ chọn cách:\n- Chatbot phải trả lời đúng **chính sách nghỉ phép mới cập nhật tuần này** → đưa tài liệu vào **ngữ cảnh/RAG** (dễ cập nhật, trích được nguồn). Fine-tune thì phải train lại mỗi lần chính sách đổi, và vẫn có thể \"nhớ nhầm\".\n- Model phải luôn trả lời theo **mẫu JSON riêng của công ty** cho hàng nghìn ticket → thử prompt có ví dụ trước; nếu vẫn không ổn định hoặc prompt quá dài/tốn kém → **fine-tuning** có thể đáng.\n- Thứ tự thử thường là: **prompt tốt → RAG → fine-tuning**, vì chi phí và độ phức tạp tăng dần.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. What is a token and why does it matter?**\n\n> A token is the unit of text a language model processes: a whole word, part of a word or a punctuation mark, produced by a subword tokenizer like BPE. Each token maps to an integer ID, which is then looked up as an embedding vector. Tokens matter in practice because context-window limits, latency and API cost are all measured in tokens, and some languages need more tokens per sentence than English.\n\n**Q2. What is an embedding?**\n\n> An embedding is a dense vector of numbers that represents a token, sentence or document, learned so that items with similar meaning end up close to each other. We usually compare embeddings with cosine similarity. Sentence embeddings are what power semantic search and the retrieval step in RAG.\n\n**Q3. What is the difference between pretraining and fine-tuning?**\n\n> Pretraining trains a model from scratch on a huge unlabeled corpus with a self-supervised objective like next-token prediction, which gives broad language ability and world knowledge. Fine-tuning continues training a pretrained model on a smaller, task-specific dataset to adapt its behavior, style or output format. Methods like LoRA make fine-tuning cheap by training only a small number of extra parameters.\n\n**Q4. When would you use RAG instead of fine-tuning?**\n\n> I use RAG when the model needs knowledge that changes often or must be cited, like internal policies or product documentation, because I can update the document index without retraining and show sources. Fine-tuning is better for teaching a consistent behavior or format, not for injecting facts that change. I usually try prompting first, then RAG, and only fine-tune if those are not enough.\n\n## Tóm tắt\n\n1. Văn bản → token → ID → embedding → model; token ≠ từ; giới hạn và chi phí tính bằng token.\n2. Embedding = vector học được; nghĩa gần → vector gần; đo bằng cosine similarity.\n3. Pretraining: next-token prediction trên dữ liệu khổng lồ → base model.\n4. Fine-tuning (instruction tuning, LoRA) đổi tham số; prompt/RAG thì không.\n5. Kiến thức hay đổi → RAG; hành vi/định dạng ổn định → fine-tuning; luôn thử prompt trước.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "ml_embeddings",
-     "title": "Google — Embeddings",
-     "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
-    }
-   ],
-   "prompt_en": "How is fine-tuning different from giving a model additional context in a prompt?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "Token",
     "Embedding",
     "Pretraining",
-    "Fine tuning"
+    "Fine-tuning"
    ],
-   "focus_vi": "Nói được dữ liệu văn bản được biểu diễn để mô hình xử lý, và phân biệt thay đổi tham số với cung cấp thêm ngữ cảnh ở lúc dùng. Không coi token luôn bằng một từ."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google — Embeddings",
+     "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+    }
+   ]
   },
   {
-   "id": "d10-en",
+   "id": "d10-se",
    "day": 10,
-   "order": 5,
-   "phase": "english",
-   "slot": "english",
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain your base case and why the recursive calls eventually stop.",
-   "exit_ticket_vi": "Tự vẽ cây lệch ba node và mô tả lời gọi; chọn hai mục ôn đến hạn."
+   "minutes": 15,
+   "title_vi": "REST và HTTP",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nNắm vững những gì interviewer kỳ vọng khi hỏi về **REST API**: cấu trúc một HTTP request/response, ý nghĩa các **method** và tính **idempotent**, chọn **status code** đúng, **validate input** ở biên hệ thống, thiết kế **URL theo tài nguyên**, và **pagination**. Ví dụ xuyên suốt: API quản lý đơn hàng `/orders`.\n\n## 1. HTTP: request và response\n\nClient (trình duyệt, app mobile, service khác) gửi **request**, server trả **response**. Cả hai gồm: dòng đầu, **headers** (metadata), và **body** (dữ liệu, thường là JSON).\n\n```http\nPOST /orders HTTP/1.1\nHost: api.shop.example\nContent-Type: application/json\nAuthorization: Bearer <token>\n\n{\"product_id\": 7, \"quantity\": 2}\n```\n\n```http\nHTTP/1.1 201 Created\nContent-Type: application/json\nLocation: /orders/351\n\n{\"id\": 351, \"product_id\": 7, \"quantity\": 2, \"status\": \"pending\"}\n```\n\n- Request: **method** + **path** (+ query string như `?status=paid`) + headers + body.\n- Response: **status code** + headers + body. Header `Location` chỉ tới tài nguyên vừa tạo.\n- HTTP là **stateless**: mỗi request phải mang đủ thông tin (ví dụ token), server không \"nhớ\" request trước.\n\n## 2. Method, safe và idempotent\n\nREST: URL là **danh từ** (tài nguyên), method là **động từ**.\n\n| Method | Ý nghĩa | Ví dụ | Safe | Idempotent |\n|---|---|---|---|---|\n| GET | đọc | `GET /orders/351` | có | có |\n| POST | tạo mới / hành động | `POST /orders` | không | **không** |\n| PUT | thay thế toàn bộ | `PUT /orders/351` | không | có |\n| PATCH | sửa một phần | `PATCH /orders/351` | không | không bắt buộc |\n| DELETE | xóa | `DELETE /orders/351` | không | có |\n\n- **Safe**: không thay đổi dữ liệu trên server.\n- **Idempotent**: gọi 1 lần hay N lần thì **trạng thái server** như nhau. `DELETE /orders/351` hai lần: đơn vẫn bị xóa (lần hai có thể trả 404, nhưng trạng thái không đổi thêm). `POST /orders` hai lần: **hai đơn**.\n\nVì sao quan trọng? Mạng chập chờn → client **retry**. Retry GET/PUT/DELETE an toàn; retry POST có thể tạo trùng. Cách chống: client gửi header **`Idempotency-Key`** (một UUID cho mỗi lần bấm \"Đặt hàng\"), server nhớ key đã xử lý:\n\n```python\nprocessed: dict[str, dict] = {}\norders: list[dict] = []\n\ndef create_order(body: dict, idempotency_key: str) -> dict:\n    if idempotency_key in processed:          # retry: trả lại kết quả cũ\n        return processed[idempotency_key]\n    order = {\"id\": 350 + len(orders) + 1, **body}\n    orders.append(order)\n    processed[idempotency_key] = order\n    return order\n\nprint(create_order({\"product_id\": 7}, \"key-abc\"))   # {'id': 351, 'product_id': 7}\nprint(create_order({\"product_id\": 7}, \"key-abc\"))   # {'id': 351, 'product_id': 7}\nprint(len(orders))   # 1\n```\n\n## 3. Status code — nhóm và mã hay dùng\n\n| Nhóm | Ý nghĩa | Mã hay gặp |\n|---|---|---|\n| 2xx | thành công | 200 OK, 201 Created, 204 No Content |\n| 3xx | chuyển hướng | 301 Moved Permanently, 304 Not Modified |\n| 4xx | lỗi **phía client** | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable Content, 429 Too Many Requests |\n| 5xx | lỗi **phía server** | 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable |\n\nNhững cặp hay bị hỏi:\n- **401 vs 403**: 401 = chưa xác thực (không có/sai token); 403 = đã biết bạn là ai nhưng **không có quyền**.\n- **400 vs 422**: 400 = request hỏng (JSON sai cú pháp); 422 = cú pháp đúng nhưng dữ liệu vi phạm quy tắc (`quantity: -3`). Nhiều API dùng 400 cho cả hai — quan trọng là **nhất quán**.\n- **404 vs 409**: 404 = tài nguyên không tồn tại; 409 = xung đột trạng thái (hủy đơn đã giao, email đã tồn tại).\n- **500**: chỉ dành cho lỗi của server; **không** dùng 500 cho input sai.\n\n## 4. Validate input ở biên và định dạng lỗi nhất quán\n\nKhông bao giờ tin dữ liệu từ client. Kiểm tra ngay khi request vào, trước khi chạm database:\n\n```python\ndef validate_order(body: dict) -> list[str]:\n    errors = []\n    if not isinstance(body.get(\"product_id\"), int):\n        errors.append(\"product_id must be an integer\")\n    qty = body.get(\"quantity\")\n    if not isinstance(qty, int) or qty < 1:\n        errors.append(\"quantity must be an integer >= 1\")\n    return errors\n\nprint(validate_order({\"product_id\": 7, \"quantity\": 2}))   # []\nprint(validate_order({\"product_id\": 7, \"quantity\": -3}))   # ['quantity must be an integer >= 1']\nprint(len(validate_order({})))   # 2\n```\n\nCó lỗi → trả 400/422 với body có cấu trúc cố định để client xử lý tự động:\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_quantity\",\n    \"message\": \"quantity must be at least 1\",\n    \"field\": \"quantity\"\n  }\n}\n```\n\nKhông trả **200** kèm chữ \"error\", không để lộ stack trace hay câu SQL nội bộ ra ngoài.\n\n## 5. Thiết kế URL theo tài nguyên\n\n| Nên | Không nên | Vì sao |\n|---|---|---|\n| `GET /orders` | `GET /getAllOrders` | method đã là động từ |\n| `GET /orders/351` | `GET /order?id=351` | id là một phần định danh tài nguyên |\n| `GET /customers/1/orders` | `GET /ordersOfCustomer/1` | quan hệ cha–con thể hiện bằng đường dẫn |\n| `GET /orders?status=paid&sort=-created_at` | `GET /paidOrdersSorted` | lọc/sắp xếp dùng query string |\n| `POST /orders/351/cancel` | `GET /cancelOrder/351` | hành động thay đổi dữ liệu không bao giờ dùng GET |\n\nDanh từ số nhiều, chữ thường, nối bằng `-`. Khi cần thay đổi không tương thích, dùng **versioning**: `/v1/orders` → `/v2/orders`.\n\n## 6. Pagination — không trả cả triệu dòng một lần\n\n**Offset pagination**: `GET /orders?limit=20&offset=40` — dễ hiểu, nhảy tới trang bất kỳ; nhưng chậm với offset lớn (database vẫn phải bỏ qua 40 dòng đầu) và bị lệch khi có dòng mới chèn vào giữa lúc đang lật trang.\n\n**Cursor pagination**: `GET /orders?limit=20&after=351` — server trả kèm `next_cursor` (ví dụ id cuối trang). Ổn định và nhanh (dùng index: `WHERE id > 351`), nhưng không nhảy tới \"trang 50\" được.\n\n```python\nall_ids = list(range(1, 8))   # id các đơn: 1..7\n\ndef page_by_cursor(after: int, limit: int) -> dict:\n    items = [i for i in all_ids if i > after][:limit]\n    next_cursor = items[-1] if len(items) == limit else None\n    return {\"items\": items, \"next_cursor\": next_cursor}\n\nprint(page_by_cursor(0, 3))   # {'items': [1, 2, 3], 'next_cursor': 3}\nprint(page_by_cursor(3, 3))   # {'items': [4, 5, 6], 'next_cursor': 6}\nprint(page_by_cursor(6, 3))   # {'items': [7], 'next_cursor': None}\n```\n\n## Câu phỏng vấn thường gặp\n\n**\"What does idempotent mean, and which HTTP methods are idempotent?\"**\n\n> An operation is idempotent if doing it once or many times leaves the server in the same state. GET, PUT and DELETE are idempotent, POST is not, and PATCH is not guaranteed to be. This matters because clients retry on network failures; to make POST safe to retry, the client can send an idempotency key and the server returns the stored result for a repeated key.\n\n**\"What is the difference between 401 and 403?\"**\n\n> 401 Unauthorized means the request is not authenticated: the token is missing, invalid or expired, so the client should log in again. 403 Forbidden means the server knows who you are, but you do not have permission for this resource. Logging in again will not fix a 403.\n\n**\"How would you design a REST API for orders?\"**\n\n> I would model orders as a resource: `GET /orders` with filters and pagination, `POST /orders` to create, `GET /orders/{id}` to read, `PATCH /orders/{id}` to update, and an explicit action like `POST /orders/{id}/cancel`. I would validate input at the boundary and return 201 with a Location header on create, 404 for missing orders and 400 or 422 with a consistent error body for invalid data. I would also version the API and support an idempotency key on order creation.\n\n**\"Offset or cursor pagination — which would you choose?\"**\n\n> Offset pagination is simple and lets users jump to any page, so it is fine for small admin tables. For large or frequently changing data, like a feed, I prefer cursor pagination: it uses an indexed condition like `id > last_seen`, so it stays fast and does not skip or duplicate items when new rows are inserted.\n\n## Tóm tắt\n\n1. URL = tài nguyên (danh từ số nhiều); method = hành động; HTTP là stateless.\n2. GET/PUT/DELETE idempotent, POST thì không → dùng `Idempotency-Key` để retry an toàn.\n3. 2xx thành công, 4xx lỗi client, 5xx lỗi server; phân biệt 401/403, 400/422, 404/409.\n4. Validate input ở biên, lỗi có định dạng nhất quán, không lộ chi tiết nội bộ.\n5. Pagination: offset đơn giản; cursor nhanh và ổn định cho dữ liệu lớn.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "HTTP method",
+    "Status codes",
+    "Idempotency",
+    "Input validation"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "MDN — HTTP methods",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+    }
+   ]
   },
   {
    "id": "d11-concept",
@@ -3988,470 +1889,90 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Sắp xếp và gom nhóm bằng dict",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Sorting và merge hai dãy đã sắp xếp",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nHai công cụ dùng trong rất nhiều bài LeetCode mức easy–medium: **sắp xếp** (`sorted`, `key=`) và **gom nhóm bằng dict** (key → list). Ghép hai thứ này lại là giải được bài kinh điển *Group Anagrams* (mức medium).\n\n## 1. Sắp xếp trong Python\n\n```python\nnums = [5, 2, 9, 1]\nprint(sorted(nums))                # [1, 2, 5, 9] -> list MỚI, nums giữ nguyên\nprint(sorted(nums, reverse=True))  # [9, 5, 2, 1]\nnums.sort()                        # sắp xếp TẠI CHỖ, trả về None\nprint(nums)                        # [1, 2, 5, 9]\n\nprint(sorted(\"banana\"))            # ['a', 'a', 'a', 'b', 'n', 'n'] -> sort chuỗi ra list ký tự\nprint(\"\".join(sorted(\"banana\")))   # 'aaabnn'\n```\n\n**Sắp xếp theo tiêu chí** với `key=` (một hàm nhận phần tử, trả về giá trị dùng để so sánh):\n\n```python\nwords = [\"pear\", \"fig\", \"apple\", \"kiwi\"]\nprint(sorted(words, key=len))                  # ['fig', 'pear', 'kiwi', 'apple']\npeople = [(\"An\", 31), (\"Binh\", 25), (\"Chi\", 31)]\nprint(sorted(people, key=lambda p: p[1]))      # theo tuổi: Binh 25, An 31, Chi 31\nprint(sorted(people, key=lambda p: (-p[1], p[0])))  # tuổi giảm dần, cùng tuổi thì theo tên\n```\n\n- `sorted` **ổn định** (stable): phần tử bằng nhau giữ thứ tự ban đầu (An đứng trước Chi).\n- Chi phí: **O(n log n)**. Sắp xếp một từ dài k ký tự: **O(k log k)**.\n\n## 2. Hai từ có phải anagram của nhau?\n\nAnagram = cùng các chữ cái, cùng số lần, khác thứ tự: `listen` ↔ `silent`.\n\n**Cách 1 — sắp xếp rồi so sánh:**\n\n```python\ndef is_anagram_sort(a, b):\n    return sorted(a) == sorted(b)          # O(k log k)\n```\n\n**Cách 2 — đếm ký tự (frequency map, Day 1):**\n\n```python\ndef is_anagram_count(a, b):\n    if len(a) != len(b):\n        return False\n    counts = {}\n    for ch in a:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in b:\n        if counts.get(ch, 0) == 0:\n            return False\n        counts[ch] -= 1\n    return True                            # O(k)\n\nprint(is_anagram_sort(\"listen\", \"silent\"), is_anagram_count(\"rat\", \"car\"))   # True False\n```\n\n(Đây là LeetCode 242 *Valid Anagram*, mức easy.)\n\n## 3. Gom nhóm bằng dict: key → list\n\nMẫu: với mỗi phần tử, tính **key nhóm**, rồi bỏ phần tử vào list của key đó.\n\n**Ví dụ chi tiết:** gom các từ theo **chữ cái đầu**.\n\n```python\ndef group_by_first_letter(words):\n    groups = {}                            # chữ cái đầu -> list các từ\n    for w in words:\n        key = w[0]\n        if key not in groups:\n            groups[key] = []               # lần đầu gặp key: tạo list rỗng\n        groups[key].append(w)\n    return groups\n\nprint(group_by_first_letter([\"apple\", \"bean\", \"avocado\", \"beet\", \"corn\"]))\n# {'a': ['apple', 'avocado'], 'b': ['bean', 'beet'], 'c': ['corn']}\n```\n\nChạy từng bước:\n\n| w | key | groups sau bước |\n|---|---|---|\n| apple | a | {a: [apple]} |\n| bean | b | {a: [apple], b: [bean]} |\n| avocado | a | {a: [apple, avocado], b: [bean]} |\n| beet | b | {…, b: [bean, beet]} |\n| corn | c | {…, c: [corn]} |\n\nCách viết gọn tương đương: `groups.setdefault(key, []).append(w)`.\n\n- Dict giữ **thứ tự chèn** → các nhóm xuất hiện theo thứ tự gặp key lần đầu; `list(groups.values())` cho list các nhóm.\n- Time **O(n)** (mỗi từ O(1) nếu key tính nhanh), space **O(n)**.\n\n## 4. Key phải hashable\n\nKey dict phải là **str, số, tuple** — **không** dùng list (Day 1, Day 3). Nếu key tự nhiên của bạn là một list (ví dụ `sorted(w)` trả về list), hãy đổi sang chuỗi bằng `\"\".join(...)` hoặc sang `tuple(...)`.\n\n## 5. Ghép lại cho bài hôm nay\n\nBài code hôm nay: gom các từ là anagram của nhau. Câu hỏi để tự trả lời trước khi code:\n1. Hai từ anagram có **chung đặc điểm gì** có thể làm key? (gợi ý: mục 2)\n2. Key đó có hashable không?\n3. Chi phí tính key cho mỗi từ là bao nhiêu → tổng độ phức tạp?\n\n## Lỗi hay gặp\n\n- `nums.sort()` rồi dùng giá trị trả về (là `None`).\n- Dùng list làm key dict → `TypeError: unhashable type: 'list'`.\n- Quên tạo list rỗng cho key mới → `KeyError`.\n- Sắp xếp input khi đề yêu cầu giữ nguyên thứ tự.\n\n## Tóm tắt\n\n1. `sorted()` tạo list mới; `.sort()` sửa tại chỗ; `key=` để sắp theo tiêu chí.\n2. Anagram: so `sorted(a) == sorted(b)` hoặc đếm ký tự.\n3. Gom nhóm: `groups.setdefault(key, []).append(x)`.\n4. Key phải hashable: chuỗi hoặc tuple.\n5. Sắp xếp O(n log n); gom nhóm O(n) cộng chi phí tính key.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHai công cụ đi cùng nhau trong rất nhiều bài: **sắp xếp** (`sorted`, `list.sort`, `key=`, tính ổn định) và **trộn (merge) hai dãy đã sắp xếp** bằng hai con trỏ. Bài LeetCode Easy mổ xẻ hôm nay: **88. Merge Sorted Array** — trộn tại chỗ bằng cách **điền từ cuối lên**.\n\n## 1. sorted() và list.sort()\n\n```python\nnums = [5, 2, 9, 1]\nprint(sorted(nums))                # [1, 2, 5, 9]\nprint(nums)                        # [5, 2, 9, 1]\nprint(sorted(nums, reverse=True))  # [9, 5, 2, 1]\nresult = nums.sort()               # sắp xếp TẠI CHỖ\nprint(nums, result)                # [1, 2, 5, 9] None\nprint(sorted(\"banana\"))            # ['a', 'a', 'a', 'b', 'n', 'n']\n```\n\n| | `sorted(x)` | `x.sort()` |\n|---|---|---|\n| Dùng cho | mọi iterable (list, str, tuple, dict...) | chỉ list |\n| Kết quả | trả về **list mới** | sửa list gốc, trả về **None** |\n| Bộ nhớ thêm | O(n) cho list mới | ít hơn (vẫn cần bộ nhớ phụ khi merge) |\n\nCả hai dùng thuật toán **Timsort**: **O(n log n)** trong trường hợp xấu nhất, và gần O(n) nếu dữ liệu gần như đã sắp xếp. Trong phỏng vấn, cứ nói \"sorting costs O(n log n)\".\n\nVì sao O(n log n) là \"đắt hơn\" O(n)? Với n = 10⁶, n ≈ 10⁶ phép tính còn n log₂ n ≈ 2·10⁷. Vẫn nhanh, nhưng nếu đề cho **sẵn** dữ liệu đã sắp xếp thì sắp xếp lại là lãng phí.\n\n## 2. key= và stability\n\n`key=` nhận một hàm: Python gọi hàm đó cho mỗi phần tử và so sánh **kết quả** thay vì phần tử.\n\n```python\nwords = [\"pear\", \"fig\", \"apple\", \"kiwi\"]\nprint(sorted(words, key=len))      # ['fig', 'pear', 'kiwi', 'apple']\npeople = [(\"An\", 31), (\"Binh\", 25), (\"Chi\", 31)]\nprint(sorted(people, key=lambda p: p[1]))\n# [('Binh', 25), ('An', 31), ('Chi', 31)]\nprint(sorted(people, key=lambda p: (-p[1], p[0])))\n# [('An', 31), ('Chi', 31), ('Binh', 25)]\n```\n\n- **Stable** (ổn định): phần tử có key bằng nhau **giữ thứ tự ban đầu**. Ở trên, `pear` và `kiwi` cùng dài 4 nên `pear` (đứng trước trong input) vẫn đứng trước; `An` vẫn trước `Chi`.\n- Muốn sắp theo nhiều tiêu chí: trả về **tuple** từ `key` — so sánh phần tử đầu, bằng nhau thì so phần tử sau. Dấu `-` để đảo chiều một tiêu chí số.\n\n## 3. Trộn hai dãy đã sắp xếp bằng hai con trỏ\n\nCho hai list **đã sắp xếp** `a` và `b`. Muốn một list sắp xếp chứa tất cả phần tử.\n\n- Cách lười: `sorted(a + b)` → O((m + n) log(m + n)), bỏ phí thông tin \"đã sắp xếp\".\n- Cách tốt: hai con trỏ `i`, `j` ở đầu mỗi list. Phần tử nhỏ nhất còn lại **chắc chắn** là `a[i]` hoặc `b[j]` → lấy cái nhỏ hơn, tiến con trỏ đó. Hết một list thì chép phần còn lại của list kia.\n\n```python\ndef merge_lists(a, b):\n    out = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:          # <= giữ tính ổn định: bằng nhau thì lấy từ a trước\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    out.extend(a[i:])             # một trong hai phần này rỗng\n    out.extend(b[j:])\n    return out\n\nprint(merge_lists([1, 4, 7], [2, 3, 9]))   # [1, 2, 3, 4, 7, 9]\nprint(merge_lists([], [5]))                # [5]\n```\n\nTrace với `a = [1, 4, 7]`, `b = [2, 3, 9]`:\n\n| i | j | so sánh | lấy | out |\n|---|---|---|---|---|\n| 0 | 0 | 1 vs 2 | 1 | [1] |\n| 1 | 0 | 4 vs 2 | 2 | [1, 2] |\n| 1 | 1 | 4 vs 3 | 3 | [1, 2, 3] |\n| 1 | 2 | 4 vs 9 | 4 | [1, 2, 3, 4] |\n| 2 | 2 | 7 vs 9 | 7 | [1, 2, 3, 4, 7] |\n| 3 | 2 | a hết | chép 9 | [1, 2, 3, 4, 7, 9] |\n\nMỗi bước đưa đúng 1 phần tử vào `out` → **O(m + n) time**. Đây cũng là bước \"merge\" trong merge sort.\n\nNhận diện pattern: đề nói **two sorted arrays / lists**, \"merge\", \"kết hợp giữ thứ tự\", \"phần tử chung của hai list đã sắp xếp\" → hai con trỏ chạy song song. Còn nếu dữ liệu **chưa** sắp xếp và việc sắp xếp làm bài dễ hơn (tìm trùng, ghép cặp, xếp lịch) → sort trước, trả giá O(n log n).\n\n## Ví dụ LeetCode: 88. Merge Sorted Array (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/merge-sorted-array/)\n\n### Đề bài nói gì\n\nCho hai list đã sắp xếp tăng dần `nums1` và `nums2`, cùng hai số `m`, `n`: `nums1` có `m` phần tử thật ở đầu, theo sau là `n` số `0` để chừa chỗ; `nums2` có `n` phần tử. Hãy trộn `nums2` vào `nums1` để `nums1` (dài m + n) được sắp xếp tăng dần. Hàm **không trả về gì** — phải sửa **tại chỗ** `nums1`.\n\n- `nums1 = [1, 2, 3, 0, 0, 0]`, `m = 3`, `nums2 = [2, 5, 6]`, `n = 3` → `nums1` thành `[1, 2, 2, 3, 5, 6]`.\n- `nums1 = [0]`, `m = 0`, `nums2 = [1]`, `n = 1` → `[1]`.\n\n### Nhận diện pattern\n\n- \"hai mảng **đã sắp xếp**\" + \"trộn\" → hai con trỏ như mục 3.\n- \"sửa **tại chỗ**\" + \"đã có sẵn chỗ trống ở **cuối** `nums1`\" → gợi ý điền từ cuối lên. Phần tử **lớn nhất** còn lại luôn là `nums1[i]` hoặc `nums2[j]` ở cuối mỗi phần → đặt nó vào ô trống cuối cùng.\n\n### Cách 1: brute force\n\nChép `nums2` vào phần đuôi rồi sắp xếp lại:\n\n```python\ndef merge_brute(nums1, m, nums2, n):\n    nums1[m:] = nums2\n    nums1.sort()\n\na = [1, 2, 3, 0, 0, 0]\nmerge_brute(a, 3, [2, 5, 6], 3)\nprint(a)   # [1, 2, 2, 3, 5, 6]\n```\n\nĐúng và ngắn, nhưng **O((m + n) log(m + n))** — bỏ phí việc hai mảng đã sắp xếp. Cách khác là trộn từ đầu vào một list mới (mục 3) rồi chép lại: O(m + n) time nhưng O(m + n) bộ nhớ thêm. Người phỏng vấn thường hỏi tiếp: *\"làm được với O(1) bộ nhớ thêm không?\"*\n\nVì sao không trộn từ đầu ngay trong `nums1`? Nếu `nums2[0]` nhỏ hơn `nums1[0]`, ta phải ghi nó vào `nums1[0]` — **đè mất** một giá trị chưa đọc, hoặc phải dời cả mảng (O(m) mỗi lần).\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:\n        i = m - 1          # phần tử thật cuối cùng của nums1\n        j = n - 1          # phần tử cuối cùng của nums2\n        write = m + n - 1  # ô sẽ được ghi tiếp theo (từ cuối lên)\n        while j >= 0:      # còn phần tử nums2 chưa đặt\n            if i >= 0 and nums1[i] > nums2[j]:\n                nums1[write] = nums1[i]\n                i -= 1\n            else:\n                nums1[write] = nums2[j]\n                j -= 1\n            write -= 1\n\ns = Solution()\na = [1, 2, 3, 0, 0, 0]\ns.merge(a, 3, [2, 5, 6], 3)\nprint(a)   # [1, 2, 2, 3, 5, 6]\nb = [0]\ns.merge(b, 0, [1], 1)\nprint(b)   # [1]\nc = [4, 5, 6, 0, 0, 0]\ns.merge(c, 3, [1, 2, 3], 3)\nprint(c)   # [1, 2, 3, 4, 5, 6]\nd = [1]\ns.merge(d, 1, [], 0)\nprint(d)   # [1]\n```\n\n### Vì sao lời giải đúng\n\n**Vì sao điền từ cuối không bao giờ đè giá trị chưa đọc?** Tại mọi thời điểm, các ô từ `write + 1` tới cuối đã được ghi xong. Số ô chưa ghi trong đoạn `nums1[0 .. write]` là `write + 1`, và đúng bằng số phần tử chưa xử lý: `(i + 1) + (j + 1)`. Vậy `write = i + j + 1`, tức là **`write ≥ i`**, và `write > i` chừng nào `j ≥ 0`. Ta chỉ ghi vào ô `write`, luôn ở **bên phải** (hoặc chính là) ô `i` — không bao giờ đè lên `nums1[0 .. i]`, phần thật chưa đọc. Khoảng trống `n` số 0 ở cuối chính là \"vùng đệm\" cho phép điều này.\n\n**Vì sao thứ tự đúng?** Mỗi bước chọn phần tử **lớn nhất** trong những phần tử còn lại (lớn hơn giữa `nums1[i]` và `nums2[j]`, vì cả hai mảng tăng dần) và đặt vào ô lớn nhất còn trống. Đây là merge của mục 3, chỉ chạy ngược chiều.\n\n**Vì sao dừng khi `j < 0`?** Khi `nums2` hết, các phần tử còn lại `nums1[0 .. i]` đã nằm đúng chỗ (`write == i` lúc đó) và đã sắp xếp sẵn → không cần chép. Ngược lại nếu `nums1` hết trước (`i < 0`), điều kiện `i >= 0 and ...` sai nên ta chép nốt `nums2`.\n\nTrace với `nums1 = [1, 2, 3, 0, 0, 0]`, `nums2 = [2, 5, 6]`:\n\n| i | j | write | so sánh | ghi | nums1 sau bước |\n|---|---|---|---|---|---|\n| 2 | 2 | 5 | 3 vs 6 | 6 (nums2) | [1, 2, 3, 0, 0, 6] |\n| 2 | 1 | 4 | 3 vs 5 | 5 (nums2) | [1, 2, 3, 0, 5, 6] |\n| 2 | 0 | 3 | 3 vs 2 | 3 (nums1) | [1, 2, 3, 3, 5, 6] |\n| 1 | 0 | 2 | 2 vs 2 | 2 (nums2, vì không `>`) | [1, 2, 2, 3, 5, 6] |\n| 1 | −1 | 1 | dừng | — | [1, 2, 2, 3, 5, 6] |\n\nEdge cases: `m = 0` → `i = -1`, chỉ chép `nums2`. `n = 0` → vòng lặp không chạy, `nums1` giữ nguyên.\n\n### Độ phức tạp\n\n- **Time O(m + n):** mỗi bước đặt đúng một phần tử vào chỗ cuối cùng của nó.\n- **Space O(1):** chỉ ba con trỏ; ghi thẳng vào `nums1`.\n\n### Lỗi hay gặp\n\n- Trộn từ đầu trong `nums1` → đè giá trị chưa đọc.\n- Quên kiểm tra `i >= 0` → `nums1[-1]` hợp lệ trong Python nên **không báo lỗi**, chỉ cho kết quả sai.\n- Dùng điều kiện `while i >= 0 and j >= 0` rồi quên chép phần còn lại của `nums2`.\n- `return nums1` hoặc gán `nums1 = sorted(...)` — gán lại tên biến không sửa list mà LeetCode kiểm tra.\n\n### Nói thế nào khi phỏng vấn\n\n> Both arrays are already sorted, so this is the merge step of merge sort. Merging from the front would overwrite values of nums1 I have not read yet, so I merge from the back: three pointers, i at the last real element of nums1, j at the end of nums2, and write at the last slot. At each step I place the larger of nums1[i] and nums2[j] at write and move that pointer left. Because write always equals i + j + 1, it never passes i, so no unread value is overwritten, and when nums2 runs out the rest of nums1 is already in place. It's O(m + n) time and O(1) extra space.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Tóm tắt\n\n1. `sorted()` trả list mới; `.sort()` sửa tại chỗ và trả `None`; cả hai O(n log n) và stable.\n2. `key=` sắp theo tiêu chí; trả tuple để sắp nhiều tiêu chí.\n3. Hai dãy đã sắp xếp → merge bằng hai con trỏ, O(m + n), không cần sort lại.\n4. Trộn tại chỗ khi chỗ trống ở cuối → điền từ cuối lên, lấy phần tử lớn hơn.\n5. `write = i + j + 1` nên không bao giờ đè giá trị chưa đọc.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "http",
-     "title": "MDN — HTTP methods",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
-    }
-   ],
-   "prompt_en": "Answer briefly: (1) What does `sorted([\"pear\", \"fig\", \"apple\"], key=len)` return, and does it change the original list? (2) Give two different ways to check whether two words contain exactly the same letters, with the time complexity of each for words of length k. (3) Why can a tuple be a dictionary key but a list cannot?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d11-code",
-   "day": 11,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding gom nhóm anagram",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d11-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": "Đề của ngày là Group Anagrams (mức medium). Nếu các bài core trước còn yếu, bạn có thể chọn một biến thể core thay thế. Chỉ làm một bài.",
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "rag",
-     "title": "Hugging Face — RAG",
-     "url": "https://huggingface.co/docs/transformers/model_doc/rag"
-    },
-    {
-     "key": "http",
-     "title": "MDN — HTTP methods",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
-    }
-   ],
-   "title_en": "Group words with the same letters",
-   "prompt_en": "Given a list of lowercase words, group together the words that are anagrams of each other (the same letters with the same counts, in any order). Return a list of groups. Inside each group keep the original order of the words, and order the groups by the first appearance of their first word. Keep the input unchanged.",
-   "signature": "def group_anagrams(words: list[str]) -> list[list[str]]:",
-   "starter_code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "['tea', 'eat', 'tan', 'ate', 'nat', 'bat']",
-     "output": "[['tea', 'eat', 'ate'], ['tan', 'nat'], ['bat']]"
-    },
-    {
-     "input": "[]",
-     "output": "[]"
-    }
-   ],
-   "edge_cases": [
-    "Empty list",
-    "One word",
-    "The same word repeated",
-    "Empty string words",
-    "No two words are anagrams"
-   ],
-   "constraints": "Words contain only lowercase a–z and may be empty or repeated. Let n be the number of words and k the maximum word length.",
-   "exercise_id": "d11-code",
-   "criteria_public_vi": [
-    "Giữ thứ tự theo đề",
-    "Không thay đổi input",
-    "Phân tích time theo n và k"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
-    "id": 49,
-    "title": "Group Anagrams",
-    "url": "https://leetcode.com/problems/group-anagrams/",
-    "use_vi": "Bài đối chiếu (mức medium). Valid Anagram (242, easy) là bài khởi động nếu còn thời gian."
+    "id": 88,
+    "title": "Merge Sorted Array",
+    "url": "https://leetcode.com/problems/merge-sorted-array/",
+    "difficulty": "Easy"
    },
-   "variants": [
+   "sources": [
     {
-     "variant_id": "d11-code",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": null,
-     "title_en": "Group words with the same letters",
-     "prompt_en": "Given a list of lowercase words, group together the words that are anagrams of each other (the same letters with the same counts, in any order). Return a list of groups. Inside each group keep the original order of the words, and order the groups by the first appearance of their first word. Keep the input unchanged.",
-     "signature": "def group_anagrams(words: list[str]) -> list[list[str]]:",
-     "starter_code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "['tea', 'eat', 'tan', 'ate', 'nat', 'bat']",
-       "output": "[['tea', 'eat', 'ate'], ['tan', 'nat'], ['bat']]"
-      },
-      {
-       "input": "[]",
-       "output": "[]"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One word",
-      "The same word repeated",
-      "Empty string words",
-      "No two words are anagrams"
-     ],
-     "constraints": "Words contain only lowercase a–z and may be empty or repeated. Let n be the number of words and k the maximum word length.",
-     "criteria_public_vi": [
-      "Giữ thứ tự theo đề",
-      "Không thay đổi input",
-      "Phân tích time theo n và k"
-     ],
-     "is_default": true
-    },
-    {
-     "variant_id": "cv-first-repeat",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Set và phát hiện trùng lặp (Day 2)",
-     "pattern_day": 2,
-     "title_en": "First repeated badge scan",
-     "prompt_en": "Badge IDs are scanned at a door in order. Return the first ID whose second scan happens earliest in the list. Return None if no ID is scanned twice. Keep the input unchanged.",
-     "signature": "def first_repeat(scans: list[int]) -> int | None:",
-     "starter_code": "def first_repeat(scans: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "[5, 2, 7, 2, 5]",
-       "output": "2"
-      },
-      {
-       "input": "[1, 2, 3]",
-       "output": "None"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One scan",
-      "Repeat at the very end",
-      "The same ID scanned three times"
-     ],
-     "constraints": "Do not sort the input. Treat integers as bounded-size values.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-pair-difference",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Hash map và Two Sum (Day 3)",
-     "pattern_day": 3,
-     "title_en": "Two readings with a given gap",
-     "prompt_en": "Given integer readings and a non-negative integer gap, return the indices [i, j] of two different readings such that readings[j] - readings[i] == gap. Exactly one valid pair exists. Keep the input unchanged.",
-     "signature": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:",
-     "starter_code": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "readings=[10, 4, 7, 15], gap=3",
-       "output": "[1, 2]"
-      },
-      {
-       "input": "readings=[6, 6], gap=0",
-       "output": "[0, 1] or [1, 0]"
-      }
-     ],
-     "edge_cases": [
-      "gap = 0 with equal values",
-      "The larger value appears before the smaller one",
-      "Negative readings",
-      "Only two readings"
-     ],
-     "constraints": "At least two readings; exactly one valid pair; the two indices must differ. The order of i and j is determined by which value is larger, except when gap = 0.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-reverse-in-place",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Two pointers (Day 4)",
-     "pattern_day": 4,
-     "title_en": "Reverse a playlist in place",
-     "prompt_en": "Reverse a list of song titles in place using constant extra memory. Do not create a reversed copy and do not call reverse() or reversed(). Return None.",
-     "signature": "def reverse_playlist(songs: list[str]) -> None:",
-     "starter_code": "def reverse_playlist(songs: list[str]) -> None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "['intro', 'rain', 'night']",
-       "output": "songs becomes ['night', 'rain', 'intro']"
-      },
-      {
-       "input": "[]",
-       "output": "songs stays []"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One song",
-      "Even length",
-      "Odd length"
-     ],
-     "constraints": "Modify the given list; O(1) auxiliary space.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-backspace",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Stack (Day 5)",
-     "pattern_day": 5,
-     "title_en": "Apply backspaces to typed text",
-     "prompt_en": "A string records keystrokes: lowercase letters are typed characters and \"#\" is a backspace that deletes the most recent remaining character (it does nothing if there is none). Return the final text.",
-     "signature": "def apply_backspaces(keys: str) -> str:",
-     "starter_code": "def apply_backspaces(keys: str) -> str:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "'ab#c'",
-       "output": "'ac'"
-      },
-      {
-       "input": "'#a##b'",
-       "output": "'b'"
-      }
-     ],
-     "edge_cases": [
-      "Empty string",
-      "Backspace at the start",
-      "More backspaces than letters",
-      "No backspaces"
-     ],
-     "constraints": "Only lowercase letters and \"#\" occur.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-insert-position",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Binary search (Day 6)",
-     "pattern_day": 6,
-     "title_en": "Where would a new reading go?",
-     "prompt_en": "Given a sorted list of distinct integer timestamps and a new timestamp, return the index where the new timestamp is or would be inserted to keep the list sorted. Use binary search; do not use bisect or a linear scan.",
-     "signature": "def insert_position(times: list[int], new_time: int) -> int:",
-     "starter_code": "def insert_position(times: list[int], new_time: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "times=[3, 8, 12], new_time=9",
-       "output": "2"
-      },
-      {
-       "input": "times=[3, 8, 12], new_time=8",
-       "output": "1"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "Smaller than every value",
-      "Larger than every value",
-      "Equal to an existing value"
-     ],
-     "constraints": "Sorted ascending, no duplicates.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-window-count",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Sliding window cố định (Day 8)",
-     "pattern_day": 8,
-     "title_en": "Count busy stretches",
-     "prompt_en": "Given hourly request counts, a window size k and a threshold, return how many contiguous windows of exactly k hours have a total of at least threshold requests.",
-     "signature": "def count_busy_windows(counts: list[int], k: int, threshold: int) -> int:",
-     "starter_code": "def count_busy_windows(counts: list[int], k: int, threshold: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "counts=[2, 5, 1, 6], k=2, threshold=7",
-       "output": "2"
-      },
-      {
-       "input": "counts=[1, 1, 1], k=3, threshold=4",
-       "output": "0"
-      }
-     ],
-     "edge_cases": [
-      "k = 1",
-      "k equals the list length",
-      "No window qualifies",
-      "Threshold reached exactly"
-     ],
-     "constraints": "1 <= k <= len(counts). Counts are non-negative integers.",
-     "criteria_public_vi": []
+     "title": "Python — Sorting techniques",
+     "url": "https://docs.python.org/3/howto/sorting.html"
     }
    ]
   },
   {
-   "id": "d11-review",
-   "day": 11,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 10, 8 và 4",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d11-concept",
-   "review_of": [
-    10,
-    8,
-    4
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
-    },
-    {
-     "key": "http",
-     "title": "MDN — HTTP methods",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
-    }
-   ],
-   "prompt_en": "What is the auxiliary space of your max_depth function for a completely skewed tree with n nodes, and why? Then explain why your sliding-window solution reads each element only a constant number of times.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
    "id": "d11-ai",
    "day": 11,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
-   "title_vi": "RAG pipeline, retrieval và generation",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## RAG là gì?\n\n**Retrieval-Augmented Generation**: trước khi để LLM trả lời, ta **tìm** các đoạn tài liệu liên quan và **đưa vào prompt** làm ngữ cảnh. Model trả lời dựa trên tài liệu đó (**grounding**), lý tưởng là kèm **trích dẫn**.\n\n## Pipeline từng bước (ví dụ trợ lý tra cứu sổ tay nhân sự)\n\n**Chuẩn bị (offline, làm một lần):**\n1. **Thu thập** tài liệu: sổ tay nhân sự PDF, trang wiki.\n2. **Chunking**: cắt thành đoạn ~300–800 token, có chồng lấn nhỏ; giữ **metadata** (tên tài liệu, mục, ngày cập nhật).\n3. **Embedding** mỗi đoạn (Day 10) và lưu vào **vector index**.\n\n**Khi người dùng hỏi (online):**\n4. Câu hỏi: *\"Nhân viên thử việc được nghỉ phép năm bao nhiêu ngày?\"*\n5. **Retrieval**: embedding câu hỏi → lấy **top-k** đoạn gần nhất (có thể kết hợp tìm theo từ khóa = hybrid search, lọc theo metadata).\n6. **Đưa vào prompt**: \"Chỉ dựa vào các đoạn sau để trả lời; nếu không có thông tin, nói không tìm thấy; trích nguồn.\"\n7. **Generation**: LLM viết câu trả lời + trích dẫn mục tài liệu.\n\n```text\ncâu hỏi → [retriever] → top-k đoạn → [prompt + LLM] → câu trả lời + nguồn\n```\n\n## Trả lời sai — lỗi ở retrieval hay generation?\n\n**Bằng chứng đầu tiên:** log **chính xác các đoạn đã đưa vào prompt** cho câu hỏi đó.\n\n| Quan sát | Loại lỗi | Hướng sửa |\n|---|---|---|\n| Đoạn chứa đáp án **không** nằm trong top-k | **Retrieval** | chunking (bảng bị cắt đôi?), embedding model, hybrid keyword search, lọc metadata (đúng phiên bản tài liệu), tăng k |\n| Đoạn đúng **có** trong ngữ cảnh nhưng câu trả lời sai / bịa thêm | **Generation / grounding** | prompt yêu cầu trích dẫn và chỉ dùng ngữ cảnh, cho phép \"không tìm thấy\", xử lý tài liệu mâu thuẫn (cũ/mới), model mạnh hơn |\n| Tài liệu **không có** đáp án nhưng model vẫn trả lời tự tin | **Thiếu khả năng từ chối** | prompt + kiểm tra độ bám nguồn, câu trả lời mặc định \"không tìm thấy\" |\n\n### Ví dụ\n\nNgười dùng hỏi số ngày phép thử việc; trợ lý trả lời \"12 ngày\" (sai, đúng là 0 ngày trong thử việc).\n- Kiểm tra log: top-3 đoạn đều nói về **nhân viên chính thức** (12 ngày); đoạn \"thử việc\" không được lấy → **lỗi retrieval**. Sửa: chunk lại để mục \"Thử việc\" không bị gộp, thêm tìm theo từ khóa \"thử việc\".\n\n## RAG không hết hallucination\n\nRAG **giảm** việc bịa nhưng không loại bỏ hoàn toàn: model vẫn có thể diễn giải sai, ghép sai hai đoạn, hoặc dùng kiến thức sẵn có. Vì vậy cần **đánh giá** (Day 12) và yêu cầu trích dẫn.\n\n\n## Tóm tắt\n\n1. RAG = tìm đoạn liên quan → đưa vào prompt → trả lời có nguồn.\n2. Chuẩn bị: chunk, embedding, index; khi hỏi: retrieve top-k, generate.\n3. Chẩn đoán bằng log ngữ cảnh: thiếu đoạn đúng = retrieval; có mà vẫn sai = generation.\n4. RAG giảm chứ không loại bỏ hallucination.",
+   "minutes": 20,
+   "title_vi": "RAG: retrieval và generation",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu trọn pipeline **RAG (Retrieval-Augmented Generation)**: chuẩn bị tài liệu (**chunking**, **embedding**, index), trả lời câu hỏi (**retrieval**, **generation**), vì sao cần **grounding** và trích dẫn, và quan trọng nhất trong phỏng vấn: khi trợ lý trả lời sai, làm sao biết lỗi nằm ở **retrieval** hay **generation**.\n\n## 1. RAG là gì? Vì sao cần?\n\nLLM chỉ biết những gì có trong dữ liệu pretraining (Day 10): không biết tài liệu nội bộ của công ty, không biết chính sách mới cập nhật, và khi không biết thì có thể **bịa** (hallucination). RAG giải quyết bằng cách: trước khi để LLM trả lời, ta **tìm** các đoạn tài liệu liên quan và **đưa vào prompt** làm ngữ cảnh. Model trả lời dựa trên tài liệu đó (**grounding**), lý tưởng là kèm **trích dẫn**.\n\nƯu điểm so với fine-tuning: cập nhật kiến thức chỉ cần cập nhật index, trích được nguồn, kiểm soát được quyền truy cập theo tài liệu.\n\n## 2. Pipeline từng bước (ví dụ trợ lý tra cứu sổ tay nhân sự)\n\n**Chuẩn bị (offline, chạy lại khi tài liệu đổi):**\n1. **Thu thập** tài liệu: sổ tay nhân sự PDF, trang wiki; làm sạch (bỏ header/footer lặp, giữ bảng).\n2. **Chunking**: cắt thành đoạn khoảng 200–800 token, có **chồng lấn (overlap)** nhỏ để ý không bị cắt đứt ở ranh giới; ưu tiên cắt theo cấu trúc (mục, đoạn) thay vì cắt máy móc. Giữ **metadata**: tên tài liệu, mục, ngày cập nhật, quyền truy cập.\n3. **Embedding** mỗi đoạn (Day 10) và lưu vào **vector index** (vector database).\n\n**Khi người dùng hỏi (online):**\n4. Câu hỏi: *\"Nhân viên thử việc được nghỉ phép năm bao nhiêu ngày?\"*\n5. **Retrieval**: embedding câu hỏi → lấy **top-k** đoạn gần nhất. Thường kết hợp tìm theo từ khóa (BM25) = **hybrid search**, lọc theo metadata, và có thể thêm **reranker** sắp xếp lại top-k cho chính xác hơn.\n6. **Đưa vào prompt**: hướng dẫn + các đoạn đã lấy (kèm nguồn) + câu hỏi.\n7. **Generation**: LLM viết câu trả lời + trích dẫn mục tài liệu.\n\n```text\ncâu hỏi → [retriever] → top-k đoạn → [prompt + LLM] → câu trả lời + nguồn\n```\n\nChunking với overlap — ví dụ cắt theo số từ:\n\n```python\ndef chunk_words(text, size, overlap):\n    words = text.split()\n    step = size - overlap\n    chunks = []\n    for start in range(0, len(words), step):\n        chunks.append(\" \".join(words[start:start + size]))\n        if start + size >= len(words):\n            break\n    return chunks\n\nprint(chunk_words(\"a b c d e f g h i j\", 4, 1))   # ['a b c d', 'd e f g', 'g h i j']\n```\n\nChunk quá nhỏ → mất ngữ cảnh (một dòng bảng không có tiêu đề cột); chunk quá lớn → nhiều nội dung nhiễu, tốn token, embedding bị \"loãng\".\n\n## 3. Retrieval — mô phỏng thu nhỏ\n\nThay embedding thật bằng vector đếm từ (bag of words) để thấy cơ chế \"chấm điểm rồi lấy top-k\":\n\n```python\nimport math\nfrom collections import Counter\n\nchunks = [\n    \"nhân viên chính thức được nghỉ phép 12 ngày mỗi năm\",\n    \"nhân viên thử việc không được nghỉ phép năm\",\n    \"hoàn tiền công tác trong vòng 30 ngày sau chuyến đi\",\n]\n\ndef bow_cosine(a, b):\n    ca, cb = Counter(a.lower().split()), Counter(b.lower().split())\n    dot = sum(ca[w] * cb[w] for w in ca)\n    na = math.sqrt(sum(v * v for v in ca.values()))\n    nb = math.sqrt(sum(v * v for v in cb.values()))\n    return dot / (na * nb)\n\ndef retrieve(query, chunks, k):\n    order = sorted(range(len(chunks)), key=lambda i: bow_cosine(query, chunks[i]), reverse=True)\n    return order[:k]\n\nq = \"nhân viên thử việc được nghỉ phép mấy ngày\"\nprint([round(bow_cosine(q, c), 2) for c in chunks])   # [0.6, 0.78, 0.1]\nprint(retrieve(q, chunks, 2))                          # [1, 0]\n```\n\nĐể ý: đoạn 0 (nhân viên **chính thức**) vẫn đạt 0.6 vì trùng nhiều từ. Embedding thật hiểu nghĩa tốt hơn đếm từ, nhưng hiện tượng \"đoạn gần giống mà sai đối tượng\" vẫn xảy ra — đó là nguồn lỗi kinh điển ở mục 5.\n\n## 4. Generation và grounding\n\nPrompt mẫu cho bước generation:\n\n```text\nBạn là trợ lý nhân sự. Chỉ trả lời dựa trên các đoạn tài liệu bên dưới.\nNếu tài liệu không có thông tin, trả lời: \"Tôi không tìm thấy thông tin này trong tài liệu.\"\nSau mỗi khẳng định, ghi nguồn dạng [tên tài liệu - mục].\n\n[Sổ tay nhân sự - 3.2] Nhân viên thử việc không được nghỉ phép năm...\n[Sổ tay nhân sự - 3.1] Nhân viên chính thức được nghỉ phép 12 ngày mỗi năm...\n\nCâu hỏi: Nhân viên thử việc được nghỉ phép năm bao nhiêu ngày?\n```\n\n- **Grounding** = câu trả lời chỉ dựa trên ngữ cảnh được cung cấp, mọi khẳng định đều truy được về một đoạn nguồn.\n- Cho phép model nói **\"không tìm thấy\"** — nếu không, nó sẽ cố trả lời bằng kiến thức chung.\n- Trích dẫn giúp người dùng kiểm tra và giúp ta debug.\n\n## 5. Trả lời sai — lỗi ở retrieval hay generation?\n\n**Bằng chứng đầu tiên:** log **chính xác các đoạn đã đưa vào prompt** cho câu hỏi đó (cùng với điểm retrieval, phiên bản prompt và model).\n\n| Quan sát | Loại lỗi | Hướng sửa |\n|---|---|---|\n| Đoạn chứa đáp án **không** nằm trong top-k | **Retrieval** | chunking (bảng bị cắt đôi?), embedding model, hybrid search, reranker, lọc metadata (đúng phiên bản tài liệu), tăng k |\n| Đoạn đúng **có** trong ngữ cảnh nhưng câu trả lời sai / bịa thêm | **Generation / grounding** | prompt yêu cầu trích dẫn và chỉ dùng ngữ cảnh, đặt đoạn quan trọng lên đầu, xử lý tài liệu mâu thuẫn (cũ/mới), model mạnh hơn |\n| Tài liệu **không có** đáp án nhưng model vẫn trả lời tự tin | **Thiếu khả năng từ chối** | prompt cho phép \"không tìm thấy\", kiểm tra độ bám nguồn trước khi trả về |\n| Tài liệu nguồn **sai hoặc lỗi thời** | **Dữ liệu** | cập nhật/xóa tài liệu cũ, ưu tiên theo ngày cập nhật |\n\nVí dụ: người dùng hỏi số ngày phép thử việc; trợ lý trả lời \"12 ngày\", trong khi sổ tay ghi nhân viên thử việc không có phép năm.\n- Kiểm tra log: top-3 đoạn đều nói về **nhân viên chính thức**; đoạn \"thử việc\" không được lấy → **lỗi retrieval**.\n- Sửa: chunk lại để mục \"Thử việc\" thành đoạn riêng có tiêu đề, thêm hybrid search để từ khóa \"thử việc\" được ưu tiên. Rồi đo lại trên bộ câu hỏi đánh giá (Day 12).\n\nRAG **giảm** việc bịa nhưng không loại bỏ hoàn toàn: model vẫn có thể diễn giải sai, ghép sai hai đoạn, hoặc dùng kiến thức sẵn có. Vì vậy cần **đánh giá** có hệ thống và yêu cầu trích dẫn.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. What is RAG and why would you use it?**\n\n> Retrieval-Augmented Generation retrieves relevant documents for a question and puts them into the prompt so the LLM answers based on that context. It lets the model use private or up-to-date knowledge without retraining, reduces hallucination by grounding answers in sources, and makes citations possible. Updating knowledge is as simple as updating the index.\n\n**Q2. Walk me through a RAG pipeline.**\n\n> Offline, I collect and clean documents, split them into chunks with some overlap and metadata, embed each chunk and store the vectors in an index. Online, I embed the user's question, retrieve the top-k most similar chunks, often with hybrid keyword search and a reranker, and build a prompt with instructions, the chunks and their sources. The LLM then generates an answer with citations, and is allowed to say it could not find the answer.\n\n**Q3. How do you choose the chunk size?**\n\n> It is a trade-off: chunks that are too small lose context, while chunks that are too large add noise, dilute the embedding and cost more tokens. I start with a few hundred tokens with a small overlap, split along document structure like headings, and then tune the size on an evaluation set by measuring retrieval recall.\n\n**Q4. A RAG assistant gives a wrong answer. How do you debug it?**\n\n> First I look at the logged context that was actually sent to the model for that question. If the chunk with the correct answer was not retrieved, it is a retrieval problem, and I look at chunking, the embedding model, hybrid search, metadata filters or k. If the right chunk was there but the answer was still wrong, it is a generation or grounding problem, so I work on the prompt, citations, conflicting documents or the model. Then I add the case to the evaluation set and measure again.\n\n## Tóm tắt\n\n1. RAG = tìm đoạn liên quan → đưa vào prompt → trả lời có nguồn; cập nhật kiến thức không cần train lại.\n2. Offline: làm sạch, chunk (có overlap, metadata), embedding, index. Online: retrieve top-k (hybrid, rerank), generate.\n3. Grounding: chỉ dùng ngữ cảnh, trích nguồn, cho phép \"không tìm thấy\".\n4. Chẩn đoán bằng log ngữ cảnh: thiếu đoạn đúng = retrieval; có mà vẫn sai = generation.\n5. RAG giảm chứ không loại bỏ hallucination → cần đánh giá (Day 12).",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "RAG pipeline",
+    "Chunking",
+    "Retrieval",
+    "Grounding"
+   ],
+   "leetcode": null,
    "sources": [
     {
-     "key": "rag",
      "title": "Hugging Face — RAG",
      "url": "https://huggingface.co/docs/transformers/model_doc/rag"
     }
-   ],
-   "prompt_en": "A RAG assistant gives a wrong answer. How would you distinguish a retrieval problem from a generation problem?",
-   "topics": [
-    "RAG pipeline",
-    "Retrieval và generation",
-    "Grounding",
-    "Đánh giá câu trả lời"
-   ],
-   "focus_vi": "Vẽ bằng lời chuỗi tìm tài liệu, chọn đoạn liên quan, cung cấp ngữ cảnh và tạo câu trả lời. Phân biệt lỗi tìm nhầm dữ liệu với lỗi mô hình diễn giải; đánh giá bằng câu hỏi có bằng chứng và trường hợp không có đáp án."
+   ]
   },
   {
    "id": "d11-se",
    "day": 11,
-   "order": 5,
+   "order": 3,
    "phase": "se",
    "slot": "se",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "REST và HTTP",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## HTTP: request và response\n\nClient (trình duyệt, app) gửi **request**, server trả **response**.\n\n```text\nPOST /orders HTTP/1.1\nContent-Type: application/json\n\n{\"product_id\": 7, \"quantity\": 2}\n```\n\n```text\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\"id\": 351, \"product_id\": 7, \"quantity\": 2, \"status\": \"pending\"}\n```\n\n## Method — động từ của REST\n\n| Method | Ý nghĩa | Ví dụ |\n|---|---|---|\n| GET | đọc | `GET /orders/351` |\n| POST | tạo mới | `POST /orders` |\n| PUT | thay thế toàn bộ | `PUT /orders/351` |\n| PATCH | sửa một phần | `PATCH /orders/351` |\n| DELETE | xóa | `DELETE /orders/351` |\n\nREST: URL là **danh từ** (tài nguyên: `/orders`, `/orders/351`), method là **động từ**.\n\n## Status code — nhóm và mã hay dùng\n\n| Nhóm | Ý nghĩa | Mã hay gặp |\n|---|---|---|\n| 2xx | thành công | 200 OK, 201 Created, 204 No Content |\n| 4xx | lỗi **phía client** | 400 Bad Request, 401 Unauthorized, 403 Forbidden, **404 Not Found**, 409 Conflict, 422 Unprocessable Content, 429 Too Many Requests |\n| 5xx | lỗi **phía server** | 500 Internal Server Error, 503 Service Unavailable |\n\n## Ví dụ: hai loại lỗi phải phân biệt\n\n1. `GET /orders/999` mà đơn 999 không tồn tại → **404 Not Found**.\n2. `POST /orders` với body `{\"product_id\": 7, \"quantity\": -3}` → dữ liệu không hợp lệ → **400** (hoặc **422**), kèm chi tiết trường sai.\n\nĐịnh dạng lỗi **nhất quán** để client xử lý tự động:\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_quantity\",\n    \"message\": \"quantity must be at least 1\",\n    \"field\": \"quantity\"\n  }\n}\n```\n\nKhông trả **200** kèm chữ \"error\", không để lộ stack trace nội bộ, không dùng 500 cho lỗi do input.\n\n## Validate input ở biên hệ thống\n\n```python\ndef validate_order(body: dict) -> list[str]:\n    errors = []\n    if not isinstance(body.get(\"product_id\"), int):\n        errors.append(\"product_id must be an integer\")\n    qty = body.get(\"quantity\")\n    if not isinstance(qty, int) or qty < 1:\n        errors.append(\"quantity must be an integer >= 1\")\n    return errors\n\nprint(validate_order({\"product_id\": 7, \"quantity\": -3}))   # ['quantity must be an integer >= 1']\n```\n\nCó lỗi → trả 400/422 kèm danh sách lỗi; không có → xử lý tiếp.\n\n## Idempotent\n\nGET, PUT, DELETE nên **idempotent**: gọi nhiều lần cho cùng kết quả như gọi một lần. POST thì không — nên dùng **idempotency key** để bấm \"Đặt hàng\" hai lần không tạo hai đơn.\n\n\n## Tóm tắt\n\n1. URL = tài nguyên; method = hành động.\n2. 2xx thành công, 4xx lỗi client, 5xx lỗi server.\n3. 404 không có tài nguyên; 400/422 dữ liệu sai.\n4. Định dạng lỗi nhất quán; validate ở biên.\n5. POST cần idempotency key để chống tạo trùng.",
+   "minutes": 15,
+   "title_vi": "Authentication, authorization và bảo mật web",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu phần \"bảo mật cơ bản\" mà backend junior nào cũng bị hỏi: phân biệt **authentication** và **authorization**, lưu **mật khẩu** đúng cách (hash chậm + salt), so sánh **session + cookie** với **JWT**, nắm luồng **OAuth 2.0 / OpenID Connect** ở mức tổng quan, và kể được 3 lỗ hổng kinh điển (**SQL injection, XSS, CSRF**) cùng cách phòng.\n\n## 1. Authentication vs authorization\n\n| | Authentication (AuthN) | Authorization (AuthZ) |\n|---|---|---|\n| Câu hỏi | **Bạn là ai?** | **Bạn được làm gì?** |\n| Ví dụ | đăng nhập bằng email + mật khẩu, OTP, Google login | chỉ admin được xóa user; user chỉ xem đơn của chính mình |\n| Lỗi HTTP khi thất bại | 401 Unauthorized | 403 Forbidden |\n\nLỗi authorization rất phổ biến là **IDOR**: `GET /orders/351` trả về đơn của người khác chỉ vì server kiểm tra \"đã đăng nhập\" mà quên kiểm tra \"đơn này có thuộc về bạn không\". Quy tắc: **mọi** endpoint phải kiểm tra quyền trên **server**, không tin việc UI đã ẩn nút.\n\n## 2. Lưu mật khẩu: hash chậm + salt\n\nKhông bao giờ lưu mật khẩu dạng **plain text**, cũng không mã hóa hai chiều (encrypt) — vì ai có key là giải ra được. Ta lưu **hash một chiều**, và khi đăng nhập thì hash mật khẩu nhập vào rồi so sánh.\n\nNhưng **không dùng hash nhanh** như MD5, SHA-1, SHA-256 trần: GPU tính được hàng tỉ hash mỗi giây, và mật khẩu phổ biến đã có sẵn trong bảng tra (**rainbow table**). Hai biện pháp:\n- **Salt**: chuỗi ngẫu nhiên riêng cho mỗi user, lưu cạnh hash. Hai người cùng mật khẩu `123456` sẽ có hash khác nhau → bảng tra sẵn vô dụng.\n- **Hàm hash chậm, có tham số độ khó**: **bcrypt**, **argon2** (khuyến nghị hiện nay), **scrypt**, hoặc **PBKDF2** với nhiều vòng lặp. Chậm vài chục mili giây với một lần đăng nhập thì không sao, nhưng làm brute force chậm đi hàng triệu lần.\n\nVí dụ chỉ dùng thư viện chuẩn (salt cố định để kết quả in ra lặp lại được; code thật dùng `os.urandom(16)`):\n\n```python\nimport hashlib\nimport hmac\n\nITERATIONS = 100_000\n\ndef hash_password(password: str, salt: bytes) -> bytes:\n    return hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, ITERATIONS)\n\ndef verify_password(password: str, salt: bytes, stored: bytes) -> bool:\n    candidate = hash_password(password, salt)\n    return hmac.compare_digest(candidate, stored)   # so sánh thời gian hằng\n\nsalt = bytes.fromhex(\"8f1c2a7d9b3e4f60a1b2c3d4e5f60718\")\nstored = hash_password(\"correct horse\", salt)\nprint(stored.hex()[:16])   # '4024dc78a3dc1e33'\nprint(len(stored))   # 32\nprint(verify_password(\"correct horse\", salt, stored))   # True\nprint(verify_password(\"Correct horse\", salt, stored))   # False\n\nother_salt = bytes.fromhex(\"00112233445566778899aabbccddeeff\")\nprint(hash_password(\"correct horse\", other_salt) == stored)   # False\nprint(hashlib.sha256(b\"123456\").hexdigest()[:16])   # '8d969eef6ecad3c2'\n```\n\n- Dòng cuối: SHA-256 trần của `123456` **luôn** ra cùng giá trị → tra Google là thấy; đó là lý do cần salt. `hmac.compare_digest` so sánh mất thời gian như nhau dù sai ở byte đầu hay byte cuối → chống **timing attack**.\n- Trong dự án thật: dùng thư viện `argon2-cffi` hoặc `bcrypt`, chúng tự sinh salt và gói salt + tham số vào chuỗi lưu trữ.\n\n## 3. Session + cookie vs JWT\n\nSau khi đăng nhập, server cần \"nhớ\" bạn ở các request sau (HTTP là stateless). Hai cách phổ biến:\n\n**Session (stateful)**: server tạo `session_id` ngẫu nhiên, lưu `session_id → user_id` trong database/Redis, gửi về trình duyệt qua cookie. Mỗi request, trình duyệt tự gửi cookie, server tra bảng session.\n\n```http\nHTTP/1.1 200 OK\nSet-Cookie: session_id=9f8a7c...; HttpOnly; Secure; SameSite=Lax; Max-Age=3600\n```\n\n| Thuộc tính cookie | Tác dụng |\n|---|---|\n| `HttpOnly` | JavaScript không đọc được cookie → XSS khó đánh cắp session |\n| `Secure` | chỉ gửi qua HTTPS |\n| `SameSite=Lax/Strict` | hạn chế gửi cookie khi request đến từ trang khác → giảm CSRF |\n| `Max-Age` / `Expires` | thời hạn |\n\n**JWT (stateless token)**: server ký một token chứa thông tin user; client gửi lại trong header `Authorization: Bearer <token>`. Server chỉ cần **kiểm tra chữ ký**, không cần tra database. Cấu trúc: `header.payload.signature`, mỗi phần mã hóa base64url. Payload **chỉ được mã hóa base64, không bí mật** — ai cũng đọc được, nên không để mật khẩu hay dữ liệu nhạy cảm trong đó.\n\n```python\nimport base64\nimport json\n\nSECRET = b\"server-secret-key\"\n\ndef b64url(data: bytes) -> str:\n    return base64.urlsafe_b64encode(data).rstrip(b\"=\").decode()\n\ndef sign_token(payload: dict) -> str:\n    header = b64url(json.dumps({\"alg\": \"HS256\", \"typ\": \"JWT\"}, separators=(\",\", \":\")).encode())\n    body = b64url(json.dumps(payload, separators=(\",\", \":\")).encode())\n    signature = hmac.new(SECRET, f\"{header}.{body}\".encode(), hashlib.sha256).digest()\n    return f\"{header}.{body}.{b64url(signature)}\"\n\ndef verify_token(token: str, now: int) -> bool:\n    header, body, signature = token.split(\".\")\n    expected = hmac.new(SECRET, f\"{header}.{body}\".encode(), hashlib.sha256).digest()\n    if not hmac.compare_digest(b64url(expected), signature):\n        return False                                   # bị sửa hoặc sai key\n    payload = json.loads(base64.urlsafe_b64decode(body + \"=\" * (-len(body) % 4)))\n    return now < payload[\"exp\"]                        # còn hạn?\n\ntoken = sign_token({\"sub\": \"42\", \"role\": \"user\", \"exp\": 1700000900})\nprint(token.split(\".\")[0])   # 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'\nprint(verify_token(token, now=1700000000))   # True\nprint(verify_token(token, now=1700001000))   # False\n\nforged_body = b64url(b'{\"sub\":\"42\",\"role\":\"admin\",\"exp\":1700000900}')\nh, _, s = token.split(\".\")\nprint(verify_token(f\"{h}.{forged_body}.{s}\", now=1700000000))   # False\n```\n\nKẻ tấn công sửa `role` thành `admin` nhưng không có `SECRET` nên không tạo được chữ ký khớp. Trong dự án thật dùng thư viện (ví dụ PyJWT) thay vì tự viết.\n\n| | Session + cookie | JWT |\n|---|---|---|\n| Trạng thái | server lưu session | stateless, server chỉ kiểm chữ ký |\n| Thu hồi (logout, khóa tài khoản) | **dễ**: xóa session | **khó**: token còn hiệu lực đến `exp` |\n| Mở rộng nhiều server | cần kho session chung (Redis) | dễ, server nào có key cũng kiểm được |\n| Kích thước | cookie nhỏ | token lớn hơn, gửi kèm mọi request |\n| Hợp với | web app truyền thống | API, mobile, nhiều service |\n\nCách làm phổ biến với JWT: **access token ngắn hạn** (5–15 phút) + **refresh token** dài hạn lưu ở server (thu hồi được) — chấp nhận trễ tối đa vài phút khi cần thu hồi.\n\n## 4. OAuth 2.0 và OpenID Connect (tổng quan)\n\n- **OAuth 2.0** là chuẩn **ủy quyền**: cho app A truy cập tài nguyên của bạn ở dịch vụ B (ví dụ đọc Google Calendar) **mà không đưa mật khẩu** cho A. A nhận **access token** có phạm vi (**scope**) giới hạn.\n- **OpenID Connect (OIDC)** là lớp **xác thực** xây trên OAuth 2.0: thêm **ID token** (một JWT) cho biết \"user này là ai\". Nút \"Đăng nhập bằng Google\" là OIDC.\n\nLuồng **Authorization Code** (kèm **PKCE** cho app mobile/SPA):\n\n```text\nBrowser                App                               Google              API\n   |-- 1. bấm Login --->|                                   |                 |\n   |<- 2. redirect -----|                                   |                 |\n   |-- 3. client_id, scope, state, PKCE; login ------------>|                 |\n   |<- 4. redirect /callback?code=XYZ&state=... ------------|                 |\n   |-- 5. code -------->|                                   |                 |\n   |                    |-- 6. code + secret/PKCE --------->|                 |\n   |                    |<- 7. access_token, id_token ------|                 |\n   |                    |-- 8. Bearer access_token -------------------------->|\n```\n\nÝ chính: **code** đi qua trình duyệt nhưng chỉ dùng được một lần và phải đổi kèm bí mật; **token** đi trực tiếp giữa server với server. Tham số `state` chống giả mạo redirect.\n\n## 5. Ba lỗ hổng kinh điển và cách phòng\n\n| Lỗ hổng | Là gì | Phòng thế nào |\n|---|---|---|\n| **SQL injection** | input được nối thẳng vào câu SQL: `\"... WHERE name = '\" + name + \"'\"` với `name = \"' OR '1'='1\"` | luôn dùng **parameterized query** (`WHERE name = ?`) hoặc ORM |\n| **XSS** (Cross-Site Scripting) | trang hiển thị input của user như HTML → chạy script của kẻ tấn công trong trình duyệt nạn nhân | **escape output** theo ngữ cảnh (template tự escape, `textContent` thay vì `innerHTML`), Content-Security-Policy, cookie `HttpOnly` |\n| **CSRF** (Cross-Site Request Forgery) | trang độc lừa trình duyệt gửi request kèm cookie đăng nhập của nạn nhân tới site thật | cookie `SameSite`, **CSRF token** trong form, không dùng GET để thay đổi dữ liệu |\n\nThêm vài nguyên tắc: luôn dùng **HTTPS**, **rate limit** endpoint đăng nhập, không log mật khẩu/token, trả thông báo lỗi chung chung (\"sai email hoặc mật khẩu\") để không lộ email nào đã đăng ký.\n\n## Câu phỏng vấn thường gặp\n\n**\"What is the difference between authentication and authorization?\"**\n\n> Authentication verifies who the user is, for example with a password or an OTP. Authorization decides what that authenticated user is allowed to do, like whether they can delete another user's data. A failed authentication usually returns 401, while an authenticated user without permission gets 403. Authorization must be checked on the server for every request, not just hidden in the UI.\n\n**\"How should passwords be stored?\"**\n\n> Never in plain text and never with a fast hash like MD5 or plain SHA-256. I would use a slow, salted password hashing function such as argon2 or bcrypt, with a unique random salt per user. The salt defeats precomputed rainbow tables, and the slowness makes brute-force attacks expensive. When verifying, I hash the input with the same salt and compare in constant time.\n\n**\"Sessions or JWT — what are the trade-offs?\"**\n\n> With sessions, the server stores session state and the browser sends a session ID in an HttpOnly, Secure cookie; revoking access is easy because you just delete the session. JWTs are signed, self-contained tokens, so any server with the key can verify them without a database lookup, which scales well for APIs. The downside is revocation: a JWT stays valid until it expires, so I would use short-lived access tokens with refresh tokens that the server can revoke.\n\n**\"What is OAuth 2.0, and how is it different from OpenID Connect?\"**\n\n> OAuth 2.0 is an authorization framework: it lets an app get a scoped access token to call an API on a user's behalf without seeing the user's password. OpenID Connect is built on top of OAuth 2.0 and adds authentication, returning an ID token that says who the user is. \"Login with Google\" uses OpenID Connect, usually with the authorization code flow plus PKCE.\n\n## Tóm tắt\n\n1. Authentication = bạn là ai (401); authorization = bạn được làm gì (403); kiểm tra quyền trên server ở mọi endpoint.\n2. Mật khẩu: hash chậm (argon2/bcrypt/PBKDF2) + salt riêng mỗi user, so sánh thời gian hằng; không plain text, không MD5/SHA trần.\n3. Session + cookie (`HttpOnly`, `Secure`, `SameSite`) dễ thu hồi; JWT stateless, dễ mở rộng nhưng khó thu hồi → access token ngắn hạn + refresh token.\n4. OAuth 2.0 = ủy quyền bằng access token; OIDC thêm ID token để đăng nhập; luồng authorization code (+ PKCE).\n5. SQL injection → parameterized query; XSS → escape output; CSRF → SameSite + CSRF token.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Password hashing",
+    "Session và cookie",
+    "JWT",
+    "OAuth 2.0",
+    "SQL injection, XSS, CSRF"
+   ],
+   "leetcode": null,
    "sources": [
     {
-     "key": "python_data",
-     "title": "Python — Data structures",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+     "title": "OWASP Top 10",
+     "url": "https://owasp.org/www-project-top-ten/"
     },
     {
-     "key": "http",
-     "title": "MDN — HTTP methods",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+     "title": "OAuth 2.0",
+     "url": "https://oauth.net/2/"
     }
-   ],
-   "prompt_en": "How would an API report a missing resource and an invalid request body differently?",
-   "topics": [
-    "HTTP method",
-    "Request và response",
-    "Status codes",
-    "Input validation"
-   ],
-   "focus_vi": null
-  },
-  {
-   "id": "d11-en",
-   "day": 11,
-   "order": 6,
-   "phase": "english",
-   "slot": "english",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và checkpoint",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain why sorting the letters gives the same key for two anagrams, and what that costs.",
-   "exit_ticket_vi": "Ghi một ví dụ hai từ là anagram và key chung của chúng; nêu chi phí sắp xếp một từ dài k."
+   ]
   },
   {
    "id": "d12-concept",
@@ -4460,1137 +1981,270 @@ export default {
    "phase": "algorithms",
    "slot": "concept",
    "kind": "text",
-   "minutes": 10,
-   "title_vi": "Chọn pattern yếu nhất và nhắc lại một ý",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Dynamic programming: từ đệ quy đến bảng",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": "## Mục tiêu hôm nay\n\nNgày cuối trước mock: **tổng hợp cách nhận diện pattern** từ đề bài, ôn các lỗi hay gặp, và (tùy chọn) làm quen ý tưởng **Dynamic Programming (DP)**. Không học thêm chủ đề lớn mới.\n\n## 1. Bảng \"đọc đề → chọn pattern\" (toàn khóa)\n\n| Đề có từ khóa / đặc điểm | Nghĩ tới | Day |\n|---|---|---|\n| đếm, tần suất, nhiều nhất | dict đếm | 1 |\n| trùng lặp, đã xuất hiện, duy nhất, giữ thứ tự xuất hiện | set (+ list) | 2, 12 |\n| cặp có tổng/hiệu, cần index | dict + phần bù | 3 |\n| đã sắp xếp, đối xứng, hai đầu, đảo tại chỗ | two pointers | 4 |\n| ngoặc, lồng nhau, undo, gần nhất chưa xử lý | stack | 5 |\n| đã sắp xếp + tìm vị trí, \"nhỏ nhất thỏa điều kiện\" | binary search | 6 |\n| đoạn liên tiếp độ dài k | sliding window | 8 |\n| node, next, head | linked list, biến tạm, fast/slow | 9 |\n| cây, root, left/right | đệ quy: base case + ghép | 10 |\n| gom nhóm theo đặc điểm chung, anagram, sắp theo tiêu chí | `sorted(key=…)` + dict key → list | 11 |\n| \"có bao nhiêu cách\", bài con lặp lại | DP | 12 |\n\n**Mẹo:** nếu brute force là hai vòng lặp lồng nhau, hãy hỏi *\"vòng trong đang tìm gì? Dict/set có trả lời câu đó trong O(1) không?\"*. Phần lớn bài phỏng vấn dễ–trung bình được cải tiến theo đúng cách này.\n\n## 2. Ví dụ nhận diện nhanh\n\n1. *\"Cho list giá cổ phiếu theo ngày, tìm lợi nhuận lớn nhất nếu mua một ngày và bán ngày sau.\"* → duyệt một lần, giữ **giá thấp nhất tới giờ** (trạng thái chạy), O(n).\n2. *\"Cho chuỗi, độ dài đoạn con liên tiếp dài 5 có nhiều chữ 'a' nhất.\"* → sliding window cố định.\n3. *\"Kiểm tra hai chuỗi có phải hoán vị của nhau.\"* → dict đếm (hoặc sort), O(n).\n4. *\"Trả về các phần tử không trùng, giữ thứ tự xuất hiện đầu tiên.\"* → set để kiểm tra + list để giữ thứ tự.\n\nVí dụ 1 viết ra:\n\n```python\ndef max_profit(prices):\n    lowest = float(\"inf\")     # giá thấp nhất đã thấy\n    best = 0\n    for p in prices:\n        lowest = min(lowest, p)\n        best = max(best, p - lowest)\n    return best\n\nprint(max_profit([7, 1, 5, 3, 6, 4]))   # 5 (mua 1, bán 6)\nprint(max_profit([7, 6, 4]))            # 0 (không giao dịch)\n```\n\n## 3. Dynamic Programming — ý tưởng (tùy chọn)\n\nDP dùng khi bài toán lớn được tạo từ **các bài con lặp lại**. Ta lưu kết quả bài con để không tính lại.\n\nVí dụ: số cách đặt gạch **1 ô** hoặc **3 ô** để phủ kín đúng n ô (thứ tự quan trọng).\n- **State:** `ways[i]` = số cách phủ đúng i ô.\n- **Base case:** `ways[0] = 1` (không đặt gì là 1 cách), `ways[1] = 1`, `ways[2] = 1` (chỉ 1+1).\n- **Chuyển trạng thái:** viên cuối là 1 ô → từ `ways[i-1]`; là 3 ô → từ `ways[i-3]`. Vậy `ways[i] = ways[i-1] + ways[i-3]`.\n\n```python\ndef tilings(n):\n    ways = [0] * (n + 1)\n    ways[0] = 1\n    for i in range(1, n + 1):\n        ways[i] = ways[i - 1] + (ways[i - 3] if i >= 3 else 0)\n    return ways[n]\n\nprint([tilings(n) for n in range(1, 7)])   # [1, 1, 2, 3, 4, 6]\n```\n\nKiểm tra tay với n = 4: các cách là 1+1+1+1, 1+3, 3+1 → **3** ✓. Không có DP (đệ quy thuần) thì cùng một `ways[i]` bị tính lại rất nhiều lần → thời gian tăng theo cấp số mũ; có bảng thì O(n).\n\nBa câu cho mọi bài DP: **state là gì? base case? công thức chuyển?**\n\n## 4. Checklist trước khi nói \"tôi xong rồi\"\n\n- [ ] Đã chạy tay ví dụ trong đề.\n- [ ] Đã thử input rỗng / 1 phần tử.\n- [ ] Đã thử trùng lặp, số âm, đáp án ở cuối.\n- [ ] Không sửa input nếu đề không cho phép.\n- [ ] Nói được time và auxiliary space, kèm \"n là gì\".\n\n## Tóm tắt\n\n1. Đọc đề → tìm từ khóa → chọn pattern theo bảng.\n2. Hai vòng lồng → hỏi \"vòng trong tìm gì\" → dict/set.\n3. Trạng thái chạy (min/max tới giờ) giải nhiều bài một lượt.\n4. DP: state, base case, công thức; lưu bài con.\n5. Checklist 5 mục trước khi kết thúc.",
+   "lesson_vi": "## Mục tiêu hôm nay\n\nLàm quen **Dynamic Programming (DP)**: khi một bài toán được ghép từ **các bài con lặp lại** (overlapping subproblems), ta lưu đáp án bài con để không tính lại. Học ba cách viết: đệ quy + **memoization**, **bottom-up** bằng bảng, và tối ưu còn **hai biến**. Bài LeetCode Easy mổ xẻ hôm nay: **70. Climbing Stairs** — \"Hello world\" của DP.\n\n## 1. Ba câu hỏi của mọi bài DP\n\n1. **State** (trạng thái): `f(i)` nghĩa là gì? Phải nói được bằng một câu tiếng Việt rõ ràng.\n2. **Base case**: những `f(i)` nhỏ nhất, biết ngay đáp án.\n3. **Recurrence** (công thức truy hồi): `f(i)` tính từ các `f` nhỏ hơn thế nào?\n\nRecurrence chính là \"tin vào đệ quy\" của Day 10: giả sử đã biết đáp án các bài con, ghép ra đáp án bài lớn.\n\n## 2. Vì sao đệ quy thuần lại chậm?\n\nVí dụ: `f(n)` = số Fibonacci, `f(n) = f(n-1) + f(n-2)`. Vẽ cây lời gọi của `f(5)`:\n\n```text\n                 f(5)\n              /        \\\n          f(4)          f(3)\n         /    \\        /    \\\n      f(3)    f(2)   f(2)   f(1)\n     /    \\\n   f(2)  f(1)\n```\n\n`f(3)` bị tính **2 lần**, `f(2)` **3 lần**. Đó là **overlapping subproblems**: cùng một bài con xuất hiện ở nhiều nhánh. Số lời gọi tăng gần như **gấp đôi** mỗi khi n tăng 1 → khoảng **O(2ⁿ)**.\n\n```python\ncalls = 0\n\ndef fib_naive(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return fib_naive(n - 1) + fib_naive(n - 2)\n\nprint(fib_naive(20))   # 6765\nprint(calls)           # 21891\n```\n\nChỉ có 21 giá trị khác nhau (`f(0)` … `f(20)`) mà phải gọi hàm 21 891 lần!\n\n## 3. Memoization (top-down): nhớ đáp án đã tính\n\nGiữ nguyên code đệ quy, thêm một **cache**: trước khi tính, xem đã có đáp án chưa.\n\n```python\nmemo = {}\n\ndef fib_memo(n):\n    if n <= 1:\n        return n\n    if n in memo:                    # đã tính rồi → trả ngay O(1)\n        return memo[n]\n    memo[n] = fib_memo(n - 1) + fib_memo(n - 2)\n    return memo[n]\n\nprint(fib_memo(50))   # 12586269025\n```\n\nPython có sẵn decorator `functools.lru_cache` (hoặc `functools.cache`) làm đúng việc này:\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib_cached(n):\n    if n <= 1:\n        return n\n    return fib_cached(n - 1) + fib_cached(n - 2)\n\nprint(fib_cached(80))   # 23416728348467685\n```\n\nMỗi state chỉ được **tính thật** một lần → O(n) time, O(n) space (cache + call stack).\n\n## 4. Bottom-up (tabulation): điền bảng từ nhỏ đến lớn\n\nThay vì đi từ trên xuống rồi nhớ, ta tính **từ base case trở lên**, theo thứ tự sao cho khi cần `f(i-1)`, `f(i-2)` thì chúng đã có sẵn. Không đệ quy → không lo `RecursionError`.\n\n```python\ndef fib_table(n):\n    if n <= 1:\n        return n\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]\n\nprint(fib_table(10))   # 55\n```\n\n**Tối ưu bộ nhớ:** `dp[i]` chỉ cần **hai** giá trị ngay trước → giữ hai biến thay vì cả bảng → O(1) space.\n\n| Cách | Time | Space | Ghi chú |\n|---|---|---|---|\n| Đệ quy thuần | O(2ⁿ) | O(n) stack | tính lặp bài con |\n| Memoization | O(n) | O(n) | dễ viết từ recurrence |\n| Bottom-up bảng | O(n) | O(n) | không đệ quy |\n| Hai biến | O(n) | O(1) | khi chỉ cần vài state trước |\n\nNhận diện pattern: đề hỏi **\"có bao nhiêu cách\"**, **\"nhỏ nhất / lớn nhất\"** để đi tới bước n; mỗi lựa chọn đưa về một **bài nhỏ hơn cùng dạng**; brute force đệ quy có các nhánh lặp lại.\n\n## Ví dụ LeetCode: 70. Climbing Stairs (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/climbing-stairs/)\n\n### Đề bài nói gì\n\nCầu thang có `n` bậc (1 ≤ n ≤ 45). Mỗi lần bạn bước lên **1** hoặc **2** bậc. Hỏi có bao nhiêu **cách khác nhau** (thứ tự các bước có ý nghĩa) để lên tới đúng bậc n?\n\n- `n = 2` → `2` cách: (1+1), (2).\n- `n = 3` → `3` cách: (1+1+1), (1+2), (2+1).\n\n### Nhận diện pattern\n\n- \"**có bao nhiêu cách**\" + mỗi bước có vài lựa chọn → nghĩ tới DP.\n- Nhìn vào **bước cuối cùng**: để đứng ở bậc n, bước cuối hoặc là 1 bậc (trước đó đứng ở n − 1), hoặc là 2 bậc (trước đó đứng ở n − 2). Hai nhóm này không trùng nhau và phủ hết mọi cách.\n- Vậy: state `ways(i)` = số cách lên đúng bậc i; recurrence `ways(i) = ways(i-1) + ways(i-2)`; base case `ways(1) = 1`, `ways(2) = 2`.\n\n### Cách 1: brute force\n\nĐệ quy thẳng theo recurrence:\n\n```python\ndef climb_naive(n):\n    if n <= 2:\n        return n\n    return climb_naive(n - 1) + climb_naive(n - 2)\n\nprint(climb_naive(5))   # 8\n```\n\nĐúng, nhưng giống Fibonacci ở mục 2: số lời gọi tăng theo cấp số mũ, **O(2ⁿ)**. Với n = 30 đã cần khoảng 1,6 triệu lời gọi; n = 45 thì timeout.\n\n### Cách 2: lời giải tối ưu\n\nBottom-up với hai biến: `prev2 = ways(i-2)`, `prev1 = ways(i-1)`.\n\n```python\nclass Solution:\n    def climbStairs(self, n: int) -> int:\n        if n <= 2:\n            return n\n        prev2, prev1 = 1, 2               # ways(1), ways(2)\n        for i in range(3, n + 1):\n            prev2, prev1 = prev1, prev1 + prev2   # dời cửa sổ lên một bậc\n        return prev1\n\ns = Solution()\nprint(s.climbStairs(1))    # 1\nprint(s.climbStairs(2))    # 2\nprint(s.climbStairs(3))    # 3\nprint(s.climbStairs(5))    # 8\nprint(s.climbStairs(45))   # 1836311903\n```\n\nBản memoization (cũng được chấp nhận, dễ viết hơn khi recurrence phức tạp):\n\n```python\nclass SolutionMemo:\n    def climbStairs(self, n: int) -> int:\n        @lru_cache(maxsize=None)\n        def ways(i):\n            if i <= 2:\n                return i\n            return ways(i - 1) + ways(i - 2)\n        return ways(n)\n\nprint(SolutionMemo().climbStairs(45))   # 1836311903\n```\n\n### Vì sao lời giải đúng\n\n- **Recurrence đúng:** mọi cách lên bậc i kết thúc bằng bước 1 (từ bậc i − 1) **hoặc** bước 2 (từ bậc i − 2), không có cách nào thuộc cả hai nhóm. Số cách trong nhóm đầu là `ways(i-1)`, nhóm sau là `ways(i-2)` → cộng lại.\n- **Base case đúng:** bậc 1 có 1 cách (1); bậc 2 có 2 cách (1+1, 2).\n- **Thứ tự tính đúng:** vòng lặp đi từ i = 3 lên n, nên khi tính `ways(i)` hai giá trị cần dùng đã có trong `prev1`, `prev2`.\n- **Bất biến** của vòng lặp: sau bước i, `prev1 = ways(i)` và `prev2 = ways(i-1)`. Phép gán đồng thời `prev2, prev1 = prev1, prev1 + prev2` dùng giá trị **cũ** ở vế phải, nên không bị đè lẫn nhau.\n\nTrace với n = 5:\n\n| i | prev2 trước | prev1 trước | ways(i) = prev1 + prev2 | prev2 sau | prev1 sau |\n|---|---|---|---|---|---|\n| (khởi tạo) | — | — | — | 1 | 2 |\n| 3 | 1 | 2 | 3 | 2 | 3 |\n| 4 | 2 | 3 | 5 | 3 | 5 |\n| 5 | 3 | 5 | 8 | 5 | **8** |\n\nEdge cases: n = 1 và n = 2 trả ngay qua `if n <= 2`, không vào vòng lặp.\n\n### Độ phức tạp\n\n- **Time O(n):** một vòng lặp từ 3 đến n, mỗi bước O(1).\n- **Space O(1):** chỉ hai biến (bản memoization là O(n) cho cache và call stack).\n\n### Lỗi hay gặp\n\n- Viết đệ quy thuần không cache → timeout với n lớn.\n- Base case sai: `ways(2) = 1` hoặc quên xử lý n = 1 (`prev1` trả 2 cho n = 1).\n- Cập nhật hai biến bằng hai dòng riêng (`prev2 = prev1` rồi `prev1 = prev1 + prev2`) → dùng nhầm giá trị đã bị đè.\n- Không nói được state nghĩa là gì → người phỏng vấn khó tin vào recurrence.\n\n### Nói thế nào khi phỏng vấn\n\n> Let ways(i) be the number of distinct ways to reach step i. The last move is either one step from i − 1 or two steps from i − 2, and these cases don't overlap, so ways(i) = ways(i − 1) + ways(i − 2), with ways(1) = 1 and ways(2) = 2. Plain recursion recomputes the same subproblems and is exponential, so I either memoize it or build the answers bottom-up. Since each value only depends on the previous two, I keep just two variables. That gives O(n) time and O(1) space.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Tóm tắt\n\n1. DP = bài con lặp lại + lưu đáp án bài con.\n2. Luôn nói rõ: state, base case, recurrence.\n3. Memoization (top-down, `lru_cache`/dict) và bottom-up (bảng) đều O(n) cho bài kiểu này.\n4. Nếu state chỉ phụ thuộc vài state trước → giữ vài biến, O(1) space.\n5. Climbing Stairs: `ways(i) = ways(i-1) + ways(i-2)`, nghĩ từ **bước cuối cùng**.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "sql",
-     "title": "PostgreSQL — Joins",
-     "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
-    }
-   ],
-   "prompt_en": "Name the pattern for which you needed the most hints so far (check your history). Without code, explain its key idea in two or three sentences, including the state it keeps and its time complexity.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d12-code",
-   "day": 12,
-   "order": 2,
-   "phase": "algorithms",
-   "slot": "code",
-   "kind": "code",
-   "minutes": 17,
-   "title_vi": "Bài coding biến thể độc lập",
-   "rubric": "algorithms",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d12-concept",
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": "Mặc định: làm lại một biến thể bài core yếu nhất theo nhật ký. Đề \"Keep the first occurrence\" chỉ dùng khi cần một bài mới cùng nền tảng list/set. DP (Count short routes) là phần mở rộng tùy chọn, chỉ khi không còn lỗi core nghiêm trọng. Chỉ làm một bài.",
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "sql",
-     "title": "PostgreSQL — Joins",
-     "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
-    }
-   ],
-   "title_en": "Keep the first occurrence",
-   "prompt_en": "Given a list of integer event IDs, return a new list containing each ID only once, in the order of its first appearance. Keep the input unchanged.",
-   "signature": "def unique_in_order(ids: list[int]) -> list[int]:",
-   "starter_code": "def unique_in_order(ids: list[int]) -> list[int]:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "[7, 3, 7, 2, 3, 9]",
-     "output": "[7, 3, 2, 9]"
-    },
-    {
-     "input": "[]",
-     "output": "[]"
-    }
-   ],
-   "edge_cases": [
-    "Empty input",
-    "All identical IDs",
-    "Already unique IDs",
-    "Negative IDs"
-   ],
-   "constraints": "Output order must match first appearance. Sorting is not allowed.",
-   "exercise_id": "d12-code",
-   "criteria_public_vi": [
-    "Giữ đúng thứ tự",
-    "Không thay đổi input",
-    "Giải thích cấu trúc lưu trạng thái",
-    "Tự phân tích chi phí của membership test"
-   ],
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
    "leetcode": {
     "id": 70,
     "title": "Climbing Stairs",
     "url": "https://leetcode.com/problems/climbing-stairs/",
-    "use_vi": "Hoàn toàn tùy chọn; thay phần coding còn lại nếu core đã vững, không cộng thêm ngoài 60 phút."
+    "difficulty": "Easy"
    },
-   "variants": [
-    {
-     "variant_id": "cv-first-repeat",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Set và phát hiện trùng lặp (Day 2)",
-     "pattern_day": 2,
-     "title_en": "First repeated badge scan",
-     "prompt_en": "Badge IDs are scanned at a door in order. Return the first ID whose second scan happens earliest in the list. Return None if no ID is scanned twice. Keep the input unchanged.",
-     "signature": "def first_repeat(scans: list[int]) -> int | None:",
-     "starter_code": "def first_repeat(scans: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "[5, 2, 7, 2, 5]",
-       "output": "2"
-      },
-      {
-       "input": "[1, 2, 3]",
-       "output": "None"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One scan",
-      "Repeat at the very end",
-      "The same ID scanned three times"
-     ],
-     "constraints": "Do not sort the input. Treat integers as bounded-size values.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-pair-difference",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Hash map và Two Sum (Day 3)",
-     "pattern_day": 3,
-     "title_en": "Two readings with a given gap",
-     "prompt_en": "Given integer readings and a non-negative integer gap, return the indices [i, j] of two different readings such that readings[j] - readings[i] == gap. Exactly one valid pair exists. Keep the input unchanged.",
-     "signature": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:",
-     "starter_code": "def pair_with_gap(readings: list[int], gap: int) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "readings=[10, 4, 7, 15], gap=3",
-       "output": "[1, 2]"
-      },
-      {
-       "input": "readings=[6, 6], gap=0",
-       "output": "[0, 1] or [1, 0]"
-      }
-     ],
-     "edge_cases": [
-      "gap = 0 with equal values",
-      "The larger value appears before the smaller one",
-      "Negative readings",
-      "Only two readings"
-     ],
-     "constraints": "At least two readings; exactly one valid pair; the two indices must differ. The order of i and j is determined by which value is larger, except when gap = 0.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-reverse-in-place",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Two pointers (Day 4)",
-     "pattern_day": 4,
-     "title_en": "Reverse a playlist in place",
-     "prompt_en": "Reverse a list of song titles in place using constant extra memory. Do not create a reversed copy and do not call reverse() or reversed(). Return None.",
-     "signature": "def reverse_playlist(songs: list[str]) -> None:",
-     "starter_code": "def reverse_playlist(songs: list[str]) -> None:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "['intro', 'rain', 'night']",
-       "output": "songs becomes ['night', 'rain', 'intro']"
-      },
-      {
-       "input": "[]",
-       "output": "songs stays []"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "One song",
-      "Even length",
-      "Odd length"
-     ],
-     "constraints": "Modify the given list; O(1) auxiliary space.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-backspace",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Stack (Day 5)",
-     "pattern_day": 5,
-     "title_en": "Apply backspaces to typed text",
-     "prompt_en": "A string records keystrokes: lowercase letters are typed characters and \"#\" is a backspace that deletes the most recent remaining character (it does nothing if there is none). Return the final text.",
-     "signature": "def apply_backspaces(keys: str) -> str:",
-     "starter_code": "def apply_backspaces(keys: str) -> str:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "'ab#c'",
-       "output": "'ac'"
-      },
-      {
-       "input": "'#a##b'",
-       "output": "'b'"
-      }
-     ],
-     "edge_cases": [
-      "Empty string",
-      "Backspace at the start",
-      "More backspaces than letters",
-      "No backspaces"
-     ],
-     "constraints": "Only lowercase letters and \"#\" occur.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-insert-position",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Binary search (Day 6)",
-     "pattern_day": 6,
-     "title_en": "Where would a new reading go?",
-     "prompt_en": "Given a sorted list of distinct integer timestamps and a new timestamp, return the index where the new timestamp is or would be inserted to keep the list sorted. Use binary search; do not use bisect or a linear scan.",
-     "signature": "def insert_position(times: list[int], new_time: int) -> int:",
-     "starter_code": "def insert_position(times: list[int], new_time: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "times=[3, 8, 12], new_time=9",
-       "output": "2"
-      },
-      {
-       "input": "times=[3, 8, 12], new_time=8",
-       "output": "1"
-      }
-     ],
-     "edge_cases": [
-      "Empty list",
-      "Smaller than every value",
-      "Larger than every value",
-      "Equal to an existing value"
-     ],
-     "constraints": "Sorted ascending, no duplicates.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "cv-window-count",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Sliding window cố định (Day 8)",
-     "pattern_day": 8,
-     "title_en": "Count busy stretches",
-     "prompt_en": "Given hourly request counts, a window size k and a threshold, return how many contiguous windows of exactly k hours have a total of at least threshold requests.",
-     "signature": "def count_busy_windows(counts: list[int], k: int, threshold: int) -> int:",
-     "starter_code": "def count_busy_windows(counts: list[int], k: int, threshold: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "counts=[2, 5, 1, 6], k=2, threshold=7",
-       "output": "2"
-      },
-      {
-       "input": "counts=[1, 1, 1], k=3, threshold=4",
-       "output": "0"
-      }
-     ],
-     "edge_cases": [
-      "k = 1",
-      "k equals the list length",
-      "No window qualifies",
-      "Threshold reached exactly"
-     ],
-     "constraints": "1 <= k <= len(counts). Counts are non-negative integers.",
-     "criteria_public_vi": []
-    },
-    {
-     "variant_id": "d12-code",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": null,
-     "title_en": "Keep the first occurrence",
-     "prompt_en": "Given a list of integer event IDs, return a new list containing each ID only once, in the order of its first appearance. Keep the input unchanged.",
-     "signature": "def unique_in_order(ids: list[int]) -> list[int]:",
-     "starter_code": "def unique_in_order(ids: list[int]) -> list[int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "[7, 3, 7, 2, 3, 9]",
-       "output": "[7, 3, 2, 9]"
-      },
-      {
-       "input": "[]",
-       "output": "[]"
-      }
-     ],
-     "edge_cases": [
-      "Empty input",
-      "All identical IDs",
-      "Already unique IDs",
-      "Negative IDs"
-     ],
-     "constraints": "Output order must match first appearance. Sorting is not allowed.",
-     "criteria_public_vi": [
-      "Giữ đúng thứ tự",
-      "Không thay đổi input",
-      "Giải thích cấu trúc lưu trạng thái",
-      "Tự phân tích chi phí của membership test"
-     ],
-     "is_default": true
-    },
-    {
-     "variant_id": "d12-code-dp",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": true,
-     "pattern_vi": "DP một chiều (mở rộng, Day 12)",
-     "title_en": "Count short routes",
-     "prompt_en": "You start at position 0 and want to reach position n. Each move advances by either 1 or 2 positions. Return the number of different move sequences that reach n exactly. The order of moves matters.",
-     "signature": "def count_routes(n: int) -> int:",
-     "starter_code": "def count_routes(n: int) -> int:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "n=3",
-       "output": "3"
-      },
-      {
-       "input": "n=1",
-       "output": "1"
-      }
-     ],
-     "edge_cases": [
-      "n=1",
-      "n=2",
-      "A larger n",
-      "Repeated subproblems"
-     ],
-     "constraints": "1 <= n <= 30. Count exact routes only; do not list every route in the returned value.",
-     "criteria_public_vi": [
-      "Nói rõ ý nghĩa state",
-      "Tự xác định base cases",
-      "Giải thích vì sao không cần tính lại mọi nhánh"
-     ],
-     "eligibility_vi": "Chỉ chọn khi không còn lỗi core nghiêm trọng và người học muốn thử; không coi chưa học DP là chưa hoàn thành Day 12.",
-     "topics": [
-      "State meaning",
-      "Base cases",
-      "Memoization hoặc tabulation"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "d12-review",
-   "day": 12,
-   "order": 3,
-   "phase": "algorithms",
-   "slot": "review",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Ôn nhanh nội dung Day 11, 9 và 5",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": "d12-concept",
-   "review_of": [
-    11,
-    9,
-    5
-   ],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
    "sources": [
     {
-     "key": "sql",
-     "title": "PostgreSQL — Joins",
-     "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+     "title": "Python — functools.lru_cache",
+     "url": "https://docs.python.org/3/library/functools.html#functools.lru_cache"
     }
-   ],
-   "prompt_en": "In your group_anagrams solution (or the core variant you chose), what is the dictionary key and why must it be a string or tuple rather than a list? Then name the edge case that most often breaks a stack-based bracket check.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   ]
   },
   {
    "id": "d12-ai",
    "day": 12,
-   "order": 4,
+   "order": 2,
    "phase": "ai",
    "slot": "ai",
    "kind": "text",
-   "minutes": 15,
+   "minutes": 20,
    "title_vi": "Đánh giá AI/RAG và phân tích lỗi",
-   "rubric": "ai",
-   "counts_toward_day": true,
-   "lesson_vi": "## Đánh giá một hệ thống AI — từ dữ liệu tới vận hành\n\nMột quy trình xuyên suốt cho mọi hệ thống: **dữ liệu → baseline → model → metric → phân tích lỗi → theo dõi khi chạy thật**.\n\n## 1. Bộ đánh giá cho trợ lý tài liệu (RAG)\n\nTạo **50–200 câu hỏi thật**, mỗi câu có:\n\n| Cột | Ví dụ |\n|---|---|\n| câu hỏi | \"Thời hạn nộp hồ sơ hoàn tiền công tác?\" |\n| đáp án chuẩn | \"30 ngày sau chuyến đi\" |\n| đoạn nguồn | Sổ tay tài chính, mục 4.2 |\n| loại | có đáp án / **không có đáp án** / cần ghép 2 đoạn |\n\nNhớ thêm **câu hỏi mà tài liệu không trả lời được** để kiểm tra model có biết nói \"không tìm thấy\".\n\n## 2. Đo riêng từng tầng\n\n| Tầng | Câu hỏi | Metric đơn giản |\n|---|---|---|\n| Retrieval | đoạn nguồn đúng có trong top-k không? | **recall@k** = tỉ lệ câu có đoạn đúng trong top-k |\n| Generation – đúng | câu trả lời có khớp đáp án chuẩn? | tỉ lệ đúng (chấm tay hoặc theo rubric) |\n| Generation – bám nguồn | mọi khẳng định có nằm trong đoạn được trích? | **faithfulness** (tỉ lệ câu không bịa) |\n| Từ chối | với câu không có đáp án, có nói \"không tìm thấy\"? | tỉ lệ từ chối đúng |\n\n### Ví dụ đọc kết quả\n\n100 câu: recall@5 = 0.92; đúng = 0.70; faithfulness = 0.95.\n→ Retrieval khá tốt (92% có đoạn đúng) nhưng chỉ 70% trả lời đúng → nút thắt nằm ở **generation**: xem lại prompt, cách ghép đoạn, tài liệu mâu thuẫn. Nếu recall@5 chỉ 0.60 thì sửa retrieval trước.\n\n## 3. Phân tích lỗi theo bằng chứng\n\nLấy các câu sai, gom nhóm nguyên nhân:\n\n| Nhóm lỗi | Số câu | Ví dụ |\n|---|---|---|\n| thiếu đoạn đúng | 12 | bảng phí bị cắt đôi khi chunk |\n| tài liệu cũ/mới mâu thuẫn | 7 | chính sách 2024 và 2026 |\n| diễn giải sai | 5 | lấy nhầm điều kiện \"thử việc\" |\n| không từ chối khi thiếu thông tin | 6 | bịa con số |\n\nSửa nhóm lớn nhất trước, rồi đo lại trên **cùng** bộ đánh giá.\n\n## 4. Baseline cho trợ lý\n\nVí dụ baseline: tìm theo từ khóa và trả về nguyên đoạn khớp nhất (không có LLM). Nếu hệ thống RAG không tốt hơn rõ rệt → chưa đáng độ phức tạp.\n\n## 5. Monitoring khi chạy thật\n\n- **Dịch vụ:** lỗi, latency, chi phí token.\n- **Đầu vào:** chủ đề câu hỏi mới, tài liệu mới chưa được index.\n- **Chất lượng:** phản hồi người dùng (👍/👎), tỉ lệ \"không tìm thấy\", chấm mẫu định kỳ.\n- **Phiên bản:** ghi lại phiên bản prompt, model, index để biết thay đổi nào gây giảm chất lượng.\n\n\n## Tóm tắt\n\n1. Bộ câu hỏi có đáp án + nguồn + câu không có đáp án.\n2. Đo riêng retrieval (recall@k) và generation (đúng, bám nguồn, từ chối).\n3. Gom lỗi theo nguyên nhân; sửa nhóm lớn nhất; đo lại cùng bộ.\n4. Theo dõi dịch vụ, đầu vào, chất lượng và phiên bản.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nBiết cách **đánh giá** một hệ thống AI một cách có hệ thống, lấy trợ lý RAG làm ví dụ: xây bộ đánh giá, đo **riêng từng tầng** (retrieval, generation), làm **error analysis** theo bằng chứng, chọn **baseline** hợp lý, và nắm tổng quan việc **monitoring** khi chạy thật. Đây là phần phân biệt người \"chạy được demo\" với người \"làm được sản phẩm\".\n\n## 1. Quy trình chung\n\nMột vòng lặp xuyên suốt cho mọi hệ thống AI:\n\n```text\nbộ đánh giá → baseline → hệ thống → đo metric → phân tích lỗi → sửa → đo lại cùng bộ → monitoring khi chạy thật\n```\n\nNguyên tắc: **không đổi bộ đánh giá giữa các lần so sánh**, đổi **một thứ mỗi lần** (chunk size, prompt, model…), và luôn so với baseline.\n\n## 2. Bộ đánh giá cho trợ lý tài liệu (RAG)\n\nTạo **50–200 câu hỏi thật** (lấy từ log người dùng hoặc nhờ người hiểu nghiệp vụ viết), mỗi câu có:\n\n| Cột | Ví dụ |\n|---|---|\n| câu hỏi | \"Thời hạn nộp hồ sơ hoàn tiền công tác?\" |\n| đáp án chuẩn | \"30 ngày sau chuyến đi\" |\n| đoạn nguồn | Sổ tay tài chính, mục 4.2 |\n| loại | có đáp án / **không có đáp án** / cần ghép 2 đoạn |\n\nNhớ thêm **câu hỏi mà tài liệu không trả lời được** để kiểm tra model có biết nói \"không tìm thấy\", và các câu khó (hỏi về ngoại lệ, tài liệu có phiên bản cũ/mới). Mỗi lỗi gặp ngoài thực tế nên được **thêm vào bộ đánh giá** để không tái phát (regression test).\n\n## 3. Đo riêng từng tầng\n\n| Tầng | Câu hỏi | Metric đơn giản |\n|---|---|---|\n| Retrieval | đoạn nguồn đúng có trong top-k không? | **hit rate@k** (còn gọi recall@k khi mỗi câu có một đoạn đúng) |\n| Generation – đúng | câu trả lời có khớp đáp án chuẩn? | tỉ lệ đúng (chấm tay hoặc theo rubric) |\n| Generation – bám nguồn | mọi khẳng định có nằm trong đoạn được trích? | **faithfulness** (tỉ lệ câu trả lời không bịa) |\n| Từ chối | với câu không có đáp án, có nói \"không tìm thấy\"? | tỉ lệ từ chối đúng |\n| Vận hành | nhanh, rẻ không? | latency p95, chi phí token mỗi câu |\n\nTính trên một bộ thu nhỏ 5 câu (câu cuối không có đáp án trong tài liệu):\n\n```python\nresults = [\n    {\"gold\": \"A\", \"retrieved\": [\"A\", \"C\", \"D\"], \"correct\": True},\n    {\"gold\": \"B\", \"retrieved\": [\"E\", \"B\", \"A\"], \"correct\": False},\n    {\"gold\": \"C\", \"retrieved\": [\"D\", \"E\", \"F\"], \"correct\": False},\n    {\"gold\": \"D\", \"retrieved\": [\"D\", \"A\", \"B\"], \"correct\": True},\n    {\"gold\": None, \"retrieved\": [\"A\", \"B\", \"C\"], \"correct\": True},\n]\n\ndef hit_rate(rows, k):\n    answerable = [r for r in rows if r[\"gold\"] is not None]\n    return sum(r[\"gold\"] in r[\"retrieved\"][:k] for r in answerable) / len(answerable)\n\ndef accuracy(rows):\n    return sum(r[\"correct\"] for r in rows) / len(rows)\n\nhits = [r for r in results if r[\"gold\"] is not None and r[\"gold\"] in r[\"retrieved\"][:3]]\nprint(hit_rate(results, 1), hit_rate(results, 3))   # 0.5 0.75\nprint(accuracy(results))                            # 0.6\nprint(round(accuracy(hits), 2))                     # 0.67\n```\n\nDòng cuối là tỉ lệ đúng **khi retrieval đã lấy được đoạn đúng** — nó tách lỗi generation ra khỏi lỗi retrieval: câu 2 có đoạn đúng mà vẫn sai (generation), câu 3 không có đoạn đúng (retrieval).\n\n### Đọc kết quả trên bộ thật\n\n100 câu: hit rate@5 = 0.92; đúng = 0.70; faithfulness = 0.95.\n→ Retrieval khá tốt (92% có đoạn đúng) nhưng chỉ 70% trả lời đúng → nút thắt nằm ở **generation**: xem lại prompt, cách sắp xếp đoạn, tài liệu mâu thuẫn. Nếu hit rate@5 chỉ 0.60 thì sửa retrieval trước — generation không thể đúng khi thiếu đoạn nguồn.\n\n**Chấm điểm câu trả lời tự do:** chấm tay theo rubric là chuẩn nhất nhưng chậm. Có thể dùng **LLM-as-a-judge** (một LLM chấm theo rubric) để mở rộng, nhưng phải kiểm tra nó khớp với người chấm trên một mẫu trước khi tin.\n\n## 4. Error analysis theo bằng chứng\n\nLấy **các câu sai**, đọc từng câu cùng log ngữ cảnh, gom nhóm nguyên nhân:\n\n| Nhóm lỗi | Số câu | Ví dụ |\n|---|---|---|\n| thiếu đoạn đúng (retrieval) | 12 | bảng phí bị cắt đôi khi chunk |\n| tài liệu cũ/mới mâu thuẫn | 7 | chính sách 2024 và 2026 |\n| không từ chối khi thiếu thông tin | 6 | bịa con số |\n| diễn giải sai | 5 | lấy nhầm điều kiện \"thử việc\" |\n\n```python\nfrom collections import Counter\n\nerror_tags = [\"missing_chunk\", \"missing_chunk\", \"conflict\", \"no_refusal\", \"missing_chunk\", \"misread\"]\ntop, count = Counter(error_tags).most_common(1)[0]\nprint([top, count])   # ['missing_chunk', 3]\n```\n\nSửa **nhóm lớn nhất** trước, rồi đo lại trên **cùng** bộ đánh giá. Đừng tối ưu theo cảm giác từ vài ví dụ nổi bật.\n\n## 5. Chọn baseline\n\n| Hệ thống | Baseline hợp lý |\n|---|---|\n| Trợ lý RAG | tìm theo từ khóa (BM25) và trả nguyên đoạn khớp nhất, không LLM; hoặc LLM không có retrieval |\n| Phân loại văn bản | đoán lớp phổ biến nhất; TF-IDF + logistic regression |\n| Dự báo số | \"giống kỳ trước\", trung bình theo mùa |\n| Mọi hệ thống | **phiên bản đang chạy** hiện tại |\n\nNếu hệ thống mới không tốt hơn baseline rõ rệt trên cùng bộ đánh giá → chưa đáng độ phức tạp và chi phí.\n\n## 6. Monitoring khi chạy thật — tổng quan\n\nĐánh giá offline tốt chưa đủ: dữ liệu thật thay đổi. Theo dõi bốn nhóm (chi tiết ở Day 14):\n\n- **Dịch vụ:** tỉ lệ lỗi, latency, chi phí token.\n- **Đầu vào:** chủ đề câu hỏi mới, tài liệu mới chưa được index, phân phối dữ liệu đổi (drift).\n- **Chất lượng:** phản hồi người dùng (thích/không thích), tỉ lệ \"không tìm thấy\", chấm mẫu định kỳ bằng người hoặc LLM-as-a-judge.\n- **Phiên bản:** ghi lại phiên bản prompt, model, index trong mỗi log để biết thay đổi nào gây giảm chất lượng.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. How would you evaluate a RAG system?**\n\n> I build an evaluation set of realistic questions with reference answers and source passages, including questions the documents cannot answer. Then I measure each stage separately: retrieval with hit rate or recall at k, and generation with answer correctness, faithfulness to the sources and correct refusals. I also track latency and cost, and compare everything against a simple baseline on the same set.\n\n**Q2. What is error analysis and how do you do it?**\n\n> Error analysis means reading the failed examples, finding the root cause of each one and grouping them into categories, such as missing chunk, conflicting documents or wrong interpretation. Counting the categories tells me where the biggest gain is, so I fix the largest group first and then re-run the same evaluation. It replaces guessing with evidence.\n\n**Q3. How do you choose a baseline?**\n\n> I pick the simplest reasonable approach for the task, such as the majority class, a keyword search, or TF-IDF with logistic regression, and if a system already exists, the current production version. The baseline must be evaluated on exactly the same data and metric. A new model is only worth its complexity if it clearly beats the baseline.\n\n**Q4. Can you use an LLM to grade another LLM's answers?**\n\n> Yes, LLM-as-a-judge is a practical way to scale evaluation of free-text answers with a clear rubric. But the judge can be biased, for example towards longer answers, so I first check its agreement with human ratings on a sample and keep spot-checking by hand. For objective items like exact numbers I prefer automatic checks.\n\n**Q5. What would you monitor after deploying an AI assistant?**\n\n> Service health like errors, latency and token cost; input changes like new topics or unindexed documents; and quality signals like user feedback, the rate of \"not found\" answers and periodic graded samples. I log the versions of the prompt, model and index with every request so I can trace any drop in quality back to a specific change.\n\n## Tóm tắt\n\n1. Bộ đánh giá có câu hỏi thật, đáp án, nguồn, và cả câu không có đáp án; lỗi thực tế được thêm vào bộ.\n2. Đo riêng retrieval (hit rate@k) và generation (đúng, bám nguồn, từ chối) để biết nút thắt ở đâu.\n3. Error analysis: gom lỗi theo nguyên nhân, sửa nhóm lớn nhất, đo lại cùng bộ.\n4. Luôn có baseline, kể cả phiên bản đang chạy.\n5. Monitoring: dịch vụ, đầu vào, chất lượng, phiên bản.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "How would you evaluate whether a document assistant answers accurately and knows when the documents do not contain an answer?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
-    "Chọn baseline",
-    "Phân tích lỗi AI",
+    "Baseline",
+    "Phân tích lỗi",
     "Đánh giá RAG",
-    "Monitoring ở mức tổng quan"
+    "Monitoring"
    ],
-   "focus_vi": "Nối dữ liệu, mô hình, metric và vận hành thành một quy trình. Dùng một lỗi cụ thể để tìm bằng chứng: dữ liệu vào có khác, tài liệu truy xuất có đúng, câu trả lời có bám nguồn hay không. Không coi RAG bảo đảm hết hallucination."
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Hugging Face — RAG",
+     "url": "https://huggingface.co/docs/transformers/model_doc/rag"
+    }
+   ]
   },
   {
    "id": "d12-se",
    "day": 12,
-   "order": 5,
+   "order": 3,
    "phase": "se",
    "slot": "se",
    "kind": "text",
-   "minutes": 10,
+   "minutes": 15,
    "title_vi": "SQL cơ bản và JOIN",
-   "rubric": "se",
-   "counts_toward_day": true,
-   "lesson_vi": "## SQL cơ bản qua một ví dụ\n\nHai bảng:\n\n**customers**\n\n| id | name |\n|---|---|\n| 1 | An |\n| 2 | Binh |\n| 3 | Chi |\n\n**orders**\n\n| id | customer_id | total |\n|---|---|---|\n| 10 | 1 | 120 |\n| 11 | 1 | 80 |\n| 12 | 2 | 200 |\n\n## SELECT, WHERE, ORDER BY\n\n```sql\nSELECT id, total\nFROM orders\nWHERE total > 100\nORDER BY total DESC;\n-- 12 | 200\n-- 10 | 120\n```\n\n## JOIN — ghép hai bảng theo điều kiện\n\n```sql\nSELECT c.name, o.id AS order_id, o.total\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id;\n```\n\n| name | order_id | total |\n|---|---|---|\n| An | 10 | 120 |\n| An | 11 | 80 |\n| Binh | 12 | 200 |\n\n- `JOIN` (INNER JOIN) giữ các cặp dòng **khớp điều kiện ON**.\n- **An xuất hiện 2 lần** vì An có 2 đơn — quan hệ **một–nhiều**. Đúng nếu muốn liệt kê từng đơn; **sai** nếu đang đếm khách.\n- **Chi không xuất hiện** vì không có đơn. Muốn giữ cả khách chưa có đơn → `LEFT JOIN` (cột đơn sẽ là NULL).\n\n## GROUP BY — một dòng mỗi khách\n\n```sql\nSELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.total), 0) AS spent\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nGROUP BY c.id, c.name;\n```\n\n| name | orders | spent |\n|---|---|---|\n| An | 2 | 200 |\n| Binh | 1 | 200 |\n| Chi | 0 | 0 |\n\n## Tránh dòng trùng ngoài ý muốn\n\n1. Biết **quan hệ** giữa hai bảng (một–một, một–nhiều, nhiều–nhiều).\n2. Kiểm tra **điều kiện ON** đúng cột khóa (thiếu điều kiện → nhân chéo mọi dòng).\n3. **Đếm số dòng** trước và sau JOIN.\n4. Cần một dòng mỗi thực thể → **GROUP BY** có chủ đích, không dùng `DISTINCT` để che lỗi JOIN sai.\n\n## Index — mục đích\n\nIndex trên cột hay dùng để lọc/ghép (ví dụ `orders.customer_id`) giống **mục lục sách**: database tìm nhanh các dòng khớp thay vì quét toàn bảng. Đổi lại: tốn bộ nhớ và làm ghi (INSERT/UPDATE) chậm hơn một chút.\n\n\n## Tóm tắt\n\n1. SELECT … FROM … WHERE … ORDER BY.\n2. JOIN giữ cặp dòng khớp ON; LEFT JOIN giữ cả dòng bên trái không khớp.\n3. Một–nhiều → dòng lặp; GROUP BY để gộp.\n4. Kiểm tra ON và số dòng; index cho cột lọc/ghép.",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nViết và đọc được các câu SQL mà phỏng vấn junior hay yêu cầu: `SELECT … WHERE … ORDER BY`, **JOIN** (INNER vs LEFT), **GROUP BY** + **HAVING**, hiểu **thứ tự thực thi** của một câu SQL, tránh dòng trùng ngoài ý muốn, và biết **index** dùng để làm gì. Mọi ví dụ chạy thật bằng `sqlite3` có sẵn trong Python.\n\n## 1. Dữ liệu mẫu\n\n**customers**\n\n| id | name |\n|---|---|\n| 1 | An |\n| 2 | Binh |\n| 3 | Chi |\n\n**orders**\n\n| id | customer_id | total |\n|---|---|---|\n| 10 | 1 | 120 |\n| 11 | 1 | 80 |\n| 12 | 2 | 200 |\n\n```python\nimport sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    total INTEGER NOT NULL\n);\nINSERT INTO customers VALUES (1, 'An'), (2, 'Binh'), (3, 'Chi');\nINSERT INTO orders VALUES (10, 1, 120), (11, 1, 80), (12, 2, 200);\n\"\"\")\n\ndef query(sql: str) -> list[list]:\n    return [list(row) for row in db.execute(sql)]\n```\n\n`PRIMARY KEY` định danh duy nhất mỗi dòng; `customer_id` là **foreign key** trỏ tới `customers.id` — đây là quan hệ **một–nhiều** (một khách, nhiều đơn).\n\n## 2. SELECT, WHERE, ORDER BY, LIMIT\n\n```sql\nSELECT id, total\nFROM orders\nWHERE total > 100\nORDER BY total DESC\nLIMIT 10;\n```\n\n```python\nprint(query(\"SELECT id, total FROM orders WHERE total > 100 ORDER BY total DESC\"))   # [[12, 200], [10, 120]]\n```\n\nLưu ý với `NULL`: phải viết `WHERE col IS NULL`, **không** phải `= NULL` (so sánh với NULL luôn ra \"không biết\", không phải true).\n\n## 3. JOIN — ghép hai bảng theo điều kiện\n\n```sql\nSELECT c.name, o.id AS order_id, o.total\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id;\n```\n\n```python\nprint(query(\"SELECT c.name, o.id, o.total FROM customers c JOIN orders o ON o.customer_id = c.id ORDER BY o.id\"))   # [['An', 10, 120], ['An', 11, 80], ['Binh', 12, 200]]\nprint(query(\"SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id ORDER BY c.id, o.id\"))   # [['An', 10], ['An', 11], ['Binh', 12], ['Chi', None]]\n```\n\n- `JOIN` (INNER JOIN) chỉ giữ các cặp dòng **khớp điều kiện ON**.\n- **An xuất hiện 2 lần** vì An có 2 đơn. Đúng nếu muốn liệt kê từng đơn; **sai** nếu đang đếm khách.\n- **Chi không có trong INNER JOIN** vì chưa có đơn. `LEFT JOIN` giữ mọi dòng bảng trái; cột bên phải là `NULL` (Python in ra `None`).\n- Mẹo tìm \"khách chưa từng mua\": `LEFT JOIN … WHERE o.id IS NULL`.\n\n```python\nprint(query(\"SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL\"))   # [['Chi']]\n```\n\n## 4. GROUP BY, HAVING — một dòng mỗi nhóm\n\n```sql\nSELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.total), 0) AS spent\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;\n```\n\n```python\nspent_sql = \"\"\"\nSELECT c.name, COUNT(o.id), COALESCE(SUM(o.total), 0)\nFROM customers c LEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name ORDER BY c.id\n\"\"\"\nprint(query(spent_sql))   # [['An', 2, 200], ['Binh', 1, 200], ['Chi', 0, 0]]\n```\n\n- `COUNT(o.id)` đếm giá trị **khác NULL** nên Chi được 0; `COUNT(*)` sẽ cho Chi 1 (đếm cả dòng NULL) — lỗi rất hay gặp.\n- `COALESCE(x, 0)` đổi NULL thành 0.\n- **WHERE lọc dòng trước khi gộp; HAVING lọc nhóm sau khi gộp.** \"Khách có từ 2 đơn trở lên\":\n\n```python\nhaving_sql = \"SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) >= 2\"\nprint(query(having_sql))   # [[1, 2]]\n```\n\n## 5. Thứ tự thực thi và cách tránh dòng trùng\n\nSQL được **viết** theo thứ tự SELECT → FROM → …, nhưng được **thực thi** theo thứ tự logic:\n\n```text\nFROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT\n```\n\nVì vậy không dùng được alias của SELECT trong WHERE (WHERE chạy trước), nhưng thường dùng được trong ORDER BY.\n\nChecklist khi JOIN ra kết quả lạ:\n1. Biết **quan hệ** giữa hai bảng (một–một, một–nhiều, nhiều–nhiều).\n2. Kiểm tra **điều kiện ON** đúng cột khóa (thiếu điều kiện → nhân chéo mọi dòng: 3 × 3 = 9 dòng).\n3. **Đếm số dòng** trước và sau JOIN.\n4. Cần một dòng mỗi thực thể → **GROUP BY** có chủ đích; đừng dùng `DISTINCT` để che lỗi JOIN sai.\n\n## 6. Index — mục đích\n\nKhông có index, `WHERE customer_id = 1` buộc database **quét toàn bảng** (full table scan). Index trên cột hay dùng để lọc, ghép, sắp xếp (ví dụ `orders.customer_id`) giống **mục lục sách**: nhảy thẳng tới các dòng khớp.\n\n```sql\nCREATE INDEX idx_orders_customer_id ON orders (customer_id);\n```\n\nĐổi lại: index tốn bộ nhớ và làm **ghi** (INSERT/UPDATE/DELETE) chậm hơn vì phải cập nhật cả index. Primary key luôn có index sẵn. Day 13 sẽ đi sâu vào cách index hoạt động.\n\n## Câu phỏng vấn thường gặp\n\n**\"What is the difference between INNER JOIN and LEFT JOIN?\"**\n\n> An INNER JOIN returns only the rows that have a match in both tables according to the ON condition. A LEFT JOIN returns every row from the left table, and fills the right side with NULL when there is no match. For example, to list all customers including those without orders, I need a LEFT JOIN; to find customers who never ordered, I add `WHERE orders.id IS NULL`.\n\n**\"What is the difference between WHERE and HAVING?\"**\n\n> WHERE filters individual rows before grouping, while HAVING filters groups after GROUP BY and aggregation. So a condition on a raw column like `total > 100` goes in WHERE, and a condition on an aggregate like `COUNT(*) >= 2` goes in HAVING.\n\n**\"Write a query that returns the total amount spent by each customer, including customers with no orders.\"**\n\n> I would LEFT JOIN customers to orders on `orders.customer_id = customers.id`, group by the customer id and name, and select `COALESCE(SUM(orders.total), 0)`. The LEFT JOIN keeps customers without orders, and COALESCE turns their NULL sum into 0. I would count with `COUNT(orders.id)` rather than `COUNT(*)`, so those customers get 0 orders instead of 1.\n\n**\"What is an index and what does it cost?\"**\n\n> An index is a separate data structure, usually a B-tree, that lets the database find rows by a column value without scanning the whole table, like the index of a book. It makes reads with WHERE, JOIN and ORDER BY on that column much faster. The cost is extra storage and slower writes, because every insert, update or delete must also update the index, so I only index columns that queries actually filter or join on.\n\n## Tóm tắt\n\n1. SELECT … FROM … WHERE … ORDER BY … LIMIT; so sánh NULL bằng `IS NULL`.\n2. INNER JOIN giữ cặp dòng khớp ON; LEFT JOIN giữ cả dòng bên trái không khớp (NULL).\n3. Một–nhiều → dòng lặp; GROUP BY để gộp; `COUNT(col)` bỏ qua NULL, `COUNT(*)` thì không.\n4. WHERE lọc dòng trước khi gộp, HAVING lọc nhóm sau khi gộp; nhớ thứ tự thực thi.\n5. Index giúp đọc nhanh (lọc/ghép/sắp xếp) nhưng tốn bộ nhớ và làm ghi chậm hơn.",
    "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [
-    {
-     "key": "sql",
-     "title": "PostgreSQL — Joins",
-     "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
-    }
-   ],
-   "prompt_en": "What does a JOIN do, and what would you check to avoid unexpected duplicate rows?",
+   "lesson_only": true,
+   "prompt_en": null,
    "topics": [
     "SELECT và WHERE",
     "JOIN",
-    "Index ở mức mục đích"
+    "GROUP BY",
+    "Index"
    ],
-   "focus_vi": null
-  },
-  {
-   "id": "d12-en",
-   "day": 12,
-   "order": 6,
-   "phase": "english",
-   "slot": "english",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "English và chuẩn bị mock",
-   "rubric": "english",
-   "counts_toward_day": true,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Explain one trade-off in your code or in a RAG system. Then list your two priorities for the mock interviews: one about coding and one about AI.",
-   "exit_ticket_vi": "Chốt hai ưu tiên mock: một về coding, một về AI. Không mở thêm chủ đề lớn."
-  },
-  {
-   "id": "d13-m1",
-   "day": 13,
-   "order": 1,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Self-introduction và xác nhận yêu cầu",
-   "rubric": "mock_se",
-   "counts_toward_day": false,
-   "lesson_vi": "## Trước khi bắt đầu mock (đọc 3–5 phút, chưa tính giờ mock)\n\nBuổi mock mô phỏng phỏng vấn Software Engineer 30 phút bằng tiếng Anh, dùng Python. Đọc kỹ cách làm dưới đây — đây là phần \"lý thuyết phỏng vấn\".\n\n## 1. Cấu trúc 30 phút\n\n| Phút | Phần | Bạn cần làm |\n|---|---|---|\n| 0–3 | Giới thiệu | 60 giây về bản thân, xác nhận dùng Python |\n| 3–7 | Câu thiết kế API | nguyên nhân → cách sửa → một trade-off |\n| 7–22 | Live coding | làm theo 6 bước bên dưới |\n| 22–26 | Test/debug | tự đưa test, nói bug mỗi test bắt được |\n| 26–30 | Câu SE | test, review, đưa vào production |\n\n## 2. Giới thiệu bản thân — khung 4 câu\n\n> \"Hi, I'm ___. I studied ___ and recently worked on ___, where I ___. I enjoy ___. Today I'll use Python.\"\n\nNgắn gọn, không đọc CV. Kết thúc bằng một câu hỏi xác nhận: *\"Would you like me to talk through my approach before coding?\"*\n\n## 3. Live coding — 6 bước và câu nói mẫu\n\n1. **Nhắc lại đề:** \"So I need to return ___ given ___. Is it correct that ___?\"\n2. **Hỏi làm rõ (clarify):** input rỗng? trùng lặp? số âm? khi hòa thì sao? có được sửa input không?\n   - \"What should I return for an empty list?\"\n   - \"If there's a tie, which one should I return?\"\n3. **Ví dụ nhỏ:** \"Let me walk through a small example: ___ → ___.\"\n4. **Brute force + độ phức tạp:** \"A simple approach is ___, which is O(n²).\"\n5. **Cải tiến:** \"I can use a dictionary to ___, which makes it O(n) time and O(n) space.\"\n6. **Code + nói trong lúc code:** \"First I count ___, then I ___.\"\n\nKhi kẹt: nói ra suy nghĩ thay vì im lặng — *\"I'm considering two options: ___ or ___. The first one is simpler, so I'll start with it.\"*\n\n## 4. Test sau khi code\n\nLiệt kê 4–5 test, mỗi test gắn với một lỗi có thể có:\n\n| Test | Kỳ vọng | Bắt lỗi gì |\n|---|---|---|\n| list rỗng | giá trị đặc biệt (None/0/[]) | crash khi rỗng |\n| 1 phần tử | phần tử đó | biên vòng lặp |\n| có hòa | theo luật đề | sai luật hòa |\n| tất cả khác nhau | … | khởi tạo sai |\n\nCâu mẫu: *\"Let me dry-run my code on ___. After the first loop, the dictionary is ___…\"*\n\n## 5. Câu hỏi thiết kế ngắn — cách trả lời\n\nKhung 3 phần: **nguyên nhân → cách sửa cụ thể → một trade-off hoặc giới hạn**. Ví dụ với câu \"API trả về danh sách 1 triệu đơn hàng bị chậm, bạn sửa thế nào?\":\n\n> \"Returning everything at once is slow and uses a lot of memory on both sides. I would add pagination, for example `GET /orders?limit=50&cursor=...`, and an index on the column we sort by. Cursor pagination stays fast on deep pages, but the client cannot jump straight to page 100.\"\n\nÔn nhanh trước mock: method, status code và idempotent (Day 11), SQL JOIN và index (Day 12), unit test (Day 8), clean code (Day 7).\n\n## 6. Luật của mock trong ứng dụng\n\n- **Không có gợi ý, lời giải hay đúng/sai** cho tới khi kết thúc. Chỉ được hỏi làm rõ yêu cầu.\n- Nếu cần trợ giúp: chọn *Tiếp tục mock* hoặc *Chuyển sang luyện tập có hướng dẫn* (sẽ được ghi là có hỗ trợ).\n- Bấm **Bắt đầu mock** để tính giờ 30 phút. Hết mock: 30 phút chữa bài dựa trên nhận xét.\n\nKhi sẵn sàng, bấm **\"Đã đọc xong\"**, rồi **Bắt đầu mock**.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "communication"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Please introduce yourself in about one minute: your background and what kind of engineering work you enjoy. Then tell me which language you will use today and ask any question you have about the interview format.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d13-m2",
-   "day": 13,
-   "order": 2,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 4,
-   "title_vi": "Một câu thiết kế API",
-   "rubric": "mock_se",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "python_se"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "A `POST /orders` endpoint sometimes creates the same order twice: the client times out and retries, but the first request had already succeeded. Why does this happen, and how would you change the API so a retry is safe?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d13-m3",
-   "day": 13,
-   "order": 3,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "code",
-   "minutes": 15,
-   "title_vi": "Một bài live coding",
-   "rubric": "mock_se",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "correctness",
-    "reasoning_complexity"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Given a list of integer status codes from a service log, return the code that appears most often. If several codes are tied, return the one whose first appearance is earliest in the list. Return None for an empty list. Do not modify the input.",
-   "code": null,
-   "context_en": null,
-   "title_en": "Most frequent status code",
-   "signature": "def most_common_code(codes: list[int]) -> int | None:",
-   "starter_code": "def most_common_code(codes: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-   "examples": [
+   "leetcode": null,
+   "sources": [
     {
-     "input": "[500, 200, 404, 200, 500]",
-     "output": "500"
-    },
-    {
-     "input": "[]",
-     "output": "None"
-    }
-   ],
-   "edge_cases": [
-    "Empty list",
-    "One code",
-    "A tie between several codes",
-    "All codes different"
-   ],
-   "constraints": "Treat integers as bounded-size values for complexity analysis. Do not use collections.Counter.most_common for the tie-break."
-  },
-  {
-   "id": "d13-m4",
-   "day": 13,
-   "order": 4,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 4,
-   "title_vi": "Testing hoặc debugging của chính bài đó",
-   "rubric": "mock_se",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "testing_debugging"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "List the tests you would run for your most_common_code function. For each test, give the input, the expected output and the bug it would catch. If one of them failed, how would you debug it?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d13-m5",
-   "day": 13,
-   "order": 5,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 4,
-   "title_vi": "Một câu software engineering",
-   "rubric": "mock_se",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "python_se",
-    "communication"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "How would you test and review the function you just wrote before using it in a production service?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d13-r1",
-   "day": 13,
-   "order": 6,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "reflection",
-   "minutes": 5,
-   "title_vi": "Nhận xét và chấm theo rubric",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Read the mock feedback for each question. Write the single most important error to fix first, the evidence from your answer, and why it matters in an interview. You may answer in Vietnamese or English.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d13-r2",
-   "day": 13,
-   "order": 7,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "code",
-   "minutes": 15,
-   "title_vi": "Sửa một lỗi trọng tâm",
-   "rubric": "algorithms",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": "Bài này đã xuất hiện trong tài liệu lộ trình nên là bài luyện có chuẩn bị, không tính là đề chưa từng thấy.",
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "title_en": "Find the earliest single alert",
-   "prompt_en": "Given a list of integer alert codes, return the first code that appears exactly once in the whole list. Return None if there is no such code. Preserve the meaning of the original order.",
-   "signature": "def first_single_alert(codes: list[int]) -> int | None:",
-   "starter_code": "def first_single_alert(codes: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "[8, 4, 8, 6, 4, 2]",
-     "output": "6"
-    },
-    {
-     "input": "[3, 3]",
-     "output": "None"
-    }
-   ],
-   "edge_cases": [
-    "Empty list",
-    "One code",
-    "All repeated",
-    "Several unique codes"
-   ],
-   "constraints": "Use bounded-size integers for complexity analysis. Input must remain unchanged.",
-   "exercise_id": "d13-code",
-   "criteria_public_vi": [
-    "Xác nhận đề trước code",
-    "Có cách giải đúng trước khi tối ưu",
-    "Tự chọn test",
-    "Giải thích time và space"
-   ]
-  },
-  {
-   "id": "d13-r3",
-   "day": 13,
-   "order": 8,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "code",
-   "minutes": 5,
-   "title_vi": "Thử lại không nhìn lời giải",
-   "rubric": "algorithms",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Without looking at earlier answers, write most_common_code again from memory. Then, in comments, trace it on codes = [5, 1, 5, 1, 2], state the result, and give its time and auxiliary space.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": "def most_common_code(codes: list[int]) -> int | None:",
-   "starter_code": "def most_common_code(codes: list[int]) -> int | None:\n    # Your code here\n    pass\n",
-   "examples": [
-    {
-     "input": "[5, 1, 5, 1, 2]",
-     "output": "(trace it yourself)"
-    }
-   ],
-   "edge_cases": [
-    "Tie between the first two codes",
-    "Empty list"
-   ],
-   "constraints": "Same contract as the mock problem."
-  },
-  {
-   "id": "d13-r4",
-   "day": 13,
-   "order": 9,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "reflection",
-   "minutes": 5,
-   "title_vi": "Checkpoint và lịch ôn",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Checkpoint: what did you actually complete independently in the mock, what help did you use, which error still needs work, and on which learning day will you review it? Do not predict whether you will pass.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-m1",
-   "day": 14,
-   "order": 1,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 3,
-   "title_vi": "Self-introduction và bối cảnh bài toán",
-   "rubric": "mock_ai",
-   "counts_toward_day": false,
-   "lesson_vi": "## Trước khi bắt đầu mock AI (đọc 3–5 phút)\n\nBuổi mock AI Engineer dùng **một tình huống xuyên suốt** thay vì hỏi định nghĩa rời rạc. Điều phỏng vấn viên muốn thấy: bạn **đặt bài toán rõ ràng, chọn đánh giá hợp lý, tránh leakage, và biết hệ thống có thể hỏng ở đâu**. Được phép nói \"tôi không chắc\" và đưa cách kiểm tra.\n\n## 1. Khung trả lời một bài toán ML (học thuộc thứ tự)\n\n1. **Framing — đặt bài toán:** dự đoán **cái gì**, cho **đơn vị nào** (mỗi trạm? mỗi khách?), **trước bao lâu**, để ra **quyết định gì**? Regression hay classification?\n2. **Data:** có những nguồn nào, **feature nào có sẵn tại thời điểm dự đoán**?\n3. **Baseline:** cách đơn giản nhất (trung bình lịch sử, \"giống tuần trước\").\n4. **Model đầu tiên:** đơn giản, dễ giải thích (linear/logistic, gradient-boosted trees).\n5. **Split:** dữ liệu theo thời gian → chia **theo thời gian**, không xáo trộn ngẫu nhiên.\n6. **Metric:** gắn với quyết định (MAE dễ giải thích theo đơn vị; precision/recall theo chi phí lỗi), luôn so với baseline.\n7. **Leakage check:** feature nào chứa thông tin tương lai?\n8. **Deploy & monitor:** dịch vụ, dữ liệu vào, chất lượng dự đoán; versioning.\n9. **Giới hạn:** dữ liệu mới chưa có lịch sử, sự kiện hiếm…\n\nCâu mở đầu mẫu: *\"Let me first make sure I understand the goal: we want to predict ___ for each ___, ___ in advance, so that ___. I'll assume ___.\"*\n\n## 2. Leakage — các dạng hay gặp trong dữ liệu thời gian\n\n| Dạng | Ví dụ | Cách tránh |\n|---|---|---|\n| Dùng giá trị thực tế tương lai | thời tiết **thực tế** ngày mai | dùng **dự báo** có sẵn tối hôm trước |\n| Thống kê gồm cả ngày cần dự đoán | trung bình 7 ngày có ngày mai | chỉ tính trên dữ liệu trước thời điểm dự đoán |\n| Tiền xử lý trên toàn bộ dữ liệu | scale/encode trước khi chia | fit trên train, áp dụng cho val/test |\n| Chia ngẫu nhiên dữ liệu thời gian | train có ngày sau test | chia theo thời gian |\n\n## 3. RAG — khung chẩn đoán lỗi\n\nKhi trợ lý RAG trả lời sai:\n1. **Xem log các đoạn tài liệu đã được truy xuất** cho câu hỏi đó.\n2. Đoạn đúng **không có** trong ngữ cảnh → lỗi **retrieval** (chunking, embedding, metadata filter, keyword search, top-k).\n3. Đoạn đúng **có** nhưng câu trả lời vẫn sai → lỗi **generation/grounding** (prompt, bắt trích dẫn, cho phép nói \"không tìm thấy\", tài liệu mâu thuẫn).\n4. Thêm trường hợp này vào **bộ đánh giá** (câu hỏi + đoạn nguồn + đáp án; cả câu không có đáp án).\n\n## 4. Monitoring — ba tầng\n\n| Tầng | Theo dõi gì | Dấu hiệu hỏng |\n|---|---|---|\n| Dịch vụ | lỗi, latency, thiếu dự đoán | request lỗi, timeout |\n| Dữ liệu vào | phân phối feature, thiếu dữ liệu, schema | drift: input khác lúc train |\n| Chất lượng | sai số khi có nhãn thật, so với baseline | error tăng dù input bình thường |\n\n## 5. Luật của mock\n\n- Không có gợi ý hay nhận xét đúng/sai đến cuối buổi. Chỉ hỏi làm rõ yêu cầu.\n- Câu trả lời tốt: **giả định rõ + bước cụ thể + cách kiểm tra**, không cần dài.\n- Bấm **Bắt đầu mock** khi sẵn sàng.",
-   "lesson_first": true,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "framing",
-    "communication"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Briefly introduce yourself. Then restate the bike-demand problem in your own words: what exactly would the model predict, for which unit and time horizon, and which decision would the prediction support? State any assumptions.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-m2",
-   "day": 14,
-   "order": 2,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 8,
-   "title_vi": "ML nền tảng",
-   "rubric": "mock_ai",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "fundamentals",
-    "framing"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Is this a regression or a classification task as stated? Propose a simple baseline and a first model. Which features would be available at prediction time, and how would you know the model is better than the baseline?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-m3",
-   "day": 14,
-   "order": 3,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 8,
-   "title_vi": "Data split, leakage và evaluation",
-   "rubric": "mock_ai",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "data_leakage",
-    "evaluation"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "How would you split the data into training, validation and test sets? Name two specific ways leakage could happen in this project, and which metric or metrics you would report and why.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-m4",
-   "day": 14,
-   "order": 4,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 6,
-   "title_vi": "Tình huống LLM/RAG",
-   "rubric": "mock_ai",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "fundamentals",
-    "evaluation"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "A mechanic reports that the maintenance assistant confidently gave a wrong torque value for a brake part. How would you find out whether retrieval or generation caused it, and what would you change in each case?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-m5",
-   "day": 14,
-   "order": 5,
-   "phase": "mock",
-   "slot": "mock",
-   "kind": "text",
-   "minutes": 5,
-   "title_vi": "AI pipeline và triển khai",
-   "rubric": "mock_ai",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": [
-    "deployment_limits",
-    "communication"
-   ],
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "After deploying the bike-demand model, what would you monitor? How would you tell a service failure apart from data drift or a drop in prediction quality? Mention one limitation of your approach.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-r1",
-   "day": 14,
-   "order": 6,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "reflection",
-   "minutes": 5,
-   "title_vi": "Nhận xét và chấm theo rubric",
-   "rubric": "formative",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Read the mock feedback. Write the biggest gap in your AI reasoning (framing, data/leakage, evaluation, fundamentals or deployment), the evidence from your answers, and whether you will repair it with the concept question or the coding exercise in the next step. You may answer in Vietnamese or English.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
-  },
-  {
-   "id": "d14-r2",
-   "day": 14,
-   "order": 7,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "text",
-   "minutes": 15,
-   "title_vi": "Sửa một lỗi tư duy hoặc coding nhỏ",
-   "rubric": "ai",
-   "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": "Câu hỏi điện năng đã xuất hiện trong tài liệu lộ trình nên đây là bài sửa lỗi có chuẩn bị. Nếu lỗ hổng chính là coding, chọn biến thể coding.",
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "How would you build and evaluate a first model to predict next-day electricity demand using historical data?",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null,
-   "variants": [
-    {
-     "variant_id": "d14-r2",
-     "kind": "text",
-     "rubric": "ai",
-     "optional": false,
-     "pattern_vi": null,
-     "title_en": "Sửa một lỗi tư duy hoặc coding nhỏ",
-     "prompt_en": "How would you build and evaluate a first model to predict next-day electricity demand using historical data?",
-     "signature": null,
-     "starter_code": null,
-     "examples": null,
-     "edge_cases": null,
-     "constraints": null,
-     "criteria_public_vi": [],
-     "is_default": true
-    },
-    {
-     "variant_id": "d14-code",
-     "kind": "code",
-     "rubric": "algorithms",
-     "optional": false,
-     "pattern_vi": "Đếm theo điều kiện (bài chữa Day 14)",
-     "title_en": "Summarize classification outcomes",
-     "prompt_en": "Given equally sized lists of binary true labels and predicted labels, return the counts of true positives, false positives, true negatives and false negatives. Label 1 is the positive class. Keep both inputs unchanged.",
-     "signature": "def confusion_counts(y_true: list[int], y_pred: list[int]) -> dict[str, int]:",
-     "starter_code": "def confusion_counts(y_true: list[int], y_pred: list[int]) -> dict[str, int]:\n    # Your code here\n    pass\n",
-     "examples": [
-      {
-       "input": "y_true=[1,0,1,0], y_pred=[1,1,0,0]",
-       "output": "{'tp': 1, 'fp': 1, 'tn': 1, 'fn': 1}"
-      },
-      {
-       "input": "y_true=[], y_pred=[]",
-       "output": "{'tp': 0, 'fp': 0, 'tn': 0, 'fn': 0}"
-      }
-     ],
-     "edge_cases": [
-      "Empty inputs",
-      "All predictions positive",
-      "No positive ground truth",
-      "Perfect predictions"
-     ],
-     "constraints": "Lengths are equal; values are 0 or 1. This exercise returns counts, not precision or recall.",
-     "criteria_public_vi": [
-      "Nói rõ positive class",
-      "Không đảo nhãn thật và dự đoán",
-      "Kiểm tra cả bốn trường hợp",
-      "Có test input rỗng"
-     ]
+     "title": "PostgreSQL — Joins",
+     "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
     }
    ]
   },
   {
-   "id": "d14-r3",
-   "day": 14,
-   "order": 8,
-   "phase": "repair",
-   "slot": "repair",
+   "id": "d13-concept",
+   "day": 13,
+   "order": 1,
+   "phase": "algorithms",
+   "slot": "concept",
    "kind": "text",
-   "minutes": 5,
-   "title_vi": "Trả lời lại không nhìn ghi chú",
-   "rubric": "formative",
+   "minutes": 25,
+   "title_vi": "Queue bằng hai stack và phân tích amortized",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Without notes, answer again the mock question where your feedback showed the biggest gap. Keep it under 150 words and state your assumptions.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc cách **thiết kế một cấu trúc dữ liệu từ những cấu trúc khác** — dạng câu hỏi \"implement X using Y\" rất hay gặp — và cách nói về **amortized analysis** (độ phức tạp trung bình trên một chuỗi thao tác). Ví dụ trung tâm: dựng **queue từ hai stack**. Bài LeetCode Easy mổ xẻ hôm nay: **232. Implement Queue using Stacks**.\n\n## 1. Nhắc lại: stack và queue\n\n| | Stack (ngăn xếp) | Queue (hàng đợi) |\n|---|---|---|\n| Nguyên tắc | **LIFO** — vào sau, ra trước | **FIFO** — vào trước, ra trước |\n| Hình dung | chồng đĩa: chỉ lấy đĩa trên cùng | hàng người xếp mua vé |\n| Thêm | `push` vào đỉnh | `push` / enqueue vào **cuối** |\n| Lấy | `pop` từ đỉnh | `pop` / dequeue từ **đầu** |\n| Trong Python | `list`: `append`, `pop()` — O(1) | `collections.deque`: `append`, `popleft()` — O(1) |\n\n```python\nstack = []\nfor x in [1, 2, 3]:\n    stack.append(x)\nprint(stack.pop())      # 3\n\nfrom collections import deque\nqueue = deque()\nfor x in [1, 2, 3]:\n    queue.append(x)\nprint(queue.popleft())  # 1\n```\n\nLưu ý: `list.pop(0)` cũng lấy phần tử đầu, nhưng tốn **O(n)** vì mọi phần tử phía sau phải dời sang trái một ô. Dùng list làm queue là một lỗi hay gặp.\n\n## 2. Thiết kế cấu trúc dữ liệu từ cấu trúc khác\n\nĐề dạng \"implement X using only Y\" kiểm tra xem bạn có hiểu **thao tác nào rẻ, thao tác nào đắt** của Y không. Cách tiếp cận chung:\n\n1. Liệt kê các thao tác X cần và thao tác Y được phép (ví dụ stack chỉ có: push lên đỉnh, xem/lấy đỉnh, kiểm tra rỗng, đếm size).\n2. Tìm **một phép biến đổi** giữa hai thứ tự. Mấu chốt hôm nay: **đổ một stack sang stack khác sẽ đảo ngược thứ tự**.\n3. Quyết định lúc nào làm việc đắt (lười — chỉ làm khi cần — thường là cách tốt nhất).\n4. Phân tích độ phức tạp: worst case của **một** thao tác và amortized trên **cả chuỗi** thao tác.\n\n```python\na = [1, 2, 3]          # đỉnh là 3\nb = []\nwhile a:\n    b.append(a.pop())  # đổ từng phần tử\nprint(b)               # [3, 2, 1]\nprint(b[-1])           # 1\n```\n\nSau khi đổ, đỉnh của `b` là **phần tử vào đầu tiên** (1) — đúng phần tử queue cần lấy ra trước. Hai lần đảo ngược (LIFO rồi LIFO) cho ra FIFO.\n\n## 3. Amortized analysis là gì?\n\n**Worst case của một thao tác** trả lời: \"lần gọi tệ nhất tốn bao nhiêu?\". **Amortized** trả lời: \"chia đều tổng chi phí của **m thao tác liên tiếp** cho m, mỗi thao tác tốn bao nhiêu?\".\n\nVí dụ quen thuộc: `list.append` của Python. Thỉnh thoảng list hết chỗ, Python cấp vùng nhớ lớn hơn và chép **toàn bộ** phần tử sang — lần đó tốn O(n). Nhưng vì mỗi lần cấp lại thì sức chứa tăng theo **tỉ lệ**, những lần chép đắt rất hiếm; tổng chi phí của n lần append vẫn là O(n) → **amortized O(1)** mỗi lần.\n\nCách lập luận đơn giản nhất là **đếm xem mỗi phần tử bị \"đụng\" bao nhiêu lần trong cả đời của nó**. Nếu mỗi phần tử chỉ bị đụng một số hằng lần, thì m thao tác tốn O(m) tổng cộng, tức O(1) amortized — dù có một vài thao tác đơn lẻ rất đắt.\n\nAmortized **khác** average case: average case giả định input ngẫu nhiên; amortized là **bảo đảm** cho mọi chuỗi thao tác, không cần may mắn.\n\nNhận diện pattern: đề nói **\"implement ... using ...\"**, **\"design a class with methods ...\"**, hoặc hỏi \"each operation in amortized O(1)\" → nghĩ tới việc kết hợp cấu trúc có sẵn và làm việc đắt một cách **lười**, rồi chứng minh bằng cách đếm số lần mỗi phần tử bị di chuyển.\n\n## Ví dụ LeetCode: 232. Implement Queue using Stacks (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/implement-queue-using-stacks/)\n\n### Đề bài nói gì\n\nViết class `MyQueue` hoạt động như một queue FIFO, nhưng bên trong **chỉ được dùng stack** với các thao tác chuẩn: push lên đỉnh, xem/lấy phần tử ở đỉnh, lấy size, kiểm tra rỗng. Các method:\n\n- `push(x)`: thêm x vào cuối queue.\n- `pop()`: lấy ra và trả về phần tử ở đầu queue.\n- `peek()`: trả về phần tử ở đầu queue (không lấy ra).\n- `empty()`: queue rỗng thì `True`.\n\nĐề bảo đảm `pop`/`peek` chỉ được gọi khi queue không rỗng; tối đa 100 lần gọi. Follow-up: mỗi thao tác **amortized O(1)**.\n\nVí dụ: push 1, push 2, peek → 1, pop → 1, empty → False.\n\n### Nhận diện pattern\n\n- \"implement queue **using stacks**\" → bài thiết kế; thao tác rẻ của stack là ở **đỉnh**, còn queue cần lấy ở **đáy** (phần tử cũ nhất).\n- Đổ stack này sang stack kia thì đảo thứ tự → phần tử cũ nhất lên đỉnh (mục 2).\n- Follow-up \"amortized O(1)\" → gợi ý: không đổ qua đổ lại mỗi lần, mà đổ **lười** và chứng minh mỗi phần tử chỉ bị đổ một lần.\n\n### Cách 1: brute force\n\nMột stack chính `s` (đáy là phần tử cũ nhất). Mỗi lần `pop`: đổ hết sang stack phụ, lấy đỉnh, rồi đổ ngược lại.\n\n```python\nclass MyQueueSlow:\n    def __init__(self):\n        self.s = []\n\n    def push(self, x: int) -> None:\n        self.s.append(x)\n\n    def pop(self) -> int:\n        tmp = []\n        while self.s:\n            tmp.append(self.s.pop())   # đổ sang: phần tử cũ nhất lên đỉnh tmp\n        front = tmp.pop()\n        while tmp:\n            self.s.append(tmp.pop())   # đổ ngược lại\n        return front\n\nq = MyQueueSlow()\nq.push(1)\nq.push(2)\nq.push(3)\nprint(q.pop(), q.pop())   # 1 2\n```\n\nĐúng, nhưng **mỗi** `pop` tốn O(n): n phần tử bị đổ đi rồi đổ về. Gọi `pop` n lần → O(n²). Lãng phí ở chỗ: ngay sau khi đổ sang `tmp`, thứ tự trong `tmp` đã **đúng thứ tự queue** — ta lại phá nó đi.\n\n### Cách 2: lời giải tối ưu\n\nHai stack: `inbox` nhận phần tử mới, `outbox` giữ phần tử theo thứ tự lấy ra (đỉnh là phần tử cũ nhất). **Chỉ đổ `inbox` sang `outbox` khi `outbox` rỗng.**\n\n```python\nclass MyQueue:\n    def __init__(self):\n        self.inbox = []    # push vào đây\n        self.outbox = []   # pop / peek từ đây; đỉnh = phần tử cũ nhất\n\n    def push(self, x: int) -> None:\n        self.inbox.append(x)\n\n    def _move(self) -> None:\n        if not self.outbox:                 # chỉ đổ khi outbox rỗng\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n\n    def pop(self) -> int:\n        self._move()\n        return self.outbox.pop()\n\n    def peek(self) -> int:\n        self._move()\n        return self.outbox[-1]\n\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox\n\nq = MyQueue()\nq.push(1)\nq.push(2)\nprint(q.peek())    # 1\nprint(q.pop())     # 1\nprint(q.empty())   # False\nq.push(3)\nprint(q.pop())     # 2\nprint(q.pop())     # 3\nprint(q.empty())   # True\n```\n\n### Vì sao lời giải đúng\n\n**Bất biến:** nếu đọc `outbox` **từ đỉnh xuống đáy**, rồi đọc tiếp `inbox` **từ đáy lên đỉnh**, ta được đúng thứ tự của queue, từ phần tử cũ nhất đến mới nhất.\n\n- `push(x)` đặt x lên đỉnh `inbox` = cuối cùng của thứ tự → bất biến giữ nguyên.\n- Đổ khi `outbox` rỗng: `inbox` đọc từ đáy lên là cũ → mới; đổ sang thì đảo lại, nên `outbox` đọc từ đỉnh xuống cũng là cũ → mới. Bất biến giữ nguyên.\n- Vì sao **không được** đổ khi `outbox` còn phần tử? Các phần tử trong `outbox` đều cũ hơn mọi phần tử trong `inbox`. Đổ chồng lên sẽ đặt phần tử mới hơn lên trên → `pop` trả sai thứ tự.\n- Do bất biến, đỉnh `outbox` (sau `_move`) luôn là phần tử cũ nhất → `pop`/`peek` đúng.\n\nTrace cho chuỗi: push 1, push 2, push 3, pop, push 4, pop, pop, pop (đỉnh stack ở **bên phải**):\n\n| Thao tác | Có đổ? | inbox | outbox | Trả về |\n|---|---|---|---|---|\n| push 1 | — | [1] | [] | — |\n| push 2 | — | [1, 2] | [] | — |\n| push 3 | — | [1, 2, 3] | [] | — |\n| pop | có, 3 phần tử | [] | [3, 2] | 1 |\n| push 4 | — | [4] | [3, 2] | — |\n| pop | không (outbox còn) | [4] | [3] | 2 |\n| pop | không | [4] | [] | 3 |\n| pop | có, 1 phần tử | [] | [] | 4 |\n\n### Độ phức tạp\n\n- **Worst case một thao tác:** `pop`/`peek` khi `outbox` rỗng và `inbox` có n phần tử → O(n) (đổ n phần tử).\n- **Amortized O(1) mỗi thao tác:** theo dõi một phần tử trong cả đời của nó: được `append` vào `inbox` **một lần**, được đổ sang `outbox` **nhiều nhất một lần** (đã ở `outbox` thì không bao giờ quay lại `inbox`), và bị `pop` khỏi `outbox` **một lần**. Mỗi phần tử bị di chuyển nhiều nhất hai lần (vào `inbox`, sang `outbox`), tức số thao tác stack trên nó là hằng số. Vậy m thao tác tốn O(m) tổng cộng → O(1) amortized.\n- `push` và `empty` luôn O(1). **Space O(n)** cho n phần tử đang ở trong queue.\n\nCó thể kiểm chứng bằng cách đếm số lần đổ trong một chuỗi dài:\n\n```python\nclass CountingQueue(MyQueue):\n    def __init__(self):\n        super().__init__()\n        self.moves = 0\n\n    def _move(self) -> None:\n        if not self.outbox:\n            self.moves += len(self.inbox)\n        super()._move()\n\ncq = CountingQueue()\nfor round_ in range(100):\n    for x in range(10):\n        cq.push(x)\n    for _ in range(5):\n        cq.pop()\nwhile not cq.empty():\n    cq.pop()            # lấy nốt 500 phần tử còn lại\nprint(cq.moves)   # 1000\n```\n\n2000 thao tác (1000 push, 1000 pop), và tổng số lần đổ là đúng 1000 — mỗi phần tử bị đổ đúng một lần, dù có những lần `pop` phải đổ hàng chục, hàng trăm phần tử cùng lúc.\n\n### Lỗi hay gặp\n\n- Đổ `inbox` sang `outbox` khi `outbox` chưa rỗng → sai thứ tự FIFO.\n- Đổ qua đổ lại mỗi lần (cách 1) → O(n) mỗi `pop`, mất điểm follow-up.\n- `empty()` chỉ kiểm tra một stack → trả `True` trong khi phần tử vẫn còn ở stack kia.\n- Dùng `list.pop(0)` hoặc `deque` → vi phạm đề (chỉ được dùng thao tác stack).\n- Nói \"pop luôn O(1)\" — phải phân biệt: worst case O(n), amortized O(1).\n\n### Nói thế nào khi phỏng vấn\n\n> I use two stacks: an inbox for pushes and an outbox for pops and peeks. Popping everything from one stack onto another reverses the order, so after a transfer the oldest element is on top of the outbox. The key is to transfer only when the outbox is empty; otherwise newer elements would end up above older ones. A single pop can be O(n) when it triggers a transfer, but each element is pushed once, moved once and popped once, so any sequence of m operations costs O(m), which is amortized O(1) per operation. Space is O(n) for the stored elements.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Tóm tắt\n\n1. Stack là LIFO, queue là FIFO; `list.pop(0)` là O(n), queue thật thì dùng `deque`.\n2. \"Implement X using Y\": tìm thao tác rẻ của Y và một phép biến đổi giữa hai thứ tự.\n3. Đổ một stack sang stack khác sẽ đảo thứ tự; hai lần LIFO thành FIFO.\n4. Chỉ đổ `inbox` sang `outbox` khi `outbox` rỗng — làm việc đắt một cách lười.\n5. Amortized: đếm số lần mỗi phần tử bị di chuyển; worst case một thao tác O(n), amortized O(1).",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
+   "leetcode": {
+    "id": 232,
+    "title": "Implement Queue using Stacks",
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "difficulty": "Easy"
+   },
+   "sources": [
+    {
+     "title": "Python — collections.deque",
+     "url": "https://docs.python.org/3/library/collections.html#collections.deque"
+    }
+   ]
   },
   {
-   "id": "d14-r4",
-   "day": 14,
-   "order": 9,
-   "phase": "repair",
-   "slot": "repair",
-   "kind": "reflection",
-   "minutes": 5,
-   "title_vi": "Chốt danh sách cần ôn",
-   "rubric": "formative",
+   "id": "d13-ai",
+   "day": 13,
+   "order": 2,
+   "phase": "ai",
+   "slot": "ai",
+   "kind": "text",
+   "minutes": 20,
+   "title_vi": "Transformer, attention và LLM",
+   "rubric": null,
    "counts_toward_day": false,
-   "lesson_vi": null,
-   "lesson_first": false,
-   "lesson_ref": null,
-   "review_of": [],
-   "mock_criteria": null,
-   "practiced_note_vi": null,
-   "variant_rule_vi": null,
-   "readiness_vi": null,
-   "sources": [],
-   "prompt_en": "Choose at most three items to keep practising before your interviews. For each: the evidence from a mock, the concrete exercise you will practise, and when. If you have days left before 7 January 2027, start with the most important error rather than new topics.",
-   "code": null,
-   "context_en": null,
-   "title_en": null,
-   "signature": null,
-   "starter_code": null,
-   "examples": null,
-   "edge_cases": null,
-   "constraints": null
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHiểu bên trong một LLM ở mức đủ để giải thích trong phỏng vấn: **self-attention** (query/key/value, trung bình có trọng số của các value — có ví dụ tính bằng số), **multi-head attention** và **thông tin vị trí**, LLM **decoder-only** sinh văn bản bằng **dự đoán token tiếp theo**, **context window**, cách **sampling** (temperature, top-p), các nguyên tắc **prompting** cơ bản, và **hallucination** cùng cách giảm thiểu.\n\n## 1. Self-attention — mỗi token \"hỏi\" các token khác\n\nTrong câu *\"Con mèo không ăn vì **nó** no\"*, để hiểu \"nó\", model cần nhìn sang \"mèo\". Self-attention làm việc đó cho **mọi** token cùng lúc. Mỗi token được chiếu (bằng ma trận trọng số học được) thành ba vector: **Query (q)** — \"tôi đang tìm thông tin gì?\"; **Key (k)** — \"tôi chứa loại thông tin gì?\", để các query khác so khớp; **Value (v)** — \"nếu được chọn, tôi đóng góp nội dung gì?\".\n\nVới một token, các bước là:\n\n```text\n1. score_i  = (q · k_i) / √d        với mọi token i   (d = số chiều của k; chia √d để score không quá lớn)\n2. weight_i = softmax(score)_i                         (các trọng số dương, cộng lại = 1)\n3. output   = Σ weight_i · v_i                         (trung bình có trọng số của các value)\n```\n\nÝ nghĩa: output của token \"nó\" là **hỗn hợp** thông tin từ các token khác, lấy nhiều nhất từ token có key khớp nhất với query của nó.\n\nVí dụ số với 3 token, vector 2 chiều:\n\n```python\nimport math\n\ndef softmax(scores):\n    exps = [math.exp(s) for s in scores]\n    total = sum(exps)\n    return [e / total for e in exps]\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\nq = [1.0, 0.0]                                  # query của token đang xét\nkeys = [[2.0, 0.0], [1.0, 1.0], [0.0, 2.0]]     # key của 3 token\nvalues = [[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]]   # value của 3 token\n\nd = len(q)\nscores = [dot(q, k) / math.sqrt(d) for k in keys]\nweights = softmax(scores)\noutput = [sum(w * v[j] for w, v in zip(weights, values)) for j in range(d)]\n\nprint([round(s, 3) for s in scores])    # [1.414, 0.707, 0.0]\nprint([round(w, 3) for w in weights])   # [0.576, 0.284, 0.14]\nprint([round(x, 3) for x in output])    # [0.646, 0.354]\n```\n\nToken 1 có key giống query nhất nên nhận 57.6% trọng số; output nghiêng về value của token 1. Trong model thật, việc này chạy cho mọi token song song bằng phép nhân ma trận — đây là lý do Transformer train nhanh trên GPU hơn RNN (vốn phải xử lý tuần tự). Đổi lại, chi phí attention tăng theo **bình phương** độ dài chuỗi.\n\n## 2. Multi-head attention và thông tin vị trí\n\n**Multi-head attention:** thay vì một bộ q/k/v, mỗi tầng có nhiều \"head\" (ví dụ 12 hoặc 32), mỗi head có ma trận chiếu riêng nên học một kiểu quan hệ riêng — head này theo dõi quan hệ ngữ pháp (chủ ngữ–động từ), head kia theo dõi đại từ trỏ về đâu, head khác nhìn các token lân cận. Output của các head được nối lại và chiếu về kích thước ban đầu. Một khối Transformer = multi-head attention + mạng feed-forward, kèm residual connection và normalization; LLM xếp chồng hàng chục khối như vậy.\n\n**Thông tin vị trí:** attention tự nó chỉ là trung bình có trọng số — nó **không biết thứ tự** (\"chó cắn người\" và \"người cắn chó\" cho cùng tập token). Vì vậy model phải được bổ sung vị trí: cộng một **positional embedding** vào embedding của mỗi token (bản gốc dùng hàm sin/cos, nhiều model học embedding vị trí), hoặc các cách hiện đại như **RoPE** xoay vector q/k theo vị trí.\n\n## 3. LLM decoder-only và next-token prediction\n\nCác LLM phổ biến (GPT, Claude, Llama) là **decoder-only Transformer**: chỉ dùng **causal (masked) attention** — mỗi token chỉ được nhìn các token **đứng trước** nó, không nhìn tương lai. Khi pretraining, model học đoán token tiếp theo tại mọi vị trí (Day 10).\n\nSinh văn bản là một vòng lặp **autoregressive**: đoán phân phối token tiếp theo → chọn một token → nối vào chuỗi → lặp lại tới khi gặp token kết thúc hoặc đủ độ dài. \"Model\" đồ chơi dưới đây chỉ nhìn token cuối; LLM thật dựa vào toàn bộ ngữ cảnh phía trước.\n\n```python\nnext_probs = {\n    \"<s>\": {\"Tôi\": 0.6, \"Bạn\": 0.4},\n    \"Tôi\": {\"thích\": 0.7, \"là\": 0.3},\n    \"thích\": {\"AI\": 0.8, \"mèo\": 0.2},\n    \"AI\": {\"</s>\": 1.0},\n}\n\ndef generate_greedy(start=\"<s>\", max_tokens=10):\n    tokens = [start]\n    for _ in range(max_tokens):\n        probs = next_probs[tokens[-1]]\n        best = max(probs, key=probs.get)        # greedy: luôn lấy token xác suất cao nhất\n        if best == \"</s>\":\n            break\n        tokens.append(best)\n    return tokens[1:]\n\nprint(generate_greedy())   # ['Tôi', 'thích', 'AI']\n```\n\n**Context window** = số token tối đa model xử lý trong một lần gọi, tính **cả prompt lẫn câu trả lời** (ví dụ 8K, 128K, 200K token). Vượt quá thì phải cắt bớt, tóm tắt, hoặc dùng RAG để chỉ đưa vào phần liên quan. Ngữ cảnh dài hơn cũng nghĩa là chậm hơn và tốn tiền hơn, và model có thể bỏ sót thông tin nằm giữa ngữ cảnh rất dài.\n\n## 4. Sampling: temperature và top-p\n\nModel trả ra **logits** cho mọi token trong từ vựng; softmax biến chúng thành xác suất. Cách chọn token:\n\n- **Greedy**: luôn lấy token cao nhất — ổn định nhưng dễ lặp, nhàm.\n- **Temperature T**: chia logits cho T trước softmax. T < 1 → phân phối \"nhọn\" hơn (chắc chắn, ít sáng tạo); T > 1 → \"phẳng\" hơn (đa dạng, dễ lạc đề). T → 0 gần như greedy.\n- **Top-p (nucleus sampling)**: chỉ giữ nhóm token có xác suất cao nhất sao cho tổng ≥ p (ví dụ 0.9), bỏ phần đuôi hiếm, rồi lấy mẫu trong nhóm đó. (**Top-k** tương tự nhưng giữ cố định k token.)\n\n```python\nlogits = [2.0, 1.0, 0.1]\nfor t in [0.5, 1.0, 2.0]:\n    print(t, [round(p, 3) for p in softmax([x / t for x in logits])])   # 0.5 [0.864, 0.117, 0.019] / 1.0 [0.659, 0.242, 0.099] / 2.0 [0.502, 0.304, 0.194]\n\ndef top_p_keep(probs, p):\n    order = sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)\n    kept, total = [], 0.0\n    for i in order:\n        kept.append(i)\n        total += probs[i]\n        if total >= p:\n            break\n    return kept\n\nprobs = softmax(logits)\nprint(top_p_keep(probs, 0.9), top_p_keep(probs, 0.5))   # [0, 1] [0]\n```\n\nThực tế: trích xuất dữ liệu, phân loại, code → temperature thấp (0–0.3); viết sáng tạo, brainstorm → cao hơn (0.7–1.0).\n\n## 5. Prompting cơ bản\n\n- **Hướng dẫn rõ ràng, cụ thể:** nói rõ vai trò, nhiệm vụ, đối tượng người đọc, độ dài; nói điều **cần làm** thay vì chỉ điều cấm.\n- **Cung cấp ngữ cảnh** cần thiết (tài liệu, dữ liệu) và tách bạch nó khỏi hướng dẫn (ví dụ bằng tiêu đề hoặc thẻ).\n- **Few-shot:** đưa 2–5 ví dụ input → output mẫu; model bắt chước định dạng và cách xử lý trường hợp khó.\n- **Định dạng đầu ra:** yêu cầu JSON với các trường cụ thể nếu chương trình sẽ đọc kết quả; vẫn phải **validate** đầu ra trong code. Cho phép nói **\"không biết\"**; với bài cần lập luận, yêu cầu suy nghĩ từng bước.\n\n```text\nBạn phân loại ticket hỗ trợ khách hàng. Nhãn hợp lệ: billing, bug, account, other.\nTrả về JSON đúng dạng: {\"label\": \"...\", \"reason\": \"<tối đa 15 từ>\"}. Ví dụ:\nTicket: \"Tôi bị trừ tiền hai lần tháng này\"\n{\"label\": \"billing\", \"reason\": \"khách bị trừ tiền trùng\"}\n\nTicket: \"Không đăng nhập được sau khi đổi mật khẩu\"\n```\n\n## 6. Hallucination và cách giảm thiểu\n\n**Hallucination** = model tạo ra nội dung nghe hợp lý nhưng sai hoặc không có căn cứ. Nguyên nhân gốc: model được huấn luyện để sinh văn bản **có khả năng cao**, không phải văn bản **đúng**; nó không có cơ chế sẵn để biết mình không biết, và kiến thức dừng ở knowledge cutoff.\n\n| Biện pháp | Tác dụng |\n|---|---|\n| **RAG / grounding** (Day 11) | đưa tài liệu đúng vào ngữ cảnh, yêu cầu chỉ trả lời từ đó |\n| **Trích dẫn** | mỗi khẳng định gắn nguồn → người dùng và hệ thống kiểm tra được |\n| **Cho phép từ chối** | \"nếu không có trong tài liệu, nói không tìm thấy\" |\n| **Kiểm chứng (verification)** | kiểm tra đầu ra bằng code/quy tắc (schema, số liệu khớp nguồn), hoặc một lượt LLM kiểm tra độ bám nguồn |\n| **Con người duyệt** | bắt buộc với quyết định rủi ro cao (y tế, pháp lý, tài chính) |\n\n## Câu phỏng vấn thường gặp\n\n**Q1. Explain self-attention in simple terms.**\n\n> Each token is projected into a query, a key and a value vector. For a given token, we compare its query with every key using a scaled dot product, apply softmax to get weights that sum to one, and take the weighted average of the values. So each token's new representation is a mix of information from the other tokens it finds most relevant, and this is computed for all tokens in parallel.\n\n**Q2. Why do Transformers need positional information?**\n\n> Attention is just a weighted average over a set of tokens, so on its own it ignores word order: \"dog bites man\" and \"man bites dog\" would look the same. Positional information is added either by adding positional embeddings to the token embeddings or with methods like rotary embeddings that encode position inside the attention computation.\n\n**Q3. How does an LLM generate text?**\n\n> A decoder-only LLM uses causal attention, so each position only sees earlier tokens, and it is trained to predict the next token. At inference it generates autoregressively: it computes a probability distribution over the vocabulary for the next token, picks one using greedy decoding or sampling, appends it and repeats until an end token or a length limit.\n\n**Q4. What do temperature and top-p do?**\n\n> Temperature divides the logits before the softmax: low values make the distribution sharper and the output more deterministic, high values make it flatter and more diverse. Top-p keeps only the smallest set of most likely tokens whose cumulative probability reaches p and samples from them, cutting off the long tail of unlikely tokens. For extraction or code I use a low temperature, for creative writing a higher one.\n\n**Q5. What is hallucination and how do you reduce it?**\n\n> Hallucination is when the model produces fluent but false or unsupported content, because it is trained to generate likely text, not verified facts. I reduce it by grounding the model with retrieved documents, requiring citations, allowing it to say it does not know, using a low temperature, and verifying outputs with automatic checks or human review for high-stakes decisions.\n\n## Tóm tắt\n\n1. Self-attention: score = q·k/√d → softmax → trung bình có trọng số của các value.\n2. Multi-head học nhiều kiểu quan hệ song song; positional embedding/RoPE bổ sung thứ tự.\n3. LLM decoder-only: causal attention, sinh từng token một (autoregressive); context window tính cả prompt lẫn output.\n4. Temperature làm phân phối nhọn/phẳng; top-p cắt bỏ đuôi xác suất thấp.\n5. Prompt tốt: rõ ràng, có ngữ cảnh, few-shot, định dạng đầu ra cụ thể.\n6. Hallucination giảm bằng RAG, trích dẫn, cho phép từ chối, kiểm chứng — không loại bỏ hoàn toàn.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Self-attention",
+    "Next-token prediction",
+    "Temperature",
+    "Prompting",
+    "Hallucination"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Attention Is All You Need (paper)",
+     "url": "https://arxiv.org/abs/1706.03762"
+    }
+   ]
+  },
+  {
+   "id": "d13-se",
+   "day": 13,
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
+   "kind": "text",
+   "minutes": 15,
+   "title_vi": "Database: index, transaction, ACID",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nĐi sâu hơn vào database — phần interviewer dùng để phân biệt \"biết viết SQL\" với \"hiểu database chạy thế nào\": **index** hoạt động ra sao (trực giác B-tree, composite index), **transaction và ACID**, các **isolation level**, lỗi hiệu năng **N+1 query**, và khi nào chọn **SQL hay NoSQL**. Các ví dụ chạy bằng `sqlite3` (in-memory) có sẵn trong Python.\n\n## 1. Index: trực giác B-tree\n\nKhông có index, tìm `WHERE customer_id = 7` trong 10 triệu dòng = **quét toàn bảng**, O(n). Index (thường là **B-tree**, chính xác hơn là B+tree) là một cây **đã sắp xếp theo giá trị cột**, mỗi node chứa hàng trăm khóa:\n\n```text\n                    [ 300 | 600 ]\n                 /        |        \\\n       [100|200]      [400|500]      [700|800]\n       /   |   \\       ...             ...\n   lá: (customer_id → vị trí dòng), sắp xếp, nối với nhau\n```\n\n- Mỗi bước đi xuống loại bỏ phần lớn dữ liệu → tìm một giá trị mất O(log n). Vì mỗi node rất \"rộng\", cây chỉ cao 3–4 tầng cho hàng triệu dòng → vài lần đọc đĩa.\n- Lá được sắp xếp và nối nhau → **range query** (`BETWEEN`, `>`), `ORDER BY` trên cột đó cũng nhanh.\n- **Vì sao ghi chậm hơn?** Mỗi INSERT/UPDATE/DELETE phải cập nhật **mọi** index của bảng (chèn khóa, đôi khi tách node). Bảng có 8 index → một lần ghi thành 9 lần ghi. Index cũng tốn dung lượng.\n\n**Composite index** `(customer_id, status)` sắp xếp theo `customer_id` trước, trong cùng `customer_id` mới theo `status` — như danh bạ sắp theo họ rồi đến tên. Hệ quả: **quy tắc tiền tố trái (leftmost prefix)**: index dùng được cho `customer_id = ?` và `customer_id = ? AND status = ?`, nhưng **không** dùng được cho riêng `status = ?` (giống tra danh bạ chỉ biết tên mà không biết họ).\n\n```python\nimport sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, status TEXT, total INTEGER)\")\nrows = [(i % 100, \"paid\" if i % 3 else \"new\", i) for i in range(1000)]\ndb.executemany(\"INSERT INTO orders (customer_id, status, total) VALUES (?, ?, ?)\", rows)\n\ndef uses_index(sql: str) -> bool:\n    plan = \" \".join(row[3] for row in db.execute(\"EXPLAIN QUERY PLAN \" + sql))\n    return \"USING INDEX\" in plan\n\nby_customer = \"SELECT * FROM orders WHERE customer_id = 7\"\nprint(uses_index(by_customer))   # False\ndb.execute(\"CREATE INDEX idx_customer_status ON orders (customer_id, status)\")\nprint(uses_index(by_customer))   # True\nprint(uses_index(\"SELECT * FROM orders WHERE customer_id = 7 AND status = 'paid'\"))   # True\nprint(uses_index(\"SELECT * FROM orders WHERE status = 'paid'\"))   # False\n```\n\nNguyên tắc chọn thứ tự cột: cột lọc bằng `=` thường xuyên nhất đứng trước; cột dùng cho range/sort đứng sau. Index hiệu quả nhất trên cột **chọn lọc cao** (nhiều giá trị khác nhau như `email`), kém hiệu quả trên cột chỉ có 2 giá trị như `is_active`.\n\n## 2. Transaction và ACID\n\n**Transaction** = một nhóm thao tác được xử lý như **một đơn vị**: tất cả thành công, hoặc không có gì xảy ra. Ví dụ kinh điển: chuyển tiền phải vừa trừ tài khoản A vừa cộng tài khoản B.\n\n| Tính chất | Ý nghĩa | Ví dụ chuyển tiền |\n|---|---|---|\n| **Atomicity** | tất cả hoặc không gì cả | không bao giờ \"đã cộng B nhưng chưa trừ A\" |\n| **Consistency** | luôn chuyển từ trạng thái hợp lệ sang trạng thái hợp lệ (constraint, foreign key) | số dư không âm |\n| **Isolation** | các transaction chạy đồng thời không thấy trạng thái dở dang của nhau | người khác không thấy tiền \"biến mất\" giữa chừng |\n| **Durability** | đã COMMIT thì không mất, kể cả khi mất điện | ghi vào log trên đĩa trước khi báo thành công |\n\n```python\ndb.executescript(\"\"\"\nCREATE TABLE accounts (id INTEGER PRIMARY KEY, owner TEXT,\n                       balance INTEGER NOT NULL CHECK (balance >= 0));\nINSERT INTO accounts VALUES (1, 'An', 100), (2, 'Binh', 50);\n\"\"\")\n\ndef transfer(src: int, dst: int, amount: int) -> bool:\n    try:\n        with db:   # BEGIN ... COMMIT, hoặc ROLLBACK nếu có exception\n            db.execute(\"UPDATE accounts SET balance = balance + ? WHERE id = ?\", (amount, dst))\n            db.execute(\"UPDATE accounts SET balance = balance - ? WHERE id = ?\", (amount, src))\n        return True\n    except sqlite3.IntegrityError:\n        return False\n\ndef balances() -> list[int]:\n    return [b for (b,) in db.execute(\"SELECT balance FROM accounts ORDER BY id\")]\n\nprint(transfer(1, 2, 70), balances())   # True [30, 120]\nprint(transfer(1, 2, 50), balances())   # False [30, 120]\n```\n\nLần thứ hai: lệnh cộng cho Binh đã chạy, nhưng lệnh trừ An vi phạm `CHECK (balance >= 0)` → cả transaction **rollback**, Binh không được cộng 50 \"từ hư không\".\n\n## 3. Isolation level (ngắn gọn)\n\nIsolation càng mạnh càng an toàn nhưng càng chậm (nhiều khóa/xung đột hơn). Ba hiện tượng cần biết:\n- **Dirty read**: đọc dữ liệu transaction khác **chưa commit** (rồi nó rollback → bạn đã đọc thứ không bao giờ tồn tại).\n- **Non-repeatable read**: đọc cùng một dòng hai lần trong một transaction mà ra hai giá trị (vì người khác vừa UPDATE và commit).\n- **Phantom read**: chạy lại cùng truy vấn điều kiện mà **xuất hiện thêm/mất dòng** (vì người khác INSERT/DELETE).\n\n| Isolation level | Dirty read | Non-repeatable read | Phantom |\n|---|---|---|---|\n| Read Uncommitted | có thể | có thể | có thể |\n| Read Committed (mặc định PostgreSQL) | không | có thể | có thể |\n| Repeatable Read (mặc định MySQL InnoDB) | không | không | có thể (theo chuẩn SQL) |\n| Serializable | không | không | không |\n\n## 4. N+1 query problem\n\nLỗi hiệu năng hay gặp nhất khi dùng ORM: lấy danh sách N đối tượng bằng **1** query, rồi trong vòng lặp lại query **thêm 1 lần cho mỗi đối tượng** → N+1 query. Với 1000 khách và mỗi query 2 ms, trang mất 2 giây.\n\n```python\ndb.executescript(\"\"\"\nCREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE sales (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER);\nINSERT INTO customers VALUES (1, 'An'), (2, 'Binh'), (3, 'Chi');\nINSERT INTO sales VALUES (10, 1, 120), (11, 1, 80), (12, 2, 200);\n\"\"\")\nlog: list[str] = []\ndb.set_trace_callback(log.append)   # ghi lại mọi câu SQL được chạy\n\nresult = {}\nfor cid, name in db.execute(\"SELECT id, name FROM customers ORDER BY id\").fetchall():\n    result[name] = [t for (t,) in db.execute(\"SELECT total FROM sales WHERE customer_id = ?\", (cid,))]\nprint(result, len(log))   # {'An': [120, 80], 'Binh': [200], 'Chi': []} 4\n\nlog.clear()\njoined: dict[str, list[int]] = {}\nsql = \"SELECT c.name, s.total FROM customers c LEFT JOIN sales s ON s.customer_id = c.id ORDER BY c.id, s.id\"\nfor name, total in db.execute(sql):\n    joined.setdefault(name, [])\n    if total is not None:\n        joined[name].append(total)\nprint(joined, len(log))   # {'An': [120, 80], 'Binh': [200], 'Chi': []} 1\ndb.set_trace_callback(None)\n```\n\nCách sửa: dùng **JOIN**, hoặc một query `WHERE customer_id IN (...)` cho cả lô; trong ORM là **eager loading** (Django `select_related`/`prefetch_related`, SQLAlchemy `joinedload`/`selectinload`). Phát hiện bằng cách bật log SQL và đếm số query mỗi request.\n\n## 5. SQL vs NoSQL\n\n| | SQL (PostgreSQL, MySQL) | NoSQL (MongoDB, DynamoDB, Redis, Cassandra) |\n|---|---|---|\n| Mô hình dữ liệu | bảng, schema cố định, quan hệ qua foreign key | document, key-value, wide-column, graph; schema linh hoạt |\n| Truy vấn | SQL mạnh: JOIN, GROUP BY, truy vấn tùy ý | thường tối ưu cho vài kiểu truy vấn đã biết trước; JOIN hạn chế |\n| Transaction | ACID đầy đủ | thường giới hạn (một document/một key); nhiều hệ ưu tiên availability |\n| Mở rộng | chủ yếu theo chiều dọc + read replica; sharding phức tạp hơn | thiết kế sẵn để scale ngang (sharding tự động) |\n| Hợp với | dữ liệu có quan hệ, cần nhất quán: đơn hàng, thanh toán, tài khoản | lượng ghi rất lớn, dữ liệu bán cấu trúc, cache, session, log, feed |\n\nCách trả lời an toàn: **mặc định chọn SQL** (PostgreSQL) cho dữ liệu nghiệp vụ vì có quan hệ và cần transaction; chọn NoSQL khi có lý do cụ thể — truy cập theo key với tốc độ cực cao (Redis cho cache), schema thay đổi liên tục, hoặc khối lượng ghi vượt khả năng một máy. Nhiều hệ thống dùng **cả hai**.\n\n## Câu phỏng vấn thường gặp\n\n**\"How does an index speed up queries, and why not index every column?\"**\n\n> An index is usually a B-tree kept sorted by the indexed column, so the database can find matching rows in logarithmic time instead of scanning the whole table, and range queries and sorting on that column become cheap. But every index takes storage and must be updated on every insert, update and delete, so writes get slower. I index columns that are frequently used in WHERE, JOIN or ORDER BY and have high selectivity, and I check the query plan to confirm they are used.\n\n**\"Does the column order in a composite index matter?\"**\n\n> Yes. A composite index on (customer_id, status) is sorted by customer_id first, then by status, so it can serve queries that filter on customer_id alone or on both columns, but not on status alone. This is the leftmost prefix rule. I usually put the columns used with equality filters first and range or sort columns last.\n\n**\"What is ACID?\"**\n\n> ACID describes the guarantees of a database transaction. Atomicity means all operations in the transaction succeed or none do; consistency means constraints are always respected; isolation means concurrent transactions do not see each other's partial work; and durability means committed data survives crashes. A money transfer is the classic example: debit and credit must happen together or not at all.\n\n**\"What is the N+1 query problem and how do you fix it?\"**\n\n> It happens when code runs one query to load a list of N items and then one more query per item to load related data, for example the orders of each customer, giving N+1 round trips. It is easy to miss with ORMs because the extra queries are hidden behind attribute access. I fix it with a JOIN or a single batched query using IN, which ORMs call eager loading, and I detect it by logging and counting queries per request.\n\n**\"When would you choose NoSQL over a relational database?\"**\n\n> I start with a relational database by default, because most business data is relational and benefits from transactions and flexible queries. I would pick NoSQL for a specific need: a key-value store like Redis for caching and sessions, a document store when the schema varies a lot, or a wide-column store when write volume is too high for one machine and access patterns are known in advance.\n\n## Tóm tắt\n\n1. Index (B-tree) giữ dữ liệu sắp xếp → tìm O(log n), range và ORDER BY nhanh; đổi lại tốn dung lượng và làm ghi chậm.\n2. Composite index theo quy tắc tiền tố trái: `(a, b)` phục vụ `a` và `a + b`, không phục vụ riêng `b`.\n3. Transaction: tất cả hoặc không gì cả; ACID = Atomicity, Consistency, Isolation, Durability.\n4. Isolation level đánh đổi an toàn và tốc độ: dirty read, non-repeatable read, phantom.\n5. N+1 query → sửa bằng JOIN / batch / eager loading; mặc định chọn SQL, dùng NoSQL khi có nhu cầu cụ thể.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Index",
+    "Transaction và ACID",
+    "Isolation level",
+    "N+1 query",
+    "SQL và NoSQL"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "PostgreSQL — Indexes",
+     "url": "https://www.postgresql.org/docs/current/indexes.html"
+    },
+    {
+     "title": "PostgreSQL — Transactions",
+     "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+     "title": "Python — sqlite3",
+     "url": "https://docs.python.org/3/library/sqlite3.html"
+    }
+   ]
+  },
+  {
+   "id": "d14-concept",
+   "day": 14,
+   "order": 1,
+   "phase": "algorithms",
+   "slot": "concept",
+   "kind": "text",
+   "minutes": 25,
+   "title_vi": "Con trỏ đọc/ghi và bảng nhận diện pattern",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nHọc kỹ thuật cuối cùng: **sửa mảng tại chỗ bằng hai con trỏ cùng chiều** — một con trỏ **đọc** (read) đi qua mọi phần tử, một con trỏ **ghi** (write) đánh dấu chỗ đặt phần tử \"được giữ lại\" tiếp theo. Bài LeetCode Easy mổ xẻ hôm nay: **283. Move Zeroes**. Cuối bài là **bảng nhận diện pattern** cho toàn bộ 14 ngày.\n\n## 1. Hai kiểu two pointers\n\n| | Hai đầu tiến vào giữa | Cùng chiều: read / write |\n|---|---|---|\n| Vị trí bắt đầu | `left = 0`, `right = n - 1` | cả hai ở 0 (hoặc 1) |\n| Di chuyển | gặp nhau ở giữa | `read` luôn tiến; `write` chỉ tiến khi giữ một phần tử |\n| Dùng cho | palindrome, đảo mảng, cặp tổng trong mảng đã sắp xếp | lọc / xóa / dồn phần tử **tại chỗ**, giữ thứ tự |\n| Bất biến | phần ngoài `[left, right]` đã xử lý xong | `nums[0:write]` là kết quả đã giữ lại, đúng thứ tự |\n\nHôm nay là kiểu thứ hai. Hình dung: `read` là người đọc từng tờ giấy, `write` là chỗ trên bàn để đặt tờ tiếp theo cần giữ. Vì `write` không bao giờ vượt `read`, ta chỉ ghi đè lên những ô **đã đọc xong** → không mất dữ liệu.\n\n## 2. Khuôn mẫu read / write\n\n```python\n# khung\nwrite = 0\nfor read in range(len(nums)):\n    if giữ_lại(nums[read]):\n        nums[write] = nums[read]\n        write += 1\n# nums[0:write] là kết quả; phần sau write là \"rác\" (tùy đề xử lý tiếp)\n```\n\nVí dụ: giữ lại các số dương, **tại chỗ**, giữ nguyên thứ tự, trả về số phần tử được giữ.\n\n```python\ndef keep_positive(nums):\n    write = 0\n    for read in range(len(nums)):\n        if nums[read] > 0:\n            nums[write] = nums[read]\n            write += 1\n    return write\n\na = [3, -1, 0, 5, -2, 4]\nk = keep_positive(a)\nprint(k)          # 3\nprint(a[:k])      # [3, 5, 4]\nprint(keep_positive([]))   # 0\n```\n\nTrace với `a = [3, -1, 0, 5, -2, 4]`:\n\n| read | nums[read] | giữ? | ghi vào | write sau | a sau bước |\n|---|---|---|---|---|---|\n| 0 | 3 | có | a[0] | 1 | [3, -1, 0, 5, -2, 4] |\n| 1 | -1 | không | — | 1 | không đổi |\n| 2 | 0 | không | — | 1 | không đổi |\n| 3 | 5 | có | a[1] | 2 | [3, 5, 0, 5, -2, 4] |\n| 4 | -2 | không | — | 2 | không đổi |\n| 5 | 4 | có | a[2] | 3 | [3, 5, 4, 5, -2, 4] |\n\nMỗi phần tử được đọc đúng một lần → **O(n) time, O(1) space**. So với cách tạo list mới (`[x for x in nums if x > 0]`) thì cùng O(n) time nhưng tốn O(n) bộ nhớ; còn `nums.remove(x)` trong vòng lặp là O(n) mỗi lần → O(n²).\n\n## 3. Khi nào nghĩ tới read / write?\n\n- Đề nói **in-place**, **O(1) extra space**, \"do not allocate another array\".\n- Yêu cầu **xóa / lọc / dồn** phần tử thỏa điều kiện và **giữ thứ tự tương đối** (relative order).\n- Đề trả về \"số phần tử còn lại k, và k phần tử đầu của mảng phải là kết quả\".\n- Mảng đã sắp xếp và cần bỏ trùng: điều kiện giữ là \"khác phần tử vừa ghi\".\n\n## Ví dụ LeetCode: 283. Move Zeroes (Easy)\n\n[Mở đề trên LeetCode](https://leetcode.com/problems/move-zeroes/)\n\n### Đề bài nói gì\n\nCho list số nguyên `nums` (dài tới 10⁴). Dồn tất cả số `0` về **cuối**, trong khi các số khác 0 **giữ nguyên thứ tự tương đối**. Phải sửa **tại chỗ**, không tạo bản sao của mảng; hàm không trả về gì.\n\n- `[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]`.\n- `[0]` → `[0]`.\n\n### Nhận diện pattern\n\n- \"**in-place**\", \"không tạo bản sao\" → O(1) bộ nhớ thêm.\n- \"giữ **thứ tự tương đối** của số khác 0\" → lọc giữ thứ tự = read/write: điều kiện giữ là `nums[read] != 0`.\n- Phần sau `write` không còn là \"rác\" như mục 2 mà phải là toàn số 0 → hoặc điền 0 sau khi lọc, hoặc dùng **swap** để số 0 tự trôi về cuối.\n\n### Cách 1: brute force\n\nTạo list mới gồm các số khác 0, thêm đủ số 0, rồi chép ngược vào `nums`:\n\n```python\ndef move_zeroes_copy(nums):\n    non_zero = [x for x in nums if x != 0]\n    nums[:] = non_zero + [0] * (len(nums) - len(non_zero))\n\na = [0, 1, 0, 3, 12]\nmove_zeroes_copy(a)\nprint(a)   # [1, 3, 12, 0, 0]\n```\n\nO(n) time nhưng **O(n) bộ nhớ thêm** — vi phạm tinh thần \"không tạo bản sao\". Một cách \"brute force\" khác là mỗi lần gặp 0 thì `pop` nó ra rồi `append` vào cuối: mỗi `pop(i)` dời cả đoạn phía sau → O(n²).\n\n### Cách 2: lời giải tối ưu\n\n```python\nclass Solution:\n    def moveZeroes(self, nums: list[int]) -> None:\n        write = 0                              # chỗ đặt số khác 0 tiếp theo\n        for read in range(len(nums)):\n            if nums[read] != 0:\n                nums[write], nums[read] = nums[read], nums[write]   # swap\n                write += 1\n\ns = Solution()\na = [0, 1, 0, 3, 12]\ns.moveZeroes(a)\nprint(a)   # [1, 3, 12, 0, 0]\nb = [0]\ns.moveZeroes(b)\nprint(b)   # [0]\nc = [1, 2, 3]\ns.moveZeroes(c)\nprint(c)   # [1, 2, 3]\nd = [0, 0, 4, 0, 5]\ns.moveZeroes(d)\nprint(d)   # [4, 5, 0, 0, 0]\n```\n\nBiến thể tương đương: vòng 1 chép số khác 0 về đầu (đúng như `keep_positive`), vòng 2 điền 0 vào `nums[write:]`. Cả hai đều O(n), O(1).\n\n### Vì sao lời giải đúng\n\n**Bất biến** ở đầu mỗi vòng (với `read` hiện tại):\n\n- `nums[0:write]` là **mọi** số khác 0 đã gặp trong `nums[0:read]`, đúng thứ tự ban đầu;\n- `nums[write:read]` toàn là số **0**.\n\nKiểm tra từng trường hợp:\n\n- `nums[read] == 0`: chỉ `read` tiến → đoạn số 0 dài thêm một ô. Bất biến giữ.\n- `nums[read] != 0`: swap đưa nó tới ô `write` (ngay sau các số khác 0 trước đó → giữ thứ tự), và đưa số 0 ở ô `write` (nếu có) ra ô `read` → đoạn 0 dịch sang phải một ô. Nếu `write == read` thì swap với chính nó, vô hại.\n- Kết thúc (`read == n`): `nums[0:write]` là mọi số khác 0 theo thứ tự, `nums[write:n]` toàn 0 — đúng yêu cầu.\n\n`write ≤ read` luôn đúng, nên ta chỉ ghi vào ô đã đọc → không mất số nào.\n\nTrace với `[0, 1, 0, 3, 12]`:\n\n| read | nums[read] | hành động | write sau | nums sau bước |\n|---|---|---|---|---|\n| 0 | 0 | bỏ qua | 0 | [0, 1, 0, 3, 12] |\n| 1 | 1 | swap ô 0 ↔ ô 1 | 1 | [1, 0, 0, 3, 12] |\n| 2 | 0 | bỏ qua | 1 | [1, 0, 0, 3, 12] |\n| 3 | 3 | swap ô 1 ↔ ô 3 | 2 | [1, 3, 0, 0, 12] |\n| 4 | 12 | swap ô 2 ↔ ô 4 | 3 | [1, 3, 12, 0, 0] |\n\nEdge cases: không có số 0 → mọi bước swap với chính nó, mảng không đổi. Toàn số 0 → không swap lần nào. Mảng 1 phần tử → đúng ngay.\n\n### Độ phức tạp\n\n- **Time O(n):** `read` đi qua mỗi phần tử đúng một lần, mỗi bước O(1).\n- **Space O(1):** chỉ hai biến chỉ số; swap trực tiếp trong `nums`.\n\n### Lỗi hay gặp\n\n- `nums = [...]` bên trong hàm → chỉ gán lại tên biến, list gốc không đổi (phải dùng `nums[:] = ...` hoặc sửa từng ô).\n- Xóa phần tử (`remove`, `pop`) trong lúc đang duyệt bằng `for` → bỏ sót phần tử và O(n²).\n- Dùng `sort(key=lambda x: x == 0)`: chạy đúng nhờ sort stable, nhưng O(n log n) và không phải điều người phỏng vấn muốn.\n- Dùng hai con trỏ hai đầu (đổi 0 ở đầu với số cuối) → **phá thứ tự tương đối**.\n\n### Nói thế nào khi phỏng vấn\n\n> I use two pointers moving in the same direction. The read pointer scans every element, and the write pointer marks where the next non-zero value should go. Whenever read finds a non-zero, I swap it into position write and advance write. The invariant is that everything before write is the non-zero values seen so far in their original order, and everything between write and read is zero, so at the end all zeros are at the back. It's one pass, O(n) time and O(1) extra space, and it never overwrites unread data because write never passes read.\n\nSau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.\n\n## Bảng nhận diện pattern (Days 1–14)\n\nĐọc đề, tìm **tín hiệu**, chọn kỹ thuật, rồi kiểm tra Big O có đạt yêu cầu không.\n\n| Tín hiệu trong đề | Kỹ thuật | Big O điển hình | Bài Easy để luyện |\n|---|---|---|---|\n| n tới 10⁵ trở lên; brute force là hai vòng lồng nhau | Big O: tìm cách đưa O(n²) về O(n) hoặc O(n log n) | — | áp dụng cho mọi bài |\n| \"đã gặp chưa\", trùng lặp, duy nhất, phần tử chung | set | O(n) time, O(n) space | 217 Contains Duplicate |\n| đếm tần suất, cặp có tổng bằng target, cần trả index | hash map (dict) | O(n), O(n) | 1 Two Sum, 242 Valid Anagram |\n| mảng đã sắp xếp + tìm cặp; đối xứng; đảo ngược | two pointers hai đầu | O(n), O(1) | 125 Valid Palindrome, 344 Reverse String |\n| ngoặc, lồng nhau, \"gần nhất chưa xử lý\", undo | stack | O(n), O(n) | 20 Valid Parentheses |\n| dữ liệu đã sắp xếp + tìm vị trí / giá trị; \"log n\" | binary search | O(log n), O(1) | 704 Binary Search, 35 Search Insert Position |\n| \"mua trước bán sau\", tốt nhất tới thời điểm hiện tại | running min / max (một lượt) | O(n), O(1) | 121 Best Time to Buy and Sell Stock |\n| đoạn **liên tiếp** dài đúng k | sliding window cố định | O(n), O(1) | 643 Maximum Average Subarray I |\n| `ListNode`, head, next; đảo / xóa / tìm giữa | linked list: biến tạm, prev/curr, \"lưu trước, ghi đè sau\" | O(n), O(1) | 206 Reverse Linked List, 203 Remove Linked List Elements |\n| `TreeNode`, root, left/right; thuộc tính của cả cây | đệ quy: base case `None` + ghép hai cây con | O(n), O(h) | 104 Maximum Depth of Binary Tree, 226 Invert Binary Tree, 100 Same Tree |\n| \"implement X using Y\", \"amortized O(1)\" | ghép cấu trúc có sẵn, làm việc đắt một cách lười (queue từ hai stack) | amortized O(1) mỗi thao tác | 232 Implement Queue using Stacks |\n| hai dãy **đã sắp xếp** cần trộn; sắp xếp làm bài dễ hơn | sort (`key=`) + merge bằng hai con trỏ | O(n log n) sort; O(m + n) merge | 88 Merge Sorted Array, 21 Merge Two Sorted Lists |\n| \"có bao nhiêu cách\", min/max chi phí tới bước n, bài con lặp lại | DP: state, base case, recurrence | thường O(n), O(1)–O(n) | 70 Climbing Stairs, 746 Min Cost Climbing Stairs |\n| **in-place**, xóa/lọc/dồn phần tử, giữ thứ tự tương đối | two pointers cùng chiều (read / write) | O(n), O(1) | 283 Move Zeroes, 26 Remove Duplicates from Sorted Array, 27 Remove Element |\n\nBa câu tự hỏi khi chưa thấy hướng:\n\n1. Brute force là gì, Big O bao nhiêu? Vòng lặp bên trong đang **tìm** gì — set/dict có trả lời trong O(1) không?\n2. Đề có cho sẵn **thứ tự** (đã sắp xếp, liên tiếp) không? Thứ tự là tín hiệu của two pointers, binary search, sliding window, merge.\n3. Đáp án bài lớn có ghép được từ đáp án **bài nhỏ hơn cùng dạng** không? → đệ quy; nếu bài con lặp lại → DP.\n\n## Tóm tắt\n\n1. Two pointers cùng chiều: `read` đọc mọi phần tử, `write` chỉ tiến khi giữ một phần tử.\n2. Bất biến: `nums[0:write]` là kết quả đã giữ, đúng thứ tự; `write ≤ read` nên không đè dữ liệu chưa đọc.\n3. Move Zeroes: swap số khác 0 về ô `write` — O(n) time, O(1) space, giữ thứ tự.\n4. \"In-place\" + \"giữ thứ tự\" → read/write; \"hai đầu\" thì phá thứ tự.\n5. Dùng bảng nhận diện: tìm tín hiệu → chọn kỹ thuật → kiểm tra Big O.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": null,
+   "leetcode": {
+    "id": 283,
+    "title": "Move Zeroes",
+    "url": "https://leetcode.com/problems/move-zeroes/",
+    "difficulty": "Easy"
+   },
+   "sources": [
+    {
+     "title": "Python — Data structures",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    }
+   ]
+  },
+  {
+   "id": "d14-ai",
+   "day": 14,
+   "order": 2,
+   "phase": "ai",
+   "slot": "ai",
+   "kind": "text",
+   "minutes": 20,
+   "title_vi": "ML trong production: serving, monitoring, drift",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nNhìn ML như một **hệ thống sản phẩm**, không chỉ một notebook: vòng đời **dữ liệu → train → đánh giá → deploy → monitor**, hai cách **serving** (batch và online), API có **kiểm tra input** và **latency**, **versioning** model và dữ liệu, **reproducibility**, **monitoring** (data drift, concept drift, hiệu năng giảm, cảnh báo), khi nào **retrain**, và cách ra mắt an toàn (**A/B testing**, **shadow deployment**). Cuối bài là checklist trả lời câu \"Bạn sẽ deploy model này thế nào?\".\n\n## 1. Vòng đời ML\n\n```text\ndữ liệu → feature → train → đánh giá offline → deploy → monitor\n   ↑                                                     │\n   └──────────── retrain khi drift / hiệu năng giảm ─────┘\n```\n\nModel trong production **xuống cấp theo thời gian** vì thế giới thay đổi, nên đây là một **vòng lặp**, không phải đường thẳng. Phần lớn công sức thực tế nằm ở dữ liệu, pipeline và vận hành, không chỉ ở thuật toán.\n\n## 2. Model serving: batch vs online\n\n| | Batch (offline) | Online (real-time) |\n|---|---|---|\n| Cách chạy | chạy định kỳ (mỗi đêm) cho nhiều bản ghi, lưu kết quả vào bảng | gọi qua API mỗi khi có request |\n| Ví dụ | điểm rủi ro rời bỏ cho mọi khách hàng mỗi sáng | chấm gian lận khi khách bấm thanh toán |\n| Latency | không quan trọng (phút–giờ) | quan trọng (thường < 100–300 ms) |\n| Độ phức tạp | thấp: job + bảng kết quả | cao hơn: service, autoscaling, timeout |\n| Feature | tính từ dữ liệu đầy đủ | phải có sẵn **ngay lúc request** |\n\nCâu hỏi chọn: *kết quả có cần ngay khi request đến không?* Nếu không, batch đơn giản và rẻ hơn nhiều.\n\n**API online** cần:\n- **Kiểm tra input** (validation): đúng kiểu, đủ trường, trong khoảng hợp lệ; trả lỗi rõ ràng (HTTP 400/422) thay vì để model trả dự đoán rác.\n- **Cùng một code tiền xử lý** cho train và serving — nếu không sẽ bị **training-serving skew** (feature lúc serve khác lúc train).\n- Timeout và **fallback** (luật đơn giản hoặc giá trị mặc định) khi model lỗi hoặc chậm.\n- Log input, output, phiên bản model, latency của mỗi request.\n\n```python\ndef validate(payload):\n    errors = []\n    area = payload.get(\"area_m2\")\n    if not isinstance(area, (int, float)) or isinstance(area, bool):\n        errors.append(\"area_m2 must be a number\")\n    elif not 5 <= area <= 1000:\n        errors.append(\"area_m2 out of range\")\n    rooms = payload.get(\"bedrooms\")\n    if not isinstance(rooms, int) or isinstance(rooms, bool):\n        errors.append(\"bedrooms must be an integer\")\n    elif not 0 <= rooms <= 20:\n        errors.append(\"bedrooms out of range\")\n    return errors\n\nprint(validate({\"area_m2\": 50, \"bedrooms\": 2}))       # []\nprint(validate({\"area_m2\": -5, \"bedrooms\": \"two\"}))   # ['area_m2 out of range', 'bedrooms must be an integer']\nprint(validate({}))                                   # ['area_m2 must be a number', 'bedrooms must be an integer']\n```\n\n**Latency** đo bằng **percentile**, không phải trung bình: p95 = 95% request nhanh hơn mức này. Vài request rất chậm làm trung bình sai lệch và chính chúng làm người dùng khó chịu.\n\n```python\nimport math\n\ndef percentile(values, p):\n    ordered = sorted(values)\n    rank = max(1, math.ceil(p / 100 * len(ordered)))\n    return ordered[rank - 1]\n\nlatencies_ms = [42, 38, 51, 45, 40, 39, 47, 300, 44, 41, 43, 46, 39, 48, 52, 40, 45, 41, 120, 44]\nprint(percentile(latencies_ms, 50), percentile(latencies_ms, 95), percentile(latencies_ms, 99))   # 44 120 300\nprint(sum(latencies_ms) / len(latencies_ms))   # 60.25\n```\n\nGiảm latency: model nhỏ hơn hoặc nén (quantization, distillation), cache kết quả, tính sẵn feature, batch nhiều request trên GPU.\n\n## 3. Versioning và reproducibility\n\nMỗi model trong production phải trả lời được: **\"model này được tạo ra từ đâu?\"**\n\n| Cần version | Cách làm phổ biến |\n|---|---|\n| Code | git commit |\n| Dữ liệu | snapshot / hash của tập train (DVC, bảng có ngày chốt) |\n| Config + hyperparameter | file config lưu cùng lần train |\n| Model | **model registry** (MLflow…): artifact + metric + trạng thái staging/production |\n| Môi trường | phiên bản thư viện cố định, Docker image |\n\n**Reproducibility** = chạy lại cùng code + dữ liệu + config + seed thì ra model (gần như) giống hệt. Cần để debug, để audit, và để **rollback** nhanh về phiên bản trước khi bản mới có vấn đề.\n\n## 4. Monitoring: drift và hiệu năng\n\n| Hiện tượng | Nghĩa là | Ví dụ |\n|---|---|---|\n| **Data drift** | phân phối **input** thay đổi | app mở rộng sang khách trẻ hơn; cảm biến đổi đơn vị |\n| **Concept drift** | quan hệ **input → nhãn** thay đổi | kẻ gian đổi chiêu lừa đảo; sau dịch, hành vi mua sắm đổi |\n| **Performance decay** | metric thật giảm dần | precision cảnh báo gian lận tụt từ 0.8 xuống 0.6 |\n\nVấn đề thực tế: **nhãn thật thường đến muộn** (biết khách có rời bỏ không sau 30 ngày), nên trong lúc chờ, ta theo dõi **proxy**: phân phối feature, phân phối điểm dự đoán, tỉ lệ dự đoán dương, phản hồi người dùng.\n\nMột chỉ số drift phổ biến là **PSI** (Population Stability Index), so tỉ lệ dữ liệu trong từng khoảng (bin) giữa lúc train và hiện tại. Quy ước thường dùng: < 0.1 ổn định, 0.1–0.25 cần chú ý, > 0.25 drift đáng kể.\n\n```python\ndef psi(expected, actual):\n    return sum((a - e) * math.log(a / e) for e, a in zip(expected, actual))\n\ntrain_bins = [0.25, 0.25, 0.25, 0.25]\nprint(round(psi(train_bins, [0.24, 0.26, 0.25, 0.25]), 4))   # 0.0008\nprint(round(psi(train_bins, [0.1, 0.2, 0.3, 0.4]), 3))       # 0.228\n```\n\nNgoài chất lượng model, vẫn theo dõi **sức khỏe dịch vụ**: tỉ lệ lỗi, latency p95/p99, throughput, chi phí. **Alerting**: đặt ngưỡng cho các chỉ số trên (PSI > 0.25, precision tuần < 0.7, p95 > 300 ms) và gửi cảnh báo tới người phụ trách — kèm hướng xử lý (runbook), không chỉ một con số.\n\n## 5. Retraining và ra mắt an toàn\n\n**Khi nào retrain?**\n- **Theo lịch** (mỗi tuần/tháng) — đơn giản, hợp khi dữ liệu thay đổi đều.\n- **Theo sự kiện**: drift vượt ngưỡng, metric thật giảm, có lượng lớn nhãn mới, thay đổi lớn về sản phẩm.\n- Model retrain vẫn phải **qua cùng bộ đánh giá** và thắng model đang chạy trước khi thay thế.\n\n**Ra mắt model mới:**\n\n| Cách | Làm gì | Rủi ro người dùng |\n|---|---|---|\n| **Shadow deployment** | model mới nhận cùng traffic thật, dự đoán được log nhưng **không dùng** | không có |\n| **Canary** | chuyển 1–5% traffic sang model mới, theo dõi, tăng dần | nhỏ, giới hạn |\n| **A/B testing** | chia ngẫu nhiên người dùng thành hai nhóm, so **metric kinh doanh** (doanh thu, tỉ lệ chuyển đổi) có kiểm định thống kê | có kiểm soát |\n| **Rollback** | quay về phiên bản cũ trong registry khi có vấn đề | — |\n\nShadow kiểm tra **kỹ thuật** (lỗi, latency, phân phối dự đoán) trên traffic thật; A/B kiểm tra **giá trị kinh doanh** — metric offline tốt hơn chưa chắc làm người dùng hài lòng hơn.\n\n## 6. Checklist: \"Bạn sẽ deploy model này thế nào?\"\n\n1. **Làm rõ yêu cầu:** batch hay online? latency mục tiêu? lượng request? chi phí của lỗi?\n2. **Đóng gói:** model + tiền xử lý dùng chung với lúc train, trong container; đăng ký phiên bản trong model registry.\n3. **Serving:** job batch, hoặc API có validation, timeout, fallback, log mọi request.\n4. **Ra mắt an toàn:** shadow → canary → A/B test; có kế hoạch rollback.\n5. **Monitoring:** sức khỏe dịch vụ, data drift, phân phối dự đoán, metric thật khi có nhãn; alert có ngưỡng.\n6. **Vòng lặp:** thu nhãn mới, retrain theo lịch hoặc theo trigger, đánh giá lại trước khi thay thế.\n\n## Câu phỏng vấn thường gặp\n\n**Q1. How would you deploy this model?**\n\n> First I would clarify whether predictions are needed in real time or can be computed in batch, plus the latency and traffic requirements. Then I would package the model with the exact same preprocessing used in training, register the version, and serve it either as a scheduled batch job or as an API with input validation, timeouts and a fallback. I would roll it out gradually with shadow mode and a canary or A/B test, and monitor service health, data drift and real performance, with a clear rollback plan.\n\n**Q2. What is the difference between data drift and concept drift?**\n\n> Data drift is a change in the distribution of the inputs, for example a new customer segment, while the relationship between inputs and labels may stay the same. Concept drift is a change in that relationship itself, for example fraudsters changing tactics, so the same inputs now mean a different label. Data drift can be detected without labels, but concept drift usually shows up only when real labels arrive and performance drops.\n\n**Q3. How do you monitor a model when labels arrive late?**\n\n> I monitor proxies in the meantime: input feature distributions with metrics like PSI, the distribution of predicted scores, the rate of positive predictions and user feedback. When labels arrive, I compute the real metrics and compare them with the offline evaluation. Alerts on these signals trigger an investigation or retraining.\n\n**Q4. What is shadow deployment and how is it different from A/B testing?**\n\n> In shadow deployment the new model receives a copy of real production traffic and its predictions are logged but not used, so I can check errors, latency and prediction differences with zero user risk. In an A/B test, a random share of users actually gets the new model's predictions, so I can measure the impact on business metrics with statistical significance. Shadow usually comes first, then a canary or A/B test.\n\n**Q5. Why are versioning and reproducibility important?**\n\n> If a model misbehaves in production I need to know exactly which code, data, configuration and dependencies produced it, so I can debug, audit or retrain it. Versioning all of these, ideally in a model registry, also makes rollback to the previous version fast and safe.\n\n## Tóm tắt\n\n1. ML trong production là vòng lặp: dữ liệu → train → đánh giá → deploy → monitor → retrain.\n2. Batch khi không cần kết quả ngay; online cần API có validation, fallback, latency đo bằng p95/p99.\n3. Version code, dữ liệu, config, model, môi trường → reproducibility và rollback.\n4. Data drift = input đổi; concept drift = quan hệ input–nhãn đổi; nhãn đến muộn thì theo dõi proxy.\n5. Ra mắt an toàn: shadow → canary → A/B test; retrain theo lịch hoặc trigger, luôn đánh giá lại.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Model serving",
+    "Versioning",
+    "Monitoring",
+    "Data drift"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "Google Cloud — MLOps",
+     "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+    }
+   ]
+  },
+  {
+   "id": "d14-se",
+   "day": 14,
+   "order": 3,
+   "phase": "se",
+   "slot": "se",
+   "kind": "text",
+   "minutes": 15,
+   "title_vi": "System design cơ bản",
+   "rubric": null,
+   "counts_toward_day": false,
+   "lesson_vi": "## Mục tiêu hôm nay\n\nNắm bộ \"viên gạch\" cơ bản của **system design** ở mức junior: scale dọc và scale ngang, **stateless service**, **load balancer**, **cache** (cache-aside, TTL, invalidation), **replication / read replica**, **message queue**, **CDN**, **rate limiting**. Sau đó ghép chúng lại qua một thiết kế nhỏ — **URL shortener** — và học khung trả lời một câu system design trong phỏng vấn. Với junior, interviewer không chờ một kiến trúc hoàn hảo; họ muốn thấy bạn **hỏi rõ yêu cầu, suy luận có thứ tự và nói ra được trade-off**.\n\n## 1. Scale: dọc hay ngang, và vì sao cần stateless\n\n| | Vertical scaling (scale up) | Horizontal scaling (scale out) |\n|---|---|---|\n| Cách làm | máy mạnh hơn: thêm CPU, RAM | thêm nhiều máy chạy song song |\n| Ưu | đơn giản, không sửa code | gần như không giới hạn, chịu lỗi tốt (một máy chết vẫn còn máy khác) |\n| Nhược | có trần phần cứng, đắt, một điểm chết (single point of failure) | cần load balancer, service phải **stateless** |\n\n**Stateless service**: server không giữ dữ liệu của user trong bộ nhớ giữa các request (session, giỏ hàng...). Trạng thái được đẩy ra ngoài — database, Redis, hoặc token do client gửi. Khi đó request nào đến server nào cũng xử lý được, và thêm/bớt server thoải mái.\n\n**Load balancer** đứng trước các server, phân phối request (round robin, least connections), chạy **health check** để ngừng gửi request tới server hỏng, và thường làm luôn việc kết thúc HTTPS.\n\n## 2. Cache: cache-aside, TTL, invalidation\n\nĐọc từ RAM (Redis) mất dưới 1 ms; đọc database có thể mất 5–50 ms. Cache giữ **kết quả hay được đọc** để giảm tải database và giảm độ trễ.\n\nMẫu phổ biến nhất là **cache-aside (lazy loading)**: đọc cache trước; nếu **miss** thì đọc database rồi ghi vào cache kèm **TTL** (thời gian sống).\n\n```python\nnow = 0                                  # đồng hồ giả lập (giây)\ndatabase = {\"abc\": \"https://example.com/a-very-long-page\"}\ncache: dict[str, tuple[str, int]] = {}   # key -> (value, expires_at)\nTTL = 60\nstats = {\"hit\": 0, \"miss\": 0}\n\ndef get_url(code: str) -> str | None:\n    entry = cache.get(code)\n    if entry and entry[1] > now:        # còn hạn → cache hit\n        stats[\"hit\"] += 1\n        return entry[0]\n    stats[\"miss\"] += 1                        # miss hoặc hết hạn → đọc DB\n    value = database.get(code)\n    if value is not None:\n        cache[code] = (value, now + TTL)\n    return value\n\nget_url(\"abc\"); get_url(\"abc\"); get_url(\"abc\")\nprint(stats)   # {'hit': 2, 'miss': 1}\nnow = 61                                      # quá TTL\nget_url(\"abc\")\nprint(stats)   # {'hit': 2, 'miss': 2}\n```\n\n**Invalidation** (làm mất hiệu lực cache) là phần khó: khi dữ liệu trong database đổi, cache có thể trả giá trị cũ. Các cách: đặt **TTL** ngắn (chấp nhận cũ tối đa vài giây/phút), **xóa key** khỏi cache ngay khi ghi database, hoặc **write-through** (ghi cache và database cùng lúc). Chỉ cache dữ liệu đọc nhiều, chấp nhận hơi cũ; đừng cache số dư tài khoản ngân hàng.\n\n## 3. Database replication, message queue, CDN, rate limiting\n\n**Replication và read replica**: một **primary** nhận mọi lệnh ghi, và sao chép dữ liệu sang nhiều **replica** chỉ đọc. Hệ thống đọc nhiều (thường gấp 10–100 lần ghi) chia tải đọc sang replica. Trade-off: replication thường **bất đồng bộ** nên replica có thể chậm vài trăm ms (**replication lag**) — user vừa sửa hồ sơ có thể thấy dữ liệu cũ nếu đọc từ replica (cách xử lý: đọc từ primary ngay sau khi ghi). Replica cũng giúp **failover** khi primary chết.\n\n**Message queue** (RabbitMQ, Kafka, SQS) cho **việc chạy nền, bất đồng bộ**: API chỉ đẩy job vào queue rồi trả `202 Accepted` ngay; **worker** lấy job ra xử lý (gửi email, resize ảnh, tạo báo cáo). Lợi ích: phản hồi nhanh, hấp thụ đột biến tải, worker lỗi thì job được retry. Vì job có thể chạy lại, worker nên **idempotent**.\n\n**CDN** (Content Delivery Network): mạng server đặt gần người dùng khắp thế giới, cache **nội dung tĩnh** (ảnh, JS, CSS, video). User ở Hà Nội tải ảnh từ server ở Singapore thay vì Mỹ → nhanh hơn, và server gốc đỡ tải.\n\n**Rate limiting**: giới hạn số request mỗi client trong một khoảng thời gian (ví dụ 5 lần đăng nhập/phút/IP), vượt thì trả **429 Too Many Requests**. Bảo vệ khỏi lạm dụng, brute force, và một client làm sập cả hệ thống. Thuật toán đơn giản nhất là **fixed window**:\n\n```python\nLIMIT = 3\nWINDOW = 60\ncounters: dict[tuple[str, int], int] = {}\n\ndef allow(client: str, now: int) -> bool:\n    key = (client, now // WINDOW)             # cửa sổ 60 giây hiện tại\n    counters[key] = counters.get(key, 0) + 1\n    return counters[key] <= LIMIT\n\nprint([allow(\"ip-1\", t) for t in (1, 5, 10, 20)])   # [True, True, True, False]\nprint(allow(\"ip-1\", 65))   # True\n```\n\nTrong hệ thống nhiều server, bộ đếm phải nằm ở chỗ dùng chung (Redis), không phải trong RAM từng server. Thuật toán mượt hơn: **sliding window**, **token bucket**.\n\n## 4. Ví dụ thiết kế: URL shortener\n\n**Bước 1 — Yêu cầu.** Chức năng: tạo link ngắn từ URL dài; truy cập link ngắn thì redirect tới URL gốc; (tùy chọn) link hết hạn, thống kê click. Phi chức năng: redirect phải **nhanh** (< 50 ms), **sẵn sàng cao**, mã ngắn khó đoán.\n\n**Bước 2 — Ước lượng.** Giả sử 1 triệu link mới/ngày, tỉ lệ đọc:ghi = 100:1.\n\n```python\nnew_links_per_day = 1_000_000\nprint(round(new_links_per_day / 86_400))   # 12\nprint(round(new_links_per_day * 100 / 86_400))   # 1157\nprint(new_links_per_day * 365 * 5 * 500 / 10**9)   # 912.5\n```\n\nKhoảng 12 lượt ghi/giây, ~1.2 nghìn redirect/giây (đỉnh có thể gấp vài lần), 5 năm × 500 byte/link ≈ 1 TB. Kết luận: hệ thống **đọc rất nhiều** → cache và read replica quan trọng; ghi thì một database xử lý dư sức.\n\n**Bước 3 — API.**\n\n```http\nPOST /api/v1/links        {\"url\": \"https://...\", \"expires_at\": null}   → 201 {\"code\": \"15FTGg\"}\nGET  /{code}              → 301/302, Location: https://...   (404 nếu không có)\n```\n\n**Bước 4 — Data model.** Bảng `links(code PRIMARY KEY, long_url, user_id, created_at, expires_at)`. Truy vấn chính là tra theo `code` → primary key là đủ.\n\n**Bước 5 — Sinh mã.** Lấy id tự tăng (hoặc từ một bộ cấp id) rồi đổi sang **base62** (`0-9a-zA-Z`): 7 ký tự cho 62⁷ ≈ 3.5 nghìn tỉ mã, không bao giờ trùng. Hash URL rồi cắt ngắn cũng được nhưng phải xử lý va chạm.\n\n```python\nALPHABET = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\ndef encode_base62(n: int) -> str:\n    if n == 0:\n        return ALPHABET[0]\n    digits = []\n    while n > 0:\n        n, r = divmod(n, 62)\n        digits.append(ALPHABET[r])\n    return \"\".join(reversed(digits))\n\nprint(encode_base62(125))   # '21'\nprint(encode_base62(1_000_000_000))   # '15FTGg'\nprint(62 ** 7)   # 3521614606208\n```\n\n**Bước 6 — Kiến trúc tổng thể.**\n\n```text\n                         ┌──────────── CDN (trang web tĩnh)\n User ──► Load balancer ─┤\n                         └──► App servers (stateless, nhiều bản)\n                                  │  1. đọc Redis cache (cache-aside, TTL)\n                                  │  2. miss → đọc read replica\n                                  ▼\n                       Redis cache     DB primary ──replication──► read replicas\n                                  │\n                                  └──► Message queue ──► Worker ghi thống kê click\n```\n\n**Bước 7 — Bottleneck và trade-off.** Redirect 301 (trình duyệt tự cache, giảm tải nhưng mất thống kê) vs 302 (mọi click đều qua server). Mã dễ đoán nếu id tăng dần → có thể xáo trộn id hoặc dùng mã ngẫu nhiên. Rate limit API tạo link để chống spam. Khi dữ liệu quá lớn cho một máy → **sharding** theo `code`.\n\n## 5. Khung trả lời câu system design\n\n| Bước | Làm gì | Thời gian gợi ý (45 phút) |\n|---|---|---|\n| 1. Requirements | hỏi lại chức năng chính, quy mô, yêu cầu độ trễ/nhất quán; nói rõ phạm vi | 5 phút |\n| 2. Estimates | QPS đọc/ghi, dung lượng; chỉ cần đúng bậc độ lớn | 3–5 phút |\n| 3. API | các endpoint chính, input/output | 5 phút |\n| 4. Data model | bảng/collection, khóa chính, index; chọn SQL hay NoSQL và vì sao | 5 phút |\n| 5. High-level design | vẽ hộp và mũi tên: client → LB → service → cache/DB/queue | 10–15 phút |\n| 6. Bottlenecks | điểm nghẽn, single point of failure, cách scale, trade-off | phần còn lại |\n\nMẹo: **nói to suy nghĩ**, bắt đầu đơn giản (một server + một database) rồi mới thêm thành phần khi có lý do, và với mỗi thành phần thêm vào hãy nói nó giải quyết vấn đề gì và đánh đổi gì.\n\n## Câu phỏng vấn thường gặp\n\n**\"What is the difference between vertical and horizontal scaling?\"**\n\n> Vertical scaling means making one machine bigger, with more CPU or memory; it is simple but has a hardware limit and remains a single point of failure. Horizontal scaling means adding more machines behind a load balancer; it scales further and tolerates failures, but the service must be stateless, with state stored in a shared database or cache.\n\n**\"How does caching work, and what are its risks?\"**\n\n> With the cache-aside pattern, the application reads from a cache such as Redis first; on a miss it reads the database and stores the result with a TTL. This reduces latency and database load for read-heavy data. The main risk is stale data, so I set a reasonable TTL and delete the cache key when the underlying data changes. I avoid caching data that must always be exactly up to date.\n\n**\"When would you use a message queue?\"**\n\n> When work does not need to finish before responding to the user, like sending emails, processing images or recording analytics. The API puts a job on the queue and returns quickly, and workers process jobs at their own pace, which also absorbs traffic spikes. Since jobs can be retried, the workers should be idempotent.\n\n**\"Design a URL shortener.\"**\n\n> I would first clarify requirements and estimate scale: for example one million new links per day and a hundred times more redirects, so the system is read-heavy. The API has a POST to create a link and a GET on the short code that returns a redirect. I would store links in a table keyed by the short code, generated by encoding a unique id in base62. Stateless app servers sit behind a load balancer, with a Redis cache in front of the database and read replicas for redirects, plus a queue for click analytics and rate limiting on link creation.\n\n## Tóm tắt\n\n1. Scale ngang cần service stateless + load balancer; scale dọc đơn giản nhưng có trần và là single point of failure.\n2. Cache-aside + TTL giảm độ trễ và tải DB; khó nhất là invalidation (dữ liệu cũ).\n3. Read replica chia tải đọc (chú ý replication lag); message queue cho việc nền; CDN cho nội dung tĩnh; rate limiting trả 429.\n4. URL shortener: đọc nhiều hơn ghi → cache + replica; mã ngắn = base62 của id duy nhất.\n5. Khung trả lời: requirements → estimates → API → data model → high-level design → bottlenecks, luôn nêu trade-off.",
+   "lesson_first": true,
+   "lesson_only": true,
+   "prompt_en": null,
+   "topics": [
+    "Scaling",
+    "Load balancer",
+    "Cache",
+    "Message queue",
+    "URL shortener"
+   ],
+   "leetcode": null,
+   "sources": [
+    {
+     "title": "The System Design Primer",
+     "url": "https://github.com/donnemartin/system-design-primer"
+    }
+   ]
   }
  ]
 };

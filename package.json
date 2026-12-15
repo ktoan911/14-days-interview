@@ -13,7 +13,6 @@
     "check:content": "node scripts/build-content.mjs --check",
     "vercel-build": "node scripts/build-content.mjs --check",
     "test": "node --test tests/unit/*.test.mjs",
-    "test:content-python": "node scripts/verify-reference-solutions.mjs",
     "test:db": "node --test --test-concurrency=1 tests/db/*.test.mjs",
     "test:api": "node --test --test-concurrency=1 tests/api/*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",

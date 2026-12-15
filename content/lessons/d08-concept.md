@@ -1,101 +1,170 @@
 ## Mục tiêu hôm nay
 
-Học **sliding window** (cửa sổ trượt) với kích thước cố định k: thay vì tính lại từ đầu cho từng đoạn, ta **cập nhật** khi cửa sổ dịch một bước. Từ O(n·k) xuống O(n).
+Học **sliding window** (cửa sổ trượt) với kích thước **cố định k**: thay vì tính lại từ đầu cho từng đoạn liên tiếp, ta **cập nhật** trạng thái khi cửa sổ dịch một bước — thêm phần tử mới bên phải, bỏ phần tử cũ bên trái. Từ O(n·k) xuống O(n). Bài LeetCode Easy mổ xẻ hôm nay: **643. Maximum Average Subarray I**.
 
 ## 1. Đoạn liên tiếp (subarray) khác dãy con (subsequence)
 
 Với `[a, b, c, d]`:
-- `[b, c]` là **đoạn liên tiếp** (các phần tử đứng sát nhau).
-- `[a, c]` là **dãy con** nhưng **không** liên tiếp.
 
-Sliding window chỉ dành cho **đoạn liên tiếp**. Đọc đề thấy chữ *contiguous*, *substring*, *consecutive*, *window of size k* → nghĩ tới sliding window.
+- `[b, c]` là **đoạn liên tiếp** (subarray / substring): các phần tử đứng sát nhau.
+- `[a, c]` là **dãy con** (subsequence) nhưng **không** liên tiếp.
 
-Số cửa sổ dài k trong list dài n: **n − k + 1**.
+Sliding window chỉ dành cho **đoạn liên tiếp**. Trong list dài n, số cửa sổ dài k là **n − k + 1**. Ví dụ n = 5, k = 3 → 3 cửa sổ.
 
-## 2. Ý tưởng: cái gì thay đổi khi cửa sổ dịch?
+## 2. Vì sao tính lại từng cửa sổ là O(n·k)?
+
+Cách ngây thơ: với mỗi vị trí bắt đầu `i`, tính `sum(nums[i:i+k])`. Mỗi lần `sum` duyệt k phần tử, có n − k + 1 cửa sổ → khoảng **(n − k + 1)·k** phép cộng. Khi k ≈ n/2, đó là khoảng n²/4 → thực chất **O(n²)**.
+
+Điểm lãng phí: hai cửa sổ liền nhau **chung k − 1 phần tử**. Ta cộng đi cộng lại những phần tử đó.
 
 ```text
-temps:   2   5   1   4   6        k = 3
-        [2   5   1]               tổng 8
-            [5   1   4]           bỏ 2, thêm 4 → 8 − 2 + 4 = 10
-                [1   4   6]       bỏ 5, thêm 6 → 10 − 5 + 6 = 11
+nums:   2   5   1   4   6        k = 3
+       [2   5   1]               tổng 8
+           [5   1   4]           bỏ 2, thêm 4 → 8 − 2 + 4 = 10
+               [1   4   6]       bỏ 5, thêm 6 → 10 − 5 + 6 = 11
 ```
 
-Hai cửa sổ liền nhau chung k − 1 phần tử. Chỉ có **1 phần tử rời đi** (bên trái) và **1 phần tử đi vào** (bên phải).
+Khi dịch một bước, chỉ có **1 phần tử ra** (bên trái) và **1 phần tử vào** (bên phải). Cập nhật tổng tốn O(1).
 
 ## 3. Khuôn mẫu cửa sổ cố định
 
-```python
-# 1) tính trạng thái của cửa sổ đầu tiên: items[0 .. k-1]
-# 2) ghi nhận kết quả cho cửa sổ đầu
-# 3) for i in range(k, len(items)):
-#        phần tử vào  = items[i]
-#        phần tử ra   = items[i - k]
-#        cập nhật trạng thái, ghi nhận kết quả
-```
+1. Tính trạng thái của cửa sổ đầu tiên `nums[0 .. k-1]`.
+2. Ghi nhận kết quả cho cửa sổ đầu.
+3. Với `i` từ `k` tới `n − 1`: phần tử vào là `nums[i]`, phần tử ra là `nums[i - k]`; cập nhật trạng thái rồi ghi nhận kết quả.
 
-Chỉ số quan trọng: khi phần tử mới là `items[i]` thì phần tử vừa rời là `items[i - k]`.
-
-## 4. Ví dụ chi tiết: nhiều nguyên âm nhất trong đoạn dài k
-
-(Giống LeetCode 1456.) Cho chuỗi `s` và số `k`, trả về **số nguyên âm lớn nhất** trong mọi đoạn con liên tiếp dài k.
-
-**Brute force:** với mỗi vị trí bắt đầu, đếm lại k ký tự → O(n·k).
-
-**Sliding window:** trạng thái = số nguyên âm trong cửa sổ hiện tại.
+**Invariant (bất biến)**: ở đầu mỗi vòng lặp, biến `window` luôn bằng **tổng đúng k phần tử** `nums[i-k .. i-1]`. Sau lệnh `window += nums[i] - nums[i - k]`, nó bằng tổng `nums[i-k+1 .. i]` — đúng cửa sổ mới. Giữ được bất biến này thì kết quả chắc chắn đúng.
 
 ```python
-def max_vowels(s, k):
-    vowels = set("aeiou")
-    count = sum(1 for c in s[:k] if c in vowels)   # cửa sổ đầu
-    best = count
-    for i in range(k, len(s)):
-        if s[i] in vowels:          # ký tự đi vào
-            count += 1
-        if s[i - k] in vowels:      # ký tự rời đi
-            count -= 1
-        best = max(best, count)
-    return best
+def window_sums_slow(nums, k):
+    return [sum(nums[i:i + k]) for i in range(len(nums) - k + 1)]
 
-print(max_vowels("abciiidef", 3))   # 3  ("iii")
-print(max_vowels("rhythm", 2))      # 0
+def window_sums(nums, k):
+    window = sum(nums[:k])          # cửa sổ đầu tiên
+    out = [window]
+    for i in range(k, len(nums)):
+        window += nums[i]           # phần tử vào
+        window -= nums[i - k]       # phần tử ra
+        out.append(window)
+    return out
+
+print(window_sums_slow([2, 5, 1, 4, 6], 3))   # [8, 10, 11]
+print(window_sums([2, 5, 1, 4, 6], 3))        # [8, 10, 11]
+print(window_sums([7, 3], 2))                 # [10]
 ```
 
-Chạy từng bước với `s = "abciiidef"`, `k = 3`:
+Trace với `nums = [2, 5, 1, 4, 6]`, `k = 3`:
 
-| i | vào s[i] | ra s[i−3] | count | best |
+| i | vào nums[i] | ra nums[i−3] | window | cửa sổ đang chứa |
 |---|---|---|---|---|
-| (đầu) | "abc" | — | 1 | 1 |
-| 3 | i (+1) | a (−1) | 1 | 1 |
-| 4 | i (+1) | b | 2 | 2 |
-| 5 | i (+1) | c | 3 | 3 |
-| 6 | d | i (−1) | 2 | 3 |
-| 7 | e (+1) | i (−1) | 2 | 3 |
-| 8 | f | i (−1) | 1 | 3 |
+| (đầu) | — | — | 8 | [2, 5, 1] |
+| 3 | 4 | 2 | 10 | [5, 1, 4] |
+| 4 | 6 | 5 | 11 | [1, 4, 6] |
 
-Mỗi ký tự vào cửa sổ đúng 1 lần và ra tối đa 1 lần → **O(n) time, O(1) space**.
+## 4. Khi nào nghĩ tới sliding window cố định?
 
-## 5. Giá trị khởi tạo cho "lớn nhất / nhỏ nhất"
+- Đề nói **contiguous subarray**, **substring**, **consecutive**, **window of size k**, "k ngày liên tiếp".
+- Đề hỏi max / min / trung bình / đếm thứ gì đó **trên mọi đoạn dài đúng k**.
+- Trạng thái của cửa sổ cập nhật được khi thêm 1 và bớt 1 phần tử: tổng, số lượng nguyên âm, dict đếm ký tự...
 
-Hãy khởi tạo `best` bằng **kết quả của cửa sổ đầu tiên**, không phải 0. Nếu dữ liệu có thể âm (ví dụ nhiệt độ −7, −3, −5), khởi tạo `best = 0` sẽ cho kết quả sai vì không cửa sổ nào đạt 0.
+Nếu đề hỏi "dãy con" (không liên tiếp) thì **không** phải sliding window.
 
-Lựa chọn khác: `best = float("-inf")` (âm vô cùng) rồi cập nhật ngay ở cửa sổ đầu.
+## 5. Lỗi hay gặp của pattern
 
-## 6. Trung bình và số thực
+- Lấy nhầm phần tử ra: `nums[i - k + 1]` thay vì `nums[i - k]`.
+- Quên ghi nhận cửa sổ đầu tiên (chỉ cập nhật `best` bên trong vòng lặp).
+- Khởi tạo `best = 0` trong khi dữ liệu có thể âm → không cửa sổ nào đạt 0, kết quả sai.
+- Vẫn gọi `sum(nums[i:i+k])` trong vòng lặp → quay lại O(n·k).
 
-`sum / k` trong Python 3 cho số thực (`7 / 2 == 3.5`). So sánh số thực trong test bằng sai số nhỏ: `abs(a - b) < 1e-9`. Mẹo: so sánh **tổng** cho tới cuối, chỉ chia cho k một lần khi trả kết quả.
+## Ví dụ LeetCode: 643. Maximum Average Subarray I (Easy)
 
-## Lỗi hay gặp
+[Mở đề trên LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/)
 
-- Bỏ sót cửa sổ đầu hoặc cửa sổ cuối (sai biên `range`).
-- Lấy nhầm phần tử rời đi (`items[i - k + 1]` thay vì `items[i - k]`).
-- Khởi tạo `best = 0` khi dữ liệu có thể âm.
-- Dùng `sum(items[i:i+k])` trong vòng lặp → quay lại O(n·k).
+### Đề bài nói gì
+
+Cho list số nguyên `nums` (dài n) và số nguyên `k` (1 ≤ k ≤ n). Trong tất cả các đoạn **liên tiếp** dài đúng k, tìm đoạn có **trung bình cộng lớn nhất** và trả về giá trị trung bình đó (số thực). Giá trị trong `nums` có thể âm; n có thể tới 10⁵.
+
+- `nums = [1, 12, -5, -6, 50, 3]`, `k = 4` → các đoạn dài 4 có tổng 2, 51, 42 → lớn nhất là 51 → trả `51 / 4 = 12.75`.
+- `nums = [5]`, `k = 1` → `5.0`.
+
+### Nhận diện pattern
+
+- "đoạn **liên tiếp** dài **đúng k**" → cửa sổ kích thước cố định.
+- "trung bình lớn nhất" = "tổng lớn nhất" chia k (k cố định nên chia sau cùng cũng được) → trạng thái cần giữ chỉ là **tổng cửa sổ**.
+- n tới 10⁵ → O(n·k) có thể tới ~10¹⁰ phép tính, quá chậm; cần O(n).
+
+### Cách 1: brute force
+
+Với mỗi vị trí bắt đầu, tính lại tổng k phần tử, giữ tổng lớn nhất.
+
+```python
+def find_max_average_slow(nums, k):
+    best = max(sum(nums[i:i + k]) for i in range(len(nums) - k + 1))
+    return best / k
+
+print(find_max_average_slow([1, 12, -5, -6, 50, 3], 4))   # 12.75
+```
+
+Time **O(n·k)**, space O(1) (không tính slice tạm). Đúng nhưng chậm, vì mỗi cửa sổ cộng lại k − 1 phần tử đã cộng ở cửa sổ trước.
+
+### Cách 2: lời giải tối ưu
+
+```python
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        window = sum(nums[:k])            # tổng cửa sổ đầu tiên
+        best = window                     # khởi tạo bằng cửa sổ đầu, không phải 0
+        for i in range(k, len(nums)):
+            window += nums[i] - nums[i - k]   # thêm phần tử vào, bỏ phần tử ra
+            best = max(best, window)
+        return best / k                   # chỉ chia một lần ở cuối
+
+s = Solution()
+print(s.findMaxAverage([1, 12, -5, -6, 50, 3], 4))   # 12.75
+print(s.findMaxAverage([5], 1))                       # 5.0
+print(s.findMaxAverage([-1, -3, -2], 2))              # -2.0
+print(s.findMaxAverage([4, 0, 4, 3, 3], 5))           # 2.8
+```
+
+### Vì sao lời giải đúng
+
+- **Bất biến:** sau mỗi lần cập nhật ở bước `i`, `window` bằng đúng tổng của `nums[i-k+1 .. i]`. Đúng ở cửa sổ đầu (tính trực tiếp), và mỗi bước chỉ thêm đúng phần tử mới và bỏ đúng phần tử vừa rơi khỏi cửa sổ.
+- Vòng lặp đi qua **mọi** cửa sổ: cửa sổ đầu (trước vòng lặp) và n − k cửa sổ còn lại → tổng cộng n − k + 1, không sót cái nào.
+- `best` là max của tất cả tổng đã thấy → là tổng lớn nhất. Vì k cố định, tổng lớn nhất ⇔ trung bình lớn nhất.
+
+Trace với `nums = [1, 12, -5, -6, 50, 3]`, `k = 4`:
+
+| i | vào nums[i] | ra nums[i−4] | window | best |
+|---|---|---|---|---|
+| (đầu) | — | — | 1 + 12 − 5 − 6 = 2 | 2 |
+| 4 | 50 | 1 | 2 + 50 − 1 = 51 | 51 |
+| 5 | 3 | 12 | 51 + 3 − 12 = 42 | 51 |
+
+Kết quả `51 / 4 = 12.75`.
+
+Edge cases: k = n → vòng lặp không chạy, trả tổng cả list chia n. k = 1 → mỗi cửa sổ là một phần tử, trả phần tử lớn nhất. Toàn số âm → `best` khởi tạo bằng cửa sổ đầu nên vẫn đúng (ví dụ `[-1, -3, -2]` cho −2.0).
+
+### Độ phức tạp
+
+- **Time O(n):** tính cửa sổ đầu O(k), sau đó mỗi phần tử còn lại được xử lý O(1); tổng O(k + (n − k)) = O(n).
+- **Space O(1):** chỉ giữ vài biến `window`, `best`, `i`.
+
+### Lỗi hay gặp
+
+- `best = 0` → sai khi mọi tổng đều âm.
+- Chia cho k trong mỗi vòng rồi so sánh số thực: không sai nhưng thừa; so sánh tổng nguyên rồi chia một lần là sạch hơn.
+- Dùng `//` thay vì `/` → mất phần thập phân (`51 // 4 == 12`).
+- `range(k, len(nums) - 1)` → bỏ sót cửa sổ cuối.
+
+### Nói thế nào khi phỏng vấn
+
+> The brute force recomputes the sum of every window of size k, which is O(n·k). Since two neighbouring windows share k − 1 elements, I keep a running window sum: when the window slides one step I add the new element on the right and subtract the element that falls off the left, so each update is O(1). I initialise the best sum with the first window instead of zero, because all numbers might be negative. Maximising the sum is the same as maximising the average because k is fixed, so I divide by k only once at the end. This runs in O(n) time and O(1) extra space.
+
+Sau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.
 
 ## Tóm tắt
 
-1. Chỉ dùng cho đoạn **liên tiếp**.
-2. Dịch một bước: một phần tử vào (`items[i]`), một phần tử ra (`items[i-k]`).
-3. Khởi tạo bằng cửa sổ đầu tiên.
-4. O(n) time, O(1) space.
-5. Có n − k + 1 cửa sổ; thử k = 1 và k = n.
+1. Sliding window chỉ dùng cho đoạn **liên tiếp**; có n − k + 1 cửa sổ dài k.
+2. Tính lại từng cửa sổ là O(n·k); cập nhật "thêm vào, bỏ ra" là O(n).
+3. Phần tử vào là `nums[i]`, phần tử ra là `nums[i - k]`.
+4. Bất biến: `window` luôn bằng tổng của đúng k phần tử hiện tại.
+5. Khởi tạo kết quả bằng cửa sổ đầu, không phải 0.

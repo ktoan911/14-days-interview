@@ -12,8 +12,12 @@
 begin;
 
 create temp table removed_steps (step_id text primary key) on commit drop;
-insert into removed_steps (step_id) values
-  ('d01-se'), ('d02-se'), ('d03-se'), ('d04-se'), ('d05-se'), ('d06-se'), ('d10-se');
+-- Since 2026-12-15 these ids are reused by reading-only SE lessons ("lesson_only"):
+-- never remove those if this file is run again after the new seed.
+insert into removed_steps (step_id)
+  select t.id from (values ('d01-se'), ('d02-se'), ('d03-se'), ('d04-se'), ('d05-se'), ('d06-se'), ('d10-se')) as t(id)
+   where not exists (select 1 from public.curriculum_steps s
+                      where s.step_id = t.id and coalesce((s.data->>'lesson_only')::boolean, false));
 
 -- 1. Move every cursor that points at a removed step: earliest unfinished step of
 --    the same day, else earliest unfinished step anywhere, else the day's last step.

@@ -1,15 +1,31 @@
 # Bootcamp phỏng vấn AI & Software Engineer — 14 ngày
 
-Website học cá nhân: mỗi ngày 60 phút, mở thẳng vào bước học chưa xong, **một câu hỏi mỗi lần**, câu hỏi và ô trả lời nằm cạnh nhau. Giao diện và nhận xét bằng tiếng Việt; đề bài, câu hỏi phỏng vấn và phần giải thích của bạn bằng tiếng Anh.
+Website học cá nhân: mỗi ngày 60 phút **đọc 3 bài lý thuyết**, mở thẳng vào bài chưa học. Giao diện và bài học bằng tiếng Việt; thuật ngữ và câu trả lời phỏng vấn mẫu bằng tiếng Anh.
 
-- **Lý thuyết trước, làm bài sau.** Day 1–12 mỗi ngày có 3 bài lý thuyết chi tiết (thuật toán, AI, SE) kèm ví dụ code chạy được và bảng trace từng bước. Câu hỏi của bước chỉ hiện ra sau khi bạn đọc xong và bấm “Đã đọc xong — làm câu hỏi”; bài coding và câu ôn có nút “Xem lại lý thuyết” của ngày đó.
-- Thứ tự mỗi ngày (60 phút): lý thuyết thuật toán + câu kiểm tra (10′) → bài coding (17′) → câu ôn (3′) → AI (15′) → SE (10′) → English (5′). Day 1 làm câu Big O dở dang ngay sau bài lý thuyết.
-- **Không dạy cú pháp Python.** Day 1–6 và Day 10 không có khối SE (trước đây là bài cú pháp Python); 10′ đó dồn sang AI (25′) và điểm ngày tính trên 85. Khối SE còn lại là kỹ năng kỹ sư: clean code + git (Day 7), unit test (Day 8), inheritance/composition (Day 9), REST/HTTP (Day 11), SQL (Day 12).
-- LeetCode chỉ ở mức Easy → Medium vừa: array, set, hash map, two pointers, stack/queue, binary search, sliding window, linked list, đệ quy/cây cơ bản, sorting + grouping. **Không có graph / BFS / DFS** (Day 11 là Group Anagrams, LeetCode 49).
-- 14 ngày, 83 bước học, 15 bài coding chính + bài biến thể/mở rộng, 2 buổi mock (SE ngày 13, AI ngày 14), mỗi buổi mock có bài hướng dẫn cách làm trước khi bắt đầu.
-- Gợi ý 3 cấp, lời giải chỉ mở sau khi đã nộp và khi bạn bấm “Xem lời giải” (có ghi nhận).
-- AI chấm bài thật qua server (Anthropic). Không có AI thì chạy chế độ tự học, **không bao giờ có điểm giả**.
-- Tiến độ, bản nháp, các lần nộp lưu trong Supabase theo tài khoản, đồng bộ giữa thiết bị.
+- **Chỉ có lý thuyết, không có bài tập** (theo yêu cầu 2026-12-15): bài tập bạn tự luyện trên LeetCode. Ứng dụng không còn câu hỏi, bài nộp, gợi ý, lời giải, chấm điểm hay mock.
+- **Mỗi ngày đủ cả 3 mảng, theo thứ tự:** Thuật toán (25′) → AI (20′) → Software Engineering (15′). Đọc xong bấm **“Đã học xong — sang bài tiếp”**; bài đã học vẫn mở lại được bất cứ lúc nào.
+- **Bài Thuật toán** = lý thuyết + **đúng 1 ví dụ LeetCode Easy** giải chi tiết: đề nói gì, nhận diện pattern, brute force, lời giải tối ưu, **vì sao lời giải đúng** (bảng trace từng bước), độ phức tạp, lỗi hay gặp, cách nói khi phỏng vấn (tiếng Anh).
+- **Bài AI và SE** có ví dụ cụ thể, bảng so sánh và mục “Câu phỏng vấn thường gặp” kèm câu trả lời mẫu bằng tiếng Anh (để đọc, không phải để nộp).
+- Mọi đoạn Python trong bài học đều chạy được; `npm run test:lessons` chạy chúng và so với output ghi trong comment.
+
+| Day | Thuật toán · ví dụ LeetCode Easy | AI | Software Engineering |
+|---|---|---|---|
+| 1 | Big O, đếm bằng dict · 242 Valid Anagram | AI/ML/DL, supervised, regression vs classification | OOP và 4 trụ cột |
+| 2 | Set · 217 Contains Duplicate | Train/val/test, overfitting, leakage | Git: commit, branch, merge, rebase |
+| 3 | Hash map · 1 Two Sum | Confusion matrix, precision, recall, F1 | SOLID |
+| 4 | Two pointers · 125 Valid Palindrome | Baseline, regularization | Design patterns |
+| 5 | Stack/queue · 20 Valid Parentheses | Linear & logistic regression | Networking: DNS, TCP/UDP, HTTPS |
+| 6 | Binary search · 704 Binary Search | Gradient descent, learning rate | Process, thread, concurrency |
+| 7 | Một lần duyệt, min tới hiện tại · 121 Best Time to Buy and Sell Stock | Decision tree, random forest, boosting | Clean code, type hints |
+| 8 | Sliding window · 643 Maximum Average Subarray I | Neural network, forward pass | Unit test |
+| 9 | Linked list · 206 Reverse Linked List | Backpropagation, batch, epoch | Inheritance vs composition |
+| 10 | Recursion, binary tree · 104 Maximum Depth of Binary Tree | Token, embedding, fine-tuning | REST và HTTP |
+| 11 | Sorting, merge · 88 Merge Sorted Array | RAG | Authentication, authorization, bảo mật web |
+| 12 | Dynamic programming · 70 Climbing Stairs | Đánh giá AI/RAG, phân tích lỗi | SQL và JOIN |
+| 13 | Queue từ 2 stack, amortized · 232 Implement Queue using Stacks | Transformer, attention, LLM | Index, transaction, ACID |
+| 14 | Con trỏ đọc/ghi + bảng nhận diện pattern · 283 Move Zeroes | ML trong production | System design cơ bản |
+
+Không có graph / BFS / DFS. Day 13–14 là ngày học thường (không còn mock).
 
 > Đây là chương trình luyện tập tự thiết kế, không phải dự đoán đề thật. Điểm chỉ để theo dõi nội bộ, không phải xác suất đỗ.
 
@@ -42,10 +58,10 @@ Những gì khác với prompt và lý do:
 1. Tạo **một project mới riêng** cho ứng dụng này tại https://supabase.com (migration thu hồi quyền mặc định trên schema `public`, nên đừng dùng chung project với ứng dụng khác).
 2. Vào **SQL Editor** → New query → dán toàn bộ nội dung file `supabase/migrations/20261211000000_bootcamp_init.sql` → Run.
 3. Tiếp tục dán và chạy lần lượt:
-   - `supabase/seed/01_curriculum.sql` (nội dung khóa học)
-   - `supabase/seed/02_answer_specs.sql` (gợi ý, lời giải, khóa chấm — chỉ server đọc được)
-   - `supabase/migrations/20261211100000_theory_first.sql` (luồng “lý thuyết trước”; chạy **sau** 2 file seed)
-   - `supabase/migrations/20261211200000_remove_python_syntax.sql` (xóa các bước dạy cú pháp Python đã bỏ; chạy **sau** 2 file seed)
+   - `supabase/migrations/20261211100000_theory_first.sql`
+   - `supabase/migrations/20261211200000_remove_python_syntax.sql`
+   - `supabase/migrations/20261215000000_reading_only.sql`
+   - `supabase/seed/01_curriculum.sql` (nội dung khóa học — chạy **cuối cùng**)
 
    Hoặc dùng dòng lệnh: `psql "<connection string của project>" -f <file>` cho từng file theo đúng thứ tự trên.
 4. **Authentication → Sign In / Providers → Email**: bật Email. Nếu chỉ một mình bạn dùng, có thể tắt *Confirm email* để đăng ký xong là vào học ngay; nếu để bật, hãy mở thư xác nhận trước khi đăng nhập. Sau khi tạo tài khoản của bạn, có thể tắt *Allow new users to sign up* để không ai khác đăng ký.
@@ -69,7 +85,9 @@ Những gì khác với prompt và lý do:
 
 ---
 
-## 4. Cấu hình AI chấm bài
+## 4. Cấu hình AI (không bắt buộc)
+
+Lộ trình hiện tại chỉ có bài đọc nên **không cần AI**. Phần chấm bài bằng AI vẫn còn trong code (không bước nào dùng tới); bỏ qua mục này là được.
 
 Đặt trên Vercel (hoặc `.env.local` khi chạy máy):
 
@@ -103,36 +121,41 @@ npm run dev            # http://localhost:3000
 - Có `.env.local` với Supabase (và AI) → chạy đầy đủ như trên Vercel.
 - Phát triển với Postgres local (không cần Supabase): `DATABASE_URL=postgres://... npm run db:local`, rồi đặt `BOOTCAMP_DEV_DATABASE_URL` và `BOOTCAMP_DEV_AUTH_SECRET`. Chế độ này tự bị tắt trên Vercel/production.
 
-Sửa nội dung: bài lý thuyết nằm trong `content/lessons/<step-id>.md`, câu hỏi/rubric trong `content/authoring/*.mjs`. Chạy `npm run build:content` và `npm run test:lessons` (chạy mọi ví dụ Python trong bài học, so với output ghi trong comment), rồi chạy lại 2 file seed trên Supabase. Hai file seed an toàn khi chạy lại và giữ nguyên tiến độ đã có.
+Sửa nội dung: bài học nằm trong `content/lessons/<step-id>.md` (`dNN-concept` = Thuật toán, `dNN-ai`, `dNN-se`), tiêu đề ngày, ví dụ LeetCode và tài liệu tham khảo trong `content/authoring/plan.mjs`. Chạy `npm run build:content` và `npm run test:lessons` (chạy mọi ví dụ Python trong bài học, so với output ghi trong comment), rồi chạy lại `supabase/seed/01_curriculum.sql` trên Supabase. File seed an toàn khi chạy lại và giữ nguyên tiến độ đã có.
 
-**Cập nhật một project đã cài bản đầu tiên:** chạy `01_curriculum.sql` → `02_answer_specs.sql` → `migrations/20261211100000_theory_first.sql` → `migrations/20261211200000_remove_python_syntax.sql`. Migration theory_first đưa con trỏ của học viên về bước chưa xong sớm nhất trong ngày hiện tại (thường là bài lý thuyết mới).
+**Cập nhật project đang chạy bản có câu hỏi/bài tập lên bản chỉ đọc (2026-12-15)** — làm **trước** khi merge/deploy code mới:
+1. (Nên làm) Cài đặt → **Xuất tiến độ (JSON)** để giữ bản sao lưu.
+2. Supabase SQL Editor: chạy `supabase/seed/01_curriculum.sql` (thêm 42 bài đọc).
+3. Chạy `supabase/migrations/20261215000000_reading_only.sql`. Migration này:
+   - thay hàm `bootcamp_step_action`: “Đã học xong” trên bài đọc sẽ hoàn thành bài và chuyển sang bài tiếp;
+   - xóa mọi bước câu hỏi/bài tập/mock cũ cùng bản nháp, gợi ý, lời giải đã xem, lịch ôn, buổi mock và các lần nộp trên các bước đó; xóa toàn bộ `answer_specs`. Các lần nộp trên bài vẫn còn (`dNN-concept`, `dNN-ai`, `dNN-se`) được giữ làm lịch sử;
+   - các bài đổi chủ đề (`d07-concept`, `d07-ai`, `d10-se`, `d11-concept`, `d11-se`, `d12-concept`) được đặt lại thành chưa học;
+   - đưa con trỏ về bài chưa học sớm nhất.
+   Migration tự dừng với thông báo rõ ràng nếu bạn chạy nó trước file seed, và chạy lại lần hai không gây hại.
+4. Merge/deploy code mới. Nếu code mới chạy với cơ sở dữ liệu chưa cập nhật, ứng dụng báo “Cơ sở dữ liệu chưa được cập nhật…” kèm tên 2 file cần chạy, thay vì mở sai bài.
 
-**Cập nhật project đã có “lý thuyết trước”:** chạy `01_curriculum.sql` → `02_answer_specs.sql` → `migrations/20261211200000_remove_python_syntax.sql`. Migration này xóa 7 bước SE dạy cú pháp Python (`d01-se`…`d06-se`, `d10-se`) cùng bản nháp/bài nộp trên các bước đó, và chuyển học viên đang đứng ở bước đã xóa sang bước chưa xong sớm nhất của cùng ngày. Nếu chưa chạy migration này, ứng dụng vẫn có thể dẫn tới các bước cũ.
+File `supabase/seed/02_answer_specs.sql` không còn nữa (không còn đáp án để chấm).
 
 ---
 
 ## 7. Kiểm thử đã chạy
 
-| Lệnh | Nội dung | Kết quả |
-|---|---|---|
-| `npm test` | Nội dung 14 ngày (60 phút/ngày, đúng ngân sách từng phase, không lộ đáp án), lý thuyết đứng trước mỗi khối, không còn graph/BFS/DFS, không còn bài cú pháp Python, cách tính điểm, lịch ôn, kiểm tra output AI | 12/12 |
-| `npm run test:content-python` | Chạy mọi lời giải mẫu với test tham chiếu bằng Python | 23/23 |
-| `npm run test:lessons` | Chạy 46 ví dụ code trong bài lý thuyết, so với output ghi trong comment | 46/46 |
-| `TEST_DATABASE_URL=… npm run test:db` | Postgres thật với RLS: người dùng B không đọc/sửa được dữ liệu của A, `answer_specs` bị chặn, nộp bài idempotent, attempt bất biến, gợi ý theo thứ tự, timer không đếm đôi, mock giữ điểm | 9/9 |
-| `TEST_DATABASE_URL=… npm run test:api` | Toàn bộ API: double-submit, chấm đồng thời, timeout/lỗi 500/JSON sai vẫn giữ bài, chấm lại cùng attempt, chèn lệnh vào câu trả lời, mock, cách ly người dùng, xung đột bản nháp, xuất/nhập, chế độ không AI, refresh token | 18/18 |
-| `API_TEST_BACKEND=supabase … npm run test:api` | Cùng bộ test nhưng đi qua adapter Supabase thật (REST Auth + PostgREST RPC) trên một bộ giả lập Supabase dùng Postgres thật | 18/18 |
-| `TEST_DATABASE_URL=… npm run test:e2e` | Trình duyệt Chromium thật, màn hình desktop 1280px và điện thoại 390px: bài lý thuyết → câu hỏi, autosave, timer, chấm AI, mock, xung đột, offline | 26/26 |
+| Lệnh | Nội dung |
+|---|---|
+| `npm test` | 14 ngày × 3 bài (Thuật toán, AI, SE), 60 phút/ngày, không bước nào có câu hỏi, mỗi bài Thuật toán có đúng 1 ví dụ LeetCode Easy (không trùng) kèm link, lời giải và phần “vì sao”, không có graph/BFS/DFS |
+| `npm run test:lessons` | Chạy mọi ví dụ Python trong 42 bài học, so với output ghi trong comment |
+| `TEST_DATABASE_URL=… npm run test:db` | Postgres thật với RLS: “Đã học xong” hoàn thành bài và chuyển con trỏ đúng một lần, đọc trước không kéo con trỏ, mở lại bài, học hết 42 bài thì “finished”, B không đọc/sửa được tiến độ của A, `answer_specs` bị chặn, timer không đếm đôi, xuất dữ liệu |
+| `TEST_DATABASE_URL=… npm run test:api` (và `API_TEST_BACKEND=supabase`) | API: luồng đọc bài, đọc trước/mở lại, các endpoint câu hỏi trả `reading_only`, cách ly người dùng, xuất/nhập, không có AI, refresh token, giới hạn kích thước |
+| `TEST_DATABASE_URL=… npm run test:e2e` | Chromium thật, desktop 1280px và điện thoại 390px: mở Day 1, “Đã học xong” sang AI rồi SE, tổng kết ngày, mở lại bài đã học, lộ trình 14 ngày, timer, đăng xuất/đăng nhập, chế độ cục bộ và dữ liệu cục bộ cũ |
 
-`test:e2e` cần Playwright (`PLAYWRIGHT_MODULE` trỏ tới bản đã cài nếu không nằm trong `node_modules`). AI trong các test này là một server giả lập Anthropic API; **chưa có lượt gọi thật nào thành công** vì môi trường xây dựng không có API key. Adapter đã được gọi tới `api.anthropic.com` thật với khóa sai và nhận đúng lỗi xác thực (`ai_auth`).
+`test:e2e` cần Playwright (`PLAYWRIGHT_MODULE` trỏ tới bản đã cài nếu không nằm trong `node_modules`).
 
 ---
 
 ## 8. Giới hạn còn lại
 
 - **Chưa kiểm chứng trên Supabase và Vercel thật** (môi trường xây dựng không truy cập được supabase.com). Mã gọi đúng API đã tài liệu hóa và đã chạy qua bộ giả lập; lần deploy đầu tiên hãy làm theo mục 2–4 và thử đăng ký/nộp một câu.
-- **Chưa có lượt chấm AI thật** (thiếu key). Bấm “Kiểm tra kết nối AI” sau khi đặt key.
-- **Không chạy Python** trong ứng dụng (xem mục 1). Hãy tự chạy code trên máy hoặc LeetCode.
-- Gợi ý/lời giải được giữ ở server như một tính năng học tập, không phải bảo mật thi cử. Nếu repo GitHub để **public**, nội dung lời giải trong `content/` và `server/generated/` ai cũng xem được — nên để repo **private**.
+- **Không chạy Python** trong ứng dụng (xem mục 1). Hãy tự chạy ví dụ trên máy hoặc làm lại bài trên LeetCode.
 - Timer chỉ đếm khi tab đang mở và bạn đã bấm Bắt đầu; nếu mất mạng lâu, mỗi lần đồng bộ được cộng tối đa 10 phút.
 
 ---
@@ -140,6 +163,7 @@ Sửa nội dung: bài lý thuyết nằm trong `content/lessons/<step-id>.md`, 
 ## 9. Bắt đầu học hôm nay
 
 1. Mở địa chỉ Vercel của bạn (hoặc `http://localhost:3000`), đăng nhập.
-2. Ứng dụng tự mở bước chưa xong gần nhất — lần đầu là **Day 1 · bài lý thuyết “Big O và chi phí của thao tác”**.
-3. Bấm **Bắt đầu** trên thanh trên cùng để tính giờ học tích cực. Đọc lý thuyết và tự chạy thử ví dụ, bấm **Đã đọc xong — làm câu hỏi**, trả lời bằng tiếng Anh, **Nộp bài**, đọc nhận xét, rồi **Tiếp tục**. Thanh bước dưới tiêu đề ngày cho biết bạn đang ở đâu trong 6 bước của hôm nay.
-4. Hết buổi: **Kết thúc buổi**. Hôm sau mở lại là đúng chỗ đang dở.
+2. Ứng dụng tự mở bài chưa học gần nhất — lần đầu là **Day 1 · Thuật toán “Big O và đếm bằng dict”**.
+3. Bấm **Bắt đầu** trên thanh trên cùng để tính giờ. Đọc bài, tự chạy thử ví dụ, rồi bấm **Đã học xong — sang bài tiếp**. Mỗi ngày: Thuật toán → AI → SE. Thanh bước dưới tiêu đề ngày cho biết bạn đang ở bài nào.
+4. Sau bài Thuật toán, tự làm lại bài LeetCode Easy của ngày trên leetcode.com mà không nhìn lời giải.
+5. Hết buổi: **Kết thúc buổi**. Hôm sau mở lại là đúng chỗ đang dở.

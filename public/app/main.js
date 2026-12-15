@@ -181,7 +181,7 @@ function renderAuth(expired = false) {
   clear($('main')).append(
     h('section', { class: 'panel auth' },
       h('h1', {}, 'Đăng nhập'),
-      h('p', { class: 'help' }, 'Lộ trình 14 ngày ôn phỏng vấn AI & Software Engineer — mỗi ngày 60 phút, học lý thuyết trước rồi luyện. Tiến độ được lưu theo tài khoản và đồng bộ giữa các thiết bị.'),
+      h('p', { class: 'help' }, 'Lộ trình 14 ngày ôn phỏng vấn AI & Software Engineer — mỗi ngày 60 phút đọc 3 bài: Thuật toán (kèm 1 ví dụ LeetCode Easy), AI và Software Engineering. Tiến độ được lưu theo tài khoản và đồng bộ giữa các thiết bị.'),
       form),
   );
   email.focus();
@@ -194,8 +194,8 @@ function renderBanner() {
   if (S.backend.kind === 'local') {
     el.append(h('div', { class: 'banner warn' },
       h('strong', {}, 'Chế độ xem trước cục bộ. '),
-      'Chưa cấu hình Supabase nên tiến độ chỉ lưu trên trình duyệt này, không đồng bộ sang thiết bị khác. Hãy xuất file sao lưu thường xuyên (Cài đặt → Xuất tiến độ). Chưa có AI chấm bài: bài nộp ở trạng thái chờ chấm và bạn tự đánh giá.'));
-  } else if (!S.backend.aiAvailable) {
+      'Chưa cấu hình Supabase nên tiến độ chỉ lưu trên trình duyệt này, không đồng bộ sang thiết bị khác. Hãy xuất file sao lưu thường xuyên (Cài đặt → Xuất tiến độ).'));
+  } else if (!S.backend.aiAvailable && !S.c.reading_only) {
     el.append(h('div', { class: 'banner info' },
       h('strong', {}, 'Chế độ tự học (chưa cấu hình AI). '),
       'Bài học, câu hỏi, bản nháp và tiến độ vẫn hoạt động và được đồng bộ. Bài nộp được lưu ở trạng thái chờ chấm; không có điểm AI giả.'));
@@ -205,7 +205,7 @@ function renderBanner() {
 
 // ---------------------------------------------------------------------------
 // Top bar
-const SLOT_LABEL = { concept: 'Lý thuyết', code: 'Code', ai: 'AI', se: 'SE', english: 'English', review: 'Ôn bài cũ' };
+const SLOT_LABEL = { concept: 'Thuật toán', code: 'Code', ai: 'AI', se: 'SE', english: 'English', review: 'Ôn bài cũ' };
 function stepShortLabel(st) {
   if (st.id === 'd01-q01') return 'Big O';
   if (st.phase === 'mock') {
@@ -231,7 +231,7 @@ function renderTopbar() {
   if (!step) return;
   const day = dayOf(step.day);
   const daySteps = stepsOfDay(step.day);
-  const done = daySteps.filter((x) => ['completed', 'skipped'].includes(stateOf(x.id)?.status)).length;
+  const done = daySteps.filter((x) => (S.c.reading_only ? ['completed'] : ['completed', 'skipped']).includes(stateOf(x.id)?.status)).length;
   const cursor = S.overview?.progress?.current_step_id;
 
   const stepper = h('ol', { class: 'stepper', 'aria-label': `Các bước của Day ${step.day}` });
@@ -263,7 +263,7 @@ function renderTopbar() {
       h('div', { class: 'day-head' },
         h('span', { class: 'chip primary' }, `Day ${step.day} / 14`),
         h('span', { class: 'day-name' }, day.title),
-        h('span', { class: 'day-count' }, `${done}/${daySteps.length} bước xong`)),
+        h('span', { class: 'day-count' }, `${done}/${daySteps.length} ${S.c.reading_only ? 'bài đã học' : 'bước xong'}`)),
       h('div', { class: 'progress-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(daySteps.length), 'aria-valuenow': String(done), 'aria-label': 'Tiến độ trong ngày' },
         h('div', { class: 'progress-fill', dataset: { pct: String(Math.round((done / daySteps.length) * 100)) } })),
       stepper),
@@ -320,7 +320,7 @@ function renderTimer() {
     }
     if (t.elapsedMs >= budgetMs && !S.dismissedCheckpoints.has(`${t.session.id}:total`)) {
       S.dismissedCheckpoints.add(`${t.session.id}:total`);
-      toast('Đã đủ 60 phút học tích cực hôm nay. Bài đang làm được giữ lại để hôm sau tiếp tục.');
+      toast('Đã đủ 60 phút học tích cực hôm nay. Bài đang đọc dở vẫn ở đúng chỗ để hôm sau tiếp tục.');
     }
   }
 }
@@ -332,7 +332,7 @@ async function openStep(stepId, { focus = true } = {}) {
   const step = stepById(stepId);
   if (!step) return;
   S.stepId = stepId;
-  clear($('main')).append(h('p', { class: 'loading' }, 'Đang tải câu hỏi…'));
+  clear($('main')).append(h('p', { class: 'loading' }, 'Đang tải bài học…'));
   try {
     S.detail = await S.backend.step(stepId);
   } catch (e) {
@@ -343,6 +343,14 @@ async function openStep(stepId, { focus = true } = {}) {
   if (step.variants && S.variantId && !variantOf(step, S.variantId)) S.variantId = null;
   let values = { answer_text: draft?.answer_text || '', code: draft?.code || '' };
   let revision = draft?.revision || 0;
+
+  // Reading lessons have nothing to type: no draft recovery, no autosave.
+  if (step.lesson_only) {
+    renderTopbar();
+    renderLearn(step, values);
+    if (focus) $('step-title')?.focus();
+    return;
+  }
 
   // Recovery copy from a lost connection or an expired session.
   const rec = readRecovery(S.user.id, stepId);
@@ -368,7 +376,7 @@ async function openStep(stepId, { focus = true } = {}) {
   if (focus) $('step-title')?.focus();
   // Resume an in-flight grading for this step (e.g. after a refresh).
   const la = latestAttempt();
-  if (la && la.review_status === 'submitted' && aiOn() && la.mode !== 'no_ai') evaluate(la.id);
+  if (!step.lesson_only && la && la.review_status === 'submitted' && aiOn() && la.mode !== 'no_ai') evaluate(la.id);
 }
 
 function readAnswer() {
@@ -415,7 +423,61 @@ function renderLessonPage(step) {
   main.append(page);
 }
 
+// Reading-only curriculum: a step is a lesson; "Đã học xong" completes it.
+function renderReadingPage(step) {
+  const main = clear($('main'));
+  S.ui = {};
+  const done = S.detail?.state?.status === 'completed';
+  const order = orderedSteps();
+  const i = order.findIndex((x) => x.id === step.id);
+  const prev = order[i - 1] || null;
+  const next = order[i + 1] || null;
+  const navBtn = (target, label, cls) => h('button', { class: `btn ${cls}`, onclick: () => openStep(target.id) }, label);
+  const doneBtn = h('button', { class: 'btn filled large', id: 'btn-lesson-done' }, next ? 'Đã học xong — sang bài tiếp' : 'Đã học xong');
+  doneBtn.addEventListener('click', () => onLessonDone(step));
+  const leetcode = step.leetcode
+    ? h('div', { class: 'note' },
+      h('strong', {}, 'Ví dụ LeetCode của bài: '),
+      h('a', { href: step.leetcode.url, target: '_blank', rel: 'noopener noreferrer' }, `${step.leetcode.id}. ${step.leetcode.title} (${step.leetcode.difficulty || 'Easy'}) ↗`),
+      ' — đọc lời giải trong bài, rồi tự làm lại trên LeetCode mà không nhìn.')
+    : null;
+  const page = h('article', { class: 'lesson-page card', 'aria-labelledby': 'step-title' },
+    h('div', { class: 'lesson-meta' },
+      h('span', { class: 'chip tonal' }, `Day ${step.day} · ${PHASE_VI[step.phase]}`),
+      h('span', { class: 'chip outline' }, `khoảng ${step.minutes} phút`),
+      done ? h('span', { class: 'chip primary' }, '✓ Đã học') : null),
+    h('h1', { id: 'step-title', tabindex: '-1' }, step.title_vi),
+    step.topics?.length ? h('p', { class: 'help' }, `Chủ đề: ${step.topics.join(' · ')}`) : null,
+    leetcode,
+    h('div', { class: 'lesson-body' }, md(step.lesson_vi)),
+    step.sources?.length ? h('div', { class: 'lesson-sources' }, h('h3', {}, 'Tài liệu chính thức để tra thêm'), h('ul', {}, step.sources.map((x) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title))))) : null,
+    h('div', { class: 'lesson-actions' },
+      done
+        ? h('p', { class: 'help' }, 'Bạn đã học xong bài này. Có thể đọc lại bất cứ lúc nào.')
+        : doneBtn,
+      h('div', { class: 'row' },
+        prev ? navBtn(prev, `← ${stepShortLabel(prev)} · Day ${prev.day}`, 'ghost') : null,
+        done && next ? navBtn(next, `Bài tiếp: Day ${next.day} · ${stepShortLabel(next)} →`, 'tonal') : null)));
+  main.append(page);
+}
+
+async function onLessonDone(step) {
+  await guard(async () => {
+    await S.backend.action(step.id, 'lesson_done');
+    await refreshOverview();
+    // Reading flow: always the next lesson in order (also when reading ahead of the cursor).
+    const order = orderedSteps();
+    const nextStep = order[order.findIndex((x) => x.id === step.id) + 1] || null;
+    S.busy = false;
+    // The page behind any summary is the lesson the learner goes to next.
+    await openStep(nextStep ? nextStep.id : step.id);
+    window.scrollTo({ top: 0 });
+    if (!nextStep || nextStep.day !== step.day) showDaySummary(step.day, nextStep);
+  });
+}
+
 function renderLearn(step, values) {
+  if (step.lesson_only) return renderReadingPage(step);
   if (step.lesson_first && lessonPending()) return renderLessonPage(step);
   const q = questionOf(step);
   const main = clear($('main'));
@@ -1090,6 +1152,7 @@ async function showMockResults(day) {
 // ---------------------------------------------------------------------------
 // Day summary & session end
 function showDaySummary(day, nextStep) {
+  if (S.c.reading_only) return showReadingDaySummary(day, nextStep);
   const latest = latestScores();
   const sum = dailySummary(S.c, day, latest);
   const t = S.timer;
@@ -1104,6 +1167,32 @@ function showDaySummary(day, nextStep) {
     { label: `Sang Day ${nextStep.day}`, primary: true, onClick: () => openStep(nextStep.id) },
     { label: 'Kết thúc buổi học', onClick: async () => { await endSessionNow(); await openStep(nextStep.id, { focus: false }); } },
   ]);
+}
+
+function showReadingDaySummary(day, nextStep) {
+  const t = S.timer;
+  const d = dayOf(day);
+  const read = (st) => stateOf(st.id)?.status === 'completed';
+  const daySteps = stepsOfDay(day);
+  const readCount = daySteps.filter(read).length;
+  const allRead = S.c.steps.every(read);
+  const phaseRows = daySteps.map((st) => h('tr', {},
+    h('th', { scope: 'row' }, `${read(st) ? '✓ ' : ''}${PHASE_VI[st.phase]}: ${st.title_vi}`),
+    h('td', {}, `${st.minutes} phút`),
+    h('td', {}, t?.session ? fmtMinutes(t.phaseMs(st.phase)) : '—')));
+  const body = h('div', {},
+    h('p', {}, readCount === daySteps.length
+      ? `Đã học xong ${readCount}/${daySteps.length} bài của Day ${day}.`
+      : `Đã học ${readCount}/${daySteps.length} bài của Day ${day}. Bài chưa học vẫn mở lại được từ thanh bước hoặc mục Lộ trình.`),
+    h('div', { class: 'table-wrap', tabindex: '0' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Bài'), h('th', {}, 'Kế hoạch'), h('th', {}, 'Thực tế (buổi này)'))), h('tbody', {}, phaseRows))),
+    d.leetcode ? h('p', {}, 'Tự luyện: làm lại ', h('a', { href: d.leetcode.url, target: '_blank', rel: 'noopener noreferrer' }, `LeetCode ${d.leetcode.id}. ${d.leetcode.title} ↗`), ' mà không nhìn lời giải, rồi nói to cách làm và Big O bằng tiếng Anh.') : null);
+  const actions = nextStep
+    ? [
+      { label: `Sang Day ${nextStep.day}`, primary: true },
+      { label: 'Kết thúc buổi học', onClick: endSessionNow },
+    ]
+    : [{ label: 'Đóng', primary: true }];
+  openDialog(allRead ? 'Đã học xong cả 14 ngày' : `Xong Day ${day}`, body, actions);
 }
 
 function latestScores() {
@@ -1148,14 +1237,16 @@ function showPhaseCheckpoint(step, used, budget, mockDay) {
   const phaseName = PHASE_VI[step.phase];
   const body = h('div', {},
     h('p', {}, `Đã dùng ${fmtMinutes(used)} cho ${phaseName} (kế hoạch ${fmtMinutes(budget)}).`),
-    h('p', {}, mockDay && step.phase === 'mock'
-      ? 'Hết thời gian mock 30 phút. Bạn có thể kết thúc mock để xem nhận xét; câu đang làm vẫn được giữ.'
-      : 'Bài đang làm được giữ nguyên, không lộ lời giải. Bạn có thể làm nốt lần nộp này, hoặc lưu lại và chuyển sang phần tiếp theo — bài sẽ được mang sang lần học sau.'));
-  const actions = [{ label: 'Làm nốt', primary: true }];
+    h('p', {}, step.lesson_only
+      ? 'Bạn có thể đọc nốt bài này, hoặc chuyển sang phần tiếp theo và quay lại đọc sau.'
+      : mockDay && step.phase === 'mock'
+        ? 'Hết thời gian mock 30 phút. Bạn có thể kết thúc mock để xem nhận xét; câu đang làm vẫn được giữ.'
+        : 'Bài đang làm được giữ nguyên, không lộ lời giải. Bạn có thể làm nốt lần nộp này, hoặc lưu lại và chuyển sang phần tiếp theo — bài sẽ được mang sang lần học sau.'));
+  const actions = [{ label: step.lesson_only ? 'Đọc nốt' : 'Làm nốt', primary: true }];
   if (mockDay && step.phase === 'mock') actions.push({ label: 'Kết thúc mock', onClick: () => endMock(step.day) });
   else {
     const next = stepsOfDay(step.day).find((s) => s.order > step.order && s.phase !== step.phase);
-    if (next) actions.push({ label: `Lưu và chuyển sang ${PHASE_VI[next.phase]}`, onClick: async () => { await S.autosaver.flush(); await openStep(next.id); } });
+    if (next) actions.push({ label: step.lesson_only ? `Chuyển sang ${PHASE_VI[next.phase]}` : `Lưu và chuyển sang ${PHASE_VI[next.phase]}`, onClick: async () => { await S.autosaver.flush(); await openStep(next.id); } });
   }
   openDialog('Hết thời lượng phần này', body, actions);
 }
@@ -1256,28 +1347,31 @@ function openProgress() {
   const cursor = S.overview?.progress?.current_step_id;
   const latest = latestScores();
   const body = h('div', { class: 'progress' },
-    h('p', { class: 'help' }, 'Mở một bước để xem hoặc làm không đánh dấu bước đó là hoàn thành hay thành thạo. Vị trí đang học được đánh dấu ★.'));
+    h('p', { class: 'help' }, S.c.reading_only
+      ? 'Mỗi ngày 3 bài đọc: Thuật toán (kèm 1 ví dụ LeetCode Easy), AI, SE. Mở một bài để đọc; bài chỉ được tính là đã học khi bạn bấm “Đã học xong”. Vị trí đang học được đánh dấu ★.'
+      : 'Mở một bước để xem hoặc làm không đánh dấu bước đó là hoàn thành hay thành thạo. Vị trí đang học được đánh dấu ★.'));
   for (const d of S.c.days) {
     const sum = dailySummary(S.c, d.day, latest);
     const steps = stepsOfDay(d.day);
-    const doneCount = steps.filter((s) => ['completed', 'skipped'].includes(stateOf(s.id)?.status)).length;
+    const doneCount = steps.filter((s) => (S.c.reading_only ? ['completed'] : ['completed', 'skipped']).includes(stateOf(s.id)?.status)).length;
     const list = h('ol', { class: 'step-list' });
     for (const s of steps) {
       const st = stateOf(s.id);
       const sm = summaryOf(s.id);
-      const outcome = sm?.latest_outcome && !String(sm.latest_outcome).startsWith('self:') ? OUTCOME_VI[sm.latest_outcome] : sm?.latest_outcome ? `Tự đánh giá: ${OUTCOME_VI[sm.latest_outcome.slice(5)]}` : sm ? REVIEW_STATUS_VI[sm.latest_review_status] : 'Chưa làm';
+      const outcome = S.c.reading_only ? null : sm?.latest_outcome && !String(sm.latest_outcome).startsWith('self:') ? OUTCOME_VI[sm.latest_outcome] : sm?.latest_outcome ? `Tự đánh giá: ${OUTCOME_VI[sm.latest_outcome.slice(5)]}` : sm ? REVIEW_STATUS_VI[sm.latest_review_status] : 'Chưa làm';
       const btn = h('button', { class: 'linkish' }, `${s.id === cursor ? '★ ' : ''}${PHASE_VI[s.phase]} · ${s.title_vi}`);
       btn.addEventListener('click', () => {
         document.querySelector('dialog')?.close();
         openStep(s.id);
       });
-      list.append(h('li', { class: s.id === cursor ? 'cursor' : '' }, btn, h('span', { class: 'muted' }, ` — ${st ? STATUS_VI[st.status] : 'Chưa mở'} · ${outcome}`)));
+      list.append(h('li', { class: s.id === cursor ? 'cursor' : '' }, btn, h('span', { class: 'muted' }, ` — ${st ? STATUS_VI[st.status] : 'Chưa mở'}${outcome ? ` · ${outcome}` : ''}`)));
     }
     body.append(h('details', { class: 'day-block', open: steps.some((s) => s.id === cursor) },
-      h('summary', {}, h('strong', {}, `Day ${d.day}: ${d.title}`), h('span', { class: 'muted' }, ` — ${doneCount}/${steps.length} bước · ${sum.total === null ? 'tổng: chưa đánh giá' : `tổng ${sum.total}/${sum.max}`}`)),
+      h('summary', {}, h('strong', {}, `Day ${d.day}: ${d.title}`), h('span', { class: 'muted' }, S.c.reading_only ? ` — ${doneCount}/${steps.length} bài đã học` : ` — ${doneCount}/${steps.length} bước · ${sum.total === null ? 'tổng: chưa đánh giá' : `tổng ${sum.total}/${sum.max}`}`)),
       h('p', { class: 'help' }, d.goal_vi),
+      d.leetcode && S.c.reading_only ? h('p', { class: 'help' }, 'Ví dụ LeetCode: ', h('a', { href: d.leetcode.url, target: '_blank', rel: 'noopener noreferrer' }, `${d.leetcode.id}. ${d.leetcode.title} (Easy) ↗`)) : null,
       list,
-      renderScoreSummary(sum)));
+      S.c.reading_only ? null : renderScoreSummary(sum)));
   }
   openDialog('Lộ trình 14 ngày', body);
 }
@@ -1307,6 +1401,11 @@ async function openHistory() {
   }
   const sessions = (S.overview?.sessions || []).slice(0, 10);
   const sess = h('ul', {}, sessions.map((s) => h('li', {}, `${fmtDateTime(s.started_at)} · Day ${s.day} · ${fmtMinutes(Number(s.active_ms))} học tích cực / 60 phút kế hoạch${s.ended_at ? '' : ' (chưa kết thúc)'}`)));
+  if (S.c.reading_only) {
+    openDialog('Lịch sử học', h('div', {},
+      h('h3', {}, 'Các buổi học gần đây'), sessions.length ? sess : h('p', { class: 'help' }, 'Chưa có buổi học nào được bấm giờ. Bấm “Bắt đầu” trên thanh trên cùng để tính giờ.')));
+    return;
+  }
   openDialog('Lịch sử & ôn tập', h('div', {},
     h('h3', {}, `Các lần nộp: ${step.title_vi}`), list,
     h('h3', {}, 'Mục cần ôn (đến hạn hoặc chưa nhớ)'), reviews,
@@ -1319,8 +1418,8 @@ function openSettings() {
   const status = h('ul', { class: 'caps' },
     h('li', {}, h('strong', {}, 'Lưu trữ & đồng bộ: '), caps.storage === 'supabase' ? 'Supabase (đồng bộ theo tài khoản)' : caps.storage === 'dev_postgres' ? 'Postgres local (chế độ phát triển)' : 'Chưa cấu hình — chỉ lưu trên trình duyệt này'),
     h('li', {}, h('strong', {}, 'Tài khoản: '), S.user?.email || '—'),
-    h('li', {}, h('strong', {}, 'AI chấm bài: '), ai.configured ? `${ai.provider} · ${ai.model} (đã cấu hình, chưa kiểm tra kết nối)` : 'Chưa cấu hình — chế độ tự học, không có điểm AI'),
-    h('li', {}, h('strong', {}, 'Chạy Python: '), 'Tắt — chưa có môi trường thực thi cô lập an toàn; nhận xét code là AI review.'));
+    S.c.reading_only ? null : h('li', {}, h('strong', {}, 'AI chấm bài: '), ai.configured ? `${ai.provider} · ${ai.model} (đã cấu hình, chưa kiểm tra kết nối)` : 'Chưa cấu hình — chế độ tự học, không có điểm AI'),
+    S.c.reading_only ? null : h('li', {}, h('strong', {}, 'Chạy Python: '), 'Tắt — chưa có môi trường thực thi cô lập an toàn; nhận xét code là AI review.'));
   const checkOut = h('p', { class: 'help', 'aria-live': 'polite' });
   const check = h('button', { class: 'btn small', disabled: !ai.configured }, 'Kiểm tra kết nối AI (gọi thật)');
   check.addEventListener('click', async () => {
@@ -1380,18 +1479,18 @@ function openSettings() {
     location.reload();
   });
   openDialog('Cài đặt & trạng thái', h('div', {},
-    h('h3', {}, 'Kết nối'), status, check, checkOut,
+    h('h3', {}, 'Kết nối'), status, S.c.reading_only ? null : check, S.c.reading_only ? null : checkOut,
     caps.problems?.length ? h('p', { class: 'banner warn' }, caps.problems.join(' ')) : null,
-    h('h3', {}, 'Cách học'),
-    h('div', { class: 'variant' }, noAi, h('label', { for: 'pref-no-ai' }, 'Tự học không dùng AI (bài nộp ở trạng thái chờ chấm)')),
+    S.c.reading_only ? null : h('h3', {}, 'Cách học'),
+    S.c.reading_only ? null : h('div', { class: 'variant' }, noAi, h('label', { for: 'pref-no-ai' }, 'Tự học không dùng AI (bài nộp ở trạng thái chờ chấm)')),
     h('h3', {}, 'Sao lưu tiến độ'),
     h('p', { class: 'help' }, S.backend.kind === 'local'
       ? 'Dữ liệu chỉ nằm trong trình duyệt này. Xuất file thường xuyên; có thể nhập file này vào tài khoản Supabase sau khi cấu hình.'
       : 'Dữ liệu được lưu trong Supabase theo tài khoản. File xuất là bản sao lưu của riêng bạn (schema_version 1).'),
     h('div', { class: 'row' }, exportBtn, h('label', { for: 'import-file', class: 'btn small' }, 'Nhập từ file'), fileIn), importOut,
     S.backend.kind === 'cloud' ? h('div', {}, h('h3', {}, 'Tài khoản'), signOut) : null,
-    h('h3', {}, 'Phím tắt trong trình soạn code'),
-    h('p', { class: 'help' }, 'Tab: thụt lề · Shift+Tab: bỏ thụt lề · Esc rồi Tab: rời trình soạn thảo.')));
+    S.c.reading_only ? null : h('h3', {}, 'Phím tắt trong trình soạn code'),
+    S.c.reading_only ? null : h('p', { class: 'help' }, 'Tab: thụt lề · Shift+Tab: bỏ thụt lề · Esc rồi Tab: rời trình soạn thảo.')));
 }
 
 boot();

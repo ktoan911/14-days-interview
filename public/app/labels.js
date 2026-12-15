@@ -1,16 +1,16 @@
 export const STATUS_VI = {
-  lesson: 'Đang học lý thuyết',
+  lesson: 'Chưa học xong',
   awaiting_answer: 'Chờ trả lời',
   draft_saved: 'Đã lưu nháp',
   submitted: 'Đã nộp',
   evaluating: 'Đang chấm',
   feedback_ready: 'Có nhận xét',
   retry: 'Đang làm lại',
-  completed: 'Đã xong bước',
+  completed: 'Đã học xong',
   skipped: 'Bỏ qua tạm thời',
 };
 export const PHASE_VI = {
-  algorithms: 'Algorithms',
+  algorithms: 'Thuật toán',
   ai: 'AI',
   se: 'Software engineering',
   english: 'English & checkpoint',

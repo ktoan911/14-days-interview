@@ -1,121 +1,195 @@
 ## Mục tiêu hôm nay
 
-Hai công cụ dùng trong rất nhiều bài LeetCode mức easy–medium: **sắp xếp** (`sorted`, `key=`) và **gom nhóm bằng dict** (key → list). Ghép hai thứ này lại là giải được bài kinh điển *Group Anagrams* (mức medium).
+Hai công cụ đi cùng nhau trong rất nhiều bài: **sắp xếp** (`sorted`, `list.sort`, `key=`, tính ổn định) và **trộn (merge) hai dãy đã sắp xếp** bằng hai con trỏ. Bài LeetCode Easy mổ xẻ hôm nay: **88. Merge Sorted Array** — trộn tại chỗ bằng cách **điền từ cuối lên**.
 
-## 1. Sắp xếp trong Python
+## 1. sorted() và list.sort()
 
 ```python
 nums = [5, 2, 9, 1]
-print(sorted(nums))                # [1, 2, 5, 9] -> list MỚI, nums giữ nguyên
+print(sorted(nums))                # [1, 2, 5, 9]
+print(nums)                        # [5, 2, 9, 1]
 print(sorted(nums, reverse=True))  # [9, 5, 2, 1]
-nums.sort()                        # sắp xếp TẠI CHỖ, trả về None
-print(nums)                        # [1, 2, 5, 9]
-
-print(sorted("banana"))            # ['a', 'a', 'a', 'b', 'n', 'n'] -> sort chuỗi ra list ký tự
-print("".join(sorted("banana")))   # 'aaabnn'
+result = nums.sort()               # sắp xếp TẠI CHỖ
+print(nums, result)                # [1, 2, 5, 9] None
+print(sorted("banana"))            # ['a', 'a', 'a', 'b', 'n', 'n']
 ```
 
-**Sắp xếp theo tiêu chí** với `key=` (một hàm nhận phần tử, trả về giá trị dùng để so sánh):
+| | `sorted(x)` | `x.sort()` |
+|---|---|---|
+| Dùng cho | mọi iterable (list, str, tuple, dict...) | chỉ list |
+| Kết quả | trả về **list mới** | sửa list gốc, trả về **None** |
+| Bộ nhớ thêm | O(n) cho list mới | ít hơn (vẫn cần bộ nhớ phụ khi merge) |
+
+Cả hai dùng thuật toán **Timsort**: **O(n log n)** trong trường hợp xấu nhất, và gần O(n) nếu dữ liệu gần như đã sắp xếp. Trong phỏng vấn, cứ nói "sorting costs O(n log n)".
+
+Vì sao O(n log n) là "đắt hơn" O(n)? Với n = 10⁶, n ≈ 10⁶ phép tính còn n log₂ n ≈ 2·10⁷. Vẫn nhanh, nhưng nếu đề cho **sẵn** dữ liệu đã sắp xếp thì sắp xếp lại là lãng phí.
+
+## 2. key= và stability
+
+`key=` nhận một hàm: Python gọi hàm đó cho mỗi phần tử và so sánh **kết quả** thay vì phần tử.
 
 ```python
 words = ["pear", "fig", "apple", "kiwi"]
-print(sorted(words, key=len))                  # ['fig', 'pear', 'kiwi', 'apple']
+print(sorted(words, key=len))      # ['fig', 'pear', 'kiwi', 'apple']
 people = [("An", 31), ("Binh", 25), ("Chi", 31)]
-print(sorted(people, key=lambda p: p[1]))      # theo tuổi: Binh 25, An 31, Chi 31
-print(sorted(people, key=lambda p: (-p[1], p[0])))  # tuổi giảm dần, cùng tuổi thì theo tên
+print(sorted(people, key=lambda p: p[1]))
+# [('Binh', 25), ('An', 31), ('Chi', 31)]
+print(sorted(people, key=lambda p: (-p[1], p[0])))
+# [('An', 31), ('Chi', 31), ('Binh', 25)]
 ```
 
-- `sorted` **ổn định** (stable): phần tử bằng nhau giữ thứ tự ban đầu (An đứng trước Chi).
-- Chi phí: **O(n log n)**. Sắp xếp một từ dài k ký tự: **O(k log k)**.
+- **Stable** (ổn định): phần tử có key bằng nhau **giữ thứ tự ban đầu**. Ở trên, `pear` và `kiwi` cùng dài 4 nên `pear` (đứng trước trong input) vẫn đứng trước; `An` vẫn trước `Chi`.
+- Muốn sắp theo nhiều tiêu chí: trả về **tuple** từ `key` — so sánh phần tử đầu, bằng nhau thì so phần tử sau. Dấu `-` để đảo chiều một tiêu chí số.
 
-## 2. Hai từ có phải anagram của nhau?
+## 3. Trộn hai dãy đã sắp xếp bằng hai con trỏ
 
-Anagram = cùng các chữ cái, cùng số lần, khác thứ tự: `listen` ↔ `silent`.
+Cho hai list **đã sắp xếp** `a` và `b`. Muốn một list sắp xếp chứa tất cả phần tử.
 
-**Cách 1 — sắp xếp rồi so sánh:**
+- Cách lười: `sorted(a + b)` → O((m + n) log(m + n)), bỏ phí thông tin "đã sắp xếp".
+- Cách tốt: hai con trỏ `i`, `j` ở đầu mỗi list. Phần tử nhỏ nhất còn lại **chắc chắn** là `a[i]` hoặc `b[j]` → lấy cái nhỏ hơn, tiến con trỏ đó. Hết một list thì chép phần còn lại của list kia.
 
 ```python
-def is_anagram_sort(a, b):
-    return sorted(a) == sorted(b)          # O(k log k)
+def merge_lists(a, b):
+    out = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:          # <= giữ tính ổn định: bằng nhau thì lấy từ a trước
+            out.append(a[i])
+            i += 1
+        else:
+            out.append(b[j])
+            j += 1
+    out.extend(a[i:])             # một trong hai phần này rỗng
+    out.extend(b[j:])
+    return out
+
+print(merge_lists([1, 4, 7], [2, 3, 9]))   # [1, 2, 3, 4, 7, 9]
+print(merge_lists([], [5]))                # [5]
 ```
 
-**Cách 2 — đếm ký tự (frequency map, Day 1):**
+Trace với `a = [1, 4, 7]`, `b = [2, 3, 9]`:
+
+| i | j | so sánh | lấy | out |
+|---|---|---|---|---|
+| 0 | 0 | 1 vs 2 | 1 | [1] |
+| 1 | 0 | 4 vs 2 | 2 | [1, 2] |
+| 1 | 1 | 4 vs 3 | 3 | [1, 2, 3] |
+| 1 | 2 | 4 vs 9 | 4 | [1, 2, 3, 4] |
+| 2 | 2 | 7 vs 9 | 7 | [1, 2, 3, 4, 7] |
+| 3 | 2 | a hết | chép 9 | [1, 2, 3, 4, 7, 9] |
+
+Mỗi bước đưa đúng 1 phần tử vào `out` → **O(m + n) time**. Đây cũng là bước "merge" trong merge sort.
+
+Nhận diện pattern: đề nói **two sorted arrays / lists**, "merge", "kết hợp giữ thứ tự", "phần tử chung của hai list đã sắp xếp" → hai con trỏ chạy song song. Còn nếu dữ liệu **chưa** sắp xếp và việc sắp xếp làm bài dễ hơn (tìm trùng, ghép cặp, xếp lịch) → sort trước, trả giá O(n log n).
+
+## Ví dụ LeetCode: 88. Merge Sorted Array (Easy)
+
+[Mở đề trên LeetCode](https://leetcode.com/problems/merge-sorted-array/)
+
+### Đề bài nói gì
+
+Cho hai list đã sắp xếp tăng dần `nums1` và `nums2`, cùng hai số `m`, `n`: `nums1` có `m` phần tử thật ở đầu, theo sau là `n` số `0` để chừa chỗ; `nums2` có `n` phần tử. Hãy trộn `nums2` vào `nums1` để `nums1` (dài m + n) được sắp xếp tăng dần. Hàm **không trả về gì** — phải sửa **tại chỗ** `nums1`.
+
+- `nums1 = [1, 2, 3, 0, 0, 0]`, `m = 3`, `nums2 = [2, 5, 6]`, `n = 3` → `nums1` thành `[1, 2, 2, 3, 5, 6]`.
+- `nums1 = [0]`, `m = 0`, `nums2 = [1]`, `n = 1` → `[1]`.
+
+### Nhận diện pattern
+
+- "hai mảng **đã sắp xếp**" + "trộn" → hai con trỏ như mục 3.
+- "sửa **tại chỗ**" + "đã có sẵn chỗ trống ở **cuối** `nums1`" → gợi ý điền từ cuối lên. Phần tử **lớn nhất** còn lại luôn là `nums1[i]` hoặc `nums2[j]` ở cuối mỗi phần → đặt nó vào ô trống cuối cùng.
+
+### Cách 1: brute force
+
+Chép `nums2` vào phần đuôi rồi sắp xếp lại:
 
 ```python
-def is_anagram_count(a, b):
-    if len(a) != len(b):
-        return False
-    counts = {}
-    for ch in a:
-        counts[ch] = counts.get(ch, 0) + 1
-    for ch in b:
-        if counts.get(ch, 0) == 0:
-            return False
-        counts[ch] -= 1
-    return True                            # O(k)
+def merge_brute(nums1, m, nums2, n):
+    nums1[m:] = nums2
+    nums1.sort()
 
-print(is_anagram_sort("listen", "silent"), is_anagram_count("rat", "car"))   # True False
+a = [1, 2, 3, 0, 0, 0]
+merge_brute(a, 3, [2, 5, 6], 3)
+print(a)   # [1, 2, 2, 3, 5, 6]
 ```
 
-(Đây là LeetCode 242 *Valid Anagram*, mức easy.)
+Đúng và ngắn, nhưng **O((m + n) log(m + n))** — bỏ phí việc hai mảng đã sắp xếp. Cách khác là trộn từ đầu vào một list mới (mục 3) rồi chép lại: O(m + n) time nhưng O(m + n) bộ nhớ thêm. Người phỏng vấn thường hỏi tiếp: *"làm được với O(1) bộ nhớ thêm không?"*
 
-## 3. Gom nhóm bằng dict: key → list
+Vì sao không trộn từ đầu ngay trong `nums1`? Nếu `nums2[0]` nhỏ hơn `nums1[0]`, ta phải ghi nó vào `nums1[0]` — **đè mất** một giá trị chưa đọc, hoặc phải dời cả mảng (O(m) mỗi lần).
 
-Mẫu: với mỗi phần tử, tính **key nhóm**, rồi bỏ phần tử vào list của key đó.
-
-**Ví dụ chi tiết:** gom các từ theo **chữ cái đầu**.
+### Cách 2: lời giải tối ưu
 
 ```python
-def group_by_first_letter(words):
-    groups = {}                            # chữ cái đầu -> list các từ
-    for w in words:
-        key = w[0]
-        if key not in groups:
-            groups[key] = []               # lần đầu gặp key: tạo list rỗng
-        groups[key].append(w)
-    return groups
+class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        i = m - 1          # phần tử thật cuối cùng của nums1
+        j = n - 1          # phần tử cuối cùng của nums2
+        write = m + n - 1  # ô sẽ được ghi tiếp theo (từ cuối lên)
+        while j >= 0:      # còn phần tử nums2 chưa đặt
+            if i >= 0 and nums1[i] > nums2[j]:
+                nums1[write] = nums1[i]
+                i -= 1
+            else:
+                nums1[write] = nums2[j]
+                j -= 1
+            write -= 1
 
-print(group_by_first_letter(["apple", "bean", "avocado", "beet", "corn"]))
-# {'a': ['apple', 'avocado'], 'b': ['bean', 'beet'], 'c': ['corn']}
+s = Solution()
+a = [1, 2, 3, 0, 0, 0]
+s.merge(a, 3, [2, 5, 6], 3)
+print(a)   # [1, 2, 2, 3, 5, 6]
+b = [0]
+s.merge(b, 0, [1], 1)
+print(b)   # [1]
+c = [4, 5, 6, 0, 0, 0]
+s.merge(c, 3, [1, 2, 3], 3)
+print(c)   # [1, 2, 3, 4, 5, 6]
+d = [1]
+s.merge(d, 1, [], 0)
+print(d)   # [1]
 ```
 
-Chạy từng bước:
+### Vì sao lời giải đúng
 
-| w | key | groups sau bước |
-|---|---|---|
-| apple | a | {a: [apple]} |
-| bean | b | {a: [apple], b: [bean]} |
-| avocado | a | {a: [apple, avocado], b: [bean]} |
-| beet | b | {…, b: [bean, beet]} |
-| corn | c | {…, c: [corn]} |
+**Vì sao điền từ cuối không bao giờ đè giá trị chưa đọc?** Tại mọi thời điểm, các ô từ `write + 1` tới cuối đã được ghi xong. Số ô chưa ghi trong đoạn `nums1[0 .. write]` là `write + 1`, và đúng bằng số phần tử chưa xử lý: `(i + 1) + (j + 1)`. Vậy `write = i + j + 1`, tức là **`write ≥ i`**, và `write > i` chừng nào `j ≥ 0`. Ta chỉ ghi vào ô `write`, luôn ở **bên phải** (hoặc chính là) ô `i` — không bao giờ đè lên `nums1[0 .. i]`, phần thật chưa đọc. Khoảng trống `n` số 0 ở cuối chính là "vùng đệm" cho phép điều này.
 
-Cách viết gọn tương đương: `groups.setdefault(key, []).append(w)`.
+**Vì sao thứ tự đúng?** Mỗi bước chọn phần tử **lớn nhất** trong những phần tử còn lại (lớn hơn giữa `nums1[i]` và `nums2[j]`, vì cả hai mảng tăng dần) và đặt vào ô lớn nhất còn trống. Đây là merge của mục 3, chỉ chạy ngược chiều.
 
-- Dict giữ **thứ tự chèn** → các nhóm xuất hiện theo thứ tự gặp key lần đầu; `list(groups.values())` cho list các nhóm.
-- Time **O(n)** (mỗi từ O(1) nếu key tính nhanh), space **O(n)**.
+**Vì sao dừng khi `j < 0`?** Khi `nums2` hết, các phần tử còn lại `nums1[0 .. i]` đã nằm đúng chỗ (`write == i` lúc đó) và đã sắp xếp sẵn → không cần chép. Ngược lại nếu `nums1` hết trước (`i < 0`), điều kiện `i >= 0 and ...` sai nên ta chép nốt `nums2`.
 
-## 4. Key phải hashable
+Trace với `nums1 = [1, 2, 3, 0, 0, 0]`, `nums2 = [2, 5, 6]`:
 
-Key dict phải là **str, số, tuple** — **không** dùng list (Day 1, Day 3). Nếu key tự nhiên của bạn là một list (ví dụ `sorted(w)` trả về list), hãy đổi sang chuỗi bằng `"".join(...)` hoặc sang `tuple(...)`.
+| i | j | write | so sánh | ghi | nums1 sau bước |
+|---|---|---|---|---|---|
+| 2 | 2 | 5 | 3 vs 6 | 6 (nums2) | [1, 2, 3, 0, 0, 6] |
+| 2 | 1 | 4 | 3 vs 5 | 5 (nums2) | [1, 2, 3, 0, 5, 6] |
+| 2 | 0 | 3 | 3 vs 2 | 3 (nums1) | [1, 2, 3, 3, 5, 6] |
+| 1 | 0 | 2 | 2 vs 2 | 2 (nums2, vì không `>`) | [1, 2, 2, 3, 5, 6] |
+| 1 | −1 | 1 | dừng | — | [1, 2, 2, 3, 5, 6] |
 
-## 5. Ghép lại cho bài hôm nay
+Edge cases: `m = 0` → `i = -1`, chỉ chép `nums2`. `n = 0` → vòng lặp không chạy, `nums1` giữ nguyên.
 
-Bài code hôm nay: gom các từ là anagram của nhau. Câu hỏi để tự trả lời trước khi code:
-1. Hai từ anagram có **chung đặc điểm gì** có thể làm key? (gợi ý: mục 2)
-2. Key đó có hashable không?
-3. Chi phí tính key cho mỗi từ là bao nhiêu → tổng độ phức tạp?
+### Độ phức tạp
 
-## Lỗi hay gặp
+- **Time O(m + n):** mỗi bước đặt đúng một phần tử vào chỗ cuối cùng của nó.
+- **Space O(1):** chỉ ba con trỏ; ghi thẳng vào `nums1`.
 
-- `nums.sort()` rồi dùng giá trị trả về (là `None`).
-- Dùng list làm key dict → `TypeError: unhashable type: 'list'`.
-- Quên tạo list rỗng cho key mới → `KeyError`.
-- Sắp xếp input khi đề yêu cầu giữ nguyên thứ tự.
+### Lỗi hay gặp
+
+- Trộn từ đầu trong `nums1` → đè giá trị chưa đọc.
+- Quên kiểm tra `i >= 0` → `nums1[-1]` hợp lệ trong Python nên **không báo lỗi**, chỉ cho kết quả sai.
+- Dùng điều kiện `while i >= 0 and j >= 0` rồi quên chép phần còn lại của `nums2`.
+- `return nums1` hoặc gán `nums1 = sorted(...)` — gán lại tên biến không sửa list mà LeetCode kiểm tra.
+
+### Nói thế nào khi phỏng vấn
+
+> Both arrays are already sorted, so this is the merge step of merge sort. Merging from the front would overwrite values of nums1 I have not read yet, so I merge from the back: three pointers, i at the last real element of nums1, j at the end of nums2, and write at the last slot. At each step I place the larger of nums1[i] and nums2[j] at write and move that pointer left. Because write always equals i + j + 1, it never passes i, so no unread value is overwritten, and when nums2 runs out the rest of nums1 is already in place. It's O(m + n) time and O(1) extra space.
+
+Sau khi đọc, tự làm lại bài trên LeetCode mà không nhìn lời giải.
 
 ## Tóm tắt
 
-1. `sorted()` tạo list mới; `.sort()` sửa tại chỗ; `key=` để sắp theo tiêu chí.
-2. Anagram: so `sorted(a) == sorted(b)` hoặc đếm ký tự.
-3. Gom nhóm: `groups.setdefault(key, []).append(x)`.
-4. Key phải hashable: chuỗi hoặc tuple.
-5. Sắp xếp O(n log n); gom nhóm O(n) cộng chi phí tính key.
+1. `sorted()` trả list mới; `.sort()` sửa tại chỗ và trả `None`; cả hai O(n log n) và stable.
+2. `key=` sắp theo tiêu chí; trả tuple để sắp nhiều tiêu chí.
+3. Hai dãy đã sắp xếp → merge bằng hai con trỏ, O(m + n), không cần sort lại.
+4. Trộn tại chỗ khi chỗ trống ở cuối → điền từ cuối lên, lấy phần tử lớn hơn.
+5. `write = i + j + 1` nên không bao giờ đè giá trị chưa đọc.

@@ -2,120 +2,63 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import curriculum from '../../server/generated/public-curriculum.js';
-import { dailySummary, mockSummary, outcomeFor, reviewItemsFor, pickDueReviews } from '../../public/app/shared/scoring.js';
+import { outcomeFor, reviewItemsFor, pickDueReviews } from '../../public/app/shared/scoring.js';
 import { validateFeedback, buildGradingRequest } from '../../server/ai/tutor.js';
 import { loadConfig } from '../../server/config.js';
 
-const NO_SE_DAYS = [1, 2, 3, 4, 5, 6, 10];
+const lessonOf = (id) => curriculum.steps.find((s) => s.id === id);
 
 test('generated content is current and valid', () => {
   const out = execFileSync('node', ['scripts/build-content.mjs', '--check'], { encoding: 'utf8' });
-  assert.match(out, /Content OK: 14 days/);
+  assert.match(out, /Content OK: 14 days, 42 reading steps/);
 });
 
-test('every day has real content, 60 minutes, and the right phase budgets', () => {
+test('every day is three lessons in order: Algorithms, AI, SE — 60 minutes, both AI and SE every day', () => {
+  assert.equal(curriculum.reading_only, true);
+  assert.equal(curriculum.days.length, 14);
   for (const d of curriculum.days) {
-    const steps = curriculum.steps.filter((s) => s.day === d.day);
-    assert.ok(steps.length >= (NO_SE_DAYS.includes(d.day) ? 5 : 6), `Day ${d.day} has ${steps.length} steps`);
+    const steps = curriculum.steps.filter((s) => s.day === d.day).sort((a, b) => a.order - b.order);
+    assert.deepEqual(steps.map((s) => s.phase), ['algorithms', 'ai', 'se'], `Day ${d.day} phases`);
+    assert.deepEqual(steps.map((s) => s.id), ['concept', 'ai', 'se'].map((x) => `d${String(d.day).padStart(2, '0')}-${x}`));
     assert.equal(steps.reduce((a, s) => a + s.minutes, 0), 60);
-    for (const s of steps) {
-      assert.ok(s.prompt_en && s.prompt_en.length > 30, `${s.id} prompt`);
-      assert.ok(!/coming soon/i.test(JSON.stringify(s)));
-    }
+    assert.deepEqual(d.phase_budget, { algorithms: 25, ai: 20, se: 15 });
+    assert.equal(d.mock, null, `Day ${d.day} is an ordinary learning day`);
   }
-  // Day 7 is an intentional independent retry of Day 3 (new examples); nothing else repeats.
-  const prompts = curriculum.steps.filter((s) => s.id !== 'd07-code').map((s) => s.prompt_en);
-  assert.equal(new Set(prompts).size, prompts.length, 'no repeated generic questions');
-  const d7 = curriculum.steps.find((s) => s.id === 'd07-code');
-  const d3 = curriculum.steps.find((s) => s.id === 'd03-code');
-  assert.notDeepEqual(d7.examples, d3.examples, 'retry uses different examples');
-});
-
-test('Day 1 opens with theory; the pending Big O question keeps its original code as step 2', () => {
   assert.equal(curriculum.initial_state.question_id, 'd01-concept');
-  const first = curriculum.steps.find((x) => x.id === 'd01-concept');
-  assert.equal(first.order, 1);
-  assert.equal(first.lesson_first, true);
-  const s = curriculum.steps.find((x) => x.id === 'd01-q01');
-  assert.equal(s.order, 2);
-  assert.match(s.code, /def calculate\(nums\):\n {4}total = 0\n\n {4}for num in nums:\n {8}total \+= num\n\n {4}return total/);
-  assert.match(s.context_en, /excluding the input/);
 });
 
-test('every ordinary day teaches theory before each block, with detailed lessons', () => {
-  for (let day = 1; day <= 12; day++) {
-    const steps = curriculum.steps.filter((x) => x.day === day).sort((a, b) => a.order - b.order);
-    assert.equal(steps[0].slot, 'concept', `Day ${day} starts with the algorithms lesson`);
-    for (const slot of ['concept', 'ai', 'se']) {
-      const st = steps.find((x) => x.slot === slot);
-      if (!st && slot === 'se' && NO_SE_DAYS.includes(day)) continue;
-      assert.equal(st.lesson_first, true, `${st.id} lesson first`);
-      assert.ok(st.lesson_vi.length > 1800, `${st.id} lesson is detailed (${st.lesson_vi.length} chars)`);
-      assert.match(st.lesson_vi, /```|\|/, `${st.id} lesson has examples or tables`);
-    }
-    const code = steps.find((x) => x.slot === 'code');
-    assert.equal(code.lesson_ref, `d${String(day).padStart(2, '0')}-concept`);
+test('no exercises: every step is a reading lesson with no question, grading or hints', () => {
+  for (const s of curriculum.steps) {
+    assert.equal(s.lesson_only, true, `${s.id} is reading-only`);
+    assert.equal(s.lesson_first, true);
+    assert.equal(s.kind, 'text', 'the database only accepts text/code/reflection');
+    assert.equal(s.prompt_en, null, `${s.id} has no question`);
+    assert.equal(s.counts_toward_day, false);
+    assert.ok(!s.variants && !s.signature && !s.starter_code, `${s.id} has no coding exercise`);
+    assert.ok(s.lesson_vi.length > 1800, `${s.id} lesson is detailed (${s.lesson_vi.length} chars)`);
+    assert.match(s.lesson_vi, /```|\|/, `${s.id} lesson has examples or tables`);
+    assert.doesNotMatch(s.lesson_vi, /bài code hôm nay|nộp bài|buổi mock|câu hỏi của bước/i, `${s.id} does not point to an in-app exercise`);
+  }
+});
+
+test('each algorithms lesson works through exactly one LeetCode Easy problem and explains why', () => {
+  const ids = new Set();
+  for (const d of curriculum.days) {
+    const algo = lessonOf(`d${String(d.day).padStart(2, '0')}-concept`);
+    assert.equal(algo.leetcode.difficulty, 'Easy');
+    assert.equal(d.leetcode.id, algo.leetcode.id);
+    assert.ok(!ids.has(algo.leetcode.id), `LeetCode ${algo.leetcode.id} is used once`);
+    ids.add(algo.leetcode.id);
+    assert.ok(algo.lesson_vi.includes(algo.leetcode.url), `${algo.id} links its problem`);
+    assert.match(algo.lesson_vi, /Vì sao/i, `${algo.id} explains why the solution works`);
+    assert.match(algo.lesson_vi, /class (Solution|MyQueue)/, `${algo.id} shows the solution code`);
+    for (const id of ['ai', 'se']) assert.equal(lessonOf(`d${String(d.day).padStart(2, '0')}-${id}`).leetcode, null);
   }
 });
 
 test('no graph / BFS / DFS content anywhere in the learner curriculum', () => {
   const text = JSON.stringify(curriculum.steps) + JSON.stringify(curriculum.days);
   assert.ok(!/\bBFS\b|\bDFS\b|flood fill|flood_fill/i.test(text));
-  const d11 = curriculum.steps.find((x) => x.id === 'd11-code');
-  assert.match(d11.signature, /group_anagrams/);
-});
-
-test('daily total only when all four sections are assessed', () => {
-  const full = { scores: { correctness: 20, approach_complexity: 10, edge_tests: 5, clarity: 5 } };
-  const latest = { 'd08-code': full, 'd08-ai': { scores: { core_idea: 10, application: 5 } }, 'd08-se': { scores: { explanation: 8, decision: 7 } } };
-  let s = dailySummary(curriculum, 8, latest);
-  assert.equal(s.total, null);
-  assert.equal(s.max, 100);
-  assert.equal(s.sections.algorithms.score, 40);
-  assert.equal(s.sections.english, null);
-  latest['d08-en'] = { scores: { followable: 7, terminology: null } };
-  s = dailySummary(curriculum, 8, latest);
-  assert.equal(s.sections.english, null, 'a null criterion leaves the section unassessed');
-  latest['d08-en'] = { scores: { followable: 7, terminology: 3 } };
-  s = dailySummary(curriculum, 8, latest);
-  assert.equal(s.total, 40 + 15 + 15 + 10);
-});
-
-test('no Python syntax lessons: days without an SE block move its 10 minutes to AI and score out of 85', () => {
-  for (const day of NO_SE_DAYS) {
-    const steps = curriculum.steps.filter((x) => x.day === day);
-    assert.ok(!steps.some((x) => x.phase === 'se'), `Day ${day} has no SE step`);
-    assert.equal(steps.find((x) => x.phase === 'ai').minutes, 25, `Day ${day} AI block is 25 minutes`);
-    assert.deepEqual(curriculum.days.find((d) => d.day === day).phase_budget, { algorithms: 30, ai: 25, english: 5 });
-  }
-  const d1 = curriculum.steps.find((x) => x.id === 'd01-concept');
-  assert.doesNotMatch(d1.lesson_vi, /Python tối thiểu|Biến và kiểu dữ liệu/);
-  assert.doesNotMatch(curriculum.steps.find((x) => x.id === 'd13-m2').prompt_en, /tuple|def add_tag/);
-  const full = { scores: { correctness: 20, approach_complexity: 10, edge_tests: 5, clarity: 5 } };
-  const latest = { 'd02-code': full, 'd02-ai': { scores: { core_idea: 10, application: 5 } } };
-  let s = dailySummary(curriculum, 2, latest);
-  assert.equal(s.total, null);
-  assert.deepEqual(Object.keys(s.sections).sort(), ['ai', 'algorithms', 'english']);
-  latest['d02-en'] = { scores: { followable: 7, terminology: 3 } };
-  s = dailySummary(curriculum, 2, latest);
-  assert.equal(s.total, 40 + 15 + 10);
-  assert.equal(s.max, 85);
-});
-
-test('mock summary uses the mock rubric and averages repeated criteria', () => {
-  const latest = {
-    'd13-m1': { scores: { communication: 10 } },
-    'd13-m2': { scores: { python_se: 20 } },
-    'd13-m3': { scores: { correctness: 35, reasoning_complexity: 10 } },
-    'd13-m4': { scores: { testing_debugging: 15 } },
-    'd13-m5': { scores: { python_se: 10, communication: 6 } },
-  };
-  const s = mockSummary(curriculum, 13, latest);
-  assert.equal(s.criteria.python_se, 15);
-  assert.equal(s.criteria.communication, 8);
-  assert.equal(s.total, 35 + 10 + 15 + 15 + 8);
-  delete latest['d13-m4'];
-  assert.equal(mockSummary(curriculum, 13, latest).total, null);
 });
 
 test('outcome separates independent, assisted and attempted', () => {
@@ -127,7 +70,8 @@ test('outcome separates independent, assisted and attempted', () => {
 });
 
 test('review items follow 1/3/7 learning days from real evidence only', () => {
-  const step = curriculum.steps.find((s) => s.id === 'd03-code');
+  // Grading code is dormant (reading-only curriculum); keep its rules tested on a synthetic step.
+  const step = { id: 'x-code', day: 3, phase: 'algorithms', kind: 'code', slot: 'code' };
   assert.deepEqual(reviewItemsFor({ step, topicId: step.id, verdict: 'correct', hintsUsed: 0, solutionViewed: false }), []);
   const items = reviewItemsFor({ step, topicId: step.id, verdict: 'incorrect', hintsUsed: 0, solutionViewed: false, correction: 'check before insert' });
   assert.deepEqual(items.map((i) => i.due_day), [4, 6, 10]);
@@ -141,7 +85,7 @@ test('review items follow 1/3/7 learning days from real evidence only', () => {
 });
 
 test('feedback validation: scores bounded, unknown criteria ignored, long code hidden', () => {
-  const step = curriculum.steps.find((s) => s.id === 'd01-q01');
+  const step = { id: 'x-q', day: 1, phase: 'algorithms', kind: 'text', slot: 'review', title_vi: 'x', prompt_en: 'What is the time complexity of this function, and why?' };
   const rubric = curriculum.rubrics.formative;
   const { assessed } = buildGradingRequest({ step, variant: null, spec: { key_points: [], hints: [] }, rubric, attempt: { attempt_number: 1, hints_used: 0, solution_viewed: false, mode: 'practice', answer_text: '', code: '' } });
   assert.throws(() => validateFeedback({ verdict: 'correct', criteria: [{ id: 'understanding', score: 99 }], explanation_vi: '', correction_vi: '' }, assessed));

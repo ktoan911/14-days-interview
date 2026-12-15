@@ -106,6 +106,27 @@ export class LocalBackend {
         drafts: {}, attempts: [], hints: [], solution_views: [], review_items: [], sessions: [], mock_sessions: [],
       };
     }
+    // Data saved by the older question curriculum with the same id: migrate once,
+    // like supabase/migrations/20261215000000_reading_only.sql does.
+    if (this.c.reading_only && !d.reading_only_v1) {
+      const changed = new Set(['d07-concept', 'd07-ai', 'd10-se', 'd11-concept', 'd11-se', 'd12-concept']);
+      const hadOldSteps = Object.keys(d.step_states).some((id) => !this.byId.has(id)) || !this.byId.has(d.progress.current_step_id);
+      if (hadOldSteps) {
+        for (const id of Object.keys(d.step_states)) {
+          const st = d.step_states[id];
+          if (!this.byId.has(id) || (changed.has(id) && st.status === 'completed')) delete d.step_states[id];
+          else if (st.status !== 'completed') st.status = 'lesson';
+        }
+        d.attempts = (d.attempts || []).filter((x) => this.byId.has(x.step_id));
+        Object.assign(d, { drafts: {}, hints: [], solution_views: [], review_items: [], mock_sessions: [] });
+        const next = this.order.find((id) => d.step_states[id]?.status !== 'completed');
+        d.progress.current_step_id = next || this.order[this.order.length - 1];
+        d.progress.status = next ? 'active' : 'finished';
+        d.progress.revision += 1;
+        d.step_states[d.progress.current_step_id] ||= { status: this.initialStatus(d.progress.current_step_id), variant_id: null, updated_at: new Date().toISOString() };
+      }
+      d.reading_only_v1 = true;
+    }
     this.d = d;
   }
   save() {
@@ -226,19 +247,23 @@ export class LocalBackend {
   }
   async action(stepId, action) {
     const st = this.state(stepId);
-    if (action === 'lesson_done') {
+    const lessonOnly = Boolean(this.byId.get(stepId)?.lesson_only);
+    if (action === 'lesson_done' && !lessonOnly) {
       if (st.status === 'lesson') st.status = 'awaiting_answer';
       this.save();
       return { progress: this.d.progress };
     }
     const latest = this.d.attempts.filter((a) => a.step_id === stepId).pop();
-    if (action === 'continue' && !['completed', 'skipped'].includes(st.status)) {
+    if (action === 'lesson_done') {
+      // Reading step: done once read; the cursor moves like for 'continue'.
+      st.status = 'completed';
+    } else if (action === 'continue' && !['completed', 'skipped'].includes(st.status)) {
       if (!latest) throw new ApiError(409, 'attempt_required', 'Cần nộp ít nhất một lần thử trước.');
       st.status = 'completed';
     } else if (action === 'skip' && !['completed', 'skipped'].includes(st.status)) {
       st.status = 'skipped';
     } else if (action === 'retry' || action === 'reopen') {
-      if (action === 'retry' || ['completed', 'skipped'].includes(st.status)) st.status = 'retry';
+      if (action === 'retry' || ['completed', 'skipped'].includes(st.status)) st.status = lessonOnly ? 'lesson' : 'retry';
       this.d.progress.current_step_id = stepId;
       this.d.progress.revision += 1;
       this.save();
@@ -253,7 +278,7 @@ export class LocalBackend {
     }
     st.updated_at = this.now();
     this.save();
-    return { progress: this.d.progress };
+    return { progress: this.d.progress, completed: st.status === 'completed' };
   }
   async reviewOutcome(ids, outcome, day) {
     for (const r of this.d.review_items) {
@@ -341,7 +366,9 @@ export class LocalBackend {
     for (const s of data.step_states || []) {
       if (!this.byId.has(s.step_id)) continue;
       const cur = this.state(s.step_id);
-      if (!['completed', 'skipped'].includes(cur.status)) cur.status = ['evaluating', 'feedback_ready'].includes(s.status) ? 'submitted' : s.status;
+      if (this.byId.get(s.step_id).lesson_only) {
+        if (s.status === 'completed') cur.status = 'completed';
+      } else if (!['completed', 'skipped'].includes(cur.status)) cur.status = ['evaluating', 'feedback_ready'].includes(s.status) ? 'submitted' : s.status;
     }
     if (data.progress?.current_step_id && this.byId.has(data.progress.current_step_id)) this.d.progress.current_step_id = data.progress.current_step_id;
     this.save();

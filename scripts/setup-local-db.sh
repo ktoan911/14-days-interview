@@ -12,14 +12,8 @@ if [[ "${1:-}" == "--reset" ]]; then
 fi
 psql "$ADMIN_URL" -tAc "select 1 from pg_database where datname='$DB_NAME'" | grep -q 1 || psql "$ADMIN_URL" -q -c "create database \"$DB_NAME\""
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/local-shim.sql"
-if [[ "${UPGRADE_FROM_FIRST_RELEASE:-}" == "1" ]]; then
-  # Simulate the deployed first release, then apply the update in production order.
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211000000_bootcamp_init.sql"
-  for f in "$ROOT"/supabase/seed/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211100000_theory_first.sql"
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/migrations/20261211200000_remove_python_syntax.sql"
-else
-  for f in "$ROOT"/supabase/migrations/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
-  for f in "$ROOT"/supabase/seed/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
-fi
+# Fresh database: every migration in order, then the seed (the reading-only
+# migration finds nothing to remove before the seed exists).
+for f in "$ROOT"/supabase/migrations/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
+for f in "$ROOT"/supabase/seed/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; done
 echo "Local database ready: $DATABASE_URL"

@@ -12,6 +12,13 @@ import { validateBackup, BACKUP_APP } from './services/backup.js';
 import { outcomeFor, reviewItemsFor } from '../public/app/shared/scoring.js';
 
 const V = CURRICULUM_VERSION;
+const dbOutdated = () => new AppError(409, 'db_outdated',
+  'Cơ sở dữ liệu chưa được cập nhật cho lộ trình mới (chỉ đọc lý thuyết). Hãy chạy trên Supabase SQL Editor: supabase/seed/01_curriculum.sql rồi supabase/migrations/20261215000000_reading_only.sql.');
+// Reading-only lessons have no question: drafts, submissions, hints, solutions and grading do not apply.
+const questionStep = (step) => {
+  if (step.lesson_only) throw new AppError(409, 'reading_only', 'Bài này chỉ để đọc, không có câu hỏi để trả lời.');
+  return step;
+};
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 export async function createApp(overrides = {}) {
@@ -101,6 +108,9 @@ export async function createApp(overrides = {}) {
   // ---- Learning state -------------------------------------------------------
   route('GET', /^\/api\/me\/overview$/, async (req, m, ctx) => {
     const ov = await store.userRpc(ctx, 'bootcamp_overview', { p_version: V });
+    // New code against a database that still has the old seed/migrations: say so
+    // instead of sending the learner to a step this curriculum does not have.
+    if (ov?.progress?.current_step_id && !curriculum.steps.some((s) => s.id === ov.progress.current_step_id)) throw dbOutdated();
     return json({ ...ov, email: ctx.user.email });
   }, { session: 'required' });
 
@@ -124,6 +134,7 @@ export async function createApp(overrides = {}) {
 
   route('PUT', /^\/api\/steps\/([a-z0-9-]+)\/draft$/, async (req, m, ctx) => {
     const step = getStep(m[1]);
+    questionStep(step);
     const body = await readJson(req);
     const { specId } = resolveVariant(step, body.variant_id || null);
     const r = await store.userRpc(ctx, 'bootcamp_save_draft', {
@@ -137,6 +148,7 @@ export async function createApp(overrides = {}) {
 
   route('POST', /^\/api\/steps\/([a-z0-9-]+)\/submit$/, async (req, m, ctx) => {
     const step = getStep(m[1]);
+    questionStep(step);
     const body = await readJson(req);
     if (!isUuid(body.submission_id)) throw new AppError(400, 'bad_submission_id', 'Thiếu mã nộp bài (submission_id).');
     const { specId, kind } = resolveVariant(step, body.variant_id || null);
@@ -163,7 +175,7 @@ export async function createApp(overrides = {}) {
     const attempt = claim.attempt;
     try {
       await aiQuota(ctx, 'grade');
-      const step = getStep(attempt.step_id);
+      const step = questionStep(getStep(attempt.step_id));
       const { variant, specId, rubricId } = resolveVariant(step, attempt.variant_id);
       const spec = await getSpec(specId);
       const rubric = curriculum.rubrics[rubricId];
@@ -207,6 +219,7 @@ export async function createApp(overrides = {}) {
 
   route('POST', /^\/api\/steps\/([a-z0-9-]+)\/hint$/, async (req, m, ctx) => {
     const step = getStep(m[1]);
+    questionStep(step);
     const body = await readJson(req, 4096);
     const { specId } = resolveVariant(step, body.variant_id || null);
     const level = Number(body.level);
@@ -227,6 +240,7 @@ export async function createApp(overrides = {}) {
 
   route('POST', /^\/api\/steps\/([a-z0-9-]+)\/solution$/, async (req, m, ctx) => {
     const step = getStep(m[1]);
+    questionStep(step);
     const body = await readJson(req, 4096);
     const { specId } = resolveVariant(step, body.variant_id || null);
     if (step.phase === 'mock') {
@@ -242,7 +256,11 @@ export async function createApp(overrides = {}) {
     const step = getStep(m[1]);
     const body = await readJson(req, 1024);
     const action = oneOf(body.action, ['continue', 'skip', 'retry', 'reopen', 'lesson_done'], 'action');
+    // A reading lesson is either read ("lesson_done") or reopened; it cannot be answered or skipped.
+    if (step.lesson_only && ['continue', 'skip'].includes(action)) questionStep(step);
     const r = await store.userRpc(ctx, 'bootcamp_step_action', { p_version: V, p_step_id: step.id, p_action: action });
+    // The reading-only SQL function reports "completed"; the old one never completes a lesson.
+    if (action === 'lesson_done' && step.lesson_only && r?.completed !== true) throw dbOutdated();
     return json(r);
   }, { session: 'required' });
 
@@ -329,7 +347,7 @@ export async function createApp(overrides = {}) {
   route('POST', /^\/api\/local\/(hint|solution)$/, async (req, m) => {
     if (store) throw new AppError(404, 'not_found', 'Không có.');
     const b = await readJson(req, 2048);
-    const step = getStep(b.step_id);
+    const step = questionStep(getStep(b.step_id));
     const { specId } = resolveVariant(step, b.variant_id || null);
     const spec = await getSpec(specId);
     if (m[1] === 'hint') {

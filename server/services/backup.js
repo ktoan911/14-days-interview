@@ -26,6 +26,16 @@ function stepId(v, field) {
   }
 }
 
+// Backups made before the reading-only update (same curriculum id) still mention
+// removed question steps: those records are skipped instead of rejecting the file.
+function knownStep(v) {
+  try {
+    return getStep(v);
+  } catch {
+    return null;
+  }
+}
+
 export function validateBackup(doc) {
   if (!doc || typeof doc !== 'object') throw fail('không phải JSON object');
   if (doc.schema_version !== 1) throw fail('schema_version phải là 1');
@@ -41,6 +51,7 @@ export function validateBackup(doc) {
 
   const out = { attempts: [], drafts: [], step_states: [] };
   for (const [i, a] of attempts.entries()) {
+    if (!knownStep(a.step_id)) continue;
     if (!isUuid(a.submission_id)) throw fail(`attempts[${i}].submission_id`);
     if (!MODES.includes(a.mode)) throw fail(`attempts[${i}].mode`);
     if (!SELF.includes(a.self_assessment)) throw fail(`attempts[${i}].self_assessment`);
@@ -80,6 +91,7 @@ export function validateBackup(doc) {
     });
   }
   for (const [i, d] of drafts.entries()) {
+    if (!knownStep(d.step_id) || knownStep(d.step_id).lesson_only) continue; // lessons have no drafts
     out.drafts.push({
       step_id: stepId(d.step_id, `drafts[${i}].step_id`),
       variant_id: d.variant_id ? s(d.variant_id, 80, 'variant_id') : null,
@@ -89,11 +101,16 @@ export function validateBackup(doc) {
   }
   for (const [i, st] of states.entries()) {
     if (!STATUSES.includes(st.status)) throw fail(`step_states[${i}].status`);
-    // Transient grading states are restored as "submitted" so nothing looks graded.
-    const status = ['evaluating', 'feedback_ready'].includes(st.status) ? 'submitted' : st.status;
+    const step = knownStep(st.step_id);
+    if (!step) continue;
+    // Transient grading states are restored as "submitted" so nothing looks graded;
+    // a reading lesson is either read or not.
+    const status = step.lesson_only
+      ? (st.status === 'completed' ? 'completed' : 'lesson')
+      : ['evaluating', 'feedback_ready'].includes(st.status) ? 'submitted' : st.status;
     out.step_states.push({ step_id: stepId(st.step_id, `step_states[${i}].step_id`), status, variant_id: st.variant_id ? s(st.variant_id, 80, 'variant_id') : null });
   }
   const cur = data.progress?.current_step_id;
-  if (cur) out.current_step_id = stepId(cur, 'progress.current_step_id');
+  if (cur && knownStep(cur)) out.current_step_id = stepId(cur, 'progress.current_step_id');
   return out;
 }
